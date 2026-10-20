@@ -47,10 +47,10 @@ with tempfile.TemporaryDirectory(prefix='pokeheartgold-setup-') as folder:
         shutil.copytree(tmp / 'mwccarm', root / 'tools/mwccarm', dirs_exist_ok=True)
     required = ['tools/bin/makelcf.exe', 'sub/ARM7-TS.lcf.template', 'ARM9-TS.lcf.template', 'mwldarm.response.template']
     if not all((root / p).exists() for p in required):
-        archive = tmp / 'NitroSDK-3_2-060901.7z'
-        download(assets + archive.name, archive, '0ee935e34237cb1954e657083cd80a31ec9de1aeddd9468cceef684cac75b491')
-        subprocess.run(['7zz', 'x', str(archive), '-o' + str(tmp)], check=True, stdout=subprocess.DEVNULL)
-        sdk = tmp / 'NitroSDK-3_2-060901'
+        archive = tmp / 'NitroSDK-4_2-071210-jp.7z'
+        download(assets + archive.name, archive, '47b3f297c343d40f8934256b0ce21fae9206e2af6060dd7826c211176cecde2c')
+        sdk = tmp / 'NitroSDK-4_2-071210-jp'
+        subprocess.run(['7zz', 'x', str(archive), '-o' + str(sdk)], check=True, stdout=subprocess.DEVNULL)
         shutil.copytree(sdk / 'tools/bin', root / 'tools/bin', dirs_exist_ok=True)
         for name, dest in [('ARM7-TS.lcf.template', root / 'sub'), ('ARM9-TS.lcf.template', root), ('mwldarm.response.template', root)]:
             shutil.copy2(sdk / 'include/nitro/specfiles' / name, dest / name)
