@@ -506,6 +506,10 @@ include files/poketool/personal/evo.mk
 include files/poketool/personal/wotbl.mk
 include files/poketool/waza/waza_tbl.mk
 include files/fielddata/sodateya/kowaza_list.mk
+include files/poketool/personal/performance.mk
+include files/poketool/johtozukan.mk
+include files/poketool/pokegra/height.mk
+include files/poketool/pokegra/height_o.mk
 include files/poketool/personal/growtbl.mk
 include files/poketool/pokegra/otherpoke.mk
 include files/poketool/pokegra/pokegra.mk

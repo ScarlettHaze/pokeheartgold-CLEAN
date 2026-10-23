@@ -48,6 +48,11 @@ Data that is a binary archive is marked **(binary)** below.
   comparison: `zukan_hw_data`; habitat areas: `zukan_enc.json`
 - Level-up learnsets: `files/poketool/personal/wotbl.json` (one list per species and alternate form)
 - Egg moves: `files/fielddata/sodateya/kowaza_list.json`
+- Sprite heights (how far the sprite sits above the picture's bottom): `files/poketool/pokegra/height.json`, and for
+  the alternate forms `height_o.json` (in the order `GetMonPicHeightBySpeciesGenderForm` reads them)
+- Johto Pokédex numbers: `files/poketool/johtozukan.json`
+- Pokéathlon stats: `files/poketool/personal/performance.json` (one record per species and form; a new record also
+  needs `sPokeathlonPerformanceArcIdxs` in `src/pokemon.c` updated)
 - Move tutor compatibility: `files/fielddata/wazaoshie/waza_oshie.json`
 - Wild encounters: `files/fielddata/encountdata/` (and `files/arc/headbutt.*`, `safari_enc.narc` **(binary)**)
 - Trainer parties: `files/poketool/trainer/trainers.json`
@@ -59,10 +64,7 @@ Data that is a binary archive is marked **(binary)** below.
 
 ### Binary archives
 
-- Sprite Y offsets: `files/poketool/pokegra/height.narc`, `height_o.narc` **(binary)**
 - Battle sprite animations: `files/a/1/8/0` **(binary)**, read by `NARC_ReadPokepicAnimScript`
-- Johto Pokédex order: `files/poketool/johtozukan.narc` **(binary)**
-- Pokéathlon stats: `files/poketool/personal/performance.narc` **(binary)**
 - Pokéwalker icons and pictures: `files/a/2/4/8`, `files/a/2/5/6` **(binary)**
 - Cries: inside `files/data/sound/gs_sound_data.sdat` **(binary; needs an SDAT editor)**
 - Pal Park / Pokémon Battle Revolution data in `files/pbr/` **(binary)**, only if you care about those features
@@ -142,6 +144,5 @@ be rejected:
 
 ## What would make this easier
 
-The remaining binary archives (sprite offsets and animations, the Johto Pokédex order, Pokéathlon stats, move
-animations, cries) have no source form yet. Converting each to JSON or CSV with a build rule, like `waza_tbl.json`
+The remaining binary archives (sprite animations, move animations, cries) have no source form yet. Converting each to JSON or CSV with a build rule, like `waza_tbl.json`
 and `wotbl.json`, would make them editable as text.

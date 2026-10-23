@@ -1,0 +1,15 @@
+{{ doNotModifyHeader }}
+
+// How far each sprite sits above the bottom of its picture: per species, female back, male back, female front and
+// male front. A sprite that doesn't exist is an empty member.
+	.rodata
+## for entry in heights
+## for key in ["femaleBack", "maleBack", "femaleFront", "maleFront"]
+	.balign 4, 0xFF
+	.type gHeight_{{ entry.species }}_{{ key }}, @object
+gHeight_{{ entry.species }}_{{ key }}:
+{% if existsIn(entry, key) %}	.byte {{ at(entry, key) }}
+{% endif %}	.size gHeight_{{ entry.species }}_{{ key }},.-gHeight_{{ entry.species }}_{{ key }}
+## endfor
+## endfor
+	.balign 4, 0xFF

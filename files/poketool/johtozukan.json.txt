@@ -1,0 +1,10 @@
+{{ doNotModifyHeader }}
+
+// The Johto Pokedex number of each species, 0 if it has none.
+	.rodata
+	.type gJohtoDexNumbers, @object
+gJohtoDexNumbers:
+## for entry in johtoDex
+	.short {{ entry.number }}
+## endfor
+	.size gJohtoDexNumbers,.-gJohtoDexNumbers

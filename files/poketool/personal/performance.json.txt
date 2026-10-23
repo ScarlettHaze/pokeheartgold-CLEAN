@@ -1,0 +1,17 @@
+{{ doNotModifyHeader }}
+
+#include "pokemon_types_def.h"
+
+// One record per species and form; sPokeathlonPerformanceArcIdxs (src/pokemon.c) gives each species' first record.
+// The archive orders the stats power, stamina, jump, skill, speed (ARCPERF_*).
+size_t __size = sizeof(struct PokeathlonBasePerformance);
+
+const struct PokeathlonBasePerformance __data[] = {
+## for p in performance
+    {
+        .base = { {{ p.power.base }}, {{ p.stamina.base }}, {{ p.jump.base }}, {{ p.skill.base }}, {{ p.speed.base }} },
+        .dummy = { {% for d in p.dummy %}{{ d }}, {% endfor %}},
+        .minmax = { { {{ p.power.min }}, {{ p.power.max }} }, { {{ p.stamina.min }}, {{ p.stamina.max }} }, { {{ p.jump.min }}, {{ p.jump.max }} }, { {{ p.skill.min }}, {{ p.skill.max }} }, { {{ p.speed.min }}, {{ p.speed.max }} } },
+    },
+## endfor
+};

@@ -1,0 +1,13 @@
+{{ doNotModifyHeader }}
+
+// Sprite heights of the alternate forms, in the order GetMonPicHeightBySpeciesGenderForm (src/pokemon.c) reads them.
+	.rodata
+{% set i=0 %}
+## for entry in heights
+	.balign 4, 0xFF
+	.type gHeightOther_{{ i }}, @object
+gHeightOther_{{ i }}:
+	.byte {{ entry.height }}
+	.size gHeightOther_{{ i }},.-gHeightOther_{{ i }}{% set i=i+1 %}
+## endfor
+	.balign 4, 0xFF
