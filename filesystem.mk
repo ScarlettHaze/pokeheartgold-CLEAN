@@ -503,6 +503,9 @@ include files/fielddata/encountdata/gs_enc_data.mk
 include files/itemtool/itemdata/item_data.mk
 include files/poketool/icongra/poke_icon/poke_icon.mk
 include files/poketool/personal/evo.mk
+include files/poketool/personal/wotbl.mk
+include files/poketool/waza/waza_tbl.mk
+include files/fielddata/sodateya/kowaza_list.mk
 include files/poketool/personal/growtbl.mk
 include files/poketool/pokegra/otherpoke.mk
 include files/poketool/pokegra/pokegra.mk

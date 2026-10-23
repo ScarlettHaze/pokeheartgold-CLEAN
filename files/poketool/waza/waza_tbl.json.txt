@@ -1,0 +1,27 @@
+{{ doNotModifyHeader }}
+
+#include "move.h"
+#include "constants/move_effects.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+
+size_t __size = sizeof(MoveTbl);
+
+const MoveTbl __data[] = {
+## for move in moves
+    [{{ move.move }}] = {
+        .effect = {{ move.effect }},
+        .category = {{ move.category }},
+        .power = {{ move.power }},
+        .type = {{ move.type }},
+        .accuracy = {{ move.accuracy }},
+        .pp = {{ move.pp }},
+        .effectChance = {{ move.effectChance }},
+        .range = {{ move.range }},
+        .priority = {{ move.priority }},
+        .flags = 0{% for flag in move.flags %} | {{ flag }}{% endfor %},
+        .contestEffect = {{ move.contestEffect }},
+        .contestType = {{ move.contestType }},
+    },
+## endfor
+};

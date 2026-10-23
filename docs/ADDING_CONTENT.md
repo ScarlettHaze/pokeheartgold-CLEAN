@@ -46,6 +46,8 @@ Data that is a binary archive is marked **(binary)** below.
   overworld models in `files/data/mmodel/mmodel/`
 - Pokédex data and sort orders: `files/application/zukanlist/zkn_data/zukan_data.json`; height/weight
   comparison: `zukan_hw_data`; habitat areas: `zukan_enc.json`
+- Level-up learnsets: `files/poketool/personal/wotbl.json` (one list per species and alternate form)
+- Egg moves: `files/fielddata/sodateya/kowaza_list.json`
 - Move tutor compatibility: `files/fielddata/wazaoshie/waza_oshie.json`
 - Wild encounters: `files/fielddata/encountdata/` (and `files/arc/headbutt.*`, `safari_enc.narc` **(binary)**)
 - Trainer parties: `files/poketool/trainer/trainers.json`
@@ -57,8 +59,6 @@ Data that is a binary archive is marked **(binary)** below.
 
 ### Binary archives
 
-- Level-up learnsets: `files/poketool/personal/wotbl.narc` **(binary)**
-- Egg moves: `files/fielddata/sodateya/kowaza_list.narc` **(binary)**
 - Sprite Y offsets: `files/poketool/pokegra/height.narc`, `height_o.narc` **(binary)**
 - Battle sprite animations: `files/a/1/8/0` **(binary)**, read by `NARC_ReadPokepicAnimScript`
 - Johto Pokédex order: `files/poketool/johtozukan.narc` **(binary)**
@@ -105,8 +105,11 @@ be rejected:
 ## Adding a move
 
 - `include/constants/moves.h`: add `MOVE_*`, raise `NUM_MOVES`.
-- Move data (power, type, accuracy, PP, effect, flags): `files/poketool/waza/waza_tbl.narc` **(binary)**; the
-  layout is `MoveTbl` in `include/move.h`.
+- Move data (power, type, accuracy, PP, effect, category, target, priority, flags):
+  `files/poketool/waza/waza_tbl.json`. The values are the constants in `include/constants/moves.h`
+  (`CATEGORY_*`, `RANGE_*`, `MOVE_FLAG_*`, `CONTEST_TYPE_*`), `include/constants/move_effects.h` (`MOVE_EFFECT_*`)
+  and the `TYPE_*` constants; the layout is `MoveTbl` in `include/move.h`. A new effect needs a new effect script
+  (below).
 - Text: `msg_0750` name, `msg_0751` name in capitals, `msg_0749` description.
 - Battle script run for the move: `files/battledata/script/` (`move_seq.mk` builds `a/0/0/0`, one script per
   move). The move's effect indexes the effect scripts (`effect_seq.mk`, `a/0/3/0`); shared pieces are subscripts
@@ -115,8 +118,7 @@ be rejected:
 - Moves handled specially in C: `src/battle/battle_util.c`, `battle_controller_player.c`,
   `battle_controller_opponent.c`, `battle_command.c`, `trainer_ai.c` (search for the `MOVE_*` constant of a
   similar move).
-- Who can learn it: level-up `wotbl.narc` **(binary)** (9-bit move field, see Limits), egg moves
-  `kowaza_list.narc` **(binary)**, TMs/HMs `sTMHMMoves` in `src/item.c` plus the species' TM/HM bits in
+- Who can learn it: level-up `wotbl.json` (9-bit move field, see Limits), egg moves `kowaza_list.json`, TMs/HMs `sTMHMMoves` in `src/item.c` plus the species' TM/HM bits in
   `personal.json`, tutors `sTutorMoves` in `src/field/scrcmd_move_tutor.c` plus `waza_oshie.json`.
 - Easy Chat: `sECMenu_Move_AtoL` / `_MtoZ` in `src/easy_chat_menu.c`.
 
@@ -140,6 +142,6 @@ be rejected:
 
 ## What would make this easier
 
-The binary archives are the main obstacle: move data, learnsets, egg moves and Pokéathlon stats have no source
-form yet. Converting each to JSON or CSV with a build rule, like `personal.json` and `evo.json`, would make
-moves and learnsets editable as text.
+The remaining binary archives (sprite offsets and animations, the Johto Pokédex order, Pokéathlon stats, move
+animations, cries) have no source form yet. Converting each to JSON or CSV with a build rule, like `waza_tbl.json`
+and `wotbl.json`, would make them editable as text.

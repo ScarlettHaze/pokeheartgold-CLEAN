@@ -472,6 +472,11 @@
 
 #define NUM_MOVES MOVE_SHADOW_FORCE
 
+// Three placeholder records after the last move in the move data; nothing uses them.
+#define MOVE_UNUSED_468 468
+#define MOVE_UNUSED_469 469
+#define MOVE_UNUSED_470 470
+
 // Move Attributes
 #define MOVE_ATTRIBUTE_EFFECT         0
 #define MOVE_ATTRIBUTE_CLASS          1
@@ -502,6 +507,23 @@
 #define RANGE_ALLY                    (1 << 8)
 #define RANGE_SINGLE_TARGET_USER_SIDE (1 << 9)
 #define RANGE_FRONT                   (1 << 10)
+
+// Move flags (MoveTbl.flags)
+#define MOVE_FLAG_MAKES_CONTACT   (1 << 0)
+#define MOVE_FLAG_CAN_PROTECT     (1 << 1)
+#define MOVE_FLAG_CAN_MAGIC_COAT  (1 << 2)
+#define MOVE_FLAG_CAN_SNATCH      (1 << 3)
+#define MOVE_FLAG_CAN_MIRROR_MOVE (1 << 4)
+#define MOVE_FLAG_CAN_KINGS_ROCK  (1 << 5)
+#define MOVE_FLAG_KEEP_HP_BAR     (1 << 6) // the HP bars stay shown during the animation
+#define MOVE_FLAG_HIDE_SHADOW     (1 << 7) // the Pokémon's shadows are hidden during the animation
+
+// Contest types (MoveTbl.contestType), left over from the contests of Diamond, Pearl and Platinum
+#define CONTEST_TYPE_COOL   0
+#define CONTEST_TYPE_BEAUTY 1
+#define CONTEST_TYPE_CUTE   2
+#define CONTEST_TYPE_SMART  3
+#define CONTEST_TYPE_TOUGH  4
 
 // Tutor move flags
 #define TUTOR_DIVE          0

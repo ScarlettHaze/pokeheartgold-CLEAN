@@ -13,12 +13,10 @@ typedef struct MoveTbl {
     u8 effectChance;
     u16 range;
     s8 priority;
-    u8 flags;
-    struct {
-        u8 unkC;
-        u8 contestType;
-        u16 unk_E;
-    };
+    u8 flags;         // MOVE_FLAG_*
+    u8 contestEffect; // contest leftovers from Diamond, Pearl and Platinum
+    u8 contestType;   // CONTEST_TYPE_*
+    u16 padding_E;
 } MoveTbl;
 
 typedef enum MoveAttr {
@@ -31,8 +29,8 @@ typedef enum MoveAttr {
     MOVEATTR_EFFECT_CHANCE,
     MOVEATTR_RANGE,
     MOVEATTR_PRIORTY,
-    MOVEATTR_UNK9,
-    MOVEATTR_UNK10,
+    MOVEATTR_FLAGS,
+    MOVEATTR_CONTEST_EFFECT,
     MOVEATTR_CONTEST_TYPE,
 } MoveAttr;
 

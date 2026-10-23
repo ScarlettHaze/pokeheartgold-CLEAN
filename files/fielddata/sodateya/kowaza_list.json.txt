@@ -1,0 +1,17 @@
+{{ doNotModifyHeader }}
+
+#include "constants/moves.h"
+#include "constants/species.h"
+
+// Each species' egg moves follow 20000 + the species; 0xFFFF ends the list.
+	.rodata
+	.type gEggMoves, @object
+gEggMoves:
+## for entry in eggMoves
+	.short 20000 + {{ entry.species }}
+## for move in entry.moves
+	.short {{ move }}
+## endfor
+## endfor
+	.short 0xFFFF
+	.size gEggMoves,.-gEggMoves
