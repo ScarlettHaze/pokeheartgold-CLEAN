@@ -2,17 +2,35 @@
 
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "expansion_config.h"
 
-// Each entry is the move in the low 9 bits and the level above them; 0xFFFF ends the list.
+// Each entry is a move and the level it's learned at. Retail packs them into 16 bits (move in the low 9 bits, level
+// above) and ends the list with 0xFFFF; EXPANDED_LEARNSETS uses a 16-bit move and a 16-bit level.
+#if EXPANDED_LEARNSETS
+	.macro LevelUpMove level, move
+	.short \move, \level
+	.endm
+	.macro LevelUpLearnsetEnd
+	.short 0xFFFF, 0xFFFF
+	.endm
+#else
+	.macro LevelUpMove level, move
+	.short \move | (\level << 9)
+	.endm
+	.macro LevelUpLearnsetEnd
+	.short 0xFFFF
+	.endm
+#endif
+
 	.rodata
 ## for entry in learnsets
 	.type gLevelUpLearnset_{{ entry.species }}, @object
 	.balign 4, 0
 gLevelUpLearnset_{{ entry.species }}:
 ## for learn in entry.learnset
-	.short {{ learn.move }} | ({{ learn.level }} << 9)
+	LevelUpMove {{ learn.level }}, {{ learn.move }}
 ## endfor
-	.short 0xFFFF
+	LevelUpLearnsetEnd
 	.balign 4, 0
 	.size gLevelUpLearnset_{{ entry.species }},.-gLevelUpLearnset_{{ entry.species }}
 ## endfor

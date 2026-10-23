@@ -14,6 +14,21 @@
 #include "pm_string.h"
 #include "sound_chatot.h"
 
+// A level-up learnset is a list of entries, each holding a move and the level it's learned at, ending with
+// LEVEL_UP_LEARNSET_END. EXPANDED_LEARNSETS (expansion_config.h) widens the entries.
+#if EXPANDED_LEARNSETS
+typedef u32 LevelUpLearnsetEntry;
+
+#define LEVEL_UP_LEARNSET_END 0xFFFFFFFF
+#define LEVEL_UP_LEARNSET_MAX 41
+
+#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x0000FFFF
+#define LEVEL_UP_LEARNSET_MOVEID_SHIFT 0
+#define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFFFF0000
+#define LEVEL_UP_LEARNSET_LEVEL_SHIFT  16
+#else
+typedef u16 LevelUpLearnsetEntry;
+
 #define LEVEL_UP_LEARNSET_END 0xFFFF
 #define LEVEL_UP_LEARNSET_MAX 21
 
@@ -21,6 +36,7 @@
 #define LEVEL_UP_LEARNSET_MOVEID_SHIFT 0
 #define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFE00
 #define LEVEL_UP_LEARNSET_LEVEL_SHIFT  9
+#endif
 
 #define LEVEL_UP_LEARNSET_MOVE(x) ((u16)(((x) & LEVEL_UP_LEARNSET_MOVEID_MASK) >> LEVEL_UP_LEARNSET_MOVEID_SHIFT))
 #define LEVEL_UP_LEARNSET_LVL(x)  (((x) & LEVEL_UP_LEARNSET_LEVEL_MASK) >> LEVEL_UP_LEARNSET_LEVEL_SHIFT)
@@ -90,7 +106,7 @@ u32 TryAppendBoxMonMove(BoxPokemon *boxMon, u16 move);
 void BoxMonSetMoveInSlot(BoxPokemon *boxMon, u16 move, u8 slot);
 void DeleteMonFirstMoveAndAppend(Pokemon *mon, u16 move);
 void DeleteBoxMonFirstMoveAndAppend(BoxPokemon *boxMon, u16 move);
-void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u16 *levelUpLearnset);
+void LoadLevelUpLearnset_HandleAlternateForm(int species, int form, LevelUpLearnsetEntry *levelUpLearnset);
 void MonSwapMoves(Pokemon *mon, int a, int b);
 void BoxMonSwapMoves(BoxPokemon *boxMon, int a, int b);
 BoxPokemon *Mon_GetBoxMon(Pokemon *mon);

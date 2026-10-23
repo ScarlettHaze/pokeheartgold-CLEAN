@@ -70,7 +70,7 @@ BOOL ScrCmd_MoveTutorInit(ScriptContext *ctx) {
     Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(ctx->fieldSystem->saveData), slot);
     u16 *eligibleMoves = Heap_Alloc(HEAP_ID_FIELD3, 2 * sizeof(u16));
     eligibleMoves[0] = move;
-    eligibleMoves[1] = 0xffff;
+    eligibleMoves[1] = MOVE_RELEARNER_LIST_END;
     StartMoveRelearner(ctx, MOVE_RELEARNER_TUTOR, mon, eligibleMoves);
     return TRUE;
 }

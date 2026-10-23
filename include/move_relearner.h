@@ -8,6 +8,8 @@
 #define MOVE_RELEARNER_TUTOR   0
 #define MOVE_RELEARNER_RELEARN 1
 
+#define MOVE_RELEARNER_LIST_END 0xFFFF // ends the move list from MoveRelearner_GetEligibleLevelUpMoves
+
 typedef struct MoveRelearnerArgs {
     Pokemon *mon;
     PlayerProfile *profile;
