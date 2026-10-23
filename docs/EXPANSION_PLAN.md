@@ -30,8 +30,9 @@ export LM_LICENSE_FILE=$PWD/tools/mwccarm/license.dat
 ./scripts/build.sh heartgold            # with switches on (COMPARE is forced to 0)
 ```
 
-Retail data archives are built inside `files/` rather than in `build/`. So after changing a switch, delete the archives
-that depend on it (for learnsets, `files/poketool/personal/wotbl.narc`), or run `make clean`.
+With a switch on, code is built in `build/<rom>.expanded`, so switching back doesn't recompile the retail objects.
+Data archives are always built inside `files/`. They rebuild when a switch changes only if their make rule lists
+`include/expansion_config.h`, so add it to the rule of every archive a new switch affects (as `wotbl.mk` does).
 
 ## Testing a changed ROM headless
 
@@ -51,23 +52,30 @@ read and write RAM.
 
 ## Steps
 
-### 1. Learnsets: any move ID, up to 40 moves (`EXPANDED_LEARNSETS`), in progress
+### 1. Learnsets: any move ID, up to 40 moves (`EXPANDED_LEARNSETS`), done but not tested in game
 
 Done:
-- `include/expansion_config.h` holds the switch; `config.mk` turns off compare when any switch is on.
+- `include/expansion_config.h` holds the switch. When any switch is on, `config.mk` turns off compare and builds in
+  `build/<rom>.expanded`, so the retail objects are kept. The partition tools (`tools/*/build.py`) accept that folder
+  too; their pins in `profile.json` were updated.
 - `include/pokemon.h` defines `LevelUpLearnsetEntry` and the `LEVEL_UP_LEARNSET_*` masks for both formats.
 - `include/constants/pokemon.h`: `MAX_LEARNED_MOVES` is 22 in retail and 42 when expanded.
 - `src/pokemon.c`, `src/move_relearner.c`, `src/field/scrcmd_move_tutor.c` and `src/scrcmd_move_relearner.c` now
   use the typedef, `MOVE_RELEARNER_LIST_END` and sized buffers.
 - `files/poketool/personal/wotbl.json.txt` emits `LevelUpMove level, move`, whose layout depends on the switch.
   `wotbl.mk` rebuilds the archive when `expansion_config.h` changes.
-- The retail `wotbl.narc` was checked to still be byte-identical.
+- Checked:
+  - with the switch at 0, both games match and the retail `wotbl.narc` is byte-identical;
+  - with it at 1, the game builds, the archive holds 16-bit pairs (Bulbasaur: Tackle 1, Growl 3, Leech Seed 7,
+    Vine Whip 9), and the ROM boots to the intro.
 
 Left:
-- Run the full compare for both games.
-- Set the switch to 1, build, and boot-test: level up a Pokémon and open the move relearner.
-- Commit.
-- Also check `src/get_egg.c`: `baby_learnset[50]` is large enough, but confirm nothing else assumes 20 moves.
+- Test in game, which needs a save (see "Testing" above):
+  - starting moves of a new Pokémon;
+  - learning a move on level up;
+  - the move relearner;
+  - egg moves (`src/get_egg.c`).
+- Give a species more than 20 moves, or a move above 511, and check that both work.
 
 ### 2. Abilities above 255 (`EXPANDED_ABILITIES`)
 

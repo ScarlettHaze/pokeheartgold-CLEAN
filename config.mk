@@ -60,8 +60,10 @@ $(error $(buildname) is not supported, choose from: $(SUPPORTED_ROMS))
 endif
 
 # Turning on a switch in include/expansion_config.h changes the game, so the result can't match the retail ROM.
+# It is built in its own directory, which keeps the retail objects.
 EXPANSION_ON := $(shell grep -cE '^\#define [A-Z_]+ +[1-9]' include/expansion_config.h 2>/dev/null)
 ifneq ($(filter-out 0,$(EXPANSION_ON)),)
+BUILD_DIR := build/$(buildname).expanded
 override COMPARE := 0
 endif
 

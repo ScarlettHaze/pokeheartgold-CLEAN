@@ -70,7 +70,7 @@ def build(source,obj,game,nodep,command):
  remove(obj);remove(receipt);remove(dep);remove(md)
  try:
   c=config();assert source==(ROOT/c['source']).resolve() and digest(source)==c['source_sha256'],'unregistered source'
-  assert obj==(ROOT/'build'/f'{game}.us'/'lib/NitroDWC/src'/(source.stem+'.o')).resolve(),'unregistered object or dishonest basename'
+  assert obj in {(ROOT/'build'/d/'lib/NitroDWC/src'/(source.stem+'.o')).resolve() for d in (f'{game}.us',f'{game}.us.expanded')},'unregistered object or dishonest basename'
   tokens=shlex.split(command);expected=c['GNU_CPP_tokens'][game]
   assert len(tokens)>1 and Path(tokens[1]).resolve()==(ROOT/expected[1]).resolve(),'production compiler path drift'
   assert tokens[:1]+tokens[2:]==expected[:1]+expected[2:]+([]if nodep else['-gccdep','-MD'])+['-c','-o'],'production command profile drift'
