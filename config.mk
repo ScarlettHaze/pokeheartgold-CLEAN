@@ -62,7 +62,12 @@ endif
 # A setting in include/expansion_config.h away from its retail value changes the game, so the result can't match
 # the retail ROM. It is built in its own directory, which keeps the retail objects.
 -include binutils.mk
-EXPANSION_ON := $(shell printf '\043include "expansion_config.h"\nEXPANSION_CHANGES_GAME\n' | $(PREFIX)cpp -P -I include - 2>/dev/null | tr -d ' \n')
+# Any C preprocessor can read the settings; binutils-arm-none-eabi alone has no arm-none-eabi-cpp.
+EXPANSION_CPP := $(if $(shell command -v $(PREFIX)cpp 2>/dev/null),$(PREFIX)cpp,cpp)
+EXPANSION_ON := $(shell printf '\043include "expansion_config.h"\nEXPANSION_CHANGES_GAME\n' | $(EXPANSION_CPP) -P -I include - 2>/dev/null | tr -d ' \n')
+ifeq ($(filter 0 1,$(EXPANSION_ON)),)
+$(error Could not read EXPANSION_CHANGES_GAME from include/expansion_config.h with $(EXPANSION_CPP))
+endif
 ifeq ($(EXPANSION_ON),1)
 BUILD_DIR := build/$(buildname).expanded
 override COMPARE := 0
