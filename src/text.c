@@ -210,6 +210,20 @@ static void RunTextPrinter(SysTask *task, TextPrinter *printer) {
 
         switch (RenderFont(printer)) {
         case RENDER_PRINT:
+#if FAST_TEXT_CHARS_PER_FRAME > 1
+            // Print more characters this frame, as long as the printer has no delay and nothing makes it wait.
+            for (int i = 1; i < FAST_TEXT_CHARS_PER_FRAME && printer->textSpeedBottom == 0; i++) {
+                RenderResult result = RenderFont(printer);
+                if (result == RENDER_FINISH) {
+                    CopyWindowToVram(printer->template.window);
+                    DestroyTextPrinterSysTask(printer->id);
+                    return;
+                }
+                if (result != RENDER_PRINT) {
+                    break;
+                }
+            }
+#endif
             CopyWindowToVram(printer->template.window);
             // fallthrough
         case RENDER_UPDATE:

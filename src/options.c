@@ -51,6 +51,9 @@ void Options_SetTextSpeed(Options *options, u32 textSpeed) {
 }
 
 u8 Options_GetTextFrameDelay(Options *options) {
+#if FAST_TEXT_CHARS_PER_FRAME
+    return 1;
+#endif
     u32 textSpeed = Options_GetTextSpeed(options);
 
     if (textSpeed == 0) {

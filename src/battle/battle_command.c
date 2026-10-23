@@ -1247,7 +1247,11 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
         }
         totalExp = GetMonBaseStat(ctx->battleMons[ctx->battlerIdFainted].species, BASE_EXP_YIELD);
+#if EXPERIENCE_FORMULA_GEN >= 5
+        totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 5; // scaled per receiver in Task_GetExp
+#else
         totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 7;
+#endif
         // expMonsCnt counts only participants still standing, so it is 0 when the last one fainted with the foe.
         // The division by 0 then gives an unused value (only standing participants get gainedExp) and doesn't trap.
         if (expShareMonsCnt) {
@@ -2783,7 +2787,13 @@ BOOL BtlCmd_TryDisable(BattleSystem *battleSystem, BattleContext *ctx) {
     if ((ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledMove == 0) && disabledMoveIndex != 4 && ctx->battleMons[ctx->battlerIdTarget].movePPCur[disabledMoveIndex] && ctx->moveNoBattlerPrev[ctx->battlerIdTarget]) {
         ctx->moveTemp = ctx->moveNoBattlerPrev[ctx->battlerIdTarget];
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledMove = ctx->moveTemp;
+        // The counter runs down once at the end of every turn, this one included, and the effect ends a turn after it
+        // reaches 0, so it lasts disabledTurns + 1 turns.
+#if DISABLE_TURNS
+        ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledTurns = DISABLE_TURNS - 1;
+#else
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledTurns = BattleSystem_Random(battleSystem) % 4 + 3;
+#endif
     } else {
         BattleScriptIncrementPointer(ctx, adrs);
     }
@@ -2868,7 +2878,12 @@ BOOL BtlCmd_TryEncore(BattleSystem *battleSystem, BattleContext *ctx) {
         ctx->moveTemp = ctx->moveNoBattlerPrev[ctx->battlerIdTarget];
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredMove = ctx->moveTemp;
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredMoveIndex = encoredMoveIndex;
+        // Lasts encoredTurns + 1 turns, as for Disable above.
+#if ENCORE_TURNS
+        ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredTurns = ENCORE_TURNS - 1;
+#else
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredTurns = BattleSystem_Random(battleSystem) % 5 + 3;
+#endif
     } else {
         ctx->moveStatusFlag |= 64;
         BattleScriptIncrementPointer(ctx, adrs);
@@ -5991,6 +6006,39 @@ extern TempStatsStruct sLevelUpStatNameParams;
 extern TempStatsStruct sLevelUpDiffStatParams;
 extern TempStatsStruct sLevelUpNewStatParams;
 
+#if EXPERIENCE_FORMULA_GEN >= 5
+static u32 IntSqrt64(u64 n) {
+    u64 result = 0;
+    u64 bit = (u64)1 << 62;
+    while (bit > n) {
+        bit >>= 2;
+    }
+    while (bit != 0) {
+        if (n >= result + bit) {
+            n -= result + bit;
+            result = (result >> 1) + bit;
+        } else {
+            result >>= 1;
+        }
+        bit >>= 2;
+    }
+    return (u32)result;
+}
+
+// x^2.5 in 16.16 fixed point
+static u64 PowTwoAndAHalf(u32 x) {
+    return (u64)x * x * IntSqrt64((u64)x << 32);
+}
+
+// Black/White experience scaling: exp * ((2L + 10) / (L + Lp + 10))^2.5 + 1, for a defeated Pokémon of level
+// defeatedLevel and a receiver of level receiverLevel.
+static u32 ScaleExpByLevels(u32 exp, u32 defeatedLevel, u32 receiverLevel) {
+    u64 top = PowTwoAndAHalf(2 * defeatedLevel + 10);
+    u64 bottom = PowTwoAndAHalf(defeatedLevel + receiverLevel + 10);
+    return (u32)(exp * top / bottom) + 1;
+}
+#endif
+
 static void Task_GetExp(SysTask *task, void *inData) {
     int i;
     int slot;
@@ -6057,6 +6105,12 @@ static void Task_GetExp(SysTask *task, void *inData) {
             if (itemEffect == HOLD_EFFECT_EXP_SHARE) {
                 totalExp += data->ctx->partyGainedExp;
             }
+
+#if EXPERIENCE_FORMULA_GEN >= 5
+            if (totalExp != 0) {
+                totalExp = ScaleExpByLevels(totalExp, data->ctx->battleMons[data->ctx->battlerIdFainted].level, GetMonData(mon, MON_DATA_LEVEL, NULL));
+            }
+#endif
 
             if (itemEffect == HOLD_EFFECT_EXP_UP) {
                 totalExp = totalExp * 150 / 100;

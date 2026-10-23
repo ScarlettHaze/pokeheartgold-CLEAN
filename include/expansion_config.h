@@ -8,7 +8,7 @@
 // changes the game: the build then skips the comparison with the retail ROM and builds in build/<rom>.expanded
 // (config.mk), and for some settings old saves may not load. Change settings here only, then rebuild.
 //
-// A new setting must also be added to EXPANSION_CHANGES_GAME at the bottom.
+// A new setting must also get a check at the bottom that sets EXPANSION_CHANGES_GAME when it differs from retail.
 
 // ---- Data formats ----
 
@@ -61,17 +61,77 @@
 #define LEVEL_CAP_LIMITS_RARE_CANDY 1
 #endif
 
+// Experience formula. 4: retail, base experience x level / 7, the same for every Pokémon that gets a share.
+// 5: as in Black/White, base experience x level / 5, scaled by ((2L + 10) / (L + Lp + 10))^2.5 + 1, where L is the
+// defeated Pokémon's level and Lp the receiver's, so lower-level Pokémon get more and higher-level ones less. It is
+// computed with integers (no floating point, which the DS does in software) and can differ from Black/White by a
+// point because the trainer bonus is applied after the + 1.
+#ifndef EXPERIENCE_FORMULA_GEN
+#define EXPERIENCE_FORMULA_GEN 4 // retail: 4
+#endif
+
+// How many turns Encore and Disable last, counting the turn they're used. 0 keeps the retail random lengths (Encore
+// 4-8 turns, Disable 4-7); later games use Encore 3 and Disable 4. (hg-engine stores 3 and 4 straight into the turn
+// counters, but a counter of N lasts N + 1 turns here, so its Encore and Disable last a turn longer than intended.)
+#ifndef ENCORE_TURNS
+#define ENCORE_TURNS 0 // retail: 0
+#endif
+#ifndef DISABLE_TURNS
+#define DISABLE_TURNS 0 // retail: 0
+#endif
+
+// Fast text: when not 0, text always prints at the fastest speed whatever the option says, and this many characters
+// appear per frame instead of 1. Printing still stops at every button prompt and scroll.
+#ifndef FAST_TEXT_CHARS_PER_FRAME
+#define FAST_TEXT_CHARS_PER_FRAME 0 // retail: 0
+#endif
+
+// The Bag can't be used in trainer battles ("Items can't be used here", as in link battles). Opponents still use
+// their items.
+#ifndef NO_ITEMS_IN_TRAINER_BATTLES
+#define NO_ITEMS_IN_TRAINER_BATTLES 0 // retail: 0
+#endif
+
 // ---- Whether the game differs from retail ----
 
-#if EXPANDED_LEARNSETS != 0                \
-    || FRIENDSHIP_EVOLUTION_THRESHOLD != 220 \
-    || VITAMIN_EV_CAP != 100               \
-    || OVERWORLD_POISON_DAMAGE != 1        \
-    || REUSABLE_TMS != 0                   \
-    || DELETABLE_HMS != 0                  \
-    || LEVEL_CAP_VAR != 0
+// One check per setting: the assembler's preprocessor can't take a long joined condition.
+#if EXPANDED_LEARNSETS != 0
 #define EXPANSION_CHANGES_GAME 1
-#else
+#endif
+#if FRIENDSHIP_EVOLUTION_THRESHOLD != 220
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if VITAMIN_EV_CAP != 100
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if OVERWORLD_POISON_DAMAGE != 1
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if REUSABLE_TMS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if DELETABLE_HMS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if LEVEL_CAP_VAR != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if EXPERIENCE_FORMULA_GEN != 4
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if ENCORE_TURNS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if DISABLE_TURNS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if FAST_TEXT_CHARS_PER_FRAME != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if NO_ITEMS_IN_TRAINER_BATTLES != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#ifndef EXPANSION_CHANGES_GAME
 #define EXPANSION_CHANGES_GAME 0
 #endif
 

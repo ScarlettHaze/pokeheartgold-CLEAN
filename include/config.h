@@ -48,5 +48,6 @@
 #endif //__MWERKS__
 
 #include "constants/bugfix.h"
+#include "expansion_config.h"
 
 #endif // POKEHEARTGOLD_CONFIG_H

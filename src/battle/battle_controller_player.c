@@ -22,6 +22,13 @@
 #include "sound.h"
 #include "communication_core.h"
 
+// Battle types where the Bag can't be used, besides link and Frontier battles (NO_ITEMS_IN_TRAINER_BATTLES)
+#if NO_ITEMS_IN_TRAINER_BATTLES
+#define NO_ITEMS_BATTLE_TYPES BATTLE_TYPE_TRAINER
+#else
+#define NO_ITEMS_BATTLE_TYPES 0
+#endif
+
 static void BattleControllerPlayer_GetBattleMon(BattleSystem *battleSystem, BattleContext *ctx);
 static void BattleControllerPlayer_StartEncounter(BattleSystem *battleSystem, BattleContext *ctx);
 static void BattleControllerPlayer_TrainerMessage(BattleSystem *battleSystem, BattleContext *ctx);
@@ -405,7 +412,7 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                             ctx->selectionState[battlerId] = SSI_STATE_END;
                             ctx->selectionNextState[battlerId] = SSI_STATE_13;
                             ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_CATCHING_CONSTEST_THROW_BALL;
-                        } else if (BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER)) {
+                        } else if (BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | NO_ITEMS_BATTLE_TYPES)) {
                             msg.id = msg_0197_00593; // Items can't be used here
                             msg.tag = TAG_NONE;
                             BattleController_EmitPrintSelectionMessage(battleSystem, battlerId, msg);

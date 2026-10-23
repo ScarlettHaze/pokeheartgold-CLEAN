@@ -147,6 +147,10 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `DELETABLE_HMS` | 0 | HM moves can be forgotten for new moves | `MoveIsUnforgettableHM`, `include/item.h` |
 | `LEVEL_CAP_VAR` | 0 | Level cap read from a script variable | `GetLevelCap`/`LevelCap_LimitExp`, `src/pokemon.c` |
 | `LEVEL_CAP_LIMITS_RARE_CANDY` | 1 | Whether Rare Candy obeys the cap | `GetRareCandyLevelCap`, `include/pokemon.h` |
+| `EXPERIENCE_FORMULA_GEN` | 4 | 5: Black/White formula, scaled by the level difference | `ScaleExpByLevels`, `src/battle/battle_command.c` |
+| `ENCORE_TURNS` / `DISABLE_TURNS` | 0 | Fixed lengths, in turns (later games: 3 and 4); 0 keeps the random ones | `src/battle/battle_command.c` |
+| `FAST_TEXT_CHARS_PER_FRAME` | 0 | Always fastest text, several characters per frame | `RunTextPrinter`, `src/text.c`; `Options_GetTextFrameDelay` |
+| `NO_ITEMS_IN_TRAINER_BATTLES` | 0 | The Bag can't be used in trainer battles | `src/battle/battle_controller_player.c` |
 
 ### Differences from hg-engine (bugs it has that these avoid)
 
@@ -163,27 +167,40 @@ as byte patches at retail addresses; here each is a named constant or a few line
   already above the cap (traded in, or the cap was lowered). That leaves its experience below its level. Here gains
   are limited (`LevelCap_LimitExp`) and existing experience is never reduced.
 
+- **Encore and Disable:** hg-engine writes 3 and 4 into the turn counters. The counter runs down at the end of every
+  turn, the turn of use included, and the effect ends one turn after it reaches 0. So a counter of N lasts N + 1
+  turns; this matches Gen 4's documented 4–8 turns for `rand % 5 + 3`. hg-engine's Encore therefore lasts 4 turns and
+  its Disable 5, one more than in later games. Here the settings are in turns and the counter gets turns − 1.
+- **Experience formula:** hg-engine computes `(2L + 10)^2.5` with floating-point `sqrt` (software floating point on
+  the DS) and patches overflow with an approximation. Here it's done with integers: a 64-bit integer square root and
+  16.16 fixed point. That stays within 1 point of the floating-point formula for every pair of levels from 1 to 100
+  and base experience up to 255.
+
   The cap applies to battle experience, the Day Care (both the amount gained and the level the Day Care man
   reports), the Pokéwalker, and Rare Candy (optional). Like level 100 Pokémon in this game, capped Pokémon skip the
   experience step in battle, so they also get no EVs from battles.
 
 ### Still to port
 
-- **Experience formula (`EXPERIENCE_FORMULA_GEN`):** scaled by the level difference, as in Gen 5/7+.
+- **Experience formulas of Gen 6 and later:** these no longer split experience among participants (the Exp. Share
+  gives everyone a share). Only Gen 4 and Gen 5 are done.
+- **Critical captures:** `BattleSystem_CalculateBallShakes` in `src/battle/battle_command.c`. It also needs the
+  one-shake animation.
+- **Capture experience:** hg-engine runs the experience task inside the catch task, with global variables that save
+  and restore its state. Here the battle scripts are source, so a cleaner port is to run the
+  `BATTLE_SUBSCRIPT_GRANT_EXP` commands (`CalcExpGain`, `StartGetExpTask`, `WaitGetExpTask`) from
+  `subscript_0011_ThrowBall.s` after a successful catch, with `battlerIdFainted` set to the caught Pokémon.
 
-  hg-engine computes it with floating-point `sqrt`, which is slow on the DS (no FPU), plus an approximate overflow
-  fix that assumes the product wraps around at most once. A port should use integer math: an integer square root,
-  and 64-bit or rearranged arithmetic. Gen 6+ games also stop dividing experience among participants; check which
-  generation's rules hg-engine follows before copying them.
-
-  The decomp code is `BtlCmd_CalcExpGain` and `Task_GetExp` in `src/battle/battle_command.c`.
-- **Critical captures, capture experience:** `BattleSystem_CalculateBallShakes` in `src/battle/battle_command.c`. A critical
-  capture also needs its one-shake animation.
-- **Text, display and convenience options:** fast text, 60 fps in battle, always having the National Dex, wild
-  double battles, a transparent text box, the EV/IV summary view, reusable Repels, a static HP bar, restoring items
-  after battle, no items in trainer battles.
-- **Battle mechanics updates** (hg-engine's `bytereplacement`): Encore lasts 3 turns, Disable 4, and the Fury Cutter
-  boost stops after 3 uses. Plus all of its new move and ability effects, which are large.
+  One catch: `StartCatchMonTask` also handles the Pokédex entry and the nickname prompt. So experience would come
+  after the nickname rather than before it, as it does in later games, unless the catch task is split. Test this in
+  a real battle.
+- **Text, display and convenience options:** 60 fps in battle, always having the National Dex, wild double battles,
+  a transparent text box, the EV/IV summary view, reusable Repels, a static HP bar, restoring items after battle.
+- **Battle mechanics updates:**
+  - Fury Cutter: hg-engine stops the boost after 3 uses (2 doublings), which goes with its Gen 6 base power of 40.
+    Retail stops after 5 uses, 4 doublings from 10, so both top out at 160. Only change this together with the move's power in
+    `waza_tbl.json`.
+  - All of hg-engine's new move and ability effects, which are large.
 - **Larger formats:** Fairy type, hidden abilities, Mega Evolution, 30 PC boxes. These change the save; see the
   steps above.
 
@@ -195,6 +212,13 @@ as byte patches at retail addresses; here each is a named constant or a few line
   the code for anyone who changes the formula.
 - `ApplyPoisonStep` was declared `BOOL` but returns three values. It now returns the `FIELD_POISON_*` constants as
   `int`; the code is the same.
+
+### Notes for adding settings
+
+- **Assembly files include the settings too,** through `constants/pokemon.h`. The CodeWarrior assembler's
+  preprocessor fails on very long joined `#if` lines, so `EXPANSION_CHANGES_GAME` is set by one short `#if` per
+  setting.
+- **Every C file sees the settings,** since `include/config.h` (through `global.h`) includes `expansion_config.h`.
 
 ## General cleanup that helps every step
 
