@@ -162,8 +162,7 @@
 #define NUM_EV_STATS     (NUM_STATS - 1) // excludes HP
 #define NUM_BATTLE_STATS (NUM_STATS + 2) // includes Accuracy and Evasion
 
-// Shiny odds
-#define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
+// Shiny odds: SHINY_ODDS in expansion_config.h
 
 #define MON_DATA_PERSONALITY                0
 #define MON_DATA_IS_PARTY_DECRYPTED         1

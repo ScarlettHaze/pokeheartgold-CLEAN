@@ -1025,6 +1025,9 @@ static void Task_UpdateCriticalHpMusic(SysTask *task, void *data) {
     int flag = BattleSystem_GetCriticalHpMusicFlag(battleSystem);
     int i;
 
+#if !LOW_HP_WARNING_SOUND
+    return;
+#endif
     if (BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_PAL_PARK)) {
         return;
     }

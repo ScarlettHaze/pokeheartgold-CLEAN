@@ -1532,7 +1532,14 @@ static BOOL OakSpeech_DoMainTask(OakSpeechData *data) {
         Sound_SetSceneAndPlayBGM(2, SEQ_GS_POKEMON_THEME, 1);
         StopBGM(SEQ_GS_POKEMON_THEME, 0);
         PlayBGM(SEQ_GS_STARTING);
+#if SKIP_INTRO_INFO_MENU
+        // Load the lower screen as the menu would, then go on as if "No info needed" was picked.
+        OakSpeech_LoadSubScreenMenuGraphics(data, 0);
+        OakSpeech_LoadSubScreenBackground(data, 0);
+        data->state = OAK_SPEECH_MAIN_STATE_NO_INFO_NEEDED_FADE_IN;
+#else
         data->state = OAK_SPEECH_MAIN_STATE_FADE_IN_TUTORIAL_MENU;
+#endif
         break;
     case OAK_SPEECH_MAIN_STATE_FADE_IN_TUTORIAL_MENU:
         OakSpeech_LoadSubScreenMenuGraphics(data, 0);

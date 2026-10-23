@@ -92,6 +92,27 @@
 #define NO_ITEMS_IN_TRAINER_BATTLES 0 // retail: 0
 #endif
 
+// A Pokémon is shiny when its personality and its trainer's ID XOR to less than this, out of 65536: 8 is 1 in 8192,
+// later games use 16 (1 in 4096). This changes which existing Pokémon are shiny too. Below 8 isn't supported, since
+// forced shinies (GenerateShinyPersonality) always come out at 0-7. (hg-engine's check is <= SHINY_ODDS, one more
+// than it says.)
+#ifndef SHINY_ODDS
+#define SHINY_ODDS 8 // retail: 8
+#endif
+#if SHINY_ODDS < 8
+#error "SHINY_ODDS below 8 would make forced shinies (GenerateShinyPersonality) not shiny"
+#endif
+
+// 0 stops the beeping when a Pokémon of yours is low on HP in battle.
+#ifndef LOW_HP_WARNING_SOUND
+#define LOW_HP_WARNING_SOUND 1 // retail: 1
+#endif
+
+// A new game skips the menu of control and adventure info before Professor Oak, as if "No info needed" was picked.
+#ifndef SKIP_INTRO_INFO_MENU
+#define SKIP_INTRO_INFO_MENU 0 // retail: 0
+#endif
+
 // ---- Whether the game differs from retail ----
 
 // One check per setting: the assembler's preprocessor can't take a long joined condition.
@@ -129,6 +150,15 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if NO_ITEMS_IN_TRAINER_BATTLES != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if SHINY_ODDS != 8
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if LOW_HP_WARNING_SOUND != 1
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if SKIP_INTRO_INFO_MENU != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

@@ -151,6 +151,9 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `ENCORE_TURNS` / `DISABLE_TURNS` | 0 | Fixed lengths, in turns (later games: 3 and 4); 0 keeps the random ones | `src/battle/battle_command.c` |
 | `FAST_TEXT_CHARS_PER_FRAME` | 0 | Always fastest text, several characters per frame | `RunTextPrinter`, `src/text.c`; `Options_GetTextFrameDelay` |
 | `NO_ITEMS_IN_TRAINER_BATTLES` | 0 | The Bag can't be used in trainer battles | `src/battle/battle_controller_player.c` |
+| `SHINY_ODDS` | 8 | Shiny chance out of 65536 (later games: 16); 8 or more | `SHINY_CHECK`, `src/pokemon.c` |
+| `LOW_HP_WARNING_SOUND` | 1 | 0 stops the low-HP beeping in battle | `Task_UpdateCriticalHpMusic`, `src/battle/battle_main.c` |
+| `SKIP_INTRO_INFO_MENU` | 0 | A new game skips the control/adventure info menu before Oak | `OakSpeech_DoMainTask`, `src/oaks_speech.c` |
 
 ### Differences from hg-engine (bugs it has that these avoid)
 
@@ -179,6 +182,35 @@ as byte patches at retail addresses; here each is a named constant or a few line
   The cap applies to battle experience, the Day Care (both the amount gained and the level the Day Care man
   reports), the Pokéwalker, and Rare Candy (optional). Like level 100 Pokémon in this game, capped Pokémon skip the
   experience step in battle, so they also get no EVs from battles.
+
+- **Shiny odds:** hg-engine's `SHINY_CHECK` is `<= SHINY_ODDS`, so its default of 8 gives 9 in 65536, not the 1 in
+  8192 its comment says. Here it's `<`, as in retail.
+- **Skipping the info menu:** hg-engine patches the first entry of `OakSpeech_DoMainTask`'s jump table to run the
+  "No info needed" state, which skips the title music change and the lower screen's graphics loading. Here the
+  first state still does both.
+- **No items in trainer battles:** hg-engine's version also stops the AI from using items; here opponents still do.
+
+### hg-engine's options, one by one
+
+From hg-engine's `include/config.h` (October 2026). "Source" means the decomp already has it as editable source data,
+so no setting is needed.
+
+| hg-engine option | Here |
+|---|---|
+| `EXPERIENCE_FORMULA_GEN` | Gen 4 and 5 (`EXPERIENCE_FORMULA_GEN`); Gen 6+ to do |
+| `FRIENDSHIP_EVOLUTION_THRESHOLD`, `UPDATE_VITAMIN_EV_CAPS`, `UPDATE_OVERWORLD_POISON`, `REUSABLE_TMS`, `DELETABLE_HMS`, `DISABLE_ITEMS_IN_TRAINER_BATTLE`, `SHINY_ODDS`, `DISABLE_CRITICAL_HP_WARNING`, `SKIP_TUTORIAL_INFO` | Done (see the table above) |
+| `IMPLEMENT_LEVEL_CAP`, `LEVEL_CAP_VARIABLE`, `UNCAP_CANDIES_FROM_LEVEL_CAP` | Done (`LEVEL_CAP_VAR`, `LEVEL_CAP_LIMITS_RARE_CANDY`) |
+| `ALLOW_LEVEL_CAP_EVOLVE` | To do: evolving by level while at the cap |
+| `MART_EXPANSION`, `POKEATHLON_SHOP_EXPANSION`, `EXPAND_TRAINER_PRIZE_MONEY`, `EXPAND_TRAINER_GENDER_TABLE`, `EXPAND_MUSIC_TABLES`, `EXPAND_ROAMERS`, `BUILD_DUMPED_EVENTDATA`, `BUILD_DUMPED_SCR_SEQ` | Source |
+| `STATIC_HP_BAR`, `RESTORE_ITEMS_AT_BATTLE_END`, `IMPLEMENT_REUSABLE_REPELS`, `DISABLE_END_OF_TURN_WEATHER_MESSAGE`, `ENTIRE_PARTY_AFFECTS_ROCK_SMASH`, `PLAY_MON_VICTORY_POSE` | To do, small |
+| Ball generations (`NEST_`, `NET_`, `REPEAT_`, `TIMER_`, `DUSK_`, `QUICK_`, `MOON_`, `FRIEND_BALL_GENERATION`), `NATURAL_GIFT_POWER_GEN` | To do, small: later multipliers in the catch formula, and power tables |
+| `IMPLEMENT_CRITICAL_CAPTURE`, `IMPLEMENT_CAPTURE_EXPERIENCE` | To do (see below) |
+| `IMPLEMENT_NEW_EV_IV_VIEWER`, `IMPLEMENT_TRANSPARENT_TEXTBOXES`, `IMPLEMENT_WILD_DOUBLE_BATTLES`, `FRIENDSHIP_EFFECTS`, `AI_CAN_GRAB_ITEMS` | To do, medium |
+| `TYPE_EFFECTIVENESS_GEN`, `FAIRY_TYPE_IMPLEMENTED` | Step 5 |
+| `HIDDEN_ABILITIES` | Step 2, then "New ideas" |
+| `EXPAND_PC_BOXES`, `ITEM_POCKET_EXPANSION`, `MEGA_EVOLUTIONS`, `PRIMAL_REVERSION` | Larger formats (save changes) |
+| `PROTEAN_`, `BATTLE_BOND_`, `SNOW_WARNING_`, `UNSEEN_FIST_GENERATION`, `CORROSIVE_GAS_IMPLIED_BEHAVIOUR`, `VANILLA_PARADOX_BOOSTER_ENERGY_BEHAVIOUR`, `VANILLA_MYTHICALS`, `PREVENT_SELECTING_BERRY_PREREQUISITE_MOVES_GENERATION`, `BLOCK_LEARNING_UNIMPLEMENTED_MOVES`, `CHAMPIONS_*`, `IMPLEMENT_SEASONS`, `IMPLEMENT_DYNAMIC_WILD_SPECIES_FORMS`, `IMPLEMENT_DEXIT_FORMS_MECHANICS`, `THUNDER_STORM_WEATHER_ELECTRIC_TERRAIN`, `FOG_WEATHER_MISTY_TERRAIN`, flags for Mega/Z/Dynamax/Tera | Only matter once later moves, abilities, species or terrains exist |
+| `APPLY_ANTIPIRACY`, `IMPLEMENT_BDHCAM_ROUTINE`, `UPDATE_MACHINE_MOVE_LABELS`, `CRY_PSEUDOBANK_START`, `ALLOW_SAVE_CHANGES` | Part of how hg-engine patches the ROM, or of its expanded TMs and cries |
 
 ### Still to port
 
