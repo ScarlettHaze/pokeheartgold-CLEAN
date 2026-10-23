@@ -787,6 +787,9 @@ static void FieldSystem_CalculateFriendship(FieldSystem *fieldSystem) {
 }
 
 static BOOL FieldSystem_UpdatePoison(FieldSystem *fieldSystem) {
+#if !OVERWORLD_POISON_DAMAGE
+    return FALSE;
+#endif
     Party *party = SaveArray_Party_Get(fieldSystem->saveData);
 
     u16 *stepCounter = LocalFieldData_GetPoisonStepCounter(Save_LocalFieldData_Get(fieldSystem->saveData));

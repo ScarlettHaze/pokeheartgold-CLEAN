@@ -3,6 +3,7 @@
 #include "global.h"
 
 #include "constants/battle.h"
+#include "constants/field_poison.h"
 #include "constants/items.h"
 
 #include "get_egg.h"
@@ -157,16 +158,17 @@ BOOL HasEnoughAlivePokemonForDoubleBattle(Party *party) {
     return CountAlivePokemon(party) >= 2;
 }
 
-BOOL ApplyPoisonStep(Party *party, u16 location) {
+// Takes 1 HP from each poisoned Pokémon, stopping at 1 HP. Returns a FIELD_POISON_* value.
+int ApplyPoisonStep(Party *party, u16 location) {
     int n;
     int i;
     int n_poisoned;
-    int n_fainted;
+    int n_survived;
     u32 hp;
     Pokemon *mon;
 
     n_poisoned = 0;
-    n_fainted = 0;
+    n_survived = 0;
     n = Party_GetCount(party);
     for (i = 0; i < n; i++) {
         mon = Party_GetMonByIndex(party, i);
@@ -182,18 +184,18 @@ BOOL ApplyPoisonStep(Party *party, u16 location) {
         }
         SetMonData(mon, MON_DATA_HP, &hp);
         if (hp == 1) {
-            n_fainted++;
+            n_survived++;
             MonApplyFriendshipMod(mon, FRIENDSHIP_EVENT_HEAL_FIELD_PSN, location);
             ApplyMonMoodModifier(mon, MON_MOOD_MODIFIER_SURVIVED_PSN);
         }
         n_poisoned++;
     }
-    if (n_fainted != 0) {
-        return 2;
+    if (n_survived != 0) {
+        return FIELD_POISON_SURVIVE;
     } else if (n_poisoned != 0) {
-        return 1;
+        return FIELD_POISON_DAMAGE;
     } else {
-        return 0;
+        return FIELD_POISON_NONE;
     }
 }
 

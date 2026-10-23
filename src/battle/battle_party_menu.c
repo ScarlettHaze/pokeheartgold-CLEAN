@@ -1738,7 +1738,7 @@ static BOOL BattlePartyMenu_IsSelectedMoveHM(BattlePartyMenu *menu) {
     } else {
         move = menu->mons[menu->context->selectedMon].moves[menu->context->selectedMove].move;
     }
-    return MoveIsHM(move);
+    return MoveIsUnforgettableHM(move);
 }
 
 static void BattlePartyMenu_ClearBattleMoveInfo(BattlePartyMenu *menu) {

@@ -46,9 +46,15 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python tools/scripts/boot_t
 
 The retail build shows the intro sunset at about 900 frames.
 
-Still to do here: a save file, or a debug start option, that drops straight into a battle or a party with given
-species, so expansions can be tested without playing through. `emu.input` presses buttons, and `emu.memory` can
-read and write RAM.
+`tools/scripts/emu_play.py` presses buttons, touches the lower screen, takes screenshots and saves emulator states, so
+you can play through a sequence step by step. Emulation runs at about 250 frames per second, roughly 4× real time.
+With A presses and touching the "Touch" button at (215,168), it gets as far as the controls tutorial of the new-game
+intro.
+
+Still to do here: finish scripting the intro up to the overworld and an in-game save. A battery save, unlike an
+emulator savestate, stays valid across builds as long as the save layout doesn't change. Then write test sequences
+on top of that save: a wild battle, levelling up, the move relearner. A save with a prepared party would cover the
+most ground.
 
 ## Steps
 
@@ -126,6 +132,69 @@ The largest step. `docs/ADDING_CONTENT.md` lists every file per species. The har
 - The type chart is `sTypeEffectiveness` in `src/battle/battle_util.c:2083`.
 - Type names are in msg; type icons are in the summary, Pokédex and battle graphics archives.
 - Hidden Power, Judgment/Plates (`src/battle`), Arceus forms and Natural Gift need the new type too.
+
+## Rule settings ported from hg-engine
+
+These are also in `include/expansion_config.h`, and each defaults to its retail value. hg-engine applies most of them
+as byte patches at retail addresses; here each is a named constant or a few lines of C.
+
+| Setting | Retail | What it changes | Where |
+|---|---|---|---|
+| `FRIENDSHIP_EVOLUTION_THRESHOLD` | 220 | Friendship needed for friendship evolutions | `GetMonEvolution`, `src/pokemon.c` |
+| `VITAMIN_EV_CAP` | 100 | Highest EV vitamins can reach (later games: 252) | `MAX_EV_VITAMINS`, `src/use_item_on_mon.c` |
+| `OVERWORLD_POISON_DAMAGE` | 1 | 0 stops poison damage outside battle | `FieldSystem_UpdatePoison`, `src/field/field_control.c` |
+| `REUSABLE_TMS` | 0 | TMs aren't used up | `TMHM_IsUsedUpWhenTaught`, `include/item.h` |
+| `DELETABLE_HMS` | 0 | HM moves can be forgotten for new moves | `MoveIsUnforgettableHM`, `include/item.h` |
+| `LEVEL_CAP_VAR` | 0 | Level cap read from a script variable | `GetLevelCap`/`LevelCap_LimitExp`, `src/pokemon.c` |
+| `LEVEL_CAP_LIMITS_RARE_CANDY` | 1 | Whether Rare Candy obeys the cap | `GetRareCandyLevelCap`, `include/pokemon.h` |
+
+### Differences from hg-engine (bugs it has that these avoid)
+
+- **`DELETABLE_HMS`:** hg-engine makes `MoveIsHM` return FALSE for every HM. That also:
+  - switches the bag's "booted up an HM" message to the TM one;
+  - makes the party menu use HMs up, because it decides consumption from `MoveIsHM`. That's why hg-engine requires
+    `REUSABLE_TMS` with it.
+
+  Here only the "can't forget" checks change (summary screen and battle party menu), so the two settings are
+  independent.
+- **`REUSABLE_TMS`:** hg-engine also caps each TM at 1 in the bag. Then a second copy can't be added: buying one or
+  getting one from a script fails as if the bag were full. Here TMs simply aren't used up.
+- **Level cap:** hg-engine's `Pokemon_TryLevelUp` clamps experience to the cap level's amount even when the Pokémon is
+  already above the cap (traded in, or the cap was lowered). That leaves its experience below its level. Here gains
+  are limited (`LevelCap_LimitExp`) and existing experience is never reduced.
+
+  The cap applies to battle experience, the Day Care (both the amount gained and the level the Day Care man
+  reports), the Pokéwalker, and Rare Candy (optional). Like level 100 Pokémon in this game, capped Pokémon skip the
+  experience step in battle, so they also get no EVs from battles.
+
+### Still to port
+
+- **Experience formula (`EXPERIENCE_FORMULA_GEN`):** scaled by the level difference, as in Gen 5/7+.
+
+  hg-engine computes it with floating-point `sqrt`, which is slow on the DS (no FPU), plus an approximate overflow
+  fix that assumes the product wraps around at most once. A port should use integer math: an integer square root,
+  and 64-bit or rearranged arithmetic. Gen 6+ games also stop dividing experience among participants; check which
+  generation's rules hg-engine follows before copying them.
+
+  The decomp code is `BtlCmd_CalcExpGain` and `Task_GetExp` in `src/battle/battle_command.c`.
+- **Critical captures, capture experience:** `BattleSystem_CalculateBallShakes` in `src/battle/battle_command.c`. A critical
+  capture also needs its one-shake animation.
+- **Text, display and convenience options:** fast text, 60 fps in battle, always having the National Dex, wild
+  double battles, a transparent text box, the EV/IV summary view, reusable Repels, a static HP bar, restoring items
+  after battle, no items in trainer battles.
+- **Battle mechanics updates** (hg-engine's `bytereplacement`): Encore lasts 3 turns, Disable 4, and the Fury Cutter
+  boost stops after 3 uses. Plus all of its new move and ability effects, which are large.
+- **Larger formats:** Fairy type, hidden abilities, Mega Evolution, 30 PC boxes. These change the save; see the
+  steps above.
+
+### Bugs looked at in the retail code
+
+- `BtlCmd_CalcExpGain` divides by the number of standing participants, which can be 0, for example when the last
+  participant fainted together with the foe while a party member holds an Exp. Share. On this runtime `_s32_div`
+  doesn't trap on 0, and the result only goes to standing participants (none), so this is harmless. It's noted in
+  the code for anyone who changes the formula.
+- `ApplyPoisonStep` was declared `BOOL` but returns three values. It now returns the `FIELD_POISON_*` constants as
+  `int`; the code is the same.
 
 ## General cleanup that helps every step
 

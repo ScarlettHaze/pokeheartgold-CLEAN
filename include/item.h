@@ -1,6 +1,7 @@
 #ifndef POKEHEARTGOLD_ITEM_H
 #define POKEHEARTGOLD_ITEM_H
 
+#include "expansion_config.h"
 #include "heap.h"
 #include "pm_string.h"
 
@@ -241,6 +242,20 @@ u16 TMHMGetMove(u16 itemId);
  * @returns: TRUE if it's an HM move, FALSE otherwise
  */
 BOOL MoveIsHM(u16 moveId);
+
+// Whether teaching the TM or HM for this move uses the item up (REUSABLE_TMS in expansion_config.h).
+#if REUSABLE_TMS
+#define TMHM_IsUsedUpWhenTaught(moveId) FALSE
+#else
+#define TMHM_IsUsedUpWhenTaught(moveId) (!MoveIsHM(moveId))
+#endif
+
+// Whether this move can't be forgotten to learn another one (DELETABLE_HMS in expansion_config.h).
+#if DELETABLE_HMS
+#define MoveIsUnforgettableHM(moveId) FALSE
+#else
+#define MoveIsUnforgettableHM(moveId) MoveIsHM(moveId)
+#endif
 
 /*
  * u8 ItemToTMHMId

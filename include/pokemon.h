@@ -41,6 +41,22 @@ typedef u16 LevelUpLearnsetEntry;
 #define LEVEL_UP_LEARNSET_MOVE(x) ((u16)(((x) & LEVEL_UP_LEARNSET_MOVEID_MASK) >> LEVEL_UP_LEARNSET_MOVEID_SHIFT))
 #define LEVEL_UP_LEARNSET_LVL(x)  (((x) & LEVEL_UP_LEARNSET_LEVEL_MASK) >> LEVEL_UP_LEARNSET_LEVEL_SHIFT)
 
+// Level cap (LEVEL_CAP_VAR in expansion_config.h). Without one the cap is MAX_LEVEL.
+#if LEVEL_CAP_VAR
+u32 GetLevelCap(void);
+u32 LevelCap_LimitExp(u16 species, u32 oldExp, u32 newExp);
+#define MonLevelCanGainExp(level) ((level) < GetLevelCap())
+#else
+#define GetLevelCap()             MAX_LEVEL
+#define MonLevelCanGainExp(level) ((level) != MAX_LEVEL)
+#endif
+
+#if LEVEL_CAP_VAR && LEVEL_CAP_LIMITS_RARE_CANDY
+#define GetRareCandyLevelCap() GetLevelCap()
+#else
+#define GetRareCandyLevelCap() MAX_LEVEL
+#endif
+
 #define MOVE_APPEND_FULL  0xFFFFu
 #define MOVE_APPEND_KNOWN 0xFFFEu
 

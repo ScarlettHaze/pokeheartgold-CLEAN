@@ -13,7 +13,7 @@ Pokemon *GetFirstAliveMonInParty_CrashIfNone(Party *party);
 u8 GetIdxOfFirstAliveMonInParty_CrashIfNone(Party *party);
 Pokemon *GetFirstNonEggInParty(Party *party);
 BOOL HasEnoughAlivePokemonForDoubleBattle(Party *party);
-BOOL ApplyPoisonStep(Party *party, u16 location);
+int ApplyPoisonStep(Party *party, u16 location);
 BOOL SurvivePoisoning(Pokemon *mon);
 
 #endif // POKEHEARTGOLD_SCRIPT_POKEMON_UTIL_H

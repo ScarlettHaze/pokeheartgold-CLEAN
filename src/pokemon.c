@@ -18,6 +18,8 @@
 #include "move.h"
 #include "msgdata.h"
 #include "party.h"
+#include "save.h"
+#include "save_vars_flags.h"
 #include "seal_case.h"
 #include "sound_system.h"
 #include "sprite.h"
@@ -2759,17 +2761,36 @@ BoxPokemon *Mon_GetBoxMon(Pokemon *mon) {
     return &mon->box;
 }
 
+#if LEVEL_CAP_VAR
+u32 GetLevelCap(void) {
+    u32 cap = *Save_VarsFlags_GetVarAddr(Save_VarsFlags_Get(SaveData_Get()), LEVEL_CAP_VAR);
+    if (cap == 0 || cap > MAX_LEVEL) {
+        cap = MAX_LEVEL;
+    }
+    return cap;
+}
+
+// Limits a gain from oldExp to newExp to the experience of the level cap. A Pokémon already past the cap keeps oldExp.
+u32 LevelCap_LimitExp(u16 species, u32 oldExp, u32 newExp) {
+    u32 capExp = GetMonExpBySpeciesAndLevel(species, GetLevelCap());
+    if (newExp <= capExp) {
+        return newExp;
+    }
+    return oldExp > capExp ? oldExp : capExp;
+}
+#endif
+
 BOOL Pokemon_TryLevelUp(Pokemon *mon) {
     u16 species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
     u8 level = (u8)(GetMonData(mon, MON_DATA_LEVEL, NULL) + 1);
     u32 exp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
     u32 growthrate = (u32)GetMonBaseStat(species, BASE_GROWTH_RATE);
-    u32 maxexp = GetExpByGrowthRateAndLevel((int)growthrate, 100);
+    u32 maxexp = GetExpByGrowthRateAndLevel((int)growthrate, MAX_LEVEL);
     if (exp > maxexp) {
         exp = maxexp;
         SetMonData(mon, MON_DATA_EXPERIENCE, &exp);
     }
-    if (level > 100) {
+    if (level > MAX_LEVEL) {
         return FALSE;
     }
     if (exp >= GetExpByGrowthRateAndLevel((int)growthrate, level)) {
@@ -2816,24 +2837,24 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
     case EVOCTX_LEVELUP:
         level = (u8)GetMonData(mon, MON_DATA_LEVEL, NULL);
         friendship = (u16)GetMonData(mon, MON_DATA_FRIENDSHIP, NULL);
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < MAX_EVOS_PER_POKE; i++) {
             switch (evoTable[i].method) {
             case EVO_NONE:
                 break;
             case EVO_FRIENDSHIP:
-                if (friendship >= 220) {
+                if (friendship >= FRIENDSHIP_EVOLUTION_THRESHOLD) {
                     target = evoTable[i].target;
                     *method_ret = EVO_FRIENDSHIP;
                 }
                 break;
             case EVO_FRIENDSHIP_DAY:
-                if (IsNighttime() == 0 && friendship >= 220) {
+                if (IsNighttime() == 0 && friendship >= FRIENDSHIP_EVOLUTION_THRESHOLD) {
                     target = evoTable[i].target;
                     *method_ret = EVO_FRIENDSHIP_DAY;
                 }
                 break;
             case EVO_FRIENDSHIP_NIGHT:
-                if (IsNighttime() == 1 && friendship >= 220) {
+                if (IsNighttime() == 1 && friendship >= FRIENDSHIP_EVOLUTION_THRESHOLD) {
                     target = evoTable[i].target;
                     *method_ret = EVO_FRIENDSHIP_NIGHT;
                 }
@@ -2960,7 +2981,7 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
         }
         break;
     case EVOCTX_TRADE:
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < MAX_EVOS_PER_POKE; i++) {
             switch (evoTable[i].method) {
             case EVO_TRADE:
                 target = evoTable[i].target;
@@ -2980,7 +3001,7 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
         break;
     case EVOCTX_ITEM_CHECK:
     case EVOCTX_ITEM_USE:
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < MAX_EVOS_PER_POKE; i++) {
             if (evoTable[i].method == EVO_STONE && usedItem == evoTable[i].param) {
                 target = evoTable[i].target;
                 *method_ret = 0;

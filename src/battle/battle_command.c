@@ -1248,6 +1248,8 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
         }
         totalExp = GetMonBaseStat(ctx->battleMons[ctx->battlerIdFainted].species, BASE_EXP_YIELD);
         totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 7;
+        // expMonsCnt counts only participants still standing, so it is 0 when the last one fainted with the foe.
+        // The division by 0 then gives an unused value (only standing participants get gainedExp) and doesn't trap.
         if (expShareMonsCnt) {
             ctx->gainedExp = (totalExp / 2) / expMonsCnt;
             if (ctx->gainedExp == 0) {
@@ -6047,7 +6049,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
         // "{0} gained {1} Exp. Points!"
         msg.id = msg_0197_00001;
 
-        if (GetMonData(mon, MON_DATA_HP, NULL) && GetMonData(mon, MON_DATA_LEVEL, NULL) != 100) {
+        if (GetMonData(mon, MON_DATA_HP, NULL) && MonLevelCanGainExp(GetMonData(mon, MON_DATA_LEVEL, NULL))) {
             if (data->ctx->expEarnFlags[side] & MaskOfFlagNo(slot)) {
                 totalExp = data->ctx->gainedExp;
             }
@@ -6076,6 +6078,9 @@ static void Task_GetExp(SysTask *task, void *inData) {
 
             u32 newExp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
             data->tempData[DATA_GET_EXP_PREV_PROGRESS_TO_NEXT_LEVEL] = newExp - GetMonBaseExperienceAtCurrentLevel(mon);
+#if LEVEL_CAP_VAR
+            totalExp = LevelCap_LimitExp(GetMonData(mon, MON_DATA_SPECIES, NULL), newExp, newExp + totalExp) - newExp;
+#endif
             newExp += totalExp;
 
             if (slot == data->ctx->selectedMonIndex[expBattler]) {

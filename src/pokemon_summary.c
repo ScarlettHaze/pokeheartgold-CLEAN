@@ -907,7 +907,7 @@ static enum PokemonSummaryState PokemonSummary_HandleForgetMoveInput(PokemonSumm
             summary->args->exitedWithB = 0;
             return POKEMON_SUMMARY_STATE_START_FADE_OUT;
         }
-        if (MoveIsHM(summary->mon.moves[index]) == TRUE && summary->args->moveToLearn != MOVE_NONE) {
+        if (MoveIsUnforgettableHM(summary->mon.moves[index]) == TRUE && summary->args->moveToLearn != MOVE_NONE) {
             thunk_Sprite_SetDrawFlag(summary->sprites[POKEMON_SUMMARY_SPRITE_MOVE_CATEGORY], FALSE);
             PokemonSummary_PrintCantForgetHMMessage(summary);
             return POKEMON_SUMMARY_STATE_FORGET_MOVE_INPUT;
@@ -939,7 +939,7 @@ static enum PokemonSummaryState PokemonSummary_HandleForgetMoveInput(PokemonSumm
         summary->args->exitedWithB = 0;
         return PokemonSummary_FlashCancelButton(summary, POKEMON_SUMMARY_STATE_START_FADE_OUT);
     default:
-        if (MoveIsHM(summary->mon.moves[index]) == TRUE && summary->args->moveToLearn != MOVE_NONE) {
+        if (MoveIsUnforgettableHM(summary->mon.moves[index]) == TRUE && summary->args->moveToLearn != MOVE_NONE) {
             PlaySE(SEQ_SE_DP_DECIDE);
             summary->moveSlot = index;
             thunk_Sprite_SetDrawFlag(summary->sprites[POKEMON_SUMMARY_SPRITE_MOVE_CATEGORY], FALSE);

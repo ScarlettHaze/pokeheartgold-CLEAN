@@ -179,7 +179,7 @@ void PokewalkerApp_ReturnStrollMon(PokewalkerApp *app) {
 static BOOL PokewalkerApp_AddStrollExp(BoxPokemon *boxMon, Pokemon *mon, int exp) {
     BOOL leveledUp = FALSE;
 
-    if (GetBoxMonData(boxMon, MON_DATA_LEVEL, NULL) < MAX_LEVEL) {
+    if (GetBoxMonData(boxMon, MON_DATA_LEVEL, NULL) < GetLevelCap()) {
         int toNextLevel;
         if (exp < 0) {
             exp = 0;

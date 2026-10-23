@@ -59,10 +59,11 @@ ifneq ($(filter $(buildname),$(SUPPORTED_ROMS)),$(buildname))
 $(error $(buildname) is not supported, choose from: $(SUPPORTED_ROMS))
 endif
 
-# Turning on a switch in include/expansion_config.h changes the game, so the result can't match the retail ROM.
-# It is built in its own directory, which keeps the retail objects.
-EXPANSION_ON := $(shell grep -cE '^\#define [A-Z_]+ +[1-9]' include/expansion_config.h 2>/dev/null)
-ifneq ($(filter-out 0,$(EXPANSION_ON)),)
+# A setting in include/expansion_config.h away from its retail value changes the game, so the result can't match
+# the retail ROM. It is built in its own directory, which keeps the retail objects.
+-include binutils.mk
+EXPANSION_ON := $(shell printf '\043include "expansion_config.h"\nEXPANSION_CHANGES_GAME\n' | $(PREFIX)cpp -P -I include - 2>/dev/null | tr -d ' \n')
+ifeq ($(EXPANSION_ON),1)
 BUILD_DIR := build/$(buildname).expanded
 override COMPARE := 0
 endif
