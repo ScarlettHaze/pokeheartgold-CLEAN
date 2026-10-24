@@ -285,8 +285,8 @@ Changes from the patches:
   setting is on (`EXPANSION_LSF_OBJECTS` in `common.mk`). The English `a/1/2/7` has its five tile sets blanked; the
   Japanese one (`files/slot_machine/gfx_jp.dat`) differs only in those, and is used with the setting on.
   Played in game (a test script on the Route 29 sign): the machine opens with its graphics, takes 3 Coins for a
-  spin, and quitting returns to the field. The bottom bar shows "INSERT C", since "INSERT COINS" (bank 436 row 4) is
-  longer than the Japanese text it replaces.
+  spin, and quitting returns to the field. Bank 436 row 4 is "INSERT": the patch's "INSERT COINS" didn't fit the
+  bottom bar.
 
 ### Differences from hg-engine (bugs it has that these avoid)
 

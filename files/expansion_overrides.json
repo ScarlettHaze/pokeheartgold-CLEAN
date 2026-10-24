@@ -160,7 +160,7 @@
     {
       "if": "SLOT_MACHINES",
       "id": "msg_0436_00004",
-      "text": "INSERT COINS"
+      "text": "INSERT"
     },
     {
       "if": "SLOT_MACHINES",
