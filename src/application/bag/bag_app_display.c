@@ -406,9 +406,11 @@ static void BagApp_PrintItemListEntry(BagApp *app, Window *window, String *name,
     case POCKET_TMHMS:
         AddTextPrinterParameterizedWithColor(window, 0, name, 0, 0, TEXT_SPEED_NOTRANSFER, MAKE_TEXT_COLOR(1, 2, 0), NULL);
         BagApp_PrintTMHMNumber(app, window, &pocket->slots[index], 16);
+#if !INFINITE_TMS // a TM that's never used up has no quantity to show
         if (pocket->slots[index].id >= ITEM_TM01 && pocket->slots[index].id <= ITEM_TM92) {
             BagApp_PrintItemQuantity(app->msgFormat, app->msgData, window, pocket->slots[index].quantity);
         }
+#endif
         break;
     case POCKET_KEY_ITEMS:
         AddTextPrinterParameterizedWithColor(window, 0, name, 0, 0, TEXT_SPEED_NOTRANSFER, MAKE_TEXT_COLOR(1, 2, 0), NULL);

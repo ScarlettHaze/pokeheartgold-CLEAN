@@ -26,6 +26,7 @@
 #include "assert.h"
 #include "gf_gfx_loader.h"
 #include "item.h"
+#include "save_vars_flags.h"
 #include "naming_screen.h"
 #include "obj_char_transfer.h"
 #include "overlay_07.h"
@@ -1219,6 +1220,18 @@ BOOL BtlCmd_CalcCrit(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
+#if EXP_SHARE_KEY_ITEM
+// Whether the key item Exp. Share is switched on (EXP_SHARE_FLAG).
+static BOOL ExpShare_IsOn(void) {
+    return Save_VarsFlags_CheckFlagInArray(Save_VarsFlags_Get(SaveData_Get()), EXP_SHARE_FLAG);
+}
+
+// With it on, every Pokémon that isn't an Egg gets the Exp. Share's part, as if it held one.
+#define MonSharesExp(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE || (ExpShare_IsOn() && !GetMonData(mon, MON_DATA_IS_EGG, NULL)))
+#else
+#define MonSharesExp(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE)
+#endif
+
 BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
     int adrs;
     u32 battleType = BattleSystem_GetBattleType(battleSystem);
@@ -1254,6 +1267,19 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
 #endif
         // expMonsCnt counts only participants still standing, so it is 0 when the last one fainted with the foe.
         // The division by 0 then gives an unused value (only standing participants get gainedExp) and doesn't trap.
+#if EXP_SHARE_KEY_ITEM
+        if (ExpShare_IsOn()) {
+            // Each Pokémon that battled gets both halves, so its full share; every other one gets the share's half.
+            ctx->partyGainedExp = totalExp / 2;
+            if (ctx->partyGainedExp == 0) {
+                ctx->partyGainedExp = 1;
+            }
+            ctx->gainedExp = totalExp - totalExp / 2;
+            if (ctx->gainedExp == 0) {
+                ctx->gainedExp = 1;
+            }
+        } else
+#endif
         if (expShareMonsCnt) {
             ctx->gainedExp = (totalExp / 2) / expMonsCnt;
             if (ctx->gainedExp == 0) {
@@ -1471,8 +1497,18 @@ BOOL BtlCmd_StartCatchMonTask(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
+#if CATCH_EXPERIENCE
+// Whether the Experience task for a caught Pokémon is running (CATCH_EXPERIENCE). The catch task waits for it, and so
+// does BtlCmd_WaitCatchMonTask, for the moment between that task ending and the catch task going on.
+static BOOL sCatchExpRunning;
+#endif
+
 BOOL BtlCmd_WaitCatchMonTask(BattleSystem *battleSystem, BattleContext *ctx) {
+#if CATCH_EXPERIENCE
+    if (ctx->getterWork == NULL && !sCatchExpRunning) {
+#else
     if (ctx->getterWork == NULL) {
+#endif
         BattleScriptIncrementPointer(ctx, 1);
     }
 
@@ -6063,7 +6099,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
         item = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
         itemEffect = GetItemAttr(item, ITEM_VAR_HOLD_EFFECT, HEAP_ID_BATTLE);
 
-        if (itemEffect == HOLD_EFFECT_EXP_SHARE || (data->ctx->expEarnFlags[side] & MaskOfFlagNo(slot))) {
+        if (MonSharesExp(mon, itemEffect) || (data->ctx->expEarnFlags[side] & MaskOfFlagNo(slot))) {
             break;
         }
     }
@@ -6102,7 +6138,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
                 totalExp = data->ctx->gainedExp;
             }
 
-            if (itemEffect == HOLD_EFFECT_EXP_SHARE) {
+            if (MonSharesExp(mon, itemEffect)) {
                 totalExp += data->ctx->partyGainedExp;
             }
 
@@ -6701,6 +6737,83 @@ enum {
     BALL_ANIM_FADE,
 };
 
+#if CATCH_EXPERIENCE
+// Starts the Experience task for the caught battlerId as if it had fainted, the way BtlCmd_CalcExpGain and
+// BtlCmd_StartGetExpTask do, and returns whether it did: not in battles without Experience or the catching tutorial,
+// or when no Pokémon can get any.
+static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
+    BattleSystem *battleSystem = catchWork->battleSystem;
+    BattleContext *ctx = catchWork->ctx;
+    int expMonsCnt = 0;
+    int expShareMonsCnt = 0;
+    u16 totalExp;
+
+    if (BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_NO_EXP | BATTLE_TYPE_TUTORIAL)) {
+        return FALSE;
+    }
+    for (int i = 0; i < Party_GetCount(BattleSystem_GetParty(battleSystem, 0)); i++) {
+        Pokemon *mon = BattleSystem_GetPartyMon(battleSystem, 0, i);
+        if (GetMonData(mon, MON_DATA_SPECIES, NULL) && GetMonData(mon, MON_DATA_HP, NULL)) {
+            if (ctx->expEarnFlags[(battlerId >> 1) & 1] & MaskOfFlagNo(i)) {
+                expMonsCnt++;
+            }
+            if (MonSharesExp(mon, GetItemVar(ctx, GetMonData(mon, MON_DATA_HELD_ITEM, NULL), ITEM_VAR_HOLD_EFFECT))) {
+                expShareMonsCnt++;
+            }
+        }
+    }
+    if (expMonsCnt == 0) {
+        return FALSE;
+    }
+    totalExp = GetMonBaseStat(ctx->battleMons[battlerId].species, BASE_EXP_YIELD);
+#if EXPERIENCE_FORMULA_GEN >= 5
+    totalExp = (totalExp * ctx->battleMons[battlerId].level) / 5; // scaled per receiver in Task_GetExp
+#else
+    totalExp = (totalExp * ctx->battleMons[battlerId].level) / 7;
+#endif
+#if EXP_SHARE_KEY_ITEM
+    if (ExpShare_IsOn()) {
+        ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
+        ctx->gainedExp = totalExp - totalExp / 2 ? totalExp - totalExp / 2 : 1;
+    } else
+#endif
+    if (expShareMonsCnt) {
+        ctx->gainedExp = (totalExp / 2) / expMonsCnt ? (totalExp / 2) / expMonsCnt : 1;
+        ctx->partyGainedExp = (totalExp / 2) / expShareMonsCnt ? (totalExp / 2) / expShareMonsCnt : 1;
+    } else {
+        ctx->gainedExp = totalExp / expMonsCnt ? totalExp / expMonsCnt : 1;
+        ctx->partyGainedExp = 0;
+    }
+    ctx->battlerIdFainted = battlerId;
+
+    ctx->getterWork = Heap_Alloc(HEAP_ID_BATTLE, sizeof(GetterWork));
+    ctx->getterWork->battleSystem = battleSystem;
+    ctx->getterWork->ctx = ctx;
+    ctx->getterWork->state = 0;
+    ctx->getterWork->tempData[DATA_GET_EXP_PARTY_SLOT] = 0;
+    SysTask_CreateOnMainQueue(Task_GetExp, ctx->getterWork, 0);
+    return TRUE;
+}
+
+// After "Gotcha!" has printed, runs the Experience task and waits for it; returns whether the catch task must wait.
+static BOOL CatchExp_WaitAfterGotcha(GetterWork *catchWork, int battlerId) {
+    if (!sCatchExpRunning) {
+        if (TextPrinterCheckActive(catchWork->tempData[DATA_GET_POKEMON_PRINTER_ID])) {
+            return TRUE;
+        }
+        sCatchExpRunning = CatchExp_Start(catchWork, battlerId);
+        return sCatchExpRunning;
+    }
+    if (catchWork->ctx->getterWork != NULL) {
+        return TRUE;
+    }
+    // Task_GetExp has finished and cleared getterWork: give it back to the catch task.
+    catchWork->ctx->getterWork = catchWork;
+    sCatchExpRunning = FALSE;
+    return FALSE;
+}
+#endif
+
 static void Task_GetPokemon(SysTask *task, void *inData) {
     GetterWork *data = inData;
     SysTask *sysTask = task;
@@ -6839,7 +6952,11 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
         }
         break;
     case STATE_GET_POKEMON_BALL_FADE:
+#if CATCH_EXPERIENCE
+        if (!CatchExp_WaitAfterGotcha(data, battlerId)) {
+#else
         if (!TextPrinterCheckActive(data->tempData[DATA_GET_POKEMON_PRINTER_ID])) { // Wait for the text box to finish printing.
+#endif
             data->state = STATE_GET_POKEMON_CHECK_MON_DATA;
             BallThrow_SetBallAnimation(data->ballData, BALL_ANIM_FADE);
         }

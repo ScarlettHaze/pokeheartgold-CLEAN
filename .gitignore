@@ -108,3 +108,7 @@ __pycache__
 .local-tools/
 .venv/
 *.pyc
+
+# Message banks with expansion text (files/msgdata/msg.mk)
+files/msgdata/expansion_gmm/
+files/itemtool/itemdata/expansion/

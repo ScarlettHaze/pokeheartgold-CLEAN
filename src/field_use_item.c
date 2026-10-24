@@ -2,6 +2,8 @@
 
 #include "constants/items.h"
 #include "constants/sndseq.h"
+#include "constants/field_move_response.h"
+#include "constants/std_script.h"
 
 #include "field/fieldmap.h"
 #include "fielddata/script/scr_seq/event_D24R0202.h"
@@ -28,6 +30,7 @@
 #include "save_arrays.h"
 #include "screen_fade.h"
 #include "script.h"
+#include "script_manager.h"
 #include "sound_system.h"
 #include "sound_radio.h"
 #include "start_menu.h"
@@ -36,6 +39,7 @@
 #include "task.h"
 #include "text.h"
 #include "field_interaction.h"
+#include "field_move.h"
 #include "field_terrain.h"
 #include "map_object_movement_commands.h"
 #include "frontier_field_support.h"
@@ -91,6 +95,14 @@ static BOOL Task_ActivateDowsingMchnUI(TaskManager *taskManager);
 static BOOL ItemFieldUseFunc_GbSounds(struct ItemFieldUseData *data);
 static void ItemMenuUseFunc_Gracidea(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
 static BOOL ItemFieldUseFunc_Gracidea(struct ItemFieldUseData *data);
+#if HM_HELPERS
+static void ItemMenuUseFunc_FlyItem(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
+static enum ItemUseError ItemCheckUseFunc_FlyItem(const struct ItemCheckUseData *data);
+#endif
+#if EXP_SHARE_KEY_ITEM
+static void ItemMenuUseFunc_ExpShare(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
+static BOOL ItemFieldUseFunc_ExpShare(struct ItemFieldUseData *data);
+#endif
 static PartyMenuArgs *_CreateGracideaWork(FieldSystem *fieldSystem);
 static void ItemMenuUseFunc_VSRecorder(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
 static BOOL ItemFieldUseFunc_VSRecorder(struct ItemFieldUseData *data);
@@ -112,7 +124,11 @@ static const struct ItemUseFuncDat sItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_Berry,       NULL,                         ItemCheckUseFunc_Berry      },
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
     { ItemMenuUseFunc_PalPad,      ItemFieldUseFunc_PalPad,      NULL                        },
+#if HM_HELPERS
+    { ItemMenuUseFunc_FlyItem,     NULL,                         ItemCheckUseFunc_FlyItem    }, // 11: the Poké Radar
+#else
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
+#endif
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
     { ItemMenuUseFunc_Honey,       NULL,                         NULL                        },
@@ -131,6 +147,9 @@ static const struct ItemUseFuncDat sItemFieldUseFuncs[] = {
     { NULL,                        ItemFieldUseFunc_GbSounds,    NULL                        },
     { ItemMenuUseFunc_Gracidea,    ItemFieldUseFunc_Gracidea,    NULL                        },
     { ItemMenuUseFunc_VSRecorder,  ItemFieldUseFunc_VSRecorder,  NULL                        },
+#if EXP_SHARE_KEY_ITEM
+    { ItemMenuUseFunc_ExpShare,    ItemFieldUseFunc_ExpShare,    NULL                        }, // 30, from item_data's fieldUseFunc
+#endif
 };
 
 void *GetItemFieldUseFunc(int funcType, u16 itemType) {
@@ -710,6 +729,48 @@ static BOOL ItemFieldUseFunc_Gracidea(struct ItemFieldUseData *data) {
 static PartyMenuArgs *_CreateGracideaWork(FieldSystem *fieldSystem) {
     return PartyMenu_LaunchApp_Gracidea(fieldSystem, HEAP_ID_FIELD2, ITEM_GRACIDEA);
 }
+
+#if HM_HELPERS
+#define FIELD_MOVE_INDEX_FLY (PARTY_MENU_ACTION_RETURN_FLY - PARTY_MENU_ACTION_RETURN_FIELD_MOVE_BEGIN)
+
+// HM_HELPERS: the Poké Radar is the Fly item. It can be used wherever Fly from the party menu can.
+static enum ItemUseError ItemCheckUseFunc_FlyItem(const struct ItemCheckUseData *data) {
+    FieldMoveCheckData checkData = { data->mapId, data->fieldSystem, NULL, 0 };
+    switch (((FieldMoveCheckFunc)FieldMove_GetMoveFunc(FIELD_MOVE_FUNC_CHECK, FIELD_MOVE_INDEX_FLY))(&checkData)) {
+    case FIELD_MOVE_RESPONSE_OK:
+        return ITEMUSEERROR_OKAY;
+    case FIELD_MOVE_RESPONSE_HAVE_FOLLOWER:
+        return ITEMUSEERROR_NOFOLLOWER;
+    case FIELD_MOVE_RESPONSE_NOT_NOW:
+        return ITEMUSEERROR_NOTNOW;
+    default:
+        return ITEMUSEERROR_OAKSWORDS;
+    }
+}
+
+// Opens the Fly map as Fly from the party menu does, with HM_HELPERS_FLY_SPECIES as the Pokémon (party slot
+// HM_HELPER_SLOT). Task_UseFlyInField goes back to the Bag if the map is cancelled.
+static void ItemMenuUseFunc_FlyItem(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2) {
+    FieldMoveUseData useData;
+    useData.taskManager = data->taskManager;
+    useData.partySlot = HM_HELPER_SLOT;
+    useData.fieldMoveIdx = FIELD_MOVE_INDEX_FLY;
+    HMHelpers_SetSpecies(HM_HELPERS_FLY_SPECIES);
+    ((FieldMoveUseFunc)FieldMove_GetMoveFunc(FIELD_MOVE_FUNC_USE, FIELD_MOVE_INDEX_FLY))(&useData, NULL);
+}
+#endif
+
+#if EXP_SHARE_KEY_ITEM
+// The key item Exp. Share runs std_exp_share, from the Bag or registered.
+static void ItemMenuUseFunc_ExpShare(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2) {
+    ExitMenuAndJumpToAlphChamberReaction(data, dat2, std_exp_share);
+}
+
+static BOOL ItemFieldUseFunc_ExpShare(struct ItemFieldUseData *data) {
+    StartMapSceneScript(data->fieldSystem, std_exp_share, NULL);
+    return FALSE;
+}
+#endif
 
 static void ItemMenuUseFunc_VSRecorder(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(data->taskManager);

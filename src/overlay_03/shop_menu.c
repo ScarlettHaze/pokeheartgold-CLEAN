@@ -10,6 +10,7 @@
 #include "bag.h"
 #include "bag_view.h"
 #include "gf_gfx_loader.h"
+#include "item.h"
 #include "launch_application.h"
 #include "mart.h"
 #include "overlay_01.h"
@@ -717,7 +718,19 @@ static u32 MartData_GetCurrency(MartData *data, u32 martType) {
     }
 }
 
+#if INFINITE_TMS
+// A normal Poké Mart sells a TM only to someone who doesn't have it yet, one at a time.
+static BOOL MartData_IsTMSoldOnce(MartData *data) {
+    return data->martType == MART_TYPE_NORMAL && data->item >= ITEM_TM01 && data->item <= ITEM_LAST_TM;
+}
+#endif
+
 int MartData_CheckCannotBuy(MartData *data, u32 money) {
+#if INFINITE_TMS
+    if (MartData_IsTMSoldOnce(data) && Bag_GetQuantity(data->inventory, data->item, HEAP_ID_FIELD2) != 0) {
+        return 3; // "You already have this!"
+    }
+#endif
     if (data->martType == MART_TYPE_3) {
         if (PokeathlonSave_IsDailyItemBought(data->pokeathlonSave, data->cursorPos + data->pageStart)) {
             return 2;
@@ -747,6 +760,11 @@ static u8 MartData_BeginPurchase(MartData *data, u16 itemID) {
     if (data->maxQuantity > 99) {
         data->maxQuantity = 99;
     }
+#if INFINITE_TMS
+    if (MartData_IsTMSoldOnce(data)) {
+        data->maxQuantity = 1;
+    }
+#endif
     if (data->martType == MART_TYPE_1 || data->martType == MART_TYPE_3 || data->martType == MART_TYPE_4) {
         return MartData_CheckInventorySpace(data);
     }

@@ -23,9 +23,19 @@ $(MSGDATA_MSG_DIR).narc: %.narc: $(MSGFILE_BIN)
 # extremely ugly hack to get it actually building
 #$(MSGDATA_MSG_DIR)/msg_0729.bin: $(TRNAME_GMM)
 
+# Banks whose text a setting in include/expansion_config.h can change, as listed in files/expansion_overrides.json.
+# They are encoded from a copy with those rows replaced, which is the bank unchanged when every setting is retail.
+MSG_OVERRIDES     := files/expansion_overrides.json
+MSG_OVERRIDE_DIR  := $(MSGDATA_DIR)/expansion_gmm
+MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0040.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin)
+
 $(MSGFILE_BIN): MSGENCFLAGS = -e -c charmap.txt --gmm -H $*.h
-$(MSGFILE_BIN): %.bin: %.gmm charmap.txt | $(BUILT_GMMS)
+$(filter-out $(MSG_OVERRIDE_BINS),$(MSGFILE_BIN)): %.bin: %.gmm charmap.txt | $(BUILT_GMMS)
 	$(MSGENC) $(MSGENCFLAGS) $< $@
+
+$(MSG_OVERRIDE_BINS): %.bin: %.gmm charmap.txt $(MSG_OVERRIDES) include/expansion_config.h tools/scripts/expansion_overrides.py | $(BUILT_GMMS)
+	python3 tools/scripts/expansion_overrides.py gmm $(EXPANSION_CPP) include $< $(MSG_OVERRIDES) $(MSG_OVERRIDE_DIR)/$(notdir $<)
+	$(MSGENC) $(MSGENCFLAGS) $(MSG_OVERRIDE_DIR)/$(notdir $<) $@
 
 $(MSGFILE_H): %.h: %.bin
 
@@ -40,6 +50,7 @@ $(FIRST_MSG_H_GEN): $(MSGFILE_H)
 
 clean-msg:
 	$(RM) $(MSGDATA_MSG_DIR).narc $(MSGFILE_BIN) $(MSGFILE_H) $(FIRST_MSG_H_GEN) $(TRNAME_GMM)
+	$(RM) -r $(MSG_OVERRIDE_DIR)
 
 .PHONY: clean-msg
 clean-filesystem: clean-msg

@@ -78,6 +78,9 @@
 	ScrDef scr_seq_0003_069
 	ScrDef scr_seq_0003_070
 	ScrDef scr_seq_0003_071
+#if EXP_SHARE_KEY_ITEM
+	ScrDef scr_seq_0003_072
+#endif
 	ScrDefEnd
 
 scr_seq_0003_002:
@@ -1306,6 +1309,34 @@ scr_seq_0003_021:
 scr_seq_0003_022:
 	PlaySE SEQ_SE_DP_SELECT
 	LockAll
+#if REPEL_PROMPT
+	// Offer another Repel of the kind that wore off (REPEL_PROMPT_VAR), if the Bag has one.
+	HasItem REPEL_PROMPT_VAR, 1, VAR_SPECIAL_RESULT
+	CompareVarToValue VAR_SPECIAL_RESULT, 0
+	GoToIfEq _RepelWoreOff_NoneLeft
+	BufferItemName 0, REPEL_PROMPT_VAR
+	NPCMsg msg_0040_00066
+	YesNo VAR_SPECIAL_RESULT
+	CompareVarToValue VAR_SPECIAL_RESULT, 1
+	GoToIfEq _RepelWoreOff_Declined
+	TakeItem REPEL_PROMPT_VAR, 1, VAR_SPECIAL_RESULT
+	BufferPlayersName 0
+	BufferItemName 1, REPEL_PROMPT_VAR
+	AddVar REPEL_PROMPT_VAR, REPEL_PROMPT_USE_ANOTHER // PlayerStepEvent_RepelCounterDecrement starts it
+	PlaySE SEQ_SE_DP_CARD2
+	NPCMsg msg_0040_00067
+	WaitABPress
+	CloseMsg
+	ReleaseAll
+	End
+
+_RepelWoreOff_Declined:
+	CloseMsg
+	ReleaseAll
+	End
+
+_RepelWoreOff_NoneLeft:
+#endif
 	NPCMsg msg_0040_00065
 	WaitABPress
 	CloseMsg
@@ -1752,3 +1783,27 @@ scr_seq_0003_064:
 	ReleaseAll
 	End
 	.balign 4, 0
+
+#if EXP_SHARE_KEY_ITEM
+// std_exp_share: using the Exp. Share switches EXP_SHARE_FLAG.
+scr_seq_0003_072:
+	PlaySE SEQ_SE_DP_SELECT
+	LockAll
+	GoToIfSet EXP_SHARE_FLAG, _ExpShare_TurnOff
+	SetFlag EXP_SHARE_FLAG
+	PlaySE SEQ_SE_DP_PINPON
+	NPCMsg msg_0040_00117
+	WaitABPress
+	CloseMsg
+	ReleaseAll
+	End
+
+_ExpShare_TurnOff:
+	ClearFlag EXP_SHARE_FLAG
+	PlaySE SEQ_SE_DP_PINPON
+	NPCMsg msg_0040_00118
+	WaitABPress
+	CloseMsg
+	ReleaseAll
+	End
+#endif

@@ -8,6 +8,8 @@
 #include "msgdata/msg/msg_0300.h"
 
 #include "bag.h"
+#include "move_relearner.h"
+#include "player_data.h"
 #include "battle_regulation.h"
 #include "font.h"
 #include "gf_gfx_loader.h"
@@ -1610,6 +1612,34 @@ static void PartyMenu_OpenMonContextMenu(PartyMenu *partyMenu) {
     thunk_Sprite_SetPaletteOverride(partyMenu->sprites[PARTY_MENU_SPRITE_ID_CURSOR], 1);
 }
 
+#if MOVE_REMINDER_MENU
+// MOVE_REMINDER_MENU (expansion_config.h): REMEMBER first in the left column if the Pokémon has a move to relearn,
+// and NICKNAME after the field moves if it has the player's ID No., while there's room for them.
+static u8 PartyMenu_AddMoveReminderItems(PartyMenu *partyMenu, Pokemon *mon, u8 *buf, u8 count, u8 fieldMoveIndex) {
+    if (count < 8) {
+        u16 *eligibleMoves = MoveRelearner_GetEligibleLevelUpMoves(mon, HEAP_ID_PARTY_MENU);
+        BOOL canRemember = MoveRelearner_IsValidMove(eligibleMoves);
+        Heap_Free(eligibleMoves);
+        if (canRemember) {
+            for (u8 i = count; i > 4; i--) {
+                buf[i] = buf[i - 1];
+            }
+            buf[4] = PARTY_MON_CONTEXT_MENU_REMEMBER;
+            count++;
+        }
+    }
+#if MOVE_REMINDER_NICKNAME
+    if (count < 8 && fieldMoveIndex < MAX_MON_MOVES
+        && (u16)GetMonData(mon, MON_DATA_OT_ID, NULL) == (u16)PlayerProfile_GetTrainerID(Save_PlayerData_GetProfile(partyMenu->args->fieldSystem->saveData))) {
+        buf[count] = PARTY_MON_CONTEXT_MENU_NICKNAME;
+        count++;
+        ReadMsgDataIntoString(partyMenu->msgData, msg_0300_00125, partyMenu->contextMenuStrings[PARTY_MON_CONTEXT_MENU_FIELD_MOVES_BEGIN + fieldMoveIndex]);
+    }
+#endif
+    return count;
+}
+#endif
+
 static u8 PartyMenu_SetContextMenuItems_Field(PartyMenu *partyMenu, u8 *buf) {
     Pokemon *pokemon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
     u16 move;
@@ -1645,6 +1675,9 @@ static u8 PartyMenu_SetContextMenuItems_Field(PartyMenu *partyMenu, u8 *buf) {
                     ++fieldMoveIndex;
                 }
             }
+#if MOVE_REMINDER_MENU
+            count = PartyMenu_AddMoveReminderItems(partyMenu, pokemon, buf, count, fieldMoveIndex);
+#endif
         } else {
             buf[count] = PARTY_MON_CONTEXT_MENU_SWITCH;
             ++count;

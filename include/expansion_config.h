@@ -113,6 +113,104 @@
 #define SKIP_INTRO_INFO_MENU 0 // retail: 0
 #endif
 
+// ---- Options from the InfiniteTMs, RepelPrompt, ExpShare, CatchExp, ShinyChance and SlotMachines patches ----
+
+// TMs aren't used up when taught (Gen 5 onwards), the Bag shows no quantity next to them, and Poké Marts sell each
+// TM once: one at a time, and "You already have this!" for a TM in the Bag. This includes what REUSABLE_TMS does;
+// turn on only one of the two.
+#ifndef INFINITE_TMS
+#define INFINITE_TMS 0 // retail: 0
+#endif
+// With INFINITE_TMS: HM01-HM08 become TM93-TM100 (TM icon and number in the Bag) and can be forgotten.
+#ifndef INFINITE_TMS_HMS_AS_TMS
+#define INFINITE_TMS_HMS_AS_TMS 1
+#endif
+// With INFINITE_TMS: 0 means TMs and HMs can't be given to a Pokémon to hold.
+#ifndef INFINITE_TMS_CAN_BE_HELD
+#define INFINITE_TMS_CAN_BE_HELD 0
+#endif
+#if INFINITE_TMS && REUSABLE_TMS
+#error "INFINITE_TMS includes REUSABLE_TMS: turn on only one"
+#endif
+#define HMS_AS_TMS              (INFINITE_TMS && INFINITE_TMS_HMS_AS_TMS)
+#define TMS_CANT_BE_HELD        (INFINITE_TMS && !INFINITE_TMS_CAN_BE_HELD)
+
+// When a Repel wears off and the Bag still has one of the same kind, ask whether to use another (Black/White). The
+// Bag stores the last Repel used in REPEL_PROMPT_VAR, an otherwise unused save variable; the "wore off" script adds
+// REPEL_PROMPT_USE_ANOTHER to it to start that Repel again on the next step.
+#ifndef REPEL_PROMPT
+#define REPEL_PROMPT 0 // retail: 0
+#endif
+#ifndef REPEL_PROMPT_VAR
+#define REPEL_PROMPT_VAR 0x4031 // VAR_UNK_4031, unused in retail
+#endif
+#define REPEL_PROMPT_USE_ANOTHER 1000
+
+// The Exp. Share becomes a key item that turns Experience for the whole team on and off (X/Y onwards): with it on,
+// the Pokémon that battled get their full share and every other Pokémon (not Eggs) half. EXP_SHARE_FLAG is an
+// otherwise unused save flag that holds whether it's on; std_exp_share (common script 2072) switches it.
+#ifndef EXP_SHARE_KEY_ITEM
+#define EXP_SHARE_KEY_ITEM 0 // retail: 0
+#endif
+#ifndef EXP_SHARE_FLAG
+#define EXP_SHARE_FLAG 0x113 // FLAG_UNK_113, unused in retail
+#endif
+
+// Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards). It comes
+// after "Gotcha!", before the Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN and the Exp. Share.
+#ifndef CATCH_EXPERIENCE
+#define CATCH_EXPERIENCE 0 // retail: 0
+#endif
+
+// Shiny odds of 1 in SHINY_CHANCE_ODDS (8192 is retail, 4096 later games, 1 always shiny), with every shiny still
+// legal: an extra chance moves the RNG to a state that the retail game itself turns into a shiny, so personality,
+// IVs, nature, slot and level all correlate as in retail. It covers wild, static, gift and roaming Pokémon; Eggs get
+// that many more personality rerolls without the Masuda method (8192 / SHINY_CHANCE_ODDS - 1). Turn on only this
+// or SHINY_ODDS.
+#ifndef SHINY_CHANCE_ODDS
+#define SHINY_CHANCE_ODDS 8192 // retail: 8192
+#endif
+#if SHINY_CHANCE_ODDS < 1 || SHINY_CHANCE_ODDS > 8192
+#error "SHINY_CHANCE_ODDS must be from 1 to 8192"
+#endif
+#if SHINY_CHANCE_ODDS != 8192 && SHINY_ODDS != 8
+#error "SHINY_CHANCE_ODDS and SHINY_ODDS both change the shiny odds: turn on only one"
+#endif
+#define SHINY_CHANCE            (SHINY_CHANCE_ODDS < 8192)
+// The odds of the extra chance, so that the retail 1 in 8192 and it together make 1 in SHINY_CHANCE_ODDS.
+#define SHINY_CHANCE_EXTRA_ODDS ((8192 * SHINY_CHANCE_ODDS) / (8192 - SHINY_CHANCE_ODDS + (SHINY_CHANCE_ODDS == 8192)))
+
+// No HMs needed (Ultra Sun/Ultra Moon): with its badge, a field move is done by a helper Pokémon that isn't in the
+// party. Surf, Waterfall and Whirlpool use HM_HELPERS_SURF_SPECIES; Cut, Rock Smash, Strength and Rock Climb a random
+// Gen 1-2 Pokémon that can learn the move (sHMHelpers* in src/script_pokemon_util.c). Party Pokémon that know a move
+// can still use it from the party menu. Fly becomes the Poké Radar (unused in HGSS, field use function 11): using it
+// from the Bag opens the Fly map, and HM_HELPERS_FLY_SPECIES flies you. Give it with a script in place of HM02; its
+// name and description are in files/expansion_overrides.json. It works only from the Bag, so it can't be registered.
+#ifndef HM_HELPERS
+#define HM_HELPERS 0 // retail: 0
+#endif
+#ifndef HM_HELPERS_LEVEL
+#define HM_HELPERS_LEVEL 50 // not shown anywhere
+#endif
+#ifndef HM_HELPERS_SURF_SPECIES
+#define HM_HELPERS_SURF_SPECIES 131 // SPECIES_LAPRAS
+#endif
+#ifndef HM_HELPERS_FLY_SPECIES
+#define HM_HELPERS_FLY_SPECIES 18 // SPECIES_PIDGEOT
+#endif
+#define HM_HELPER_SLOT 7 // the party slot that means the helper, past the end of the party
+
+// The field menu's party menu gets REMEMBER, the Move Reminder for free: relearn a move the Pokémon could have
+// learned by level up, shown only when there is one. With MOVE_REMINDER_NICKNAME it also gets NICKNAME, the Name
+// Rater, for Pokémon with your ID No. Afterwards the party menu comes back on the same Pokémon. (The MoveReminder
+// patch's FORGET is left out: with INFINITE_TMS, HM moves can be forgotten when learning another one.)
+#ifndef MOVE_REMINDER_MENU
+#define MOVE_REMINDER_MENU 0 // retail: 0
+#endif
+#ifndef MOVE_REMINDER_NICKNAME
+#define MOVE_REMINDER_NICKNAME 1
+#endif
+
 // ---- Whether the game differs from retail ----
 
 // One check per setting: the assembler's preprocessor can't take a long joined condition.
@@ -159,6 +257,27 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if SKIP_INTRO_INFO_MENU != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if INFINITE_TMS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if REPEL_PROMPT != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if EXP_SHARE_KEY_ITEM != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if CATCH_EXPERIENCE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if SHINY_CHANCE_ODDS != 8192
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if HM_HELPERS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if MOVE_REMINDER_MENU != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

@@ -616,6 +616,19 @@ static void SetBreedEggStats(Pokemon *mon, u16 species, Daycare *dayCare, u32 ot
             }
         }
     }
+#if SHINY_CHANCE
+    // Without the Masuda method, ShinyChance's rerolls along the same chain (SHINY_CHANCE_ODDS in expansion_config.h).
+    else if (!CalcShininessByOtIdAndPersonality(otId, pid)) {
+        u32 reroll = pid;
+        for (int i = 0; i < 8192 / SHINY_CHANCE_ODDS - 1; i++) {
+            reroll = PRandom(reroll);
+            if (CalcShininessByOtIdAndPersonality(otId, reroll)) {
+                pid = reroll;
+                break;
+            }
+        }
+    }
+#endif
     CreateMon(mon, species, 1, 32, TRUE, pid, OT_ID_PLAYER_ID, 0);
 
     metLevel = 0;

@@ -1,0 +1,85 @@
+{
+  "msg_0040": [
+    {
+      "if": "REPEL_PROMPT",
+      "id": "msg_0040_00066",
+      "text": "Repel’s effect wore off...\\rWould you like to use another\\n{STRVAR_1 8, 0, 0}?"
+    },
+    {
+      "if": "REPEL_PROMPT",
+      "id": "msg_0040_00067",
+      "text": "{STRVAR_1 3, 0, 0} used the\\n{STRVAR_1 8, 1, 0}.\\rWild Pokémon will be repelled."
+    },
+    {
+      "if": "EXP_SHARE_KEY_ITEM",
+      "id": "msg_0040_00117",
+      "text": "The Exp. Share was turned on.\\rYour whole party will now get Exp. Points."
+    },
+    {
+      "if": "EXP_SHARE_KEY_ITEM",
+      "id": "msg_0040_00118",
+      "text": "The Exp. Share was turned off."
+    }
+  ],
+  "item_data": [
+    {
+      "if": "EXP_SHARE_KEY_ITEM",
+      "row": "ITEM_EXP__SHARE",
+      "set": {
+        "prevent_toss": "true",
+        "selectable": "true",
+        "fieldPocket": "POCKET_KEY_ITEMS",
+        "battlePocket": "0",
+        "fieldUseFunc": "30",
+        "battleUseFunc": "0"
+      }
+    },
+    {
+      "if": "HM_HELPERS",
+      "row": "ITEM_POKE_RADAR",
+      "set": {
+        "selectable": "false"
+      }
+    }
+  ],
+  "msg_0221": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0221_00431",
+      "text": "Calls a Pidgeot that will fly you to\\nany town you’ve visited before."
+    }
+  ],
+  "msg_0222": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0222_00431",
+      "text": "Pidgeot Call"
+    }
+  ],
+  "msg_0223": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0223_00431",
+      "text": "a {COLOR 255}Pidgeot Call{COLOR 0}"
+    }
+  ],
+  "msg_0224": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0224_00431",
+      "text": "Pidgeot Calls"
+    }
+  ],
+  "msg_0300": [
+    {
+      "if": "MOVE_REMINDER_MENU",
+      "id": "msg_0300_00136",
+      "text": "REMEMBER"
+    },
+    {
+      "if": "MOVE_REMINDER_MENU",
+      "id": "msg_0300_00125",
+      "text": "NICKNAME"
+    }
+  ]
+}

@@ -19,6 +19,8 @@
 #include "field_use_item.h"
 #include "gf_gfx_loader.h"
 #include "launch_application.h"
+#include "move_relearner.h"
+#include "naming_screen.h"
 #include "map_header.h"
 #include "map_object.h"
 #include "menu_input_state.h"
@@ -810,6 +812,36 @@ static BOOL Task_StartMenu_Pokemon(TaskManager *taskManager) {
     return FALSE;
 }
 
+#if MOVE_REMINDER_MENU
+// MOVE_REMINDER_MENU (expansion_config.h): the option the party menu was left with and its Pokémon, for when the
+// Move Reminder or the naming screen closes.
+static u8 sMoveReminderAction;
+static u8 sMoveReminderPartySlot;
+
+// After REMEMBER's or NICKNAME's app: applies the new nickname, frees the app's args and opens the party menu again
+// on the same Pokémon, as after SUMMARY.
+static BOOL Task_StartMenu_HandleReturn_MoveReminder(TaskManager *taskManager) {
+    FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
+    StartMenuTaskData *startMenu = (StartMenuTaskData *)TaskManager_GetEnvironment(taskManager);
+
+    if (sMoveReminderAction == PARTY_MENU_ACTION_RETURN_REMEMBER) {
+        MoveRelearnerArgs *moveRelearner = startMenu->exitTaskEnvironment;
+        Heap_Free(moveRelearner->eligibleMoves);
+        Heap_Free(moveRelearner);
+    } else {
+        NamingScreenArgs *namingScreenArgs = startMenu->exitTaskEnvironment;
+        if (namingScreenArgs->noInput == 0) {
+            Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), sMoveReminderPartySlot);
+            SetMonData(mon, MON_DATA_NICKNAME_FLAT_COMPARE, namingScreenArgs->nameInputFlat);
+        }
+        NamingScreen_DeleteArgs(namingScreenArgs);
+    }
+    startMenu->exitTaskEnvironment = PartyMenu_LaunchApp_Field(fieldSystem, &startMenu->fieldMoveCheckData, sMoveReminderPartySlot);
+    StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn_Pokemon);
+    return FALSE;
+}
+#endif
+
 BOOL Task_StartMenu_HandleReturn_Pokemon(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     StartMenuTaskData *startMenu = (StartMenuTaskData *)TaskManager_GetEnvironment(taskManager);
@@ -966,6 +998,35 @@ BOOL Task_StartMenu_HandleReturn_Pokemon(TaskManager *taskManager) {
         startMenu->exitTaskEnvironment = Bag_LaunchApp_AllPockets(fieldSystem, &startMenu->itemCheckUseData);
         StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn);
         break;
+#if MOVE_REMINDER_MENU
+    case PARTY_MENU_ACTION_RETURN_REMEMBER: { // as the Move Reminder in Blackthorn (ScrCmd_MoveRelearnerInit)
+        Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), partyMenuArgs->partySlot);
+        MoveRelearnerArgs *moveRelearner = MoveRelearner_New(HEAP_ID_FIELD2);
+        moveRelearner->mon = mon;
+        moveRelearner->profile = Save_PlayerData_GetProfile(fieldSystem->saveData);
+        moveRelearner->options = Save_PlayerData_GetOptionsAddr(fieldSystem->saveData);
+        moveRelearner->eligibleMoves = MoveRelearner_GetEligibleLevelUpMoves(mon, HEAP_ID_FIELD2);
+        moveRelearner->type = MOVE_RELEARNER_RELEARN;
+        MoveRelearner_LaunchApp(fieldSystem, moveRelearner);
+        sMoveReminderAction = PARTY_MENU_ACTION_RETURN_REMEMBER;
+        sMoveReminderPartySlot = partyMenuArgs->partySlot;
+        startMenu->exitTaskEnvironment = moveRelearner;
+        StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn_MoveReminder);
+        break;
+    }
+    case PARTY_MENU_ACTION_RETURN_NICKNAME: { // as the Name Rater (CallTask_NamingScreen)
+        Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), partyMenuArgs->partySlot);
+        NamingScreenArgs *namingScreenArgs = NamingScreen_CreateArgs(HEAP_ID_FIELD2, NAME_SCREEN_POKEMON, GetMonData(mon, MON_DATA_SPECIES, NULL), POKEMON_NAME_LENGTH, Save_PlayerData_GetOptionsAddr(fieldSystem->saveData), &fieldSystem->menuInputState);
+        namingScreenArgs->monGender = GetMonData(mon, MON_DATA_GENDER, NULL);
+        namingScreenArgs->monForm = GetMonData(mon, MON_DATA_FORM, NULL);
+        FieldSystem_LaunchApplication(fieldSystem, &gOverlayTemplate_NamingScreen, namingScreenArgs);
+        sMoveReminderAction = PARTY_MENU_ACTION_RETURN_NICKNAME;
+        sMoveReminderPartySlot = partyMenuArgs->partySlot;
+        startMenu->exitTaskEnvironment = namingScreenArgs;
+        StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn_MoveReminder);
+        break;
+    }
+#endif
     default:
         if (partyMenuArgs->context == PARTY_MENU_CONTEXT_USE_ITEM || partyMenuArgs->context == PARTY_MENU_CONTEXT_TM_HM || partyMenuArgs->context == PARTY_MENU_CONTEXT_REPLACE_MOVE_TMHM || partyMenuArgs->context == PARTY_MENU_CONTEXT_EVO_STONE || partyMenuArgs->context == PARTY_MENU_CONTEXT_REPLACE_MOVE_LEVELUP) {
             startMenu->exitTaskEnvironment = Bag_LaunchApp_AllPockets(fieldSystem, &startMenu->itemCheckUseData);
@@ -1375,9 +1436,22 @@ BOOL Task_UseFlyInField(TaskManager *taskManager) {
     PokegearArgs *pokegearArgs = startMenu->exitTaskEnvironment;
     if (!pokegearArgs->setFlyDestination) {
         Heap_FreeExplicit(HEAP_ID_FIELD2, pokegearArgs);
+#if HM_HELPERS
+        if (partySlot == HM_HELPER_SLOT) {
+            // The map was opened by the Fly item (ItemMenuUseFunc_FlyItem): go back to the Bag.
+            startMenu->exitTaskEnvironment = Bag_LaunchApp_AllPockets(fieldSystem, &startMenu->itemCheckUseData);
+            StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn);
+            return FALSE;
+        }
+#endif
         startMenu->exitTaskEnvironment = PartyMenu_LaunchApp_Field(fieldSystem, &startMenu->fieldMoveCheckData, partySlot);
         StartMenu_SetExitTaskFunc(startMenu, Task_StartMenu_HandleReturn_Pokemon);
     } else {
+#if HM_HELPERS
+        if (partySlot == HM_HELPER_SLOT) {
+            HMHelpers_SetSpecies(HM_HELPERS_FLY_SPECIES); // the Waterfall check may have picked Lapras since
+        }
+#endif
         Pokemon *pokemon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), partySlot);
         struct FlyTaskEnv *flyEnv = FlyTaskEnv_New(HEAP_ID_FIELD2, fieldSystem, pokemon, partySlot, pokegearArgs->selectedFlyDest, pokegearArgs->mapCursorX * 32 + 16, pokegearArgs->mapCursorY * 32 + 16);
         Heap_FreeExplicit(HEAP_ID_FIELD2, startMenu->exitTaskEnvironment);

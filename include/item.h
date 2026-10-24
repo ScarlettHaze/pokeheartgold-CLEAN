@@ -243,18 +243,39 @@ u16 TMHMGetMove(u16 itemId);
  */
 BOOL MoveIsHM(u16 moveId);
 
-// Whether teaching the TM or HM for this move uses the item up (REUSABLE_TMS in expansion_config.h).
-#if REUSABLE_TMS
+// Whether teaching the TM or HM for this move uses the item up (REUSABLE_TMS and INFINITE_TMS in expansion_config.h).
+#if REUSABLE_TMS || INFINITE_TMS
 #define TMHM_IsUsedUpWhenTaught(moveId) FALSE
 #else
 #define TMHM_IsUsedUpWhenTaught(moveId) (!MoveIsHM(moveId))
 #endif
 
-// Whether this move can't be forgotten to learn another one (DELETABLE_HMS in expansion_config.h).
-#if DELETABLE_HMS
+// Whether this move can't be forgotten to learn another one (DELETABLE_HMS and HMS_AS_TMS in expansion_config.h).
+#if DELETABLE_HMS || HMS_AS_TMS
 #define MoveIsUnforgettableHM(moveId) FALSE
 #else
 #define MoveIsUnforgettableHM(moveId) MoveIsHM(moveId)
+#endif
+
+// Whether the Bag calls this move's machine an HM (HMS_AS_TMS in expansion_config.h).
+#if HMS_AS_TMS
+#define TMHM_IsShownAsHM(moveId) FALSE
+#else
+#define TMHM_IsShownAsHM(moveId) MoveIsHM(moveId)
+#endif
+
+// The last item that the Bag and Poké Marts treat as a TM.
+#if HMS_AS_TMS
+#define ITEM_LAST_TM ITEM_HM08
+#else
+#define ITEM_LAST_TM ITEM_TM92
+#endif
+
+// Whether the Bag lets this item be given to a Pokémon to hold (TMS_CANT_BE_HELD in expansion_config.h).
+#if TMS_CANT_BE_HELD
+#define Item_CanBeHeld(itemId) (ItemIdIsNotJohtoBall(itemId) && !((itemId) >= ITEM_TM01 && (itemId) <= ITEM_HM08))
+#else
+#define Item_CanBeHeld(itemId) ItemIdIsNotJohtoBall(itemId)
 #endif
 
 /*

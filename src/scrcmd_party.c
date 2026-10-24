@@ -133,6 +133,12 @@ BOOL ScrCmd_GetPartySlotWithMove(ScriptContext *ctx) {
     u16 move = ScriptGetVar(ctx);
     u8 i;
 
+#if HM_HELPERS
+    if (HMHelpers_PickHelper(move)) {
+        *slot = HM_HELPER_SLOT;
+        return FALSE;
+    }
+#endif
     u8 partyCount = Party_GetCount(SaveArray_Party_Get(fieldSystem->saveData));
     for (i = 0, *slot = PARTY_SIZE; i < partyCount; i++) {
         Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), i);

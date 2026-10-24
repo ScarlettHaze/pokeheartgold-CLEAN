@@ -13,6 +13,9 @@ BOOL Party_RemoveMon(Party *party, int slot);
 int Party_GetMaxCount(const Party *party);
 int Party_GetCount(const Party *party);
 Pokemon *Party_GetMonByIndex(Party *party, int slot);
+#if HM_HELPERS
+void HMHelpers_SetSpecies(u16 species);
+#endif
 void Party_GetMonAprijuiceModifiers(const Party *party, PartyExtraSub *dest, int slot);
 void Party_SetMonAprijuiceModifiers(Party *party, const PartyExtraSub *src, int slot);
 void Party_ResetMonAprijuiceModifiers(Party *party, int slot);

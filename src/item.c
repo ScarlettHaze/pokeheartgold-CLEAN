@@ -131,6 +131,13 @@ static const u16 sTMHMMoves[] = {
     MOVE_ROCK_CLIMB,   // HM08
 };
 
+// HMS_AS_TMS (expansion_config.h): HMs get the TM icon, in the same type colors.
+#if HMS_AS_TMS
+#define HM_ICON_NCGR NARC_item_icon_item_icon_397_NCGR
+#else
+#define HM_ICON_NCGR NARC_item_icon_item_icon_414_NCGR
+#endif
+
 static const u16 sItemNarcIds[ITEMS_COUNT][4] = {
     [ITEM_NONE] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_MASTER_BALL] = { NARC_item_data_0001_bin, NARC_item_icon_item_icon_002_NCGR, NARC_item_icon_item_icon_003_NCLR, AGB_ITEM_MASTER_BALL            },
@@ -552,14 +559,14 @@ static const u16 sItemNarcIds[ITEMS_COUNT][4] = {
     [ITEM_TM90] = { NARC_item_data_0395_bin, NARC_item_icon_item_icon_397_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_NONE                   },
     [ITEM_TM91] = { NARC_item_data_0396_bin, NARC_item_icon_item_icon_397_NCGR, NARC_item_icon_item_icon_408_NCLR, AGB_ITEM_NONE                   },
     [ITEM_TM92] = { NARC_item_data_0397_bin, NARC_item_icon_item_icon_397_NCGR, NARC_item_icon_item_icon_401_NCLR, AGB_ITEM_NONE                   },
-    [ITEM_HM01] = { NARC_item_data_0398_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM01                   },
-    [ITEM_HM02] = { NARC_item_data_0399_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_413_NCLR, AGB_ITEM_HM02                   },
-    [ITEM_HM03] = { NARC_item_data_0400_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM03                   },
-    [ITEM_HM04] = { NARC_item_data_0401_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM04                   },
-    [ITEM_HM05] = { NARC_item_data_0402_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM05                   },
-    [ITEM_HM06] = { NARC_item_data_0403_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_398_NCLR, AGB_ITEM_HM06                   },
-    [ITEM_HM07] = { NARC_item_data_0404_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM07                   },
-    [ITEM_HM08] = { NARC_item_data_0405_bin, NARC_item_icon_item_icon_414_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM08                   },
+    [ITEM_HM01] = { NARC_item_data_0398_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM01                   },
+    [ITEM_HM02] = { NARC_item_data_0399_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_413_NCLR, AGB_ITEM_HM02                   },
+    [ITEM_HM03] = { NARC_item_data_0400_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM03                   },
+    [ITEM_HM04] = { NARC_item_data_0401_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM04                   },
+    [ITEM_HM05] = { NARC_item_data_0402_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM05                   },
+    [ITEM_HM06] = { NARC_item_data_0403_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_398_NCLR, AGB_ITEM_HM06                   },
+    [ITEM_HM07] = { NARC_item_data_0404_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_400_NCLR, AGB_ITEM_HM07                   },
+    [ITEM_HM08] = { NARC_item_data_0405_bin, HM_ICON_NCGR, NARC_item_icon_item_icon_402_NCLR, AGB_ITEM_HM08                   },
     [ITEM_EXPLORER_KIT] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_LOOT_SACK] = { NARC_item_data_0406_bin, NARC_item_icon_item_icon_550_NCGR, NARC_item_icon_item_icon_551_NCLR, AGB_ITEM_NONE                   },
     [ITEM_RULE_BOOK] = { NARC_item_data_0407_bin, NARC_item_icon_item_icon_552_NCGR, NARC_item_icon_item_icon_553_NCLR, AGB_ITEM_NONE                   },

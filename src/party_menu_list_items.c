@@ -34,6 +34,10 @@ static void PartyMonContextMenuAction_NoEntry(PartyMenu *partyMenu, int *pState)
 static void PartyMonContextMenuAction_ContestEnter(PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Confirm(PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Summary(PartyMenu *partyMenu, int *pState);
+#if MOVE_REMINDER_MENU
+static void PartyMonContextMenuAction_Remember(PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_Nickname(PartyMenu *partyMenu, int *pState);
+#endif
 static void PartyMonContextMenuAction_Set(PartyMenu *partyMenu, int *pState);
 static void PartyMenuContextMenuAction_FieldMoveCommon(PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Cut(PartyMenu *partyMenu, int *pState);
@@ -65,7 +69,11 @@ static const u32 _02101CB8[] = {
     [PARTY_MON_CONTEXT_MENU_TAKE_MAIL] = (u32)PartyMonContextMenuAction_TakeMail,
     [PARTY_MON_CONTEXT_MENU_STORE] = (u32)PartyMonContextMenuAction_Store,
     [PARTY_MON_CONTEXT_MENU_QUIT] = LIST_CANCEL,
+#if MOVE_REMINDER_MENU
+    [PARTY_MON_CONTEXT_MENU_REMEMBER] = (u32)PartyMonContextMenuAction_Remember,
+#else
     [PARTY_MON_CONTEXT_MENU_UNUSED] = LIST_CANCEL,
+#endif
     [PARTY_MON_CONTEXT_MENU_ENTER] = (u32)PartyMonContextMenuAction_Enter,
     [PARTY_MON_CONTEXT_MENU_NO_ENTRY] = (u32)PartyMonContextMenuAction_NoEntry,
     [PARTY_MON_CONTEXT_MENU_CONTEST_ENTER] = (u32)PartyMonContextMenuAction_ContestEnter,
@@ -91,8 +99,30 @@ static const u32 _02101CB8[] = {
 };
 
 u32 GetPartyMenuContextMenuActionFunc(int index) {
+#if MOVE_REMINDER_MENU
+    if (index == PARTY_MON_CONTEXT_MENU_NICKNAME) {
+        return (u32)PartyMonContextMenuAction_Nickname;
+    }
+#endif
     return _02101CB8[index];
 }
+
+#if MOVE_REMINDER_MENU
+// REMEMBER and NICKNAME leave the party menu, as SUMMARY does; Task_StartMenu_HandleReturn_Pokemon opens the app.
+static void PartyMonContextMenuAction_Remember(PartyMenu *partyMenu, int *pState) {
+    partyMenu->args->selectedAction = PARTY_MENU_ACTION_RETURN_REMEMBER;
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+    *pState = PARTY_MENU_STATE_BEGIN_EXIT;
+}
+
+static void PartyMonContextMenuAction_Nickname(PartyMenu *partyMenu, int *pState) {
+    partyMenu->args->selectedAction = PARTY_MENU_ACTION_RETURN_NICKNAME;
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+    *pState = PARTY_MENU_STATE_BEGIN_EXIT;
+}
+#endif
 
 static void PartyMonContextMenuAction_Item(PartyMenu *partyMenu, int *pState) {
     PartyMenu_DeleteContextMenuAndList(partyMenu);

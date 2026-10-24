@@ -24,6 +24,7 @@
 #include "gf_gfx_planes.h"
 #include "heap.h"
 #include "item.h"
+#include "save_vars_flags.h"
 #include "menu_input_state.h"
 #include "message_format.h"
 #include "message_printer_number.h"
@@ -1443,7 +1444,7 @@ static void BagApp_SetupItemMenu(BagApp *app) {
             }
         }
         if (!GetItemAttr_PreloadedItemData(itemData, ITEMATTR_PREVENT_TOSS)) {
-            if (ItemIdIsNotJohtoBall(app->bagView->itemId) == TRUE) {
+            if (Item_CanBeHeld(app->bagView->itemId) == TRUE) {
                 choices.actions[2] = BAG_ITEM_ACTION_GIVE;
             }
             if (pocketId != POCKET_TMHMS) {
@@ -1651,7 +1652,7 @@ static int BagApp_UseTMHMTask(BagApp *app) {
     case 0: {
         u16 move = TMHMGetMove(app->bagView->itemId);
         BufferMoveName(app->msgFormat, 0, move);
-        if (MoveIsHM(move) == TRUE) {
+        if (TMHM_IsShownAsHM(move) == TRUE) {
             ReadMsgDataIntoString(app->msgData, msg_0010_00060, app->msgBuf);
         } else {
             ReadMsgDataIntoString(app->msgData, msg_0010_00059, app->msgBuf);
@@ -1743,6 +1744,9 @@ static String *BagApp_TryUseRepel(BagApp *app, u16 itemId) {
         return NewString_ReadMsgData(app->msgData, msg_0010_00063);
     }
     BagApp_SetRepelStepCount(app, GetItemAttr(itemId, ITEMATTR_HOLD_EFFECT_PARAM, HEAP_ID_6));
+#if REPEL_PROMPT
+    *Save_VarsFlags_GetVarAddr(Save_VarsFlags_Get(app->bagView->saveData), REPEL_PROMPT_VAR) = itemId;
+#endif
     app->quantity = 1;
     PlaySE(SEQ_SE_DP_CARD2);
     return NewString_ReadMsgData(app->msgData, msg_0010_00062);
@@ -2217,7 +2221,7 @@ static int BagApp_State_HoldItemSelectInput(BagApp *app) {
         return result;
     }
     if (itemChosen == TRUE) {
-        if (GetItemAttr(app->bagView->itemId, ITEMATTR_PREVENT_TOSS, HEAP_ID_6) || !ItemIdIsNotJohtoBall(app->bagView->itemId)) {
+        if (GetItemAttr(app->bagView->itemId, ITEMATTR_PREVENT_TOSS, HEAP_ID_6) || !Item_CanBeHeld(app->bagView->itemId)) {
             String *template;
             BufferItemName(app->msgFormat, 0, app->bagView->itemId);
             template = NewString_ReadMsgData(app->msgData, msg_0010_00047);
@@ -3326,9 +3330,13 @@ static void BagApp_MeasureQuantityText(BagApp *app, u16 number, u32 unused2, u32
 
 void BagApp_PrintTMHMNumber(BagApp *app, Window *window, ItemSlot *slot, int y) {
     u16 itemId = slot->id;
-    if (itemId < ITEM_HM01) {
+    if (itemId < ITEM_HM01 || HMS_AS_TMS) { // HMS_AS_TMS: HM01-HM08 come after TM92, as TM93-TM100
         u16 number = itemId - ITEM_TM01 + 1;
+#if HMS_AS_TMS
+        MessagePrinter_PrintGlyphAndUInt(app->msgPrinter, 2, number, number >= 100 ? 3 : 2, PRINTING_MODE_LEADING_ZEROS, window, 0, y + 5);
+#else
         MessagePrinter_PrintGlyphAndUInt(app->msgPrinter, 2, number, 2, PRINTING_MODE_LEADING_ZEROS, window, 0, y + 5);
+#endif
         BagApp_MeasureQuantityText(app, slot->quantity, (u16)y, 0x10200);
     } else {
         u16 number = itemId - ITEM_HM01 + 1;

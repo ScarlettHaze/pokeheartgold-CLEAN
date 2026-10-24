@@ -2131,6 +2131,33 @@ u8 CalcShininessByOtIdAndPersonality(u32 otid, u32 pid) {
     return (u8)SHINY_CHECK(otid, pid);
 }
 
+#if SHINY_CHANCE
+// Whether a Pokémon gets ShinyChance's extra chance to be shiny (SHINY_CHANCE_ODDS in expansion_config.h).
+BOOL ShinyChance_Roll(void) {
+    return MTRandom() % SHINY_CHANCE_EXTRA_ODDS == 0;
+}
+
+// A personality is shiny for otId when its two halves XORed with this are below 8.
+u16 ShinyChance_GetShinyValue(u32 otId) {
+    return (otId >> 16) ^ (otId & 0xFFFF);
+}
+
+// Moves the LCRNG to the nearest state from which a random personality (CreateMon's two draws, low half first) is
+// shiny for otId, unless there's none within SHINY_CHANCE_SEARCH_LIMIT.
+void ShinyChance_SeedShinyPersonality(u32 otId) {
+    u16 shinyValue = ShinyChance_GetShinyValue(otId);
+    u32 state = GetLCRNGSeed();
+    for (int i = 0; i < SHINY_CHANCE_SEARCH_LIMIT; i++) {
+        u32 next = LCRNG_Next(state);
+        if (((LCRNG_Next(next) >> 16) ^ (next >> 16) ^ shinyValue) < 8) {
+            SetLCRNGSeed(state);
+            return;
+        }
+        state = next;
+    }
+}
+#endif
+
 u32 GenerateShinyPersonality(u32 otid) {
     int i;
     u16 pidLow;

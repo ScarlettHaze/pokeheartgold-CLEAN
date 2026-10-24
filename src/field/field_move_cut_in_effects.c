@@ -19,6 +19,7 @@
 #include "field_terrain.h"
 #include "filesystem.h"
 #include "heap.h"
+#include "item.h"
 #include "map_matrix.h"
 #include "map_object.h"
 #include "math_util.h"
@@ -1077,6 +1078,15 @@ static Roamer *Roamers_GetActiveRoamerBySpecies(RoamerSaveData *roamerSave, u32 
 
 BOOL PlayerStepEvent_RepelCounterDecrement(SaveData *saveData, FieldSystem *fieldSystem) {
     u8 *repel = RoamerSave_GetRepelAddr(Save_Roamers_Get(saveData));
+#if REPEL_PROMPT
+    // std_repel_wore_off adds REPEL_PROMPT_USE_ANOTHER when the player chose to use another Repel of that kind.
+    u16 *lastRepel = Save_VarsFlags_GetVarAddr(Save_VarsFlags_Get(saveData), REPEL_PROMPT_VAR);
+    if (*lastRepel >= REPEL_PROMPT_USE_ANOTHER) {
+        *lastRepel -= REPEL_PROMPT_USE_ANOTHER;
+        *repel = GetItemAttr(*lastRepel, ITEMATTR_HOLD_EFFECT_PARAM, HEAP_ID_FIELD1);
+        return FALSE;
+    }
+#endif
     if (*repel != 0) {
         (*repel)--;
         if (*repel == 0) {

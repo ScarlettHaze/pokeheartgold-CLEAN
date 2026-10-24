@@ -74,7 +74,32 @@ int Party_GetCount(const Party *party) {
     return party->core.curCount;
 }
 
+#if HM_HELPERS
+// HM_HELPERS (expansion_config.h): party slot HM_HELPER_SLOT is a helper Pokémon from outside the party, of the species
+// HMHelpers_SetSpecies last chose. It's made again only when that changes.
+static Pokemon sHMHelperMon;
+static u16 sHMHelperSpecies;
+static u16 sHMHelperMonSpecies;
+
+void HMHelpers_SetSpecies(u16 species) {
+    sHMHelperSpecies = species;
+}
+
+static Pokemon *HMHelpers_GetMon(void) {
+    if (sHMHelperMonSpecies != sHMHelperSpecies) {
+        sHMHelperMonSpecies = sHMHelperSpecies;
+        CreateMon(&sHMHelperMon, sHMHelperSpecies, HM_HELPERS_LEVEL, 0, TRUE, 0xFF, OT_ID_PRESET, 0); // male if it can be; not shiny
+    }
+    return &sHMHelperMon;
+}
+#endif
+
 Pokemon *Party_GetMonByIndex(Party *party, int slot) {
+#if HM_HELPERS
+    if (slot == HM_HELPER_SLOT) {
+        return HMHelpers_GetMon();
+    }
+#endif
     PARTY_ASSERT_SLOT(party, slot);
     return &party->core.mons[slot];
 }

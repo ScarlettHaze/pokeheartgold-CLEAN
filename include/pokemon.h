@@ -114,6 +114,15 @@ u8 MonIsShiny(Pokemon *mon);
 u8 BoxMonIsShiny(BoxPokemon *boxMon);
 u8 CalcShininessByOtIdAndPersonality(u32 otid, u32 pid);
 u32 GenerateShinyPersonality(u32 otid);
+#if SHINY_CHANCE
+// SHINY_CHANCE_ODDS in expansion_config.h: how far ShinyChance looks ahead in the RNG.
+#define SHINY_CHANCE_SEARCH_LIMIT 0x80000
+#define LCRNG_Next(state) ((state) * 1103515245 + 24691) // the step of LCRandom
+#define LCRNG_Prev(state) ((state) * 0xEEB9EB65 + 0x0A3561A1)
+BOOL ShinyChance_Roll(void);
+u16 ShinyChance_GetShinyValue(u32 otId);
+void ShinyChance_SeedShinyPersonality(u32 otId);
+#endif
 u32 GetArceusTypeByHeldItemEffect(u16 plate);
 u8 GetBoxMonUnownLetter(BoxPokemon *boxMon);
 u8 GetMonUnownLetter(Pokemon *mon);

@@ -819,7 +819,231 @@ static void generateWildShinyAndAddToParty(u16 species, u8 level, int battler, u
     Heap_Free(wildMon);
 }
 
+#if SHINY_CHANCE
+// ShinyChance (SHINY_CHANCE_ODDS in expansion_config.h). When a wild or static Pokémon gets the extra chance, the
+// encounter is first generated in a dry run, which stops where generateWildNonShinyAndAddToParty would make the
+// Pokémon and records what it needs. Then the RNG is searched for a state from which that encounter, generated
+// the normal way, makes a shiny: the encounter is generated from there for real, so it's what the retail game makes
+// from some RNG state.
+#define SHINY_CHANCE_LEARN_TRIES 16 // seeds tried until a dry run reaches the Pokémon
+#define SHINY_CHANCE_MAX_BACK    96 // RNG steps searched back from a shiny personality to where the Pokémon is made
+#define SHINY_CHANCE_MAX_PRE     8  // and from there back to where the encounter starts
+#define SHINY_CHANCE_PID_LIMIT   256
+
+static struct {
+    BOOL dryRun;
+    BOOL captured; // the dry run got as far as making the Pokémon
+    u16 species;
+    BOOL forceOnePerfectIV;
+    EncounterGenState *encounterGen;
+    Pokemon *leadMon;
+    u32 state; // the RNG state when the Pokémon would be made
+    u16 shinyValue;
+    BOOL synchronizeLead;
+    BOOL cuteCharmLead;
+    u8 leadNature;
+} sShinyChance;
+
+typedef void (*ShinyChanceEncounterFunc)(void *args);
+
+// Generates the encounter from seed without making the Pokémon; returns whether it got that far.
+static BOOL ShinyChance_DryRun(ShinyChanceEncounterFunc generate, void *args, u32 seed) {
+    SetLCRNGSeed(seed);
+    sShinyChance.dryRun = TRUE;
+    sShinyChance.captured = FALSE;
+    generate(args);
+    sShinyChance.dryRun = FALSE;
+    return sShinyChance.captured;
+}
+
+static BOOL ShinyChance_IsShinyPersonality(u32 pid) {
+    return ((pid >> 16) ^ (pid & 0xFFFF) ^ sShinyChance.shinyValue) < 8;
+}
+
+// Whether the next two draws from state make a shiny personality (CreateMonWithNature: low half first).
+static BOOL ShinyChance_IsShinyPairAt(u32 state) {
+    u32 first = LCRNG_Next(state);
+    return ShinyChance_IsShinyPersonality(((LCRNG_Next(first) >> 16) << 16) | (first >> 16));
+}
+
+static BOOL ShinyChance_Has31(u32 ivs) {
+    return (ivs & 0x1F) == 0x1F || ((ivs >> 5) & 0x1F) == 0x1F || ((ivs >> 10) & 0x1F) == 0x1F;
+}
+
+// Follows generateWildNonShinyAndAddToParty's draws from state and returns whether the Pokémon comes out shiny. With
+// checkCuteCharm, a Cute Charm lead making it take the gender path (which doesn't pick a personality this way) fails.
+static BOOL ShinyChance_SimulateGeneration(u32 state, BOOL checkCuteCharm) {
+    int attempts = sShinyChance.forceOnePerfectIV ? 4 : 1;
+    u8 ratio;
+    u8 nature;
+    u32 pid;
+    BOOL has31;
+
+    if (checkCuteCharm && sShinyChance.cuteCharmLead) {
+        ratio = GetMonBaseStat(sShinyChance.species, BASE_GENDER_RATIO);
+        if (ratio != MON_RATIO_MALE && ratio < MON_RATIO_FEMALE) {
+            state = LCRNG_Next(state);
+            if ((state >> 16) % 3 != 0) {
+                return FALSE;
+            }
+        }
+    }
+    do {
+        state = LCRNG_Next(state);
+        if (sShinyChance.synchronizeLead && ((state >> 16) & 1) == 0) {
+            nature = sShinyChance.leadNature;
+        } else {
+            if (sShinyChance.synchronizeLead) {
+                state = LCRNG_Next(state);
+            }
+            nature = (state >> 16) % 25;
+        }
+        for (int i = 0;; i++) {
+            if (i == SHINY_CHANCE_PID_LIMIT) {
+                return FALSE;
+            }
+            state = LCRNG_Next(state);
+            pid = state >> 16;
+            state = LCRNG_Next(state);
+            pid |= (state >> 16) << 16;
+            if (pid % 25 == nature) {
+                break;
+            }
+        }
+        state = LCRNG_Next(state);
+        has31 = ShinyChance_Has31(state >> 16);
+        state = LCRNG_Next(state);
+        has31 |= ShinyChance_Has31(state >> 16);
+    } while (sShinyChance.forceOnePerfectIV && !has31 && --attempts != 0);
+    return ShinyChance_IsShinyPersonality(pid);
+}
+
+// For a shiny personality pair at pairState: looks back for where the Pokémon would be made, then for an encounter
+// seed whose dry run makes it shiny. Returns that seed, or 0 with *found FALSE.
+static u32 ShinyChance_TryCandidate(ShinyChanceEncounterFunc generate, void *args, u32 pairState, BOOL *found) {
+    u32 genState = pairState;
+    for (int back = 0; back < SHINY_CHANCE_MAX_BACK; back++) {
+        genState = LCRNG_Prev(genState);
+        if (!ShinyChance_SimulateGeneration(genState, FALSE)) {
+            continue;
+        }
+        u32 seed = genState;
+        for (int pre = 0; pre <= SHINY_CHANCE_MAX_PRE; pre++) {
+            if (ShinyChance_DryRun(generate, args, seed) && ShinyChance_SimulateGeneration(sShinyChance.state, TRUE)) {
+                *found = TRUE;
+                return seed;
+            }
+            seed = LCRNG_Prev(seed);
+        }
+    }
+    *found = FALSE;
+    return 0;
+}
+
+// Moves the RNG to a state from which generate makes a shiny, or leaves it where it was if there's none nearby.
+static void ShinyChance_SearchEncounter(ShinyChanceEncounterFunc generate, void *args) {
+    u32 start = GetLCRNGSeed();
+    u32 seed = start;
+    int i;
+    for (i = 0; i < SHINY_CHANCE_LEARN_TRIES; i++) {
+        if (ShinyChance_DryRun(generate, args, seed)) {
+            break;
+        }
+        seed = LCRNG_Next(seed);
+    }
+    if (i < SHINY_CHANCE_LEARN_TRIES) {
+        EncounterGenState *encounterGen = sShinyChance.encounterGen;
+        sShinyChance.shinyValue = ShinyChance_GetShinyValue(encounterGen->playerId);
+        sShinyChance.synchronizeLead = FALSE;
+        sShinyChance.cuteCharmLead = FALSE;
+        if (!encounterGen->isEgg) {
+            if (encounterGen->ability == ABILITY_CUTE_CHARM) {
+                sShinyChance.cuteCharmLead = TRUE;
+            } else if (encounterGen->ability == ABILITY_SYNCHRONIZE) {
+                sShinyChance.synchronizeLead = TRUE;
+                sShinyChance.leadNature = GetMonData(sShinyChance.leadMon, MON_DATA_PERSONALITY, NULL) % 25;
+            }
+        }
+        u32 state = start;
+        for (u32 n = 0; n < SHINY_CHANCE_SEARCH_LIMIT; n++) {
+            BOOL found;
+            if (ShinyChance_IsShinyPairAt(state)) {
+                seed = ShinyChance_TryCandidate(generate, args, state, &found);
+                if (found) {
+                    SetLCRNGSeed(seed);
+                    return;
+                }
+            }
+            state = LCRNG_Next(state);
+        }
+    }
+    SetLCRNGSeed(start);
+}
+#endif
+
+#if SHINY_CHANCE
+// The four encounter generators, called again with the same arguments for ShinyChance's dry runs.
+struct ShinyChanceRegularArgs {
+    Pokemon *leadMon;
+    int rodType;
+    EncounterGenState *encounterGen;
+    EncounterSlot *encSlots;
+    u8 encType;
+    int battler;
+    BattleSetup *battleSetup;
+};
+
+struct ShinyChanceSafariArgs {
+    FieldSystem *fieldSystem;
+    Pokemon *leadMon;
+    int rodType;
+    EncounterGenState *encounterGen;
+    u8 encType;
+    int battler;
+    BattleSetup *battleSetup;
+};
+
+struct ShinyChanceSingleArgs {
+    FieldSystem *fieldSystem;
+    u16 species;
+    u8 level;
+    BattleSetup *battleSetup;
+};
+
+static void ShinyChance_GenerateRegular(void *args) {
+    struct ShinyChanceRegularArgs *a = args;
+    FieldSystem_GenerateRegularEncounter(a->leadMon, a->rodType, a->encounterGen, a->encSlots, a->encType, a->battler, a->battleSetup);
+}
+
+static void ShinyChance_GenerateSafari(void *args) {
+    struct ShinyChanceSafariArgs *a = args;
+    FieldSystem_GenerateSafariEncounter(a->fieldSystem, a->leadMon, a->rodType, a->encounterGen, a->encType, a->battler, a->battleSetup);
+}
+
+static void ShinyChance_GenerateBugContest(void *args) {
+    struct ShinyChanceSafariArgs *a = args;
+    FieldSystem_GenerateBugContestEncounter_Internal(a->fieldSystem, a->leadMon, a->rodType, a->encounterGen, a->encType, a->battler, a->battleSetup);
+}
+
+static void ShinyChance_GenerateSingle(void *args) {
+    struct ShinyChanceSingleArgs *a = args;
+    FieldSystem_GenerateSingleWildPokemon(a->fieldSystem, a->species, a->level, FALSE, a->battleSetup);
+}
+#endif
+
 static void generateWildNonShinyAndAddToParty(u16 species, u8 level, int battler, BOOL forceOnePerfectIV, EncounterGenState *encounterGen, Pokemon *leadMon, BattleSetup *battleSetup) {
+#if SHINY_CHANCE
+    if (sShinyChance.dryRun) {
+        // ShinyChance's dry run ends here, with what the Pokémon would be made from.
+        sShinyChance.species = species;
+        sShinyChance.forceOnePerfectIV = forceOnePerfectIV;
+        sShinyChance.encounterGen = encounterGen;
+        sShinyChance.leadMon = leadMon;
+        sShinyChance.state = GetLCRNGSeed();
+        sShinyChance.captured = TRUE;
+        return;
+    }
+#endif
     u8 monGender;
     u8 canCoerceGender;
     Pokemon *wildMon = AllocMonZeroed(HEAP_ID_FIELD2);
@@ -876,6 +1100,12 @@ static void generateWildNonShinyAndAddToParty(u16 species, u8 level, int battler
 }
 
 static BOOL FieldSystem_GenerateRegularEncounter(Pokemon *leadMon, int rodType, EncounterGenState *encounterGen, EncounterSlot *encSlots, u8 encType, int battler, BattleSetup *battleSetup) {
+#if SHINY_CHANCE
+    if (!sShinyChance.dryRun && ShinyChance_Roll()) {
+        struct ShinyChanceRegularArgs args = { leadMon, rodType, encounterGen, encSlots, encType, battler, battleSetup };
+        ShinyChance_SearchEncounter(ShinyChance_GenerateRegular, &args);
+    }
+#endif
     u8 slot = 0;
     u8 level = 0;
 
@@ -929,6 +1159,12 @@ static BOOL FieldSystem_GenerateRegularEncounter(Pokemon *leadMon, int rodType, 
 }
 
 static BOOL FieldSystem_GenerateSafariEncounter(FieldSystem *fieldSystem, Pokemon *leadMon, int rodType, EncounterGenState *encounterGen, u8 encType, int battler, BattleSetup *battleSetup) {
+#if SHINY_CHANCE
+    if (!sShinyChance.dryRun && ShinyChance_Roll()) {
+        struct ShinyChanceSafariArgs args = { fieldSystem, leadMon, rodType, encounterGen, encType, battler, battleSetup };
+        ShinyChance_SearchEncounter(ShinyChance_GenerateSafari, &args);
+    }
+#endif
     u8 slot;
     SafariZoneAreaSet *areaSet = SafariZone_GetAreaSet(Save_SafariZone_Get(fieldSystem->saveData), 3);
     u16 species;
@@ -975,6 +1211,12 @@ static BOOL FieldSystem_GenerateSafariEncounter(FieldSystem *fieldSystem, Pokemo
 }
 
 static BOOL FieldSystem_GenerateBugContestEncounter_Internal(FieldSystem *fieldSystem, Pokemon *leadMon, int rodType, EncounterGenState *encounterGen, u8 encType, int battler, BattleSetup *battleSetup) {
+#if SHINY_CHANCE
+    if (!sShinyChance.dryRun && ShinyChance_Roll()) {
+        struct ShinyChanceSafariArgs args = { fieldSystem, leadMon, rodType, encounterGen, encType, battler, battleSetup };
+        ShinyChance_SearchEncounter(ShinyChance_GenerateBugContest, &args);
+    }
+#endif
     EncounterSlot *encSlot = BugContest_GetEncounterSlot(FieldSystem_BugContest_Get(fieldSystem), HEAP_ID_FIELD1);
     if (EncounterGen_DoesRepelSuppressEncounter(encSlot->maxLevel, encounterGen) == TRUE) {
         Heap_Free(encSlot);
@@ -987,6 +1229,12 @@ static BOOL FieldSystem_GenerateBugContestEncounter_Internal(FieldSystem *fieldS
 }
 
 void FieldSystem_GenerateSingleWildPokemon(FieldSystem *fieldSystem, u16 species, u8 level, BOOL shiny, BattleSetup *battleSetup) {
+#if SHINY_CHANCE
+    if (!shiny && !sShinyChance.dryRun && ShinyChance_Roll()) {
+        struct ShinyChanceSingleArgs args = { fieldSystem, species, level, battleSetup };
+        ShinyChance_SearchEncounter(ShinyChance_GenerateSingle, &args);
+    }
+#endif
     EncounterGenState encounterGen;
     Pokemon *leadMon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), 0);
     EncounterGenState_Init(fieldSystem, leadMon, NULL, &encounterGen);
