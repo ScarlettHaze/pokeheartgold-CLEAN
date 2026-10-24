@@ -164,9 +164,9 @@
 #define EXP_SHARE_FLAG 0x113 // FLAG_UNK_113, unused in retail
 #endif
 
-// Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards), but not to
-// Exp. Share holders or, with EXP_SHARE_KEY_ITEM on, the rest of the team. It comes after "Gotcha!", before the
-// Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN.
+// Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards). It comes
+// after "Gotcha!", before the Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN and the Exp. Share
+// (held, or with EXP_SHARE_KEY_ITEM on, the whole team).
 #ifndef CATCH_EXPERIENCE
 #define CATCH_EXPERIENCE 0 // retail: 0
 #endif

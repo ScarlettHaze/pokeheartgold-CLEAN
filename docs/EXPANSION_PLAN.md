@@ -266,14 +266,14 @@ FastTextDefault) as settings. Their text and script changes are in the source: t
 | `INFINITE_TMS` | 0 | TMs aren't used up, the Bag shows no quantity, marts sell each TM once. `INFINITE_TMS_HMS_AS_TMS` turns HMs into TM93–100 (forgettable), `INFINITE_TMS_CAN_BE_HELD` | `include/item.h`, `bag_app.c`, `shop_menu.c`, `src/item.c` |
 | `REPEL_PROMPT` | 0 | "Use another Repel?" when one wears off (BW2) | std script 2022 in `scr_seq_0003.s`, `PlayerStepEvent_RepelCounterDecrement` |
 | `EXP_SHARE_KEY_ITEM` | 0 | The Exp. Share is a key item that switches team-wide Exp. on and off (X/Y) | `battle_command.c`, std script 2072, `field_use_item.c`, item data |
-| `CATCH_EXPERIENCE` | 0 | Catching gives Exp. to the Pokémon that battled (not through the Exp. Share) | `CatchExp_Start`, `battle_command.c` |
+| `CATCH_EXPERIENCE` | 0 | Catching gives Exp. as if the Pokémon had fainted, shared by the Exp. Share as usual | `CatchExp_Start`, `battle_command.c` |
 | `SHINY_CHANCE_ODDS` | 8192 | 1 in N chance of a shiny for wild, roaming, gift Pokémon and eggs, with the PID still made by the game's own RNG | `src/field/encounter_check.c`, `src/pokemon.c` |
 | `HM_HELPERS` | 0 | A wild helper does field moves with only the badge; Fly through the Pidgeot Call (item 431) | `src/party.c`, `src/script_pokemon_util.c`, `scr_seq_0146.s`, `scr_seq_0875_T24.s` |
 | `MOVE_REMINDER_MENU` | 0 | "Remember" in the party menu opens the move relearner; `MOVE_REMINDER_NICKNAME` adds "Nickname" | `src/party_menu.c`, `src/start_menu.c` |
 
 Changes from the patches:
-- CatchExp with the Exp. Share switched on printed "gained 0 Exp." and gave EVs to Pokémon that didn't battle; here
-  catch Exp. skips the Exp. Share completely, as the patch's README describes.
+- CatchExp with the Exp. Share: the patch could print "gained 0 Exp." for a small share. Here catch Exp. is split
+  exactly as for a fainted Pokémon (half to the team with the key item on, at least 1 each).
 - HMHelpers: "A wild <helper> helped out by using <move>!" is a new row in bank 211 shown only when the helper does
   the move; your own Pokémon still say "<name> used <move>!". Chuck's wife also says "take this" instead of "take this
   HM" when she gives the Pidgeot Call.

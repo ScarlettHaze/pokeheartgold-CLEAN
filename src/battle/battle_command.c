@@ -1220,10 +1220,6 @@ BOOL BtlCmd_CalcCrit(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-#if CATCH_EXPERIENCE
-static BOOL sCatchExpRunning;
-#endif
-
 #if EXP_SHARE_KEY_ITEM
 // Whether the key item Exp. Share is switched on (EXP_SHARE_FLAG).
 static BOOL ExpShare_IsOn(void) {
@@ -1231,15 +1227,9 @@ static BOOL ExpShare_IsOn(void) {
 }
 
 // With it on, every Pokémon that isn't an Egg gets the Exp. Share's part, as if it held one.
-#define MonHoldsExpShare(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE || (ExpShare_IsOn() && !GetMonData(mon, MON_DATA_IS_EGG, NULL)))
+#define MonSharesExp(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE || (ExpShare_IsOn() && !GetMonData(mon, MON_DATA_IS_EGG, NULL)))
 #else
-#define MonHoldsExpShare(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE)
-#endif
-// Experience for a catch (CATCH_EXPERIENCE) goes only to the Pokémon that battled, not through the Exp. Share.
-#if CATCH_EXPERIENCE
-#define MonSharesExp(mon, itemEffect) (!sCatchExpRunning && MonHoldsExpShare(mon, itemEffect))
-#else
-#define MonSharesExp(mon, itemEffect) MonHoldsExpShare(mon, itemEffect)
+#define MonSharesExp(mon, itemEffect) ((itemEffect) == HOLD_EFFECT_EXP_SHARE)
 #endif
 
 BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
@@ -1507,8 +1497,11 @@ BOOL BtlCmd_StartCatchMonTask(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-// CATCH_EXPERIENCE: sCatchExpRunning is TRUE while the Experience task runs for a caught Pokémon. The catch task waits
-// for it, and so does BtlCmd_WaitCatchMonTask, for the moment between that task ending and the catch task going on.
+#if CATCH_EXPERIENCE
+// Whether the Experience task for a caught Pokémon is running (CATCH_EXPERIENCE). The catch task waits for it, and so
+// does BtlCmd_WaitCatchMonTask, for the moment between that task ending and the catch task going on.
+static BOOL sCatchExpRunning;
+#endif
 
 BOOL BtlCmd_WaitCatchMonTask(BattleSystem *battleSystem, BattleContext *ctx) {
 #if CATCH_EXPERIENCE
@@ -6746,12 +6739,13 @@ enum {
 
 #if CATCH_EXPERIENCE
 // Starts the Experience task for the caught battlerId as if it had fainted, the way BtlCmd_CalcExpGain and
-// BtlCmd_StartGetExpTask do, but only for the Pokémon that battled it (no Exp. Share). Returns whether it did: not in
-// battles without Experience or the catching tutorial, or when none of them is still standing.
+// BtlCmd_StartGetExpTask do, and returns whether it did: not in battles without Experience or the catching tutorial,
+// or when no Pokémon can get any.
 static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
     BattleSystem *battleSystem = catchWork->battleSystem;
     BattleContext *ctx = catchWork->ctx;
     int expMonsCnt = 0;
+    int expShareMonsCnt = 0;
     u16 totalExp;
 
     if (BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_NO_EXP | BATTLE_TYPE_TUTORIAL)) {
@@ -6762,6 +6756,9 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         if (GetMonData(mon, MON_DATA_SPECIES, NULL) && GetMonData(mon, MON_DATA_HP, NULL)) {
             if (ctx->expEarnFlags[(battlerId >> 1) & 1] & MaskOfFlagNo(i)) {
                 expMonsCnt++;
+            }
+            if (MonSharesExp(mon, GetItemVar(ctx, GetMonData(mon, MON_DATA_HELD_ITEM, NULL), ITEM_VAR_HOLD_EFFECT))) {
+                expShareMonsCnt++;
             }
         }
     }
@@ -6774,8 +6771,19 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
 #else
     totalExp = (totalExp * ctx->battleMons[battlerId].level) / 7;
 #endif
-    ctx->gainedExp = totalExp / expMonsCnt ? totalExp / expMonsCnt : 1;
-    ctx->partyGainedExp = 0;
+#if EXP_SHARE_KEY_ITEM
+    if (ExpShare_IsOn()) {
+        ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
+        ctx->gainedExp = totalExp - totalExp / 2 ? totalExp - totalExp / 2 : 1;
+    } else
+#endif
+    if (expShareMonsCnt) {
+        ctx->gainedExp = (totalExp / 2) / expMonsCnt ? (totalExp / 2) / expMonsCnt : 1;
+        ctx->partyGainedExp = (totalExp / 2) / expShareMonsCnt ? (totalExp / 2) / expShareMonsCnt : 1;
+    } else {
+        ctx->gainedExp = totalExp / expMonsCnt ? totalExp / expMonsCnt : 1;
+        ctx->partyGainedExp = 0;
+    }
     ctx->battlerIdFainted = battlerId;
 
     ctx->getterWork = Heap_Alloc(HEAP_ID_BATTLE, sizeof(GetterWork));
