@@ -1629,8 +1629,10 @@ static u8 PartyMenu_AddMoveReminderItems(PartyMenu *partyMenu, Pokemon *mon, u8 
         }
     }
 #if MOVE_REMINDER_NICKNAME
+    // Stricter than the Name Rater (ScrCmd_PartyMonIsMine), which checks only the ID No.: the secret ID, name and
+    // gender too, so a traded Pokémon whose trainer shares the ID No. can't be renamed.
     if (count < 8 && fieldMoveIndex < MAX_MON_MOVES
-        && (u16)GetMonData(mon, MON_DATA_OT_ID, NULL) == (u16)PlayerProfile_GetTrainerID(Save_PlayerData_GetProfile(partyMenu->args->fieldSystem->saveData))) {
+        && BoxmonBelongsToPlayer(Mon_GetBoxMon(mon), Save_PlayerData_GetProfile(partyMenu->args->fieldSystem->saveData), HEAP_ID_PARTY_MENU)) {
         buf[count] = PARTY_MON_CONTEXT_MENU_NICKNAME;
         count++;
         ReadMsgDataIntoString(partyMenu->msgData, msg_0300_00125, partyMenu->contextMenuStrings[PARTY_MON_CONTEXT_MENU_FIELD_MOVES_BEGIN + fieldMoveIndex]);
