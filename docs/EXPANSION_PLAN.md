@@ -246,7 +246,7 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `DELETABLE_HMS` | 0 | HM moves can be forgotten for new moves | `MoveIsUnforgettableHM`, `include/item.h` |
 | `LEVEL_CAP_VAR` | 0 | Level cap read from a script variable | `GetLevelCap`/`LevelCap_LimitExp`, `src/pokemon.c` |
 | `LEVEL_CAP_LIMITS_RARE_CANDY` | 1 | Whether Rare Candy obeys the cap | `GetRareCandyLevelCap`, `include/pokemon.h` |
-| `EXPERIENCE_FORMULA_GEN` | 4 | 5: Black/White formula, scaled by the level difference | `ScaleExpByLevels`, `src/battle/battle_command.c` |
+| `EXPERIENCE_FORMULA_GEN` | 4 | 5: Black/White formula, scaled by the level difference; 6: X/Y, not split; 7: scaled and not split | `ScaleExpByLevels`, `src/battle/battle_command.c` |
 | `ENCORE_TURNS` / `DISABLE_TURNS` | 0 | Fixed lengths, in turns (later games: 3 and 4); 0 keeps the random ones | `src/battle/battle_command.c` |
 | `FAST_TEXT_CHARS_PER_FRAME` | 0 | Always fastest text, several characters per frame | `RunTextPrinter`, `src/text.c`; `Options_GetTextFrameDelay` |
 | `NO_ITEMS_IN_TRAINER_BATTLES` | 0 | The Bag can't be used in trainer battles | `src/battle/battle_controller_player.c` |
@@ -254,6 +254,14 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `LOW_HP_WARNING_SOUND` | 1 | 0 stops the low-HP beeping in battle | `Task_UpdateCriticalHpMusic`, `src/battle/battle_main.c` |
 | `SKIP_INTRO_INFO_MENU` | 0 | A new game skips the control/adventure info menu before Oak | `OakSpeech_DoMainTask`, `src/oaks_speech.c` |
 | `NEW_GAME_TEXT_SPEED` | 1 | Text speed a new game starts with (0 slow, 1 mid, 2 fast); from the FastTextDefault patch | `Options_Init`, `src/options.c` |
+| `RARE_CANDY_EVOLVES_AT_CAP` | 0 | A Rare Candy at the cap evolves a Pokémon that can evolve by level, without a level up | `RareCandy_EvolvesAtCap`, `include/pokemon.h`; `use_item_on_mon.c`, `PartyMenu_ItemUseFunc_LevelUp` |
+| `STATIC_HP_BAR` | 0 | HP bars move one pixel per frame whatever the maximum HP | `USE_SUBPIXELS_TEST`, `src/battle/battle_hp_bar.c` (the decomp's `FAST_HP_BARS`) |
+| `NO_WEATHER_TURN_MESSAGE` | 0 | No end-of-turn weather message | `subscript_0104_WeatherContinue.s` |
+| `ROCK_SMASH_WHOLE_PARTY` | 0 | Every party Pokémon's ability counts for Rock Smash items | `CheckRockSmashItemDrop`, `src/field/rock_smash_item.c` |
+| `NATURAL_GIFT_POWER_GEN6` | 0 | Natural Gift +20 power | `GetNaturalGiftPower`, `src/battle/battle_util.c` |
+| `RESTORE_HELD_ITEMS_AFTER_BATTLE` | 0 | Items used or lost in battle come back, Berries excepted (Gen 9) | `BattleSystem_RestoreHeldItems`, `src/battle/battle_main.c` |
+| `CRITICAL_CAPTURE` | 0 | Critical captures, with one shake | `CriticalCapture_Roll`, `BattleSystem_CalculateBallShakes`, `src/battle/battle_command.c` |
+| `MODERN_BALL_MULTIPLIERS` | 0 | Later Net, Repeat, Dusk, Quick, Nest and Timer Ball values | `BattleSystem_CalculateBallShakes` |
 
 ## Options ported from the G4Patcher patches
 
@@ -330,14 +338,17 @@ so no setting is needed.
 
 | hg-engine option | Here |
 |---|---|
-| `EXPERIENCE_FORMULA_GEN` | Gen 4 and 5 (`EXPERIENCE_FORMULA_GEN`); Gen 6+ to do |
+| `EXPERIENCE_FORMULA_GEN` | Done: 4, 5, 6 and 7 (`EXPERIENCE_FORMULA_GEN`) |
 | `FRIENDSHIP_EVOLUTION_THRESHOLD`, `UPDATE_VITAMIN_EV_CAPS`, `UPDATE_OVERWORLD_POISON`, `REUSABLE_TMS`, `DELETABLE_HMS`, `DISABLE_ITEMS_IN_TRAINER_BATTLE`, `SHINY_ODDS`, `DISABLE_CRITICAL_HP_WARNING`, `SKIP_TUTORIAL_INFO` | Done (see the table above) |
 | `IMPLEMENT_LEVEL_CAP`, `LEVEL_CAP_VARIABLE`, `UNCAP_CANDIES_FROM_LEVEL_CAP` | Done (`LEVEL_CAP_VAR`, `LEVEL_CAP_LIMITS_RARE_CANDY`) |
-| `ALLOW_LEVEL_CAP_EVOLVE` | To do: evolving by level while at the cap |
+| `ALLOW_LEVEL_CAP_EVOLVE` | Done (`RARE_CANDY_EVOLVES_AT_CAP`) |
 | `MART_EXPANSION`, `POKEATHLON_SHOP_EXPANSION`, `EXPAND_TRAINER_PRIZE_MONEY`, `EXPAND_TRAINER_GENDER_TABLE`, `EXPAND_MUSIC_TABLES`, `EXPAND_ROAMERS`, `BUILD_DUMPED_EVENTDATA`, `BUILD_DUMPED_SCR_SEQ` | Source |
-| `STATIC_HP_BAR`, `RESTORE_ITEMS_AT_BATTLE_END`, `IMPLEMENT_REUSABLE_REPELS`, `DISABLE_END_OF_TURN_WEATHER_MESSAGE`, `ENTIRE_PARTY_AFFECTS_ROCK_SMASH`, `PLAY_MON_VICTORY_POSE` | To do, small |
-| Ball generations (`NEST_`, `NET_`, `REPEAT_`, `TIMER_`, `DUSK_`, `QUICK_`, `MOON_`, `FRIEND_BALL_GENERATION`), `NATURAL_GIFT_POWER_GEN` | To do, small: later multipliers in the catch formula, and power tables |
-| `IMPLEMENT_CRITICAL_CAPTURE`, `IMPLEMENT_CAPTURE_EXPERIENCE` | To do (see below) |
+| `STATIC_HP_BAR`, `RESTORE_ITEMS_AT_BATTLE_END`, `DISABLE_END_OF_TURN_WEATHER_MESSAGE`, `ENTIRE_PARTY_AFFECTS_ROCK_SMASH` | Done (`STATIC_HP_BAR`, `RESTORE_HELD_ITEMS_AFTER_BATTLE`, `NO_WEATHER_TURN_MESSAGE`, `ROCK_SMASH_WHOLE_PARTY`) |
+| `IMPLEMENT_REUSABLE_REPELS` | Done (`REPEL_PROMPT`, from the RepelPrompt patch) |
+| `PLAY_MON_VICTORY_POSE` | To do: cosmetic, needs the battle sprite animation calls |
+| Ball generations (`NEST_`, `NET_`, `REPEAT_`, `TIMER_`, `DUSK_`, `QUICK_BALL_GENERATION`), `NATURAL_GIFT_POWER_GEN` | Done (`MODERN_BALL_MULTIPLIERS`, `NATURAL_GIFT_POWER_GEN6`) |
+| `MOON_BALL_GENERATION`, `FRIEND_BALL_GENERATION` | To do, small |
+| `IMPLEMENT_CRITICAL_CAPTURE`, `IMPLEMENT_CAPTURE_EXPERIENCE` | Done (`CRITICAL_CAPTURE`, `CATCH_EXPERIENCE`) |
 | `IMPLEMENT_NEW_EV_IV_VIEWER`, `IMPLEMENT_TRANSPARENT_TEXTBOXES`, `IMPLEMENT_WILD_DOUBLE_BATTLES`, `FRIENDSHIP_EFFECTS`, `AI_CAN_GRAB_ITEMS` | To do, medium |
 | `TYPE_EFFECTIVENESS_GEN`, `FAIRY_TYPE_IMPLEMENTED` | Step 5 |
 | `HIDDEN_ABILITIES` | Step 2, then "New ideas" |
@@ -347,20 +358,8 @@ so no setting is needed.
 
 ### Still to port
 
-- **Experience formulas of Gen 6 and later:** these no longer split experience among participants (the Exp. Share
-  gives everyone a share). Only Gen 4 and Gen 5 are done.
-- **Critical captures:** `BattleSystem_CalculateBallShakes` in `src/battle/battle_command.c`. It also needs the
-  one-shake animation.
-- **Capture experience:** hg-engine runs the experience task inside the catch task, with global variables that save
-  and restore its state. Here the battle scripts are source, so a cleaner port is to run the
-  `BATTLE_SUBSCRIPT_GRANT_EXP` commands (`CalcExpGain`, `StartGetExpTask`, `WaitGetExpTask`) from
-  `subscript_0011_ThrowBall.s` after a successful catch, with `battlerIdFainted` set to the caught Pokémon.
-
-  One catch: `StartCatchMonTask` also handles the Pokédex entry and the nickname prompt. So experience would come
-  after the nickname rather than before it, as it does in later games, unless the catch task is split. Test this in
-  a real battle.
 - **Text, display and convenience options:** 60 fps in battle, always having the National Dex, wild double battles,
-  a transparent text box, the EV/IV summary view, reusable Repels, a static HP bar, restoring items after battle.
+  a transparent text box, the EV/IV summary view, the victory pose.
 - **Battle mechanics updates:**
   - Fury Cutter: hg-engine stops the boost after 3 uses (2 doublings), which goes with its Gen 6 base power of 40.
     Retail stops after 5 uses, 4 doublings from 10, so both top out at 160. Only change this together with the move's power in

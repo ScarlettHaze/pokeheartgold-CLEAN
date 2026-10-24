@@ -67,7 +67,11 @@ BOOL CanUseItemOnPokemon(Pokemon *mon, u16 itemID, s32 moveIdx, enum HeapID heap
         return TRUE;
     }
 
+#if RARE_CANDY_EVOLVES_AT_CAP
+    if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP) && (GetMonData(mon, MON_DATA_LEVEL, NULL) < GetRareCandyLevelCap() || RareCandy_EvolvesAtCap(mon))) {
+#else
     if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP) && GetMonData(mon, MON_DATA_LEVEL, NULL) < GetRareCandyLevelCap()) {
+#endif
         Heap_Free(itemData);
         return TRUE;
     }
@@ -301,6 +305,11 @@ BOOL UseItemOnPokemon(Pokemon *mon, u16 itemID, u16 moveIdx, u16 location, enum 
             }
             hadEffect = TRUE;
         }
+#if RARE_CANDY_EVOLVES_AT_CAP
+        else if (RareCandy_EvolvesAtCap(mon)) {
+            hadEffect = TRUE; // no level, but the party menu evolves it
+        }
+#endif
         effectFound = TRUE;
     }
 

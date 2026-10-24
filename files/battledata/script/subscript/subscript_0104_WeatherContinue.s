@@ -1,9 +1,12 @@
+#include "expansion_config.h"
     .include "macros/btlcmd.inc"
 
     .data
 
 _000:
+#if !NO_WEATHER_TURN_MESSAGE
     Call BATTLE_SUBSCRIPT_SHOW_PREPARED_MESSAGE
+#endif
     PlayBattleAnimationFromVar BATTLER_CATEGORY_PLAYER, BSCRIPT_VAR_TEMP_DATA
     Wait 
     UpdateVar OPCODE_SET, BSCRIPT_VAR_BATTLER_SPEED_TEMP, 0

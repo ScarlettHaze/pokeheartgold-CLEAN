@@ -24,6 +24,9 @@ typedef struct {
 typedef struct {
     BOOL followMonUsingHm;
     int ability;
+#if ROCK_SMASH_WHOLE_PARTY
+    int qualityBonus; // party members with Serene Grace or Super Luck
+#endif
     u16 *itemFound; // TODO: bool16
     u16 *item;
     ROCK_SMASH rockSmash;
@@ -142,7 +145,15 @@ static BOOL CheckRockSmashItemDrop(FieldSystem *fieldSystem, RockSmashItemCheckW
         GF_ASSERT(FALSE);
         return FALSE;
     }
+#if ROCK_SMASH_WHOLE_PARTY
+    // Every Pokémon in the party counts, not just the lead.
+    Party *party = SaveArray_Party_Get(fieldSystem->saveData);
+    env->qualityBonus = 0;
+    for (int i = 0; i < Party_GetCount(party); i++) {
+        Pokemon *mon = Party_GetMonByIndex(party, i);
+#else
     Pokemon *mon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), 0);
+#endif
     if (GetMonData(mon, MON_DATA_IS_EGG, NULL) == 0) {
         ability = GetMonData(mon, MON_DATA_ABILITY, NULL);
     } else {
@@ -161,6 +172,12 @@ static BOOL CheckRockSmashItemDrop(FieldSystem *fieldSystem, RockSmashItemCheckW
         odds += 5;
         break;
     }
+#if ROCK_SMASH_WHOLE_PARTY
+    if (ability == ABILITY_SERENE_GRACE || ability == ABILITY_SUPER_LUCK) {
+        env->qualityBonus++;
+    }
+    }
+#endif
     if (env->followMonUsingHm) {
         odds += 5;
     }
@@ -200,9 +217,16 @@ static BOOL Task_GetRockSmashItem(TaskManager *taskman) {
         break;
     case 2: {
         u32 idx = DrawRockSmashIdx(fieldSystem);
+#if ROCK_SMASH_WHOLE_PARTY
+        idx += env->qualityBonus;
+        if (idx > 7) {
+            idx = 7;
+        }
+#else
         if ((env->ability == ABILITY_SERENE_GRACE || env->ability == ABILITY_SUPER_LUCK) && idx < 7) {
             idx = (u8)(idx + 1);
         }
+#endif
         GF_ASSERT(idx < 8);
 
         u16 item;

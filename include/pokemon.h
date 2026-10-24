@@ -57,6 +57,13 @@ u32 LevelCap_LimitExp(u16 species, u32 oldExp, u32 newExp);
 #define GetRareCandyLevelCap() MAX_LEVEL
 #endif
 
+// RARE_CANDY_EVOLVES_AT_CAP: a Rare Candy on a Pokémon at GetRareCandyLevelCap() that can evolve by level evolves it.
+#if RARE_CANDY_EVOLVES_AT_CAP
+#define RareCandy_EvolvesAtCap(mon) (GetMonData(mon, MON_DATA_LEVEL, NULL) >= GetRareCandyLevelCap() && GetMonEvolution(NULL, mon, EVOCTX_LEVELUP, 0, NULL) != SPECIES_NONE)
+#else
+#define RareCandy_EvolvesAtCap(mon) FALSE
+#endif
+
 #define MOVE_APPEND_FULL  0xFFFFu
 #define MOVE_APPEND_KNOWN 0xFFFEu
 

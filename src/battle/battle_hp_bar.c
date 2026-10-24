@@ -19,7 +19,8 @@ typedef enum HPBarType {
     HP_BAR_TYPE_PALPARK,
 } HPBarType;
 
-#ifdef FAST_HP_BARS
+// FAST_HP_BARS or STATIC_HP_BAR (expansion_config.h): always move by a fixed fraction of the bar per frame.
+#if defined(FAST_HP_BARS) || STATIC_HP_BAR
 #define USE_SUBPIXELS_TEST (TRUE)
 #else
 #define USE_SUBPIXELS_TEST (maxHp < pixelsWide)

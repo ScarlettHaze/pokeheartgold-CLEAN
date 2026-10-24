@@ -647,6 +647,7 @@ typedef enum ControllerCommand {
 #define CRITICAL_MUSIC_OFF 2
 
 #define BALL_SHAKE_MAX 4
+#define BALL_SHAKE_CRITICAL 0x10 // CRITICAL_CAPTURE: BattleSystem_CalculateBallShakes marks a critical capture
 #define MOVES_MAX      4
 
 #endif // PM_ASM

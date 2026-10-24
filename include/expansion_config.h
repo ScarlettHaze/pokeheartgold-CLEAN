@@ -61,14 +61,27 @@
 #define LEVEL_CAP_LIMITS_RARE_CANDY 1
 #endif
 
+// A Rare Candy can still be used on a Pokémon at its cap (the level cap with LEVEL_CAP_LIMITS_RARE_CANDY, else level
+// 100) when the Pokémon can evolve by level: it evolves without gaining a level.
+#ifndef RARE_CANDY_EVOLVES_AT_CAP
+#define RARE_CANDY_EVOLVES_AT_CAP 0 // retail: 0
+#endif
+
 // Experience formula. 4: retail, base experience x level / 7, the same for every Pokémon that gets a share.
 // 5: as in Black/White, base experience x level / 5, scaled by ((2L + 10) / (L + Lp + 10))^2.5 + 1, where L is the
 // defeated Pokémon's level and Lp the receiver's, so lower-level Pokémon get more and higher-level ones less. It is
 // computed with integers (no floating point, which the DS does in software) and can differ from Black/White by a
 // point because the trainer bonus is applied after the + 1.
+// 6: as in X/Y, base experience x level / 7 without the scaling, and not split: every Pokémon that battled gets it
+// all, and an Exp. Share holder half. 7: as in Sun/Moon onwards, the scaled formula of 5 without splitting.
 #ifndef EXPERIENCE_FORMULA_GEN
 #define EXPERIENCE_FORMULA_GEN 4 // retail: 4
 #endif
+#if EXPERIENCE_FORMULA_GEN < 4 || EXPERIENCE_FORMULA_GEN > 7
+#error EXPERIENCE_FORMULA_GEN must be 4, 5, 6 or 7
+#endif
+#define EXP_FORMULA_SCALED   (EXPERIENCE_FORMULA_GEN == 5 || EXPERIENCE_FORMULA_GEN == 7)
+#define EXP_FORMULA_NO_SPLIT (EXPERIENCE_FORMULA_GEN >= 6)
 
 // How many turns Encore and Disable last, counting the turn they're used. 0 keeps the retail random lengths (Encore
 // 4-8 turns, Disable 4-7); later games use Encore 3 and Disable 4. (hg-engine stores 3 and 4 straight into the turn
@@ -119,6 +132,44 @@
 // A new game skips the menu of control and adventure info before Professor Oak, as if "No info needed" was picked.
 #ifndef SKIP_INTRO_INFO_MENU
 #define SKIP_INTRO_INFO_MENU 0 // retail: 0
+#endif
+
+// HP bars drain and fill at a fixed rate, one pixel per frame, whatever the Pokémon's maximum HP (later games).
+// Retail moves them 1 HP per frame, so big HP totals take a long time.
+#ifndef STATIC_HP_BAR
+#define STATIC_HP_BAR 0 // retail: 0
+#endif
+
+// No "The sandstorm rages." etc. at the end of every turn; the weather animation and its damage still happen.
+#ifndef NO_WEATHER_TURN_MESSAGE
+#define NO_WEATHER_TURN_MESSAGE 0 // retail: 0
+#endif
+
+// The abilities of the whole party (not just the lead) raise the odds and quality of items from Rock Smash.
+#ifndef ROCK_SMASH_WHOLE_PARTY
+#define ROCK_SMASH_WHOLE_PARTY 0 // retail: 0
+#endif
+
+// Natural Gift is 20 stronger with every Berry, as from Gen 6 on (60 becomes 80, and so on).
+#ifndef NATURAL_GIFT_POWER_GEN6
+#define NATURAL_GIFT_POWER_GEN6 0 // retail: 0
+#endif
+
+// Held items used up or lost in battle come back afterwards, except Berries (Gen 9). See BattleSystem_RestoreHeldItems.
+#ifndef RESTORE_HELD_ITEMS_AFTER_BATTLE
+#define RESTORE_HELD_ITEMS_AFTER_BATTLE 0 // retail: 0
+#endif
+
+// Critical captures (Gen 5 onwards): once more than 30 Pokémon are caught, a throw can be critical, and then a single
+// shake check decides it. The chance grows with the number caught.
+#ifndef CRITICAL_CAPTURE
+#define CRITICAL_CAPTURE 0 // retail: 0
+#endif
+
+// Later games' Poké Ball multipliers: Net and Repeat Ball 3.5x, Dusk Ball 3x, Quick Ball 5x, Nest Ball (41 - level)/10
+// below level 30, Timer Ball 1 + 0.3 per turn (up to 4x).
+#ifndef MODERN_BALL_MULTIPLIERS
+#define MODERN_BALL_MULTIPLIERS 0 // retail: 0
 #endif
 
 // ---- Options from the InfiniteTMs, RepelPrompt, ExpShare, CatchExp, ShinyChance and SlotMachines patches ----
@@ -305,6 +356,30 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if SLOT_MACHINES != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if RARE_CANDY_EVOLVES_AT_CAP != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if STATIC_HP_BAR != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if NO_WEATHER_TURN_MESSAGE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if ROCK_SMASH_WHOLE_PARTY != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if NATURAL_GIFT_POWER_GEN6 != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if RESTORE_HELD_ITEMS_AFTER_BATTLE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if CRITICAL_CAPTURE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if MODERN_BALL_MULTIPLIERS != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

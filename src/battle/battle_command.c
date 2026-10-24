@@ -1260,7 +1260,7 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
         }
         totalExp = GetMonBaseStat(ctx->battleMons[ctx->battlerIdFainted].species, BASE_EXP_YIELD);
-#if EXPERIENCE_FORMULA_GEN >= 5
+#if EXP_FORMULA_SCALED
         totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 5; // scaled per receiver in Task_GetExp
 #else
         totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 7;
@@ -1280,6 +1280,16 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
         } else
 #endif
+#if EXP_FORMULA_NO_SPLIT
+        // Gen 6 onwards: no splitting. Each Pokémon that battled gets it all, each Exp. Share holder half.
+        if (expShareMonsCnt) {
+            ctx->gainedExp = totalExp ? totalExp : 1;
+            ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
+        } else {
+            ctx->gainedExp = totalExp ? totalExp : 1;
+            ctx->partyGainedExp = 0;
+        }
+#else
         if (expShareMonsCnt) {
             ctx->gainedExp = (totalExp / 2) / expMonsCnt;
             if (ctx->gainedExp == 0) {
@@ -1296,6 +1306,7 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
             ctx->partyGainedExp = 0;
         }
+#endif
     } else {
         BattleScriptIncrementPointer(ctx, adrs);
     }
@@ -6042,7 +6053,7 @@ extern TempStatsStruct sLevelUpStatNameParams;
 extern TempStatsStruct sLevelUpDiffStatParams;
 extern TempStatsStruct sLevelUpNewStatParams;
 
-#if EXPERIENCE_FORMULA_GEN >= 5
+#if EXP_FORMULA_SCALED
 static u32 IntSqrt64(u64 n) {
     u64 result = 0;
     u64 bit = (u64)1 << 62;
@@ -6142,7 +6153,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
                 totalExp += data->ctx->partyGainedExp;
             }
 
-#if EXPERIENCE_FORMULA_GEN >= 5
+#if EXP_FORMULA_SCALED
             if (totalExp != 0) {
                 totalExp = ScaleExpByLevels(totalExp, data->ctx->battleMons[data->ctx->battlerIdFainted].level, GetMonData(mon, MON_DATA_LEVEL, NULL));
             }
@@ -6766,7 +6777,7 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         return FALSE;
     }
     totalExp = GetMonBaseStat(ctx->battleMons[battlerId].species, BASE_EXP_YIELD);
-#if EXPERIENCE_FORMULA_GEN >= 5
+#if EXP_FORMULA_SCALED
     totalExp = (totalExp * ctx->battleMons[battlerId].level) / 5; // scaled per receiver in Task_GetExp
 #else
     totalExp = (totalExp * ctx->battleMons[battlerId].level) / 7;
@@ -6777,6 +6788,15 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         ctx->gainedExp = totalExp - totalExp / 2 ? totalExp - totalExp / 2 : 1;
     } else
 #endif
+#if EXP_FORMULA_NO_SPLIT
+    if (expShareMonsCnt) {
+        ctx->gainedExp = totalExp ? totalExp : 1;
+        ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
+    } else {
+        ctx->gainedExp = totalExp ? totalExp : 1;
+        ctx->partyGainedExp = 0;
+    }
+#else
     if (expShareMonsCnt) {
         ctx->gainedExp = (totalExp / 2) / expMonsCnt ? (totalExp / 2) / expMonsCnt : 1;
         ctx->partyGainedExp = (totalExp / 2) / expShareMonsCnt ? (totalExp / 2) / expShareMonsCnt : 1;
@@ -6784,6 +6804,7 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         ctx->gainedExp = totalExp / expMonsCnt ? totalExp / expMonsCnt : 1;
         ctx->partyGainedExp = 0;
     }
+#endif
     ctx->battlerIdFainted = battlerId;
 
     ctx->getterWork = Heap_Alloc(HEAP_ID_BATTLE, sizeof(GetterWork));
@@ -6886,6 +6907,15 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
         if (data->tempData[DATA_GET_POKEMON_FRAME_COUNTER] == 0) { // After 23 frames have passed...
             BattleController_EmitPokemonEnterBall(data->battleSystem, battlerId, data->ballID);
             data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] = BattleSystem_CalculateBallShakes(data->battleSystem, data->ctx);
+#if CRITICAL_CAPTURE
+            if (data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] & BALL_SHAKE_CRITICAL) {
+                // Caught after one shake, or out at once (Gen 9 breaks free without a shake).
+                data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] &= ~BALL_SHAKE_CRITICAL;
+                data->tempData[DATA_GET_POKEMON_BALL_SHAKE_ANIMATIONS] = data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] == BALL_SHAKE_MAX ? 1 : 0;
+                data->state = STATE_GET_POKEMON_BALL_FALL;
+                break;
+            }
+#endif
 
             if (data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] < BALL_SHAKE_MAX) {
                 data->tempData[DATA_GET_POKEMON_BALL_SHAKE_ANIMATIONS] = data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL]; // Store the number of shake animations we actually need to do.
@@ -7353,6 +7383,32 @@ static inline u32 CP_GetSqrtResult32(void) {
     return CP_GetSqrtResultImm32();
 }
 
+#if CRITICAL_CAPTURE
+// Whether a throw is a critical capture: the chance grows with the number of Pokémon caught (the National Pokédex
+// count), as in Gen 5-8: modifiedCatchRate (at most 255) x the multiplier below / 6, out of 256.
+static BOOL CriticalCapture_Roll(BattleSystem *bsys, u32 modifiedCatchRate) {
+    u32 owned = Pokedex_CountNationalDexOwned(BattleSystem_GetPokedex(bsys));
+    u32 halves; // the multiplier, in halves
+    if (owned > 600) {
+        halves = 5;
+    } else if (owned > 450) {
+        halves = 4;
+    } else if (owned > 300) {
+        halves = 3;
+    } else if (owned > 150) {
+        halves = 2;
+    } else if (owned > 30) {
+        halves = 1;
+    } else {
+        return FALSE;
+    }
+    if (modifiedCatchRate > 255) {
+        modifiedCatchRate = 255;
+    }
+    return (BattleSystem_Random(bsys) & 0xFF) < modifiedCatchRate * halves / 12;
+}
+#endif
+
 static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *ctx) {
     s32 catchRate;
     s32 targetMonType1 = 0;
@@ -7377,7 +7433,11 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         switch (ctx->itemTemp) {
         case ITEM_NET_BALL: {
             if (targetMonType1 == TYPE_WATER || targetMonType2 == TYPE_WATER || targetMonType1 == TYPE_BUG || targetMonType2 == TYPE_BUG) {
+#if MODERN_BALL_MULTIPLIERS
+                ballMultiplier = 35; // Gen 7 onwards
+#else
                 ballMultiplier = 30;
+#endif
                 break;
             }
             break;
@@ -7389,6 +7449,14 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
             break;
         case ITEM_NEST_BALL:
             u8 level = ctx->battleMons[ctx->battlerIdTarget].level;
+#if MODERN_BALL_MULTIPLIERS
+            // Gen 5 onwards: (41 - level)/10 below level 30.
+            if (level < 30) {
+                ballMultiplier = 41 - level;
+                break;
+            }
+            break;
+#endif
             if (level < 40) {
                 // Up to a 40/10 multiplier (x4).
                 ballMultiplier = 40 - level;
@@ -7403,12 +7471,21 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         }
         case ITEM_REPEAT_BALL:
             if (BattleSystem_CheckMonCaught(bsys, ctx->battleMons[ctx->battlerIdTarget].species) == TRUE) {
+#if MODERN_BALL_MULTIPLIERS
+                ballMultiplier = 35; // Gen 7 onwards
+#else
                 ballMultiplier = 30;
+#endif
             }
             break;
         case ITEM_TIMER_BALL:
+#if MODERN_BALL_MULTIPLIERS
+            // Gen 5 onwards: 1 + 0.3 per turn (1229/4096).
+            ballMultiplier = 10 + ctx->totalTurns * 3;
+#else
             // Use the (turn count + 10)/10 as the multiplier.
             ballMultiplier = ctx->totalTurns + 10;
+#endif
 
             // Then cap it at 40/10 multiplier (x4).
             if (ballMultiplier > 40) {
@@ -7417,12 +7494,20 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
             break;
         case ITEM_DUSK_BALL:
             if (BattleSystem_GetTimezone(bsys) == RTC_TIMEOFDAY_NITE || BattleSystem_GetTimezone(bsys) == RTC_TIMEOFDAY_LATE || BattleSystem_GetTerrainId(bsys) == TERRAIN_CAVE) {
+#if MODERN_BALL_MULTIPLIERS
+                ballMultiplier = 30; // Gen 7 onwards
+#else
                 ballMultiplier = 35;
+#endif
             }
             break;
         case ITEM_QUICK_BALL:
             if (ctx->totalTurns < 1) {
+#if MODERN_BALL_MULTIPLIERS
+                ballMultiplier = 50; // Gen 5 onwards
+#else
                 ballMultiplier = 40;
+#endif
             }
             break;
 
@@ -7528,16 +7613,34 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         CP_SetSqrt32(CP_GetSqrtResult32());
         CP_WaitSqrt();
         u32 shakeProbability = 0xFFFF0U / CP_GetSqrtResult32();
+#if CRITICAL_CAPTURE
+        // A critical capture (Gen 5 onwards) needs only one shake check, and the ball shakes once.
+        BOOL critical = ctx->itemTemp != ITEM_MASTER_BALL && CriticalCapture_Roll(bsys, modifiedCatchRate);
+        int shakeChecks = critical ? 1 : BALL_SHAKE_MAX;
+        for (shakeCount = 0; shakeCount < shakeChecks; shakeCount++) {
+            if (BattleSystem_Random(bsys) >= shakeProbability) {
+                break;
+            }
+        }
+        if (critical) {
+            shakeCount = (shakeCount != 0 ? BALL_SHAKE_MAX : 0) | BALL_SHAKE_CRITICAL;
+        }
+#else
         for (shakeCount = 0; shakeCount < BALL_SHAKE_MAX; shakeCount++) {
             if (BattleSystem_Random(bsys) >= shakeProbability) {
                 break;
             }
         }
+#endif
         if (ctx->itemTemp == ITEM_MASTER_BALL) {
             shakeCount = BALL_SHAKE_MAX;
         }
     }
+#if CRITICAL_CAPTURE
+    if ((shakeCount & ~BALL_SHAKE_CRITICAL) < BALL_SHAKE_MAX) {
+#else
     if (shakeCount < BALL_SHAKE_MAX) {
+#endif
         return shakeCount;
     }
     if (ctx->itemTemp == ITEM_FRIEND_BALL) {
