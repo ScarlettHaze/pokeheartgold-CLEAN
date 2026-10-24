@@ -33,13 +33,6 @@
         "fieldUseFunc": "30",
         "battleUseFunc": "0"
       }
-    },
-    {
-      "if": "HM_HELPERS",
-      "row": "ITEM_POKE_RADAR",
-      "set": {
-        "selectable": "false"
-      }
     }
   ],
   "msg_0221": [

@@ -40,6 +40,7 @@
 #include "text.h"
 #include "field_interaction.h"
 #include "field_move.h"
+#include "field_warp_state.h"
 #include "field_terrain.h"
 #include "map_object_movement_commands.h"
 #include "frontier_field_support.h"
@@ -98,6 +99,8 @@ static BOOL ItemFieldUseFunc_Gracidea(struct ItemFieldUseData *data);
 #if HM_HELPERS
 static void ItemMenuUseFunc_FlyItem(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
 static enum ItemUseError ItemCheckUseFunc_FlyItem(const struct ItemCheckUseData *data);
+static BOOL ItemFieldUseFunc_FlyItem(struct ItemFieldUseData *data);
+static BOOL Task_RegisteredFlyItem(TaskManager *taskManager);
 #endif
 #if EXP_SHARE_KEY_ITEM
 static void ItemMenuUseFunc_ExpShare(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
@@ -125,7 +128,7 @@ static const struct ItemUseFuncDat sItemFieldUseFuncs[] = {
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
     { ItemMenuUseFunc_PalPad,      ItemFieldUseFunc_PalPad,      NULL                        },
 #if HM_HELPERS
-    { ItemMenuUseFunc_FlyItem,     NULL,                         ItemCheckUseFunc_FlyItem    }, // 11: the Poké Radar
+    { ItemMenuUseFunc_FlyItem,     ItemFieldUseFunc_FlyItem,     ItemCheckUseFunc_FlyItem    }, // 11: the Poké Radar
 #else
     { NULL,                        NULL,                         ItemCheckUseFunc_Dummy      },
 #endif
@@ -757,6 +760,64 @@ static void ItemMenuUseFunc_FlyItem(struct ItemMenuUseData *data, const struct I
     useData.fieldMoveIdx = FIELD_MOVE_INDEX_FLY;
     HMHelpers_SetSpecies(HM_HELPERS_FLY_SPECIES);
     ((FieldMoveUseFunc)FieldMove_GetMoveFunc(FIELD_MOVE_FUNC_USE, FIELD_MOVE_INDEX_FLY))(&useData, NULL);
+}
+
+// Registered to Y: the Fly map opens from the field, and closing it goes back to the field.
+static BOOL ItemFieldUseFunc_FlyItem(struct ItemFieldUseData *data) {
+    FieldSystem_CreateTask(data->fieldSystem, Task_RegisteredFlyItem, data);
+    return TRUE;
+}
+
+// Task_RegisteredItem_GoToApp with the Fly map, then FieldTask_Fly when a town was picked, as Task_UseFlyInField does.
+static BOOL Task_RegisteredFlyItem(TaskManager *taskManager) {
+    FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
+    struct ItemFieldUseData *env = TaskManager_GetEnvironment(taskManager);
+    PokegearArgs *pokegearArgs = env->work;
+
+    switch (env->state) {
+    case 0:
+        MapObjectManager_PauseAllMovement(fieldSystem->mapObjectManager);
+        FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_OUT);
+        env->state = 1;
+        break;
+    case 1:
+        if (IsPaletteFadeFinished()) {
+            env->work = PokegearTownMap_LaunchApp(fieldSystem, 0);
+            env->state = 2;
+        }
+        break;
+    case 2:
+        if (!FieldSystem_ApplicationIsRunning(fieldSystem)) {
+            FieldSystem_LoadFieldOverlay(fieldSystem);
+            env->state = 3;
+        }
+        break;
+    case 3:
+        if (FieldSystem_IsOverworldRestored(fieldSystem)) {
+            MapObjectManager_PauseAllMovement(fieldSystem->mapObjectManager);
+            FieldMap_FadeScreen(FADE_TYPE_BRIGHTNESS_IN);
+            env->state = 4;
+        }
+        break;
+    case 4:
+        if (IsPaletteFadeFinished()) {
+            if (pokegearArgs->setFlyDestination) {
+                HMHelpers_SetSpecies(HM_HELPERS_FLY_SPECIES);
+                Pokemon *pokemon = Party_GetMonByIndex(SaveArray_Party_Get(fieldSystem->saveData), HM_HELPER_SLOT);
+                struct FlyTaskEnv *flyEnv = FlyTaskEnv_New(HEAP_ID_FIELD2, fieldSystem, pokemon, HM_HELPER_SLOT, pokegearArgs->selectedFlyDest, pokegearArgs->mapCursorX * 32 + 16, pokegearArgs->mapCursorY * 32 + 16);
+                Heap_Free(pokegearArgs);
+                Heap_Free(env);
+                TaskManager_Jump(taskManager, FieldTask_Fly, flyEnv);
+                return FALSE;
+            }
+            Heap_Free(pokegearArgs);
+            MapObjectManager_UnpauseAllMovement(fieldSystem->mapObjectManager);
+            Heap_Free(env);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
 }
 #endif
 

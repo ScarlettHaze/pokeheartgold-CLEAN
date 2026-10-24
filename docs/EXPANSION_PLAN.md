@@ -268,7 +268,7 @@ SlotMachines, FastTextDefault) as settings. Their text and script changes are in
 | `EXP_SHARE_KEY_ITEM` | 0 | The Exp. Share is a key item that switches team-wide Exp. on and off (X/Y) | `battle_command.c`, std script 2072, `field_use_item.c`, item data |
 | `CATCH_EXPERIENCE` | 0 | Catching gives Exp. as if the Pokémon had fainted, shared by the Exp. Share as usual | `CatchExp_Start`, `battle_command.c` |
 | `SHINY_CHANCE_ODDS` | 8192 | 1 in N chance of a shiny for wild, roaming, gift Pokémon and eggs, with the PID still made by the game's own RNG | `src/field/encounter_check.c`, `src/pokemon.c` |
-| `HM_HELPERS` | 0 | A wild helper does field moves with only the badge; Fly through the Pidgeot Call (item 431) | `src/party.c`, `src/script_pokemon_util.c`, `scr_seq_0146.s`, `scr_seq_0875_T24.s` |
+| `HM_HELPERS` | 0 | A wild helper does field moves with only the badge; Fly through the Pidgeot Call (item 431), from the Bag or registered to Y | `src/party.c`, `src/script_pokemon_util.c`, `scr_seq_0146.s`, `scr_seq_0875_T24.s` |
 | `MOVE_REMINDER_MENU` | 0 | "Remember" in the party menu opens the move relearner; `MOVE_REMINDER_NICKNAME` adds "Nickname" | `src/party_menu.c`, `src/start_menu.c` |
 | `SLOT_MACHINES` | 0 | The Japanese Game Corner slot machines next to Voltorb Flip: 1 the odd-numbered machines, 2 all; `CasinoGame n, 2/3` in a script also picks one | `asm/slot_machine.s` (overlay OVY_77), `ScrCmd_CasinoGame`, `files/slot_machine/` |
 
