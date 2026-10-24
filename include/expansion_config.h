@@ -194,7 +194,7 @@
 // Gen 1-2 Pokémon that can learn the move (sHMHelpers* in src/script_pokemon_util.c). Party Pokémon that know a move
 // can still use it from the party menu. Fly becomes the Poké Radar (unused in HGSS, field use function 11): using it
 // from the Bag opens the Fly map, and HM_HELPERS_FLY_SPECIES flies you. Give it with a script in place of HM02; its
-// name and description are in files/expansion_overrides.json. It works only from the Bag, so it can't be registered.
+// name and description are in files/expansion_overrides.json. It works from the Bag or registered to Y.
 #ifndef HM_HELPERS
 #define HM_HELPERS 0 // retail: 0
 #endif
