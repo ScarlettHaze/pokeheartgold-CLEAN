@@ -35,7 +35,11 @@ scr_seq_T24_006:
 	ApplyMovement obj_player, _00E4
 	WaitMovement
 	NPCMsg msg_0572_T24_00002
+#if HM_HELPERS
+	GoToIfNoItemSpace ITEM_POKE_RADAR, 1, _00B8 // the Pidgeot Call
+#else
 	GoToIfNoItemSpace ITEM_HM02, 1, _00B8
+#endif
 	CallStd std_give_item_verbose
 	SetFlag FLAG_GOT_HM02
 	SetVar VAR_UNK_4116, 2

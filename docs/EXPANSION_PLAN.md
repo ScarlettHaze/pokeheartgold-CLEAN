@@ -5,14 +5,58 @@ the source. It's written so that anyone can pick up where the last person stoppe
 (https://github.com/BluRosie/hg-engine) gets there by patching a retail ROM. Here the same results are ordinary
 source changes.
 
+## Current status (start here)
+
+Everything below is committed on branch `claude/sleepy-ritchie-ipnguq` (which includes `claude/modest-franklin-kow8g2`).
+With every setting at its retail value, both games still match retail (checked with clean builds on this branch).
+
+| Area | State |
+|---|---|
+| Settings file `include/expansion_config.h`, plus retail detection in `config.mk` | Done |
+| Learnsets (`EXPANDED_LEARNSETS`) | Done. Played in game: learning a move on level up works (Chikorita learns Razor Leaf at 6). Starting moves, the move relearner and egg moves not yet played |
+| Rule settings from hg-engine (12 so far, see "Rule settings") | Done. All compiled together, checked in the disassembly, and the ROM boots. Played in game: fast text, and the Gen 5 experience formula (see "Tested in game"). The rest haven't been played in game |
+| Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
+| Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
+| More TMs, more species, new types (steps 3–5) | Not started |
+| Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done except SlotMachines. Compiled together; play-testing in progress |
+| Critical captures, the remaining hg-engine options | Not started (see "Still to port") |
+| New ideas beyond hg-engine | Listed, not started (see "New ideas") |
+
+Suggested next steps, in order:
+1. Play-test the rest from the Route 29 save: a level cap, Encore and Disable lengths (these need an opponent or a
+   party Pokémon that knows the moves), a TM without it being used up, the move relearner with wide learnsets, and
+   the Bag being blocked in a trainer battle.
+2. Step 2 (abilities above 255): approve or change the proposed layout, then implement it.
+3. The smaller hg-engine options from "Still to port" and the small settings from "New ideas".
+
+Building needs the Metrowerks compiler and the Nitro SDK tools (see INSTALL.md), which aren't in the repository. A
+cloud session can build once they're uploaded: put them where INSTALL.md says, install `wine`, `wine32:i386`,
+`binutils-arm-none-eabi`, `libpng-dev`, `libpugixml-dev` and `pkg-config`, and run `wineboot -i` with
+`WINEPREFIX=$PWD/.local-tools/wineprefix` once. A clean build of one game takes about 15 minutes there.
+
+### Tested in game
+
+On the HeartGold build with every setting except the level cap changed, starting from the Route 29 save made by the
+retail build:
+
+| Test | Retail | Changed build | Expected |
+|---|---|---|---|
+| The retail save loads | | yes | yes |
+| Experience from a wild Lv2 Hoothoot, Chikorita Lv5 | 16 | 15 | Gen 4: 58 × 2 / 7 = 16; Gen 5: ⌊58 × 2 / 5⌋ × (14/17)^2.5 + 1 = 15 |
+| Experience from a wild Lv3 Hoothoot, Chikorita Lv5 | | 26 | Gen 5: ⌊58 × 3 / 5⌋ × (16/18)^2.5 + 1 = 26 (Gen 4 would give 24) |
+| Level-up move at 6 | | learned Razor Leaf | Razor Leaf |
+| Text speed | 1 character per frame | whole words at once | 4 characters per frame |
+
 ## Ground rules
 
-1. **The default build must stay byte-identical to retail.** Every change that alters the game sits behind a switch
-   in `include/expansion_config.h`, and the switch defaults to 0. With every switch at 0:
+1. **The default build must stay byte-identical to retail.** Every change that alters the game sits behind a setting
+   in `include/expansion_config.h`, and the setting defaults to its retail value (marked `// retail:`). With every
+   setting at its retail value:
    - HeartGold sha1 `4fcded0e2713dc03929845de631d0932ea2b5a37`
    - SoulSilver sha1 `f8dc38ea20c17541a43b58c5e6d18c1732c7e582`
-2. **Switch on means no compare.** If any switch in `include/expansion_config.h` is set to a non-zero value,
-   `config.mk` sets `COMPARE := 0` by itself, so `make` builds without checking against retail.
+2. **A changed setting means no compare.** `config.mk` runs the preprocessor on `include/expansion_config.h` and reads
+   `EXPANSION_CHANGES_GAME`. When it's 1, `config.mk` sets `COMPARE := 0` and builds in `build/<rom>.expanded`. A
+   new setting needs its own check at the bottom of the file (see "Notes for adding settings").
 3. **Code that's the same under both settings goes through a macro or typedef.** For example, `LevelUpLearnsetEntry`
    is `u16` in retail and `u32` when expanded. With the switch at 0 this compiles to the same code. Only use
    `#if EXPANDED_X` where behaviour really differs.
@@ -34,6 +78,20 @@ With a switch on, code is built in `build/<rom>.expanded`, so switching back doe
 Data archives are always built inside `files/`. They rebuild when a switch changes only if their make rule lists
 `include/expansion_config.h`, so add it to the rule of every archive a new switch affects (as `wotbl.mk` does).
 
+`config.mk` reads the settings with `arm-none-eabi-cpp`, or the host `cpp` when that isn't installed (the
+`binutils-arm-none-eabi` package alone doesn't have it). If neither can read them, the build stops. Before this
+fallback, a missing `arm-none-eabi-cpp` made every setting look retail, and a changed build went into `build/<rom>`.
+
+To test a set of settings and then go back to retail:
+1. Copy `include/expansion_config.h` with `cp -p` before editing it.
+2. Build and test.
+3. Copy it back with `cp -p`.
+
+`cp -p` keeps the old timestamp, so the retail objects aren't recompiled; changing `expansion_config.h` otherwise
+recompiles nearly everything (about 30 minutes). `files/poketool/personal/wotbl.narc` must then be rebuilt by
+deleting it. If a compare then fails only on `files/a/0/3/3`, run it again: the numbered copy is refreshed from
+`wotbl.narc` on the next run.
+
 ## Testing a changed ROM headless
 
 DeSmuME's Python binding runs the ROM without a screen, so you can script inputs and take screenshots:
@@ -51,14 +109,31 @@ you can play through a sequence step by step. Emulation runs at about 250 frames
 With A presses and touching the "Touch" button at (215,168), it gets as far as the controls tutorial of the new-game
 intro.
 
-Still to do here: finish scripting the intro up to the overworld and an in-game save. A battery save, unlike an
-emulator savestate, stays valid across builds as long as the save layout doesn't change. Then write test sequences
-on top of that save: a wild battle, levelling up, the move relearner. A save with a prepared party would cover the
-most ground.
+`tools/scripts/emu_new_game_route29.txt` plays a whole new game from power-on to a battery save on Route 29
+(Chikorita, the Pokégear, Elm's number), in about 10 minutes:
+
+```sh
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python tools/scripts/emu_play.py \
+    hg.nds - route29.st shot @tools/scripts/emu_new_game_route29.txt
+```
+
+DeSmuME writes the battery save to `~/.config/desmume/<ROM file name>.dsv`. Unlike an emulator savestate, it stays
+valid across builds as long as the save layout doesn't change: copy it to the name of another build's ROM, pick
+CONTINUE, and that build starts on Route 29. The tall grass is a few steps west and south (`B1 W20 L1 HL6 D1 HD2 L1
+HL6 D1 HD2`, then pace with `HU1 HD1`).
+
+Things learned while writing it:
+- The field menu is on X, and it only opens once Mom has unlocked it. A short direction press only turns the player;
+  use `H` to walk, and turn first with a short press, or the first step of a hold after a turn is lost.
+- Mashing A at the end of a conversation starts it again; finish with B, which also advances text.
+- The second and later saves ask "There is already a saved file. Is it OK to overwrite it?", which takes one more A.
+- The player's tile is three `s32`s (x, y, z) at the start of the first map object. In one emulator session it was
+  at `0x022A2014`, but the heap differs between runs; find it by searching RAM for known coordinates, such as a warp
+  tile from `files/fielddata/eventdata/zone_event/*.json` right after a warp.
 
 ## Steps
 
-### 1. Learnsets: any move ID, up to 40 moves (`EXPANDED_LEARNSETS`), done but not tested in game
+### 1. Learnsets: any move ID, up to 40 moves (`EXPANDED_LEARNSETS`), done, partly tested in game
 
 Done:
 - `include/expansion_config.h` holds the switch. When any switch is on, `config.mk` turns off compare and builds in
@@ -76,9 +151,8 @@ Done:
     Vine Whip 9), and the ROM boots to the intro.
 
 Left:
-- Test in game, which needs a save (see "Testing" above):
+- Test in game from the Route 29 save (learning a move on level up already works: Razor Leaf at 6):
   - starting moves of a new Pokémon;
-  - learning a move on level up;
   - the move relearner;
   - egg moves (`src/get_egg.c`).
 - Give a species more than 20 moves, or a move above 511, and check that both work.
@@ -89,20 +163,39 @@ Abilities are stored in one byte in several places:
 - species data: `BASE_STATS.abilities[2]` in `include/pokemon_types_def.h`, built from `personal.json`;
 - the Pokémon itself: `ability` at 0x0D of the box data and at 0x15 of the `PokemonDataBlockA` layout in the same
   header;
-- battle: `include/battle/battle.h:230` and `battle_controller_packets.h:298`;
+- battle: `include/battle/battle.h:230`, the per-battler `abilities[BATTLER_MAX]` at `battle.h:129`, and
+  `battle_controller_packets.h:298`;
 - other copies: `scrcmd_9.h`, `frontier/battle_castle.h`, `pokewalker_ir.h`, `pc_box_internal.h`,
   `pokemon_summary_internal.h`, `save_trainer_house.h`;
+- locals: `src/field/encounter_check.c` (the `ability` field at line 59 and the parameter of
+  `EncounterSlot_AbilityInfluenceOnSlotChoiceCheck`) and `src/get_egg.c:657`;
 - function parameters: `GiveMon`, `ChangePersonalityToNatureGenderAndAbility`.
 
-Plan:
-1. Add `typedef u8/u16 AbilityId`.
-2. Species data has room to grow, but box data has a fixed size, because it's encrypted and checksummed in
-   `BoxPokemon` blocks. Ideas:
-   - store the high byte in an unused field, so the save layout stays the same;
-   - or widen the field and move the bytes after it.
-   Check which Pokémon data fields are free first: `GetMonData`/`SetMonData` in `src/pokemon.c`.
-3. Ability names live in msg `0720`/`0721`/`0722`, which hold any number of lines.
-4. Ability checks are mostly in `src/battle/battle_util.c`, plus `battle_command.c`, `trainer_ai.c` and
+Free space found:
+- **Box data:** three fields are never used. Their `MON_DATA_UNUSED_*` ids are handled in `GetBoxMonData` and
+  `SetBoxMonData` but called from nowhere else:
+  - block B 0x19, `unused1`, 2 bits (`MON_DATA_UNUSED_113`);
+  - block B 0x1A, `unused2`, 16 bits (`MON_DATA_UNUSED_114`);
+  - block C 0x16, `unused`, 8 bits (`MON_DATA_UNUSED_121`).
+- **Species data:** `BASE_STATS.padding_1A[2]` at 0x1A, right after `abilities[2]`, is never read. It holds exactly
+  one high byte per ability, so the 0x2C-byte record keeps its size.
+
+Proposed layout (save-compatible both ways):
+1. Add `typedef u8/u16 AbilityId`, as `LevelUpLearnsetEntry` does.
+2. Keep the low byte at block A 0x0D and put the high byte in block C 0x16. `MON_DATA_ABILITY` gets and sets both.
+   Retail and old saves have 0 there, so their Pokémon keep their abilities. A save made by an expanded build still
+   loads in retail; only abilities above 255 show wrong there.
+3. With the switch on, read the species' high bytes from `padding_1A` in `GetMonBaseStat(BASE_ABILITY_1/2)`, and have
+   the `personal.json` build write them there.
+4. That leaves block B's 18 free bits for other features, for example a hidden-ability flag (see "New ideas").
+
+Still to do before coding: check that the Pokéwalker and GTS paths copy box data whole rather than field by field,
+and that `save_trainer_house.h` and the Frontier structs, which are in the save, can widen their own `ability`
+fields. If one of them can't, it stores the high byte in its own padding or clamps to the low byte.
+
+Then:
+1. Ability names live in msg `0720`/`0721`/`0722`, which hold any number of lines.
+2. Ability checks are mostly in `src/battle/battle_util.c`, plus `battle_command.c`, `trainer_ai.c` and
    `battle_system.c`.
 
 ### 3. More TMs/HMs (`EXPANDED_TMHMS`)
@@ -116,14 +209,20 @@ Plan:
 
 The largest step. `docs/ADDING_CONTENT.md` lists every file per species. The hard parts:
 - Form IDs sit right after the eggs: `SPECIES_DEOXYS_ATK` (496) and on in `include/constants/species.h`.
-  `src/pokemon_icon_idx.c:661` still hardcodes `496 + form - 1`; replace it with `SPECIES_DEOXYS_ATK + form - 1`.
+- `src/pokemon_icon_idx.c` hardcodes form slots: `GetMonIconNaixEx` (eggs at 501/502, forms from 503) and
+  `GetMonIconPaletteEx` (forms from 496). These are slots in the icon tables, not species IDs. The two tables don't share a layout
+  either: each has one unused slot, at 506 between Deoxys and Unown in the icon archive and at 526 after Unown in
+  the palette table. So `496` is only equal to `SPECIES_DEOXYS_ATK` by chance. Replace the numbers with per-table constants counted from the egg slot, so new species
+  move all the form slots at once.
 - Save data sized by the species count: `include/pokedex.h` (`NUM_DEX_FLAG_WORDS`, `caughtLanguages`) and
-  `include/frontier_save_access.h:9` `u16 stats[3][495]`, which should use a species constant. The save has a fixed
-  size, so check the room left in each save block (`src/save*.c`).
+  `include/frontier_save_access.h:9` `u16 stats[3][495]`. That array is indexed by species ID from 0 to
+  `SPECIES_EGG`, so its size is `SPECIES_EGG + 1`. Its readers loop to `MAX_SPECIES` (`src/scrcmd_battle_hall.c`).
+  The save has a fixed size, so check the room left in each save block (`src/save*.c`).
 - Graphics archives indexed by species: pokegra, icons, footprints, sprite animations `a/1/8/0` (still binary;
   convert it first, as was done for the move animations).
 - Cries are in the SDAT sound archive, which still needs a tool that can unpack and repack it.
-- Remaining hardcoded species numbers: `src/wifi_club/wifi_club_app.c:3151` (`== 495`).
+- Hardcoded species numbers: `src/wifi_club/wifi_club_app.c` `WifiClub_IsPartyValid` used `== 495`; it's now
+  `SPECIES_BAD_EGG` (not built yet; the value is the same).
 
 ### 5. New types, e.g. Fairy (`EXPANDED_TYPES`)
 
@@ -154,6 +253,33 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `SHINY_ODDS` | 8 | Shiny chance out of 65536 (later games: 16); 8 or more | `SHINY_CHECK`, `src/pokemon.c` |
 | `LOW_HP_WARNING_SOUND` | 1 | 0 stops the low-HP beeping in battle | `Task_UpdateCriticalHpMusic`, `src/battle/battle_main.c` |
 | `SKIP_INTRO_INFO_MENU` | 0 | A new game skips the control/adventure info menu before Oak | `OakSpeech_DoMainTask`, `src/oaks_speech.c` |
+| `NEW_GAME_TEXT_SPEED` | 1 | Text speed a new game starts with (0 slow, 1 mid, 2 fast); from the FastTextDefault patch | `Options_Init`, `src/options.c` |
+
+## Options ported from the G4Patcher patches
+
+The DSPRE/G4Patcher patches (CatchExp, ExpShare, HMHelpers, InfiniteTMs, MoveReminder, RepelPrompt, ShinyChance,
+FastTextDefault) as settings. Their text and script changes are in the source: text through
+`files/expansion_overrides.json` (rows replaced or added only when the setting is on), scripts behind `#if`.
+
+| Setting | Retail | What it changes | Where |
+|---|---|---|---|
+| `INFINITE_TMS` | 0 | TMs aren't used up, the Bag shows no quantity, marts sell each TM once. `INFINITE_TMS_HMS_AS_TMS` turns HMs into TM93–100 (forgettable), `INFINITE_TMS_CAN_BE_HELD` | `include/item.h`, `bag_app.c`, `shop_menu.c`, `src/item.c` |
+| `REPEL_PROMPT` | 0 | "Use another Repel?" when one wears off (BW2) | std script 2022 in `scr_seq_0003.s`, `PlayerStepEvent_RepelCounterDecrement` |
+| `EXP_SHARE_KEY_ITEM` | 0 | The Exp. Share is a key item that switches team-wide Exp. on and off (X/Y) | `battle_command.c`, std script 2072, `field_use_item.c`, item data |
+| `CATCH_EXPERIENCE` | 0 | Catching gives Exp. to the Pokémon that battled (not through the Exp. Share) | `CatchExp_Start`, `battle_command.c` |
+| `SHINY_CHANCE_ODDS` | 8192 | 1 in N chance of a shiny for wild, roaming, gift Pokémon and eggs, with the PID still made by the game's own RNG | `src/field/encounter_check.c`, `src/pokemon.c` |
+| `HM_HELPERS` | 0 | A wild helper does field moves with only the badge; Fly through the Pidgeot Call (item 431) | `src/party.c`, `src/script_pokemon_util.c`, `scr_seq_0146.s`, `scr_seq_0875_T24.s` |
+| `MOVE_REMINDER_MENU` | 0 | "Remember" in the party menu opens the move relearner; `MOVE_REMINDER_NICKNAME` adds "Nickname" | `src/party_menu.c`, `src/start_menu.c` |
+
+Changes from the patches:
+- CatchExp with the Exp. Share switched on printed "gained 0 Exp." and gave EVs to Pokémon that didn't battle; here
+  catch Exp. skips the Exp. Share completely, as the patch's README describes.
+- HMHelpers: "A wild <helper> helped out by using <move>!" is a new row in bank 211 shown only when the helper does
+  the move; your own Pokémon still say "<name> used <move>!". Chuck's wife also says "take this" instead of "take this
+  HM" when she gives the Pidgeot Call.
+- MoveReminder: no "Forget a move" entry: with `INFINITE_TMS` HMs can be forgotten like any move, so the relearner
+  replacing a move covers it.
+- SlotMachines isn't ported: the English ROM's slot graphics (`a/1/2/7`) are blank, so it needs the Japanese ones.
 
 ### Differences from hg-engine (bugs it has that these avoid)
 
@@ -251,6 +377,45 @@ so no setting is needed.
   preprocessor fails on very long joined `#if` lines, so `EXPANSION_CHANGES_GAME` is set by one short `#if` per
   setting.
 - **Every C file sees the settings,** since `include/config.h` (through `global.h`) includes `expansion_config.h`.
+
+## New ideas
+
+Not in hg-engine's list above, or done differently. Each one would be a setting in `include/expansion_config.h` that
+defaults to retail, like the rest. The first one helps test everything else.
+
+### Testing aid
+
+- **Quick-start test save (`DEBUG_QUICK_START`).** On New Game, skip the intro and the naming screens, then set a
+  name, the Pokédex, badges and a prepared party, and start in a chosen map. The hook would be the new-game task,
+  `CallFieldTask_NewGame` in `src/field_warp_tasks.c`. The new-game script now covers the basic case, but a
+  prepared party with badges and HMs would reach tests the Route 29 save can't (trainers, TMs, evolution).
+  It must never be on in a released hack, so it can live in its own section of the settings file.
+
+### Small rule settings (a constant or a few lines each)
+
+| Idea | Retail | Later games | Where |
+|---|---|---|---|
+| `EVERSTONE_ALWAYS_PASSES_NATURE` | about 50% | always | `Daycare_EverstoneCheck`, `src/get_egg.c` |
+| `DESTINY_KNOT_IVS` | 3 inherited IVs, item does nothing in breeding | 5 with a Destiny Knot | `InheritIVs`, `src/get_egg.c` |
+| `CRITICAL_HIT_MULTIPLIER` | 2× | 1.5× (Gen 6) | `TryCriticalHit` (`src/battle/battle_util.c`) and the `criticalMultiplier` uses in `battle_command.c` |
+| `PARALYSIS_SPEED_DIVISOR` | 4 | 2 (Gen 7) | the `speed /= 4` lines in `battle_util.c` (turn order, around line 1059) |
+| `GEN6_STEEL_TYPE` | Steel resists Ghost and Dark | it doesn't | `sTypeEffectiveness`, `src/battle/battle_util.c` |
+| `ABILITY_WEATHER_TURNS` | 0, endless | 5 (Gen 6) | where Drizzle, Drought, Sand Stream and Snow Warning set the weather |
+| `SLEEP_TURNS_GEN5` | asleep 1–4 turns | 1–3 (Gen 5) | where sleep is applied in `battle_command.c` |
+| `EGG_STEP_DIVISOR` | 1 | 2 or more, for faster hatching | the egg cycle countdown around `src/get_egg.c:823` |
+
+Check each one against the disassembly before trusting the line numbers here; they're starting points.
+
+### Larger ideas
+
+- **Hidden abilities**, using the free bits in block B (see step 2). A third ability per species would go in the
+  species data. Hidden Grottoes don't exist in HGSS, so they'd be given by scripts (static encounters, events).
+- **Type effectiveness in the battle move menu** (as in later games), from `sTypeEffectiveness` and the target's
+  types. Abilities such as Levitate would need handling of their own.
+- **Nature mints and IV training (Bottle Caps)**: items that set the stat nature, or one IV to 31. They need new item
+  IDs, which `item_data.csv` and the bag pockets can take.
+- **A CI job that builds with every setting on**, once a runner with the compiler is available. It would catch a
+  setting that breaks compiling under another setting's change, which the retail compare can't.
 
 ## General cleanup that helps every step
 

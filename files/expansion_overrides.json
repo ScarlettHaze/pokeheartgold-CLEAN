@@ -3,17 +3,17 @@
     {
       "if": "REPEL_PROMPT",
       "id": "msg_0040_00066",
-      "text": "Repel’s effect wore off...\\rWould you like to use another\\n{STRVAR_1 8, 0, 0}?"
+      "text": "Repel’s effect wore off...\\nUse another {STRVAR_1 8, 0, 0}?"
     },
     {
       "if": "REPEL_PROMPT",
       "id": "msg_0040_00067",
-      "text": "{STRVAR_1 3, 0, 0} used the\\n{STRVAR_1 8, 1, 0}.\\rWild Pokémon will be repelled."
+      "text": "{STRVAR_1 3, 0, 0} used the\\n{STRVAR_1 8, 1, 0}."
     },
     {
       "if": "EXP_SHARE_KEY_ITEM",
       "id": "msg_0040_00117",
-      "text": "The Exp. Share was turned on.\\rYour whole party will now get Exp. Points."
+      "text": "The Exp. Share was turned on.\\nYour whole team will get Exp.!"
     },
     {
       "if": "EXP_SHARE_KEY_ITEM",
@@ -47,6 +47,11 @@
       "if": "HM_HELPERS",
       "id": "msg_0221_00431",
       "text": "Calls a Pidgeot that will fly you to\\nany town you’ve visited before."
+    },
+    {
+      "if": "EXP_SHARE_KEY_ITEM",
+      "id": "msg_0221_00216",
+      "text": "When on, all Pokémon in your party\\nget Exp. Points from battles, even\\nif they didn’t take part."
     }
   ],
   "msg_0222": [
@@ -80,6 +85,55 @@
       "if": "MOVE_REMINDER_MENU",
       "id": "msg_0300_00125",
       "text": "NICKNAME"
+    }
+  ],
+  "msg_0211": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00035",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Cut!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00036",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Rock Smash!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00037",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Strength!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00038",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Rock Climb!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00039",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Surf!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00040",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Waterfall!\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0211_00041",
+      "text": "A wild {STRVAR_1 0, 0, 0} helped out\\nby using Whirlpool!\\r"
+    }
+  ],
+  "msg_0572_T24": [
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0572_T24_00002",
+      "text": "That’s Cianwood’s Gym Badge!\\rThen you should take this.\\r"
+    },
+    {
+      "if": "HM_HELPERS",
+      "id": "msg_0572_T24_00004",
+      "text": "Use it to call a Pidgeot.\\rIt will Fly you instantly to\\nanywhere you have visited."
     }
   ]
 }

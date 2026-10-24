@@ -27,7 +27,7 @@ $(MSGDATA_MSG_DIR).narc: %.narc: $(MSGFILE_BIN)
 # They are encoded from a copy with those rows replaced, which is the bank unchanged when every setting is retail.
 MSG_OVERRIDES     := files/expansion_overrides.json
 MSG_OVERRIDE_DIR  := $(MSGDATA_DIR)/expansion_gmm
-MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0040.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin)
+MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0040.bin msg_0211.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin msg_0572_T24.bin)
 
 $(MSGFILE_BIN): MSGENCFLAGS = -e -c charmap.txt --gmm -H $*.h
 $(filter-out $(MSG_OVERRIDE_BINS),$(MSGFILE_BIN)): %.bin: %.gmm charmap.txt | $(BUILT_GMMS)

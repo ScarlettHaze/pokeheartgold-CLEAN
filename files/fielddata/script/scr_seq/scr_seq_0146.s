@@ -3,6 +3,22 @@
 #include "msgdata/msg/msg_0211.h"
 	.include "asm/macros/script.inc"
 
+// The "used <move>" message for a field move used from the overworld. With HM_HELPERS, when the move comes from a
+// helper (party slot HM_HELPER_SLOT in VAR_SPECIAL_x8004) it says "A wild <helper> helped out by using <move>!".
+	.macro FieldMoveUsedMsg msg, helper_msg
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq 1f
+	NPCMsg \msg
+	GoTo 2f
+1:
+	NPCMsg \helper_msg
+2:
+#else
+	NPCMsg \msg
+#endif
+	.endm
+
 	.rodata
 
 	ScrDef scr_seq_0146_000
@@ -58,7 +74,7 @@ _00AD:
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00001
+	FieldMoveUsedMsg msg_0211_00001, msg_0211_00035
 	CloseMsg
 	GetPlayerState VAR_SPECIAL_RESULT
 	FollowMonIsInactiveOrVisible VAR_SPECIAL_x8006
@@ -205,7 +221,7 @@ _02D7:
 
 _02E6:
 	BufferPartyMonNick 0, VAR_SPECIAL_x8004
-	NPCMsg msg_0211_00005
+	FieldMoveUsedMsg msg_0211_00005, msg_0211_00036
 	CloseMsg
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	GetPlayerState VAR_SPECIAL_RESULT
@@ -374,7 +390,7 @@ _0573:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_STRENGTH
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00011
+	FieldMoveUsedMsg msg_0211_00011, msg_0211_00037
 	CloseMsg
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	GetPlayerState VAR_SPECIAL_RESULT
@@ -541,7 +557,7 @@ _07B5:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_ROCK_CLIMB
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00021
+	FieldMoveUsedMsg msg_0211_00021, msg_0211_00038
 	CloseMsg
 	RockClimb VAR_SPECIAL_x8004
 	GoTo _0941
@@ -583,7 +599,7 @@ _0833:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_SURF
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00015
+	FieldMoveUsedMsg msg_0211_00015, msg_0211_00039
 	CloseMsg
 	Surf VAR_SPECIAL_x8004
 	GoTo _0941
@@ -702,7 +718,7 @@ _09A6:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_WATERFALL
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00025
+	FieldMoveUsedMsg msg_0211_00025, msg_0211_00040
 	CloseMsg
 	Waterfall VAR_SPECIAL_x8004
 	GoTo _0941
@@ -750,7 +766,7 @@ _0A43:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_WHIRLPOOL
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	NPCMsg msg_0211_00030
+	FieldMoveUsedMsg msg_0211_00030, msg_0211_00041
 	CloseMsg
 	Whirlpool VAR_SPECIAL_x8004
 	GoTo _0941

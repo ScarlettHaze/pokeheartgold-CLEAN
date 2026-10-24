@@ -86,6 +86,14 @@
 #define FAST_TEXT_CHARS_PER_FRAME 0 // retail: 0
 #endif
 
+// Text speed a new game starts with in the Options: 0 slow, 1 mid, 2 fast. Saves keep their own setting.
+#ifndef NEW_GAME_TEXT_SPEED
+#define NEW_GAME_TEXT_SPEED 1 // retail: 1
+#endif
+#if NEW_GAME_TEXT_SPEED < 0 || NEW_GAME_TEXT_SPEED > 2
+#error NEW_GAME_TEXT_SPEED must be 0, 1 or 2
+#endif
+
 // The Bag can't be used in trainer battles ("Items can't be used here", as in link battles). Opponents still use
 // their items.
 #ifndef NO_ITEMS_IN_TRAINER_BATTLES
@@ -156,8 +164,9 @@
 #define EXP_SHARE_FLAG 0x113 // FLAG_UNK_113, unused in retail
 #endif
 
-// Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards). It comes
-// after "Gotcha!", before the Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN and the Exp. Share.
+// Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards), but not to
+// Exp. Share holders or, with EXP_SHARE_KEY_ITEM on, the rest of the team. It comes after "Gotcha!", before the
+// Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN.
 #ifndef CATCH_EXPERIENCE
 #define CATCH_EXPERIENCE 0 // retail: 0
 #endif
@@ -245,6 +254,9 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if FAST_TEXT_CHARS_PER_FRAME != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if NEW_GAME_TEXT_SPEED != 1
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if NO_ITEMS_IN_TRAINER_BATTLES != 0
