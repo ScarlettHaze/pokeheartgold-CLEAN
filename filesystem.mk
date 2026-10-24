@@ -550,6 +550,7 @@ include files/demo/intro/intro.mk
 include files/data/namein.mk
 include files/data/sbox_gra.mk
 include files/arc/safari_enc.mk
+include files/slot_machine/slot_machine.mk
 
 $(filter-out $(DIFF_ARCS) $(FS_RULE_OVERRIDES),$(NITROFS_FILES)): ;
 

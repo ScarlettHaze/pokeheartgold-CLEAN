@@ -74,4 +74,6 @@ ifeq ($(EXPANSION_ON),1)
 BUILD_DIR := build/$(buildname).expanded
 override COMPARE := 0
 endif
+# The value of one setting, for the build rules that depend on it.
+expansion_setting = $(shell printf '\043include "expansion_config.h"\n$(1)\n' | $(EXPANSION_CPP) -P -I $(EXPANSION_ROOT)include - 2>/dev/null | tr -d ' \n')
 

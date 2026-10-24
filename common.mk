@@ -140,9 +140,15 @@ MW_ASSEMBLE = $(WINE) $(MWAS) $(MWASFLAGS)
 
 export MWCIncludes := lib/include
 
-LSF               := $(addsuffix .lsf,$(ELFNAME))
-ifneq ($(LSF),)
-OVERLAYS          := $(shell $(GREP) -o "^Overlay \w+" $(LSF) | cut -d' ' -f2)
+LSF_SRC           := $(addsuffix .lsf,$(ELFNAME))
+# EXPANSION_LSF_OBJECTS: "overlay:object" pairs that settings in include/expansion_config.h add to the LSF.
+ifneq ($(EXPANSION_LSF_OBJECTS),)
+LSF               := $(BUILD_DIR)/$(ELFNAME).lsf
+else
+LSF               := $(LSF_SRC)
+endif
+ifneq ($(LSF_SRC),)
+OVERLAYS          := $(shell $(GREP) -o "^Overlay \w+" $(LSF_SRC) | cut -d' ' -f2)
 else
 OVERLAYS          :=
 endif
@@ -266,6 +272,12 @@ ifeq ($(PROC),arm946e)
 $(LCF): tools/nitro-section-renames/nitro_link_order.json tools/nitro-section-renames/patch_nitro_lcf.py
 $(LCF): tools/nitro-section-renames/patch_os_thread_lcf.py lib/NitroSDK/src/os/os_thread.os-thread-section-map.json
 $(LCF): tools/nitro-section-renames/patch_os_reset_lcf.py lib/NitroSDK/src/os/os_reset_core.os-reset-section-map.json
+endif
+
+ifneq ($(EXPANSION_LSF_OBJECTS),)
+$(LSF): $(LSF_SRC) $(WORK_DIR)/include/expansion_config.h
+	cp $< $@
+	for o in $(EXPANSION_LSF_OBJECTS); do $(SED) -i "/^Overlay $${o%%:*}\$$/,/^}/ s|^}|    Object $${o#*:}\n}|" $@; done
 endif
 
 $(LCF): $(LSF) $(LCF_TEMPLATE)

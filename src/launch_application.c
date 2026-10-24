@@ -1277,6 +1277,38 @@ VoltorbFlipArgs *VoltorbFlip_LaunchApp(FieldSystem *fieldSystem, u32 luck) {
     return args;
 }
 
+#if SLOT_MACHINES
+FS_EXTERN_OVERLAY(OVY_77);
+
+// The slot machine app (asm/slot_machine.s, overlay OVY_77). Its functions are plain Thumb labels, so the
+// template gets their Thumb bit here.
+extern u8 Slot_GameCornerInit[];
+extern u8 Slot_GameCornerMain[];
+extern u8 Slot_GameCornerExit[];
+u32 gSlotMachineLuck; // read by Slot_GetGameCornerHardness
+
+// Like VoltorbFlip_LaunchApp, whose args the slot machine app reads too.
+VoltorbFlipArgs *SlotMachine_LaunchApp(FieldSystem *fieldSystem, u32 luck) {
+    OverlayManagerTemplate template = {
+        (OverlayFunction)((u32)Slot_GameCornerInit | 1),
+        (OverlayFunction)((u32)Slot_GameCornerMain | 1),
+        (OverlayFunction)((u32)Slot_GameCornerExit | 1),
+        FS_OVERLAY_ID(OVY_77),
+    };
+    VoltorbFlipArgs *args = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(VoltorbFlipArgs));
+    MI_CpuFill8(args, 0, sizeof(VoltorbFlipArgs));
+    SaveData *saveData = FieldSystem_GetSaveData(fieldSystem);
+    args->coins = Save_PlayerData_GetCoinsAddr(saveData);
+    args->options = Save_PlayerData_GetOptionsAddr(saveData);
+    args->menuInputStatePtr = &fieldSystem->menuInputState;
+    args->profile = Save_PlayerData_GetProfile(saveData);
+    args->saveData = fieldSystem->saveData;
+    gSlotMachineLuck = luck;
+    FieldSystem_LaunchApplication(fieldSystem, &template, args);
+    return args;
+}
+#endif
+
 CertificatesArgs *Certificates_LaunchApp(FieldSystem *fieldSystem, enum HeapID heapID, u16 certificateId) {
     static const OverlayManagerTemplate sOverlayTemplate_Certificates = { Certificates_Init, Certificates_Main, Certificates_Exit, FS_OVERLAY_ID(certificates_app) };
     CertificatesArgs *args = Heap_Alloc(heapID, sizeof(CertificatesArgs));

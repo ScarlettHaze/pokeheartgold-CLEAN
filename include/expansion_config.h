@@ -220,6 +220,18 @@
 #define MOVE_REMINDER_NICKNAME 1
 #endif
 
+// The Game Corner slot machines of the Japanese releases, next to Voltorb Flip. A machine is a slot machine when its
+// script runs CasinoGame <machine>, 2 (Goldenrod) or 3 (Celadon) instead of 0 or 1, and also: with 1 the
+// odd-numbered machines of both Game Corners, with 2 every machine. Each gets the luck of that machine in that city,
+// as in the Japanese game. The international releases have blank slot machine tiles in a/1/2/7, so this uses the
+// Japanese a/1/2/7, files/slot_machine/gfx_jp.dat (see files/slot_machine/README.md).
+#ifndef SLOT_MACHINES
+#define SLOT_MACHINES 0 // retail: 0
+#endif
+#if SLOT_MACHINES < 0 || SLOT_MACHINES > 2
+#error SLOT_MACHINES must be 0, 1 or 2
+#endif
+
 // ---- Whether the game differs from retail ----
 
 // One check per setting: the assembler's preprocessor can't take a long joined condition.
@@ -290,6 +302,9 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if MOVE_REMINDER_MENU != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if SLOT_MACHINES != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

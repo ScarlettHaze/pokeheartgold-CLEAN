@@ -1219,6 +1219,15 @@ BOOL ScrCmd_CasinoGame(ScriptContext *ctx) {
     u8 city = ScriptReadByte(ctx); // 1 = celadon; 0 = goldenrod
     VoltorbFlipArgs **args = FieldSysGetAttrAddr(ctx->fieldSystem, SCRIPTENV_RUNNING_APP_DATA);
 
+#if SLOT_MACHINES
+    // City 2 / 3: a slot machine in Goldenrod / Celadon. SLOT_MACHINES 1 also makes the odd-numbered machines slot
+    // machines, and 2 every machine.
+    if (city >= 2 || SLOT_MACHINES == 2 || (machineId & 1)) {
+        *args = SlotMachine_LaunchApp(ctx->fieldSystem, SlotLuckiness(ctx->fieldSystem->saveData, machineId, city & 1));
+        SetupNativeScript(ctx, ScrNative_WaitApplication_DestroyTaskData);
+        return TRUE;
+    }
+#endif
     *args = VoltorbFlip_LaunchApp(ctx->fieldSystem, SlotLuckiness(ctx->fieldSystem->saveData, machineId, city)); // this is messy, very very messy
 
     SetupNativeScript(ctx, ScrNative_WaitApplication_DestroyTaskData);

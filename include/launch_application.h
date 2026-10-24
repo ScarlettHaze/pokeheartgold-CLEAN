@@ -177,6 +177,9 @@ void RegisterHallOfFame_LaunchApp(FieldSystem *fieldSystem, RegisterHallOfFameAr
 void Credits_LaunchApp(FieldSystem *fieldSystem, CreditsArgs *args);
 void Battle_LaunchApp(FieldSystem *fieldSystem, BattleSetup *battleSetup);
 VoltorbFlipArgs *VoltorbFlip_LaunchApp(FieldSystem *fieldSystem, u32 luck);
+#if SLOT_MACHINES
+VoltorbFlipArgs *SlotMachine_LaunchApp(FieldSystem *fieldSystem, u32 luck);
+#endif
 
 BOOL Battle_Init(OverlayManager *man, int *state);
 BOOL Battle_Main(OverlayManager *man, int *state);

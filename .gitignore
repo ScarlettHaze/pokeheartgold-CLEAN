@@ -112,3 +112,6 @@ __pycache__
 # Message banks with expansion text (files/msgdata/msg.mk)
 files/msgdata/expansion_gmm/
 files/itemtool/itemdata/expansion/
+
+# Made from files/slot_machine/ (slot_machine.mk)
+files/a/1/2/7

@@ -135,5 +135,62 @@
       "id": "msg_0572_T24_00004",
       "text": "Use it to call a Pidgeot.\\rIt will Fly you instantly to\\nanywhere you have visited."
     }
+  ],
+  "msg_0436": [
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00000",
+      "text": "Are you sure you want to\\nquit playing?"
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00001",
+      "text": "You have 50,000 Coins.\\nYou can’t collect any more."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00002",
+      "text": "You don’t have three Coins.\\nYou cannot play right now."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00003",
+      "text": "You have no coins.\\nYou cannot play now."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00004",
+      "text": "INSERT COINS"
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00005",
+      "text": "SPIN"
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00006",
+      "text": "STOP"
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00007",
+      "text": "{ALN_CENTER}Tap to insert three Coins."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00008",
+      "text": "{ALN_CENTER}Tap to spin the reels."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00009",
+      "text": "{ALN_CENTER}Tap to stop a reel."
+    },
+    {
+      "if": "SLOT_MACHINES",
+      "id": "msg_0436_00010",
+      "text": "{ALN_CENTER}Tap to insert one Coin."
+    }
   ]
 }

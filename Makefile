@@ -9,6 +9,10 @@ OPTFLAGS       := -O4,p
 include config.mk
 
 ALL_BUILDDIRS  := $(BUILD_DIR)/lib
+# SLOT_MACHINES: the slot machine app goes into overlay OVY_77, which retail leaves empty.
+ifneq ($(call expansion_setting,SLOT_MACHINES),0)
+EXPANSION_LSF_OBJECTS += OVY_77:asm/slot_machine.o
+endif
 include common.mk
 
 # The toolchain is console-only. Without an X/Wayland display, Wine's display drivers retry for ~8 s in

@@ -18,7 +18,7 @@ With every setting at its retail value, both games still match retail (checked w
 | Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
 | Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
 | More TMs, more species, new types (steps 3–5) | Not started |
-| Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done except SlotMachines. Compiled together; play-testing in progress |
+| Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done, SlotMachines included. Compiled together; play-testing in progress |
 | Critical captures, the remaining hg-engine options | Not started (see "Still to port") |
 | New ideas beyond hg-engine | Listed, not started (see "New ideas") |
 
@@ -258,7 +258,7 @@ as byte patches at retail addresses; here each is a named constant or a few line
 ## Options ported from the G4Patcher patches
 
 The DSPRE/G4Patcher patches (CatchExp, ExpShare, HMHelpers, InfiniteTMs, MoveReminder, RepelPrompt, ShinyChance,
-FastTextDefault) as settings. Their text and script changes are in the source: text through
+SlotMachines, FastTextDefault) as settings. Their text and script changes are in the source: text through
 `files/expansion_overrides.json` (rows replaced or added only when the setting is on), scripts behind `#if`.
 
 | Setting | Retail | What it changes | Where |
@@ -270,6 +270,7 @@ FastTextDefault) as settings. Their text and script changes are in the source: t
 | `SHINY_CHANCE_ODDS` | 8192 | 1 in N chance of a shiny for wild, roaming, gift Pokémon and eggs, with the PID still made by the game's own RNG | `src/field/encounter_check.c`, `src/pokemon.c` |
 | `HM_HELPERS` | 0 | A wild helper does field moves with only the badge; Fly through the Pidgeot Call (item 431) | `src/party.c`, `src/script_pokemon_util.c`, `scr_seq_0146.s`, `scr_seq_0875_T24.s` |
 | `MOVE_REMINDER_MENU` | 0 | "Remember" in the party menu opens the move relearner; `MOVE_REMINDER_NICKNAME` adds "Nickname" | `src/party_menu.c`, `src/start_menu.c` |
+| `SLOT_MACHINES` | 0 | The Japanese Game Corner slot machines next to Voltorb Flip: 1 the odd-numbered machines, 2 all; `CasinoGame n, 2/3` in a script also picks one | `asm/slot_machine.s` (overlay OVY_77), `ScrCmd_CasinoGame`, `files/slot_machine/` |
 
 Changes from the patches:
 - CatchExp with the Exp. Share: the patch could print "gained 0 Exp." for a small share. Here catch Exp. is split
@@ -279,7 +280,13 @@ Changes from the patches:
   HM" when she gives the Pidgeot Call.
 - MoveReminder: no "Forget a move" entry: with `INFINITE_TMS` HMs can be forgotten like any move, so the relearner
   replacing a move covers it.
-- SlotMachines isn't ported: the English ROM's slot graphics (`a/1/2/7`) are blank, so it needs the Japanese ones.
+- SlotMachines: the patch's overlay code is `asm/slot_machine.s`, converted from armips to mwasmarm syntax (every
+  code label is at its original Japanese offset). It is linked into OVY_77, which retail leaves empty, only when the
+  setting is on (`EXPANSION_LSF_OBJECTS` in `common.mk`). The English `a/1/2/7` has its five tile sets blanked; the
+  Japanese one (`files/slot_machine/gfx_jp.dat`) differs only in those, and is used with the setting on.
+  Played in game (a test script on the Route 29 sign): the machine opens with its graphics, takes 3 Coins for a
+  spin, and quitting returns to the field. The bottom bar shows "INSERT C", since "INSERT COINS" (bank 436 row 4) is
+  longer than the Japanese text it replaces.
 
 ### Differences from hg-engine (bugs it has that these avoid)
 

@@ -3,21 +3,8 @@
 #include "msgdata/msg/msg_0211.h"
 	.include "asm/macros/script.inc"
 
-// The "used <move>" message for a field move used from the overworld. With HM_HELPERS, when the move comes from a
-// helper (party slot HM_HELPER_SLOT in VAR_SPECIAL_x8004) it says "A wild <helper> helped out by using <move>!".
-	.macro FieldMoveUsedMsg msg, helper_msg
-#if HM_HELPERS
-	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
-	GoToIfEq 1f
-	NPCMsg \msg
-	GoTo 2f
-1:
-	NPCMsg \helper_msg
-2:
-#else
-	NPCMsg \msg
-#endif
-	.endm
+// HM_HELPERS: when the field move comes from a helper (party slot HM_HELPER_SLOT in VAR_SPECIAL_x8004), the
+// message is "A wild <helper> helped out by using <move>!" instead of "<name> used <move>!".
 
 	.rodata
 
@@ -74,7 +61,17 @@ _00AD:
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00001, msg_0211_00035
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00001
+#endif
+	NPCMsg msg_0211_00001
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00001
+_HelperMsg_00001:
+	NPCMsg msg_0211_00035
+_HelperMsgDone_00001:
+#endif
 	CloseMsg
 	GetPlayerState VAR_SPECIAL_RESULT
 	FollowMonIsInactiveOrVisible VAR_SPECIAL_x8006
@@ -221,7 +218,17 @@ _02D7:
 
 _02E6:
 	BufferPartyMonNick 0, VAR_SPECIAL_x8004
-	FieldMoveUsedMsg msg_0211_00005, msg_0211_00036
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00005
+#endif
+	NPCMsg msg_0211_00005
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00005
+_HelperMsg_00005:
+	NPCMsg msg_0211_00036
+_HelperMsgDone_00005:
+#endif
 	CloseMsg
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	GetPlayerState VAR_SPECIAL_RESULT
@@ -390,7 +397,17 @@ _0573:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_STRENGTH
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00011, msg_0211_00037
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00011
+#endif
+	NPCMsg msg_0211_00011
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00011
+_HelperMsg_00011:
+	NPCMsg msg_0211_00037
+_HelperMsgDone_00011:
+#endif
 	CloseMsg
 	GetFollowPokePartyIndex VAR_SPECIAL_x8005
 	GetPlayerState VAR_SPECIAL_RESULT
@@ -557,7 +574,17 @@ _07B5:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_ROCK_CLIMB
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00021, msg_0211_00038
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00021
+#endif
+	NPCMsg msg_0211_00021
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00021
+_HelperMsg_00021:
+	NPCMsg msg_0211_00038
+_HelperMsgDone_00021:
+#endif
 	CloseMsg
 	RockClimb VAR_SPECIAL_x8004
 	GoTo _0941
@@ -599,7 +626,17 @@ _0833:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_SURF
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00015, msg_0211_00039
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00015
+#endif
+	NPCMsg msg_0211_00015
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00015
+_HelperMsg_00015:
+	NPCMsg msg_0211_00039
+_HelperMsgDone_00015:
+#endif
 	CloseMsg
 	Surf VAR_SPECIAL_x8004
 	GoTo _0941
@@ -718,7 +755,17 @@ _09A6:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_WATERFALL
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00025, msg_0211_00040
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00025
+#endif
+	NPCMsg msg_0211_00025
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00025
+_HelperMsg_00025:
+	NPCMsg msg_0211_00040
+_HelperMsgDone_00025:
+#endif
 	CloseMsg
 	Waterfall VAR_SPECIAL_x8004
 	GoTo _0941
@@ -766,7 +813,17 @@ _0A43:
 	GetPartySlotWithMove VAR_SPECIAL_RESULT, MOVE_WHIRLPOOL
 	CopyVar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	BufferPartyMonNick 0, VAR_SPECIAL_RESULT
-	FieldMoveUsedMsg msg_0211_00030, msg_0211_00041
+#if HM_HELPERS
+	Compare VAR_SPECIAL_x8004, HM_HELPER_SLOT
+	GoToIfEq _HelperMsg_00030
+#endif
+	NPCMsg msg_0211_00030
+#if HM_HELPERS
+	GoTo _HelperMsgDone_00030
+_HelperMsg_00030:
+	NPCMsg msg_0211_00041
+_HelperMsgDone_00030:
+#endif
 	CloseMsg
 	Whirlpool VAR_SPECIAL_x8004
 	GoTo _0941
