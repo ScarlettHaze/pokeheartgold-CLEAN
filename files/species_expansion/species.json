@@ -304,6 +304,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 40,
@@ -641,6 +648,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 81,
@@ -969,6 +983,13 @@
     "spriteYOffset": -9,
     "shadowXOffset": -4,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -1299,6 +1320,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 33,
     "weightHectograms": 630,
@@ -1621,6 +1649,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -1962,6 +1997,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 555,
@@ -2299,6 +2341,13 @@
     "shadowXOffset": -2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 1500,
@@ -2624,6 +2673,13 @@
     "spriteYOffset": -17,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -2952,6 +3008,13 @@
     "spriteYOffset": -9,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -3290,6 +3353,13 @@
     "shadowXOffset": -1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 946,
@@ -3624,6 +3694,13 @@
     "spriteYOffset": -13,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -3994,6 +4071,13 @@
     "shadowXOffset": -3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 11,
     "weightHectograms": 270,
@@ -4302,6 +4386,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -4615,6 +4706,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 9,
@@ -4940,6 +5038,13 @@
     "shadowXOffset": -2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 610,
@@ -5262,6 +5367,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 101,
@@ -5577,6 +5689,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -5918,6 +6037,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 105,
@@ -6217,6 +6343,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -6549,6 +6682,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 110,
@@ -6848,6 +6988,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -7186,6 +7333,13 @@
     "shadowXOffset": -2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 135,
@@ -7484,6 +7638,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -7810,6 +7971,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 233,
@@ -8133,6 +8301,13 @@
     "shadowXOffset": 7,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 11,
     "weightHectograms": 605,
@@ -8454,6 +8629,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 21,
@@ -8772,6 +8954,13 @@
     "shadowXOffset": -2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 150,
@@ -9088,6 +9277,13 @@
     "shadowXOffset": -6,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 290,
@@ -9390,6 +9586,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -9695,6 +9898,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 16,
@@ -10010,6 +10220,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -10334,6 +10551,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 9,
     "weightHectograms": 1020,
@@ -10651,6 +10875,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 17,
@@ -10991,6 +11222,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 21,
@@ -11327,6 +11565,13 @@
     "shadowXOffset": 3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 9,
     "weightHectograms": 105,
@@ -11644,6 +11889,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -11968,6 +12220,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -12295,6 +12554,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -12641,6 +12907,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 125,
@@ -12976,6 +13249,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 400,
@@ -13308,6 +13588,13 @@
     "shadowXOffset": 7,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 14,
     "weightHectograms": 870,
@@ -13616,6 +13903,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -13929,6 +14223,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -14266,6 +14567,13 @@
     "shadowXOffset": 4,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 620,
@@ -14576,6 +14884,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 13,
@@ -14888,6 +15203,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 14,
     "weightHectograms": 510,
@@ -15190,6 +15512,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -15496,6 +15825,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -15820,6 +16156,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 205,
@@ -16126,6 +16469,13 @@
     "spriteYOffset": -18,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -16440,6 +16790,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -16765,6 +17122,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 3,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 25,
@@ -17093,6 +17457,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -17440,6 +17811,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 66,
@@ -17768,6 +18146,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -18102,6 +18487,13 @@
     "shadowXOffset": -1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 11,
     "weightHectograms": 163,
@@ -18421,6 +18813,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -18748,6 +19147,13 @@
     "spriteYOffset": -26,
     "shadowXOffset": 4,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -19083,6 +19489,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": -4,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -19425,6 +19838,13 @@
     "shadowXOffset": 1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 963,
@@ -19754,6 +20174,13 @@
     "spriteYOffset": -19,
     "shadowXOffset": -3,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -20094,6 +20521,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 929,
@@ -20422,6 +20856,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 280,
@@ -20747,6 +21188,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 145,
@@ -21065,6 +21513,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -21410,6 +21865,13 @@
     "shadowXOffset": -3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 118,
@@ -21751,6 +22213,13 @@
     "spriteYOffset": -9,
     "shadowXOffset": -4,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -22094,6 +22563,13 @@
     "shadowXOffset": 5,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 14,
     "weightHectograms": 140,
@@ -22414,6 +22890,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -22749,6 +23232,13 @@
     "spriteYOffset": 9,
     "shadowXOffset": 9,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 17,
@@ -23089,6 +23579,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 165,
@@ -23425,6 +23922,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -23778,6 +24282,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 95,
@@ -24129,6 +24640,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 14,
     "weightHectograms": 320,
@@ -24449,6 +24967,13 @@
     "spriteYOffset": -20,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -24782,6 +25307,13 @@
     "shadowXOffset": 3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 19,
     "weightHectograms": 1073,
@@ -25108,6 +25640,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -25442,6 +25981,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 811,
@@ -25756,6 +26302,13 @@
     "shadowXOffset": -5,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 58,
@@ -26052,6 +26605,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -26383,6 +26943,13 @@
     "shadowXOffset": -2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 58,
@@ -26711,6 +27278,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -27042,6 +27616,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -27376,6 +27957,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 10,
@@ -27708,6 +28296,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -28055,6 +28650,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 201,
@@ -28379,6 +28981,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 55,
@@ -28697,6 +29306,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": -2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 13,
@@ -29020,6 +29636,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 57,
@@ -29339,6 +29962,13 @@
     "shadowXOffset": -3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 11,
     "weightHectograms": 410,
@@ -29657,6 +30287,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -6,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 13,
@@ -29978,6 +30615,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -30303,6 +30947,13 @@
     "shadowXOffset": 4,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 19,
     "weightHectograms": 925,
@@ -30612,6 +31263,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": -3,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -30932,6 +31590,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -31272,6 +31937,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 330,
@@ -31587,6 +32259,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 10,
@@ -31896,6 +32575,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -32229,6 +32915,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 330,
@@ -32561,6 +33254,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 22,
     "weightHectograms": 1350,
@@ -32881,6 +33581,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 316,
@@ -33200,6 +33907,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 1,
     "weightHectograms": 6,
@@ -33513,6 +34227,13 @@
     "spriteYOffset": -18,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -33840,6 +34561,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": -2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -34178,6 +34906,13 @@
     "shadowXOffset": -3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 1100,
@@ -34481,6 +35216,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -34788,6 +35530,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 510,
@@ -35091,6 +35840,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 810,
@@ -35345,6 +36101,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": -2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -35654,6 +36417,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -35967,6 +36737,13 @@
     "spriteYOffset": 1,
     "shadowXOffset": 7,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 21,
@@ -36290,6 +37067,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 90,
@@ -36610,6 +37394,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -36944,6 +37735,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 31,
@@ -37274,6 +38072,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 130,
@@ -37599,6 +38404,13 @@
     "spriteYOffset": 13,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -37949,6 +38761,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 180,
@@ -38298,6 +39117,13 @@
     "shadowXOffset": -3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 360,
@@ -38646,6 +39472,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 1055,
@@ -38974,6 +39807,13 @@
     "spriteYOffset": -18,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -39322,6 +40162,13 @@
     "shadowXOffset": 1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 26,
     "weightHectograms": 2600,
@@ -39659,6 +40506,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 11,
     "weightHectograms": 1480,
@@ -39963,6 +40817,13 @@
     "spriteYOffset": -20,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -40296,6 +41157,13 @@
     "shadowXOffset": -12,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 253,
@@ -40626,6 +41494,13 @@
     "shadowXOffset": -3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 110,
@@ -40950,6 +41825,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 9,
     "weightHectograms": 200,
@@ -41272,6 +42154,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -41603,6 +42492,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": 4,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 16,
@@ -41941,6 +42837,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -42281,6 +43184,13 @@
     "spriteYOffset": 1,
     "shadowXOffset": -2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 28,
@@ -42624,6 +43534,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 6,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -42973,6 +43890,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 700,
@@ -43287,6 +44211,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 7,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 16,
@@ -43610,6 +44541,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 105,
@@ -43932,6 +44870,13 @@
     "spriteYOffset": 9,
     "shadowXOffset": -8,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -44264,6 +45209,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -44607,6 +45559,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 395,
@@ -44929,6 +45888,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 4,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -45257,6 +46223,13 @@
     "spriteYOffset": -23,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -45591,6 +46564,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -45929,6 +46909,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -46293,6 +47280,13 @@
     "shadowXOffset": 5,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 1600,
@@ -46604,6 +47598,13 @@
     "spriteYOffset": -19,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -46941,6 +47942,13 @@
     "shadowXOffset": -4,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 460,
@@ -47260,6 +48268,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 21,
     "weightHectograms": 2500,
@@ -47570,6 +48585,13 @@
     "spriteYOffset": -8,
     "shadowXOffset": 6,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 19,
@@ -47891,6 +48913,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 20,
@@ -48228,6 +49257,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 630,
@@ -48563,6 +49599,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 610,
@@ -48887,6 +49930,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": -4,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 32,
@@ -49219,6 +50269,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": -3,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 29,
@@ -49556,6 +50613,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 680,
@@ -49885,6 +50949,13 @@
     "shadowXOffset": 6,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 30,
     "weightHectograms": 3250,
@@ -50198,6 +51269,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -50536,6 +51614,13 @@
     "shadowXOffset": -3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 65,
@@ -50857,6 +51942,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": 7,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -51205,6 +52297,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 90,
@@ -51550,6 +52649,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -51913,6 +53019,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 900,
@@ -52233,6 +53346,13 @@
     "spriteYOffset": -17,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -52560,6 +53680,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -52906,6 +54033,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 390,
@@ -53231,6 +54365,13 @@
     "spriteYOffset": -22,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -53560,6 +54701,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -53907,6 +55055,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 400,
@@ -54234,6 +55389,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -54575,6 +55737,13 @@
     "shadowXOffset": 7,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 424,
@@ -54883,6 +56052,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -2,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -55197,6 +56373,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -55518,6 +56701,13 @@
     "shadowXOffset": -5,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 245,
@@ -55768,6 +56958,13 @@
     "shadowXOffset": 3,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 25,
@@ -56009,6 +57206,13 @@
     "spriteYOffset": -22,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -56307,6 +57511,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -56623,6 +57834,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -56943,6 +58161,13 @@
     "shadowXOffset": -1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 815,
@@ -57249,6 +58474,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 1,
@@ -57559,6 +58791,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 9,
@@ -57855,6 +59094,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": -5,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -58183,6 +59429,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 9,
@@ -58521,6 +59774,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 17,
     "weightHectograms": 910,
@@ -58842,6 +60102,13 @@
     "spriteYOffset": -17,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -59188,6 +60455,13 @@
     "shadowXOffset": -7,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 21,
     "weightHectograms": 1360,
@@ -59495,6 +60769,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -59810,6 +61091,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -60151,6 +61439,13 @@
     "shadowXOffset": -2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 85,
@@ -60465,6 +61760,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 20,
@@ -60776,6 +62078,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -61092,6 +62401,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 17,
     "weightHectograms": 530,
@@ -61402,6 +62718,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -61717,6 +63040,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 155,
@@ -62030,6 +63360,13 @@
     "shadowXOffset": -1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 35,
@@ -62338,6 +63675,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -62675,6 +64019,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 35,
@@ -63008,6 +64359,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 470,
@@ -63335,6 +64693,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -63676,6 +65041,13 @@
     "shadowXOffset": 1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 960,
@@ -63999,6 +65371,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 73,
@@ -64321,6 +65700,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 815,
@@ -64630,6 +66016,13 @@
     "spriteYOffset": -24,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -64949,6 +66342,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 353,
@@ -65257,6 +66657,13 @@
     "spriteYOffset": -19,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -65573,6 +66980,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -65907,6 +67321,13 @@
     "shadowXOffset": 3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 260,
@@ -66240,6 +67661,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": -6,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 25,
@@ -66586,6 +68014,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 252,
@@ -66929,6 +68364,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 27,
@@ -67275,6 +68717,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 235,
@@ -67620,6 +69069,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 215,
@@ -67929,6 +69385,13 @@
     "spriteYOffset": -17,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -68246,6 +69709,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 57,
@@ -68552,6 +70022,13 @@
     "spriteYOffset": -22,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -68864,6 +70341,13 @@
     "spriteYOffset": -9,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -69198,6 +70682,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 20,
     "weightHectograms": 1505,
@@ -69496,6 +70987,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -69823,6 +71321,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -70154,6 +71659,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -70490,6 +72002,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 50,
@@ -70824,6 +72343,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 9,
@@ -71162,6 +72688,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 995,
@@ -71497,6 +73030,13 @@
     "shadowXOffset": 0,
     "shadowSize": 0
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 20,
     "weightHectograms": 5050,
@@ -71830,6 +73370,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -72172,6 +73719,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 850,
@@ -72494,6 +74048,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": 6,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 30,
@@ -72825,6 +74386,13 @@
     "shadowXOffset": -3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 58,
     "weightHectograms": 2030,
@@ -73141,6 +74709,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": 1,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 50,
@@ -73461,6 +75036,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -73798,6 +75380,13 @@
     "shadowXOffset": -2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 90,
@@ -74131,6 +75720,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 17,
     "weightHectograms": 1950,
@@ -74456,6 +76052,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 15,
@@ -74777,6 +76380,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -75118,6 +76728,13 @@
     "shadowXOffset": 9,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 366,
@@ -75438,6 +77055,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 43,
@@ -75753,6 +77377,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 5,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -76084,6 +77715,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 830,
@@ -76386,6 +78024,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -76692,6 +78337,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -77002,6 +78654,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 18,
@@ -77320,6 +78979,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 12,
@@ -77637,6 +79303,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 148,
@@ -77951,6 +79624,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": 7,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 11,
@@ -78270,6 +79950,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -78596,6 +80283,13 @@
     "shadowXOffset": -1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 142,
@@ -78891,6 +80585,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -79199,6 +80900,13 @@
     "spriteYOffset": -25,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -79520,6 +81228,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 450,
@@ -79838,6 +81553,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": 7,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -80160,6 +81882,13 @@
     "shadowXOffset": 1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 17,
     "weightHectograms": 1800,
@@ -80472,6 +82201,13 @@
     "shadowXOffset": -3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 6,
     "weightHectograms": 34,
@@ -80765,6 +82501,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 1,
     "weightHectograms": 2,
@@ -81055,6 +82798,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": -9,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -81382,6 +83132,13 @@
     "spriteYOffset": -17,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -81711,6 +83468,13 @@
     "shadowXOffset": 1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 250,
@@ -82018,6 +83782,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 3,
@@ -82322,6 +84093,13 @@
     "shadowXOffset": -4,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 80,
@@ -82625,6 +84403,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -82936,6 +84721,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 1100,
@@ -83241,6 +85033,13 @@
     "shadowXOffset": 4,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 25,
     "weightHectograms": 9200,
@@ -83543,6 +85342,13 @@
     "shadowXOffset": 1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 40,
@@ -83844,6 +85650,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 18,
@@ -84161,6 +85974,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 15,
@@ -84476,6 +86296,13 @@
     "shadowXOffset": 3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 9,
     "weightHectograms": 185,
@@ -84783,6 +86610,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 15,
@@ -85088,6 +86922,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -85404,6 +87245,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -85741,6 +87589,13 @@
     "shadowXOffset": -2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 222,
@@ -86060,6 +87915,13 @@
     "spriteYOffset": -19,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -86388,6 +88250,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 21,
     "weightHectograms": 1350,
@@ -86682,6 +88551,13 @@
     "spriteYOffset": -25,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -86988,6 +88864,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -87301,6 +89184,13 @@
     "spriteYOffset": -5,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -87626,6 +89516,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 1,
     "weightHectograms": 3,
@@ -87946,6 +89843,13 @@
     "spriteYOffset": -13,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -88284,6 +90188,13 @@
     "shadowXOffset": -7,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 20,
     "weightHectograms": 828,
@@ -88547,6 +90458,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": 0,
     "shadowSize": 0
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -88874,6 +90792,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": 4,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 20,
@@ -89206,6 +91131,13 @@
     "shadowXOffset": 0,
     "shadowSize": 0
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 700,
@@ -89531,6 +91463,13 @@
     "shadowXOffset": 0,
     "shadowSize": 0
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 2500,
@@ -89831,6 +91770,13 @@
     "spriteYOffset": -26,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -90151,6 +92097,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 19,
@@ -90503,6 +92456,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 23,
     "weightHectograms": 1005,
@@ -90827,6 +92787,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 400,
@@ -91145,6 +93112,13 @@
     "spriteYOffset": -16,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -91467,6 +93441,13 @@
     "shadowXOffset": 3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 20,
     "weightHectograms": 2120,
@@ -91770,6 +93751,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -92100,6 +94088,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 7,
@@ -92412,6 +94407,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 9,
@@ -92744,6 +94746,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 30,
@@ -93080,6 +95089,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 39,
     "weightHectograms": 2100,
@@ -93398,6 +95414,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -93723,6 +95746,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -94057,6 +96087,13 @@
     "shadowXOffset": -1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 782,
@@ -94380,6 +96417,13 @@
     "shadowXOffset": -3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 205,
@@ -94689,6 +96733,13 @@
     "spriteYOffset": 2,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -95017,6 +97068,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 19,
     "weightHectograms": 455,
@@ -95334,6 +97392,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 212,
@@ -95577,6 +97642,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 1,
@@ -95816,6 +97888,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 1,
@@ -96137,6 +98216,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 34,
@@ -96460,6 +98546,13 @@
     "shadowXOffset": 6,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 40,
     "weightHectograms": 1200,
@@ -96767,6 +98860,13 @@
     "spriteYOffset": 1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -97088,6 +99188,13 @@
     "shadowXOffset": 3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 24,
     "weightHectograms": 3336,
@@ -97392,6 +99499,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 18,
@@ -97712,6 +99826,13 @@
     "shadowXOffset": -1,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 38,
     "weightHectograms": 1000,
@@ -98024,6 +100145,13 @@
     "shadowXOffset": 0,
     "shadowSize": 0
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 92,
     "weightHectograms": 9999,
@@ -98333,6 +100461,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 4,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -98649,6 +100784,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 55,
@@ -98984,6 +101126,13 @@
     "shadowXOffset": 7,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 24,
     "weightHectograms": 2300,
@@ -99312,6 +101461,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -99651,6 +101807,13 @@
     "shadowXOffset": -1,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 222,
@@ -99946,6 +102109,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -100274,6 +102444,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 36,
     "weightHectograms": 1500,
@@ -100593,6 +102770,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 55,
     "weightHectograms": 8200,
@@ -100911,6 +103095,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 130,
@@ -101219,6 +103410,13 @@
     "shadowXOffset": -7,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 445,
@@ -101493,6 +103691,13 @@
     "spriteYOffset": -20,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -101798,6 +104003,13 @@
     "shadowXOffset": 4,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 25,
     "weightHectograms": 8000,
@@ -102094,6 +104306,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -102395,6 +104614,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -102698,6 +104924,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 21,
     "weightHectograms": 900,
@@ -102989,6 +105222,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 45,
@@ -103277,6 +105517,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": -3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -103571,6 +105818,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 14,
     "weightHectograms": 330,
@@ -103858,6 +106112,13 @@
     "spriteYOffset": -9,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -104147,6 +106408,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -104444,6 +106712,13 @@
     "shadowXOffset": -6,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 19,
     "weightHectograms": 452,
@@ -104736,6 +107011,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 2,
     "weightHectograms": 18,
@@ -105026,6 +107308,13 @@
     "spriteYOffset": 18,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -105336,6 +107625,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 22,
     "weightHectograms": 750,
@@ -105586,6 +107882,13 @@
     "spriteYOffset": -20,
     "shadowXOffset": 1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 2,
@@ -105894,6 +108197,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": -5,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -106214,6 +108524,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 130,
@@ -106466,6 +108783,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -106783,6 +109107,13 @@
     "shadowXOffset": 3,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 400,
@@ -107059,6 +109390,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 34,
@@ -107332,6 +109670,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -107610,6 +109955,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 6,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 21,
@@ -107904,6 +110256,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 55,
@@ -108192,6 +110551,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -108490,6 +110856,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": 2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -108822,6 +111195,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 460,
@@ -109146,6 +111526,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 8,
     "weightHectograms": 280,
@@ -109459,6 +111846,13 @@
     "shadowXOffset": -5,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 10,
     "weightHectograms": 4,
@@ -109767,6 +112161,13 @@
     "spriteYOffset": 1,
     "shadowXOffset": 3,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -110136,6 +112537,13 @@
     "shadowXOffset": 1,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 582,
@@ -110436,6 +112844,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 400,
@@ -110696,6 +113111,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -111013,6 +113435,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 14,
@@ -111332,6 +113761,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 30,
     "weightHectograms": 500,
@@ -111615,6 +114051,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": -2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 28,
@@ -111910,6 +114353,13 @@
     "spriteYOffset": -4,
     "shadowXOffset": -2,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 29,
@@ -112208,6 +114658,13 @@
     "spriteYOffset": 8,
     "shadowXOffset": 3,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 200,
@@ -112515,6 +114972,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -112831,6 +115295,13 @@
     "spriteYOffset": -1,
     "shadowXOffset": 0,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 19,
@@ -113149,6 +115620,13 @@
     "shadowXOffset": 5,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 18,
     "weightHectograms": 951,
@@ -113447,6 +115925,13 @@
     "spriteYOffset": -2,
     "shadowXOffset": 5,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 18,
@@ -113770,6 +116255,13 @@
     "shadowXOffset": 3,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 24,
     "weightHectograms": 2900,
@@ -114090,6 +116582,13 @@
     "shadowXOffset": -5,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 13,
     "weightHectograms": 430,
@@ -114406,6 +116905,13 @@
     "shadowXOffset": 0,
     "shadowSize": 0
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 25,
     "weightHectograms": 605,
@@ -114694,6 +117200,13 @@
     "spriteYOffset": -15,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -114990,6 +117503,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -4,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 9,
@@ -115300,6 +117820,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 15,
     "weightHectograms": 312,
@@ -115586,6 +118113,13 @@
     "spriteYOffset": -18,
     "shadowXOffset": 2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -115879,6 +118413,13 @@
     "spriteYOffset": -11,
     "shadowXOffset": 3,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 10,
@@ -116182,6 +118723,13 @@
     "shadowXOffset": 10,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 3265,
@@ -116462,6 +119010,13 @@
     "spriteYOffset": -13,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 5,
@@ -116751,6 +119306,13 @@
     "spriteYOffset": -10,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -117054,6 +119616,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 18,
@@ -117359,6 +119928,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 3,
     "weightHectograms": 25,
@@ -117663,6 +120239,13 @@
     "spriteYOffset": -7,
     "shadowXOffset": 1,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -117975,6 +120558,13 @@
     "shadowXOffset": -2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 9,
     "weightHectograms": 410,
@@ -118277,6 +120867,13 @@
     "shadowXOffset": 0,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 4,
     "weightHectograms": 160,
@@ -118578,6 +121175,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -118897,6 +121501,13 @@
     "shadowXOffset": 0,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 23,
     "weightHectograms": 2400,
@@ -119176,6 +121787,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": 0,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 6,
@@ -119470,6 +122088,13 @@
     "spriteYOffset": 0,
     "shadowXOffset": -1,
     "shadowSize": 3
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 15,
@@ -119778,6 +122403,13 @@
     "shadowXOffset": 2,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 16,
     "weightHectograms": 620,
@@ -120071,6 +122703,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": -1,
     "shadowSize": 1
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 4,
@@ -120368,6 +123007,13 @@
     "shadowXOffset": -7,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 7,
     "weightHectograms": 591,
@@ -120657,6 +123303,13 @@
     "spriteYOffset": -6,
     "shadowXOffset": -16,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 7,
@@ -120990,6 +123643,13 @@
     "shadowXOffset": 2,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 12,
     "weightHectograms": 560,
@@ -121312,6 +123972,13 @@
     "shadowXOffset": 13,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 32,
     "weightHectograms": 1600,
@@ -121623,6 +124290,13 @@
     "spriteYOffset": -14,
     "shadowXOffset": 0,
     "shadowSize": 0
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 36,
@@ -121945,6 +124619,13 @@
     "shadowXOffset": 0,
     "shadowSize": 2
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 20,
     "weightHectograms": 1200,
@@ -122240,6 +124921,13 @@
     "shadowXOffset": 2,
     "shadowSize": 1
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 5,
     "weightHectograms": 170,
@@ -122531,6 +125219,13 @@
     "spriteYOffset": -13,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 8,
@@ -122830,6 +125525,13 @@
     "shadowXOffset": 5,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 21,
     "weightHectograms": 2100,
@@ -123082,6 +125784,13 @@
     "spriteYOffset": -12,
     "shadowXOffset": -2,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 3,
@@ -123372,6 +126081,13 @@
     "spriteYOffset": -3,
     "shadowXOffset": 0,
     "shadowSize": 0
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 12,
@@ -123680,6 +126396,13 @@
     "shadowXOffset": -6,
     "shadowSize": 3
    },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
    "metrics": {
     "heightDecimetres": 25,
     "weightHectograms": 3030,
@@ -123980,6 +126703,13 @@
     "spriteYOffset": 5,
     "shadowXOffset": 0,
     "shadowSize": 2
+   },
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
    },
    "metrics": {
     "heightDecimetres": 35,

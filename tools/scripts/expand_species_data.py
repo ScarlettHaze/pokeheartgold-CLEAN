@@ -16,6 +16,8 @@ gets a copy with the new species added where the game looks them up; IN's file n
     zukan_data.json                      Pokedex heights, weights, body shapes and the search lists
     zukan_hw_data_1_*.bin                Pokedex search areas, one byte per species
     a180_retail.dat                      battle sprite animations (files/a/1/8/0), one record per species in member 0
+    tp_param.csv                         following Pokemon parameters, one row per model: the new species' models go at
+                                         the end (SpeciesToOverworldModelIndexOffset in src/follow_mon.c)
     pms_retail.dat                       the species an egg hatches as (files/poketool/personal/pms.narc, not an
                                          archive): one u16 per species, egg and form
     msg_NNNN.gmm                         the per-species text banks: names, categories, Pokedex entries, heights,
@@ -382,6 +384,15 @@ def main():
         open(dst, 'wb').write(area_masks(open(src, 'rb').read(), species))
     elif name == 'a180_retail.dat':
         open(dst, 'wb').write(pokepic_anims(open(src, 'rb').read(), species))
+    elif name == 'tp_param.csv':
+        text = open(src, encoding='utf-8').read()
+        if not text.endswith('\n'):
+            text += '\n'
+        for sp in species:
+            f = sp['follower']
+            text += 'TSURE_POKE_%s,%d,%s,%s,%s,%d\n' % (sp['species'], f['unk0'], str(f['tooTall']).lower(),
+                                                       str(f['unk2_0']).lower(), str(f['hover']).lower(), f['unk3'])
+        open(dst, 'w', encoding='utf-8').write(text)
     elif name == 'pms_retail.dat':
         open(dst, 'wb').write(baby_species(open(src, 'rb').read(), species))
     else:

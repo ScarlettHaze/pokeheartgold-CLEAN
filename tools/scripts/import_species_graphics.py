@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the battle sprites, party icons and cries of the new species from an hg-engine checkout.
+"""Copy the battle sprites, party icons, overworld sprites and cries of the new species from an hg-engine checkout.
 
     import_species_graphics.py HG_ENGINE_DIR
 
@@ -7,6 +7,9 @@ For each species in files/species_expansion/species.json, copies hg-engine's dat
 
     {male,female}/{front,back}.png(.key)  -> files/species_expansion/pokegra/<id>/{male,female}/...
     icon.png                              -> files/species_expansion/icons/<id>.png
+    overworld.png                         -> files/species_expansion/overworlds/<id>.png (the 8 frames of the
+                                             following Pokemon, top to bottom; tools/scripts/make_follower_model.py)
+    overworld-tsure_poke{0,1}.pal         -> files/species_expansion/overworlds/<id>_{normal,shiny}.pal
 
 and sound/cries/<hg-engine species ID>.wav to files/species_expansion/cries/<id>.wav
 (tools/scripts/sdat_add_cries.py adds them to the sound archive).
@@ -41,6 +44,11 @@ def main():
                     shutil.copyfile(png + '.key', os.path.join(dst, gender, facing + '.png.key'))
         os.makedirs(os.path.join(EXPANSION, 'icons'), exist_ok=True)
         shutil.copyfile(os.path.join(src, 'icon.png'), os.path.join(EXPANSION, 'icons', '%04d.png' % sp['id']))
+        os.makedirs(os.path.join(EXPANSION, 'overworlds'), exist_ok=True)
+        shutil.copyfile(os.path.join(src, 'overworld.png'), os.path.join(EXPANSION, 'overworlds', '%04d.png' % sp['id']))
+        for pal, kind in (('tsure_poke0', 'normal'), ('tsure_poke1', 'shiny')):
+            shutil.copyfile(os.path.join(src, 'overworld-%s.pal' % pal),
+                            os.path.join(EXPANSION, 'overworlds', '%04d_%s.pal' % (sp['id'], kind)))
         os.makedirs(os.path.join(EXPANSION, 'cries'), exist_ok=True)
         shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
                         os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))

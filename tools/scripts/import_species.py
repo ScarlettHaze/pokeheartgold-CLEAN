@@ -4,7 +4,7 @@
     import_species.py HG_ENGINE_DIR [OUT_JSON]
 
 Reads files/species_expansion/selection.txt (National Dex numbers) and hg-engine's data/Species.c, Evolutions.c,
-BaseExperienceTable.c, IconPaletteTable.c, HeightTable.c, SpriteOffsets.c, BabyMons.c and
+BaseExperienceTable.c, IconPaletteTable.c, HeightTable.c, SpriteOffsets.c, FollowerProperties.c, BabyMons.c and
 data/learnsets/learnsets.json (and files/species_expansion/body_shapes.json for the Pokedex body shapes), and writes
 files/species_expansion/species.json: one record per new species, already in this decomp's names, with stand-ins
 (files/species_expansion/standins.json) for the moves, abilities, items and evolution methods this game doesn't
@@ -52,6 +52,19 @@ def gender_ratio(value):
     return {0: 0.0, 31: 0.125, 63: 0.25, 127: 0.5, 191: 0.75, 254: 1.0, 255: 2.0}.get(value, round((value + 0.5) / 254.75, 6))
 
 
+FOLLOWER_VALUES = {'OVERWORLD_CAN_ENTER': 0, 'OVERWORLD_NO_ENTRY': 1, 'OVERWORLD_BOUNCE_FAST': 0x00,
+                   'OVERWORLD_BOUNCE_MED': 0x10, 'OVERWORLD_BOUNCE_SLOW': 0x11}
+
+
+def follower(props):
+    # tp_param.csv: too_tall is hg-engine's size (can't go indoors), and its bounce byte holds unk2_0 (low nibble) and
+    # hover (high nibble).
+    value = {k: FOLLOWER_VALUES.get(v, v) if isinstance(v, str) else v for k, v in props.items()}
+    bounce = value.get('bounce', 0)
+    return {'unk0': value.get('unk0', 0), 'tooTall': bool(value.get('size', 0)), 'unk2_0': bool(bounce & 0xF),
+            'hover': bool(bounce >> 4), 'unk3': value.get('unk3', 0)}
+
+
 def main():
     hg = sys.argv[1]
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'files/species_expansion/species.json')
@@ -79,6 +92,7 @@ def main():
     icon_pal = read_table(open(os.path.join(data, 'IconPaletteTable.c')).read(), 'gIconPalTable')
     heights = read_table(open(os.path.join(data, 'HeightTable.c')).read(), '__data')
     sprite_anims = read_table(open(os.path.join(data, 'SpriteOffsets.c')).read(), '__data')
+    follower_props = read_table(open(os.path.join(data, 'FollowerProperties.c')).read(), 'FollowerProperties')
     babies = read_table(open(os.path.join(data, 'BabyMons.c')).read(), 'sBabyMons')
     learnsets = json.load(open(os.path.join(data, 'learnsets/learnsets.json')))
 
@@ -208,6 +222,7 @@ def main():
             'iconPalette': icon_pal.get(name, 0),
             'spriteHeights': heights.get(name, [0, 0, 0, 0]),
             'spriteAnim': sprite_anims[name],
+            'follower': follower(follower_props.get(name, {})),
             'metrics': metrics,
             'graphics': 'data/graphics/sprites/' + graphics_dir(short),
             'notes': notes,

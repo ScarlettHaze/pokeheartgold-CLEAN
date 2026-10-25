@@ -17,7 +17,7 @@ With every setting at its retail value, both games still match retail (checked w
 | Rule settings from hg-engine (12 so far, see "Rule settings") | Done. All compiled together, checked in the disassembly, and the ROM boots. Played in game: fast text, and the Gen 5 experience formula (see "Tested in game"). The rest haven't been played in game |
 | Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
 | Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
-| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons, sprite animations and cries for 390 species are in; overworld models and wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary and a wild battle |
+| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons, sprite animations, cries and following Pokémon for 390 species are in; wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary, a wild battle, cries, Snivy and Reshiram following |
 | Fairy type (`FAIRY_TYPE`) | Done |
 | More TMs, new types beyond Fairy (steps 3 and 5) | Not started |
 | Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done, SlotMachines included. Compiled together; play-testing in progress |
@@ -225,9 +225,13 @@ How it fits in:
   lists, the text banks (names, categories, Pokédex entries, heights, weights) and the sprite animations
   (`a/1/8/0`, moved to `files/species_expansion/a180_retail.dat`).
 - Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`
-  (`tools/scripts/import_species_graphics.py`). The new species have no footprints (a blank one is added), and
-  follow as a retail species with the same body shape (`src/data/species_follow_standins.h`) until their overworld
-  models are imported.
+  (`tools/scripts/import_species_graphics.py`). The new species have no footprints (a blank one is added).
+- Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
+  `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model,
+  which it reproduces exactly from hg-engine's frames of those two. The models follow the retail ones (overworld model
+  566 on, so mmodel 863 on and `tp_param` rows from hg-engine's follower properties), and their sprites follow the
+  last retail sprite (1050 on, `src/data/species_follow_sprites.h`). The follow interactions' per-species attributes
+  (a/2/3/1) come from a retail species with the same body shape (`src/data/species_follow_standins.h`).
 - The Pokédex body shapes come from PokéAPI (`body_shapes.json`): hg-engine has placeholders.
 - Save: the Pokédex flags grow (it still fits its save block); the Battle Frontier records and the Pokéathlon medals
   stay at their retail size and cover only the retail species.
@@ -242,7 +246,7 @@ How it fits in:
   the main arena's unused ~120 KB: some screens leave under 20 KB of it free, about one retail cry.
 
 Still missing:
-- Overworld models for following, and the Pokédex area data (they show as found nowhere).
+- The Pokédex area data (they show as found nowhere), and female follower sprites (hg-engine has one sprite per new species).
 - Wild encounters, trainers and gifts: the new species can't be found in the game yet.
 - The tile list in the Pokédex prints three digits, so #1000 and up show their last three there.
 - Three species have more than 20 level-up moves; the extra level 1 moves are left out. The Pokédex type search has

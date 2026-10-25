@@ -1644,6 +1644,10 @@ u32 FollowMon_GetSpriteID(int species, u16 form, u32 gender) {
 
     if (species <= 0 || species > NATIONAL_DEX_COUNT) {
         ret = SPRITE_FOLLOWER_MON_BULBASAUR;
+#if EXPANDED_SPECIES
+    } else if (species > SPECIES_ARCEUS) {
+        ret = SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + species - (SPECIES_ARCEUS + 1);
+#endif
     } else {
         ret = SPRITE_FOLLOWER_MON_BULBASAUR + SpeciesToOverworldModelIndexOffset(species);
         if (OverworldModelLookupHasFemaleForm(species)) {
@@ -1997,8 +2001,9 @@ void FollowMonMood_MoveTowardsNeutral(FollowMonMood *followMonMood) {
 #if EXPANDED_SPECIES
 #include "data/species_follow_standins.h"
 
-// The species after Arceus have no overworld models yet: each uses the model of a retail species like it.
-int FollowMon_GetModelSpecies(int species) {
+// The follow attributes (NARC a/2/3/1, FollowMonSituation_SetSpeciesAttr) have no entries for the species after
+// Arceus: each uses those of a retail species like it.
+int FollowMon_GetStandInSpecies(int species) {
     if (species > SPECIES_ARCEUS && species <= NATIONAL_DEX_COUNT) {
         return sFollowMonStandIns[species - (SPECIES_ARCEUS + 1)];
     }
@@ -2008,14 +2013,18 @@ int FollowMon_GetModelSpecies(int species) {
 
 int SpeciesToOverworldModelIndexOffset(int species) {
 #if EXPANDED_SPECIES
-    species = FollowMon_GetModelSpecies(species);
+    if (species > SPECIES_ARCEUS && species <= NATIONAL_DEX_COUNT) {
+        return FOLLOWER_MON_FIRST_NEW_SPECIES + species - (SPECIES_ARCEUS + 1);
+    }
 #endif
     return sModelIndexLUT[species];
 }
 
 int OverworldModelLookupFormCount(int species) {
 #if EXPANDED_SPECIES
-    species = FollowMon_GetModelSpecies(species);
+    if (species > SPECIES_ARCEUS && species <= NATIONAL_DEX_COUNT) {
+        return 0;
+    }
 #endif
     if (!(species > 0 && species <= NATIONAL_DEX_COUNT)) {
         GF_ASSERT(FALSE);
@@ -2028,7 +2037,9 @@ int OverworldModelLookupFormCount(int species) {
 
 BOOL OverworldModelLookupHasFemaleForm(int species) {
 #if EXPANDED_SPECIES
-    species = FollowMon_GetModelSpecies(species);
+    if (species > SPECIES_ARCEUS && species <= NATIONAL_DEX_COUNT) {
+        return FALSE;
+    }
 #endif
     if (!(species > 0 && species <= NATIONAL_DEX_COUNT)) {
         GF_ASSERT(FALSE);

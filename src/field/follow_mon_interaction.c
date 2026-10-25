@@ -721,7 +721,7 @@ static void FollowMonSituation_SetFacing(FieldSystem *fieldSystem, FollowMonSitu
 static void FollowMonSituation_SetSpeciesAttr(int species, FollowMonSituation *situation) {
     u8 *attrs;
 #if EXPANDED_SPECIES
-    species = FollowMon_GetModelSpecies(species);
+    species = FollowMon_GetStandInSpecies(species);
 #endif
     if (species <= SPECIES_NONE || species > SPECIES_ARCEUS) {
         GF_ASSERT(FALSE);

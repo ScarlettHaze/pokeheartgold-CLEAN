@@ -1,12 +1,23 @@
 #ifndef POKEHEARTGOLD_FOLLOW_MON_H
 #define POKEHEARTGOLD_FOLLOW_MON_H
 
+#include "constants/species.h"
+
 #include "expansion_config.h"
 #include "heap.h"
 #include "map_object.h"
 #include "map_object_manager.h"
 
 #define FOLLOW_MON_PARAM_SPECIES 0
+
+#if EXPANDED_SPECIES
+// The following Pokemon of the species after Arceus come after the retail ones: their models (overworld model index,
+// so tp_param row, and mmodel member MMODEL_FOLLOWER_MON_BASE + index) after the 566 retail ones, and their sprites
+// after the last retail sprite (src/data/species_follow_sprites.h).
+#define FOLLOWER_MON_FIRST_NEW_SPECIES        566
+#define SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES 1050
+#define SPRITE_FOLLOWER_MON_LAST_NEW_SPECIES  (SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + MAX_SPECIES - (SPECIES_ARCEUS + 1))
+#endif
 
 LocalMapObject *FollowMon_InitMapObject(MapObjectManager *mapObjectManager, int x, int y, int direction, u32 mapNo);
 void FollowMon_ChangeMon(MapObjectManager *mapObjectManager, u32 mapNo);
@@ -40,7 +51,7 @@ void FollowMonMood_SetMon(FollowMonMood *followMonMood, Pokemon *mon, u16 specie
 void FollowMonMood_MoveTowardsNeutral(FollowMonMood *followMonMood);
 int SpeciesToOverworldModelIndexOffset(int species);
 #if EXPANDED_SPECIES
-int FollowMon_GetModelSpecies(int species);
+int FollowMon_GetStandInSpecies(int species);
 #endif
 int OverworldModelLookupFormCount(int species);
 BOOL OverworldModelLookupHasFemaleForm(int species);

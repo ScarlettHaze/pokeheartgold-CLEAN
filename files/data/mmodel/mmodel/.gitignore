@@ -1,1 +1,6 @@
 *.bin
+# Made for EXPANDED_SPECIES (mmodel.mk): members 863 and up
+mmodel_0000086[3-9].NSBTX
+mmodel_000008[7-9]?.NSBTX
+mmodel_000009??.NSBTX
+mmodel_00001???.NSBTX

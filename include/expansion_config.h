@@ -206,7 +206,7 @@
 // 390 more species after Arceus (files/species_expansion: the list, the data imported from hg-engine and the
 // stand-ins for moves, abilities and items the game doesn't have). The eggs and form IDs move after the new species,
 // so the save format changes: a save from another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new
-// species follow as a retail species and can't be found in the game (docs/EXPANSION_PLAN.md).
+// species can't be found in the game (docs/EXPANSION_PLAN.md).
 #ifndef EXPANDED_SPECIES
 #define EXPANDED_SPECIES 0 // retail: 0
 #endif
