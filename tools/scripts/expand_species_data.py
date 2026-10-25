@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add the new species of EXPANDED_SPECIES (include/expansion_config.h) to one of the game's data files.
 
-    expand_species_data.py SPECIES_JSON IN OUT
+    expand_species_data.py SPECIES_JSON IN OUT [LEVEL_UP_MOVES_MAX]
 
 SPECIES_JSON is files/species_expansion/species.json (tools/scripts/import_species.py). IN is the retail file and OUT
 gets a copy with the new species added where the game looks them up; IN's file name says what it is:
@@ -31,7 +31,8 @@ import struct
 import sys
 
 LAST_RETAIL_SPECIES = 493  # SPECIES_ARCEUS
-LEVEL_UP_MOVES_MAX = 20  # LEVEL_UP_LEARNSET_MAX less the terminator, in the narrower learnset format
+# LEVEL_UP_LEARNSET_MAX less the terminator: 20, or 40 with EXPANDED_LEARNSETS (wotbl.mk passes it)
+LEVEL_UP_MOVES_MAX = 20
 EGG_MOVES_MAX = 16  # MAX_EGG_MOVES
 EVOS_PER_SPECIES_MAX = 7  # MAX_EVOS_PER_POKE
 THIN_SPACE = ' '
@@ -366,8 +367,11 @@ JSON_KINDS = {
 
 
 def main():
-    if len(sys.argv) != 4:
+    global LEVEL_UP_MOVES_MAX
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
+    if len(sys.argv) == 5:
+        LEVEL_UP_MOVES_MAX = int(sys.argv[4])
     manifest = load(sys.argv[1])
     species = manifest['species']
     src, dst = sys.argv[2], sys.argv[3]

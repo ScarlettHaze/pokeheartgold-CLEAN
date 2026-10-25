@@ -3,6 +3,8 @@
 
 #include "application/zukanlist/zkn_data/zukan_data.naix"
 
+#include "expansion_config.h"
+
 #define DEX_SEARCH_CRITERIA_SORT_ORDER 0
 #define DEX_SEARCH_CRITERIA_LETTER     1
 #define DEX_SEARCH_CRITERIA_TYPE1      2
@@ -74,6 +76,13 @@
 #define DEX_SEARCH_TYPE_ALL      ((DEX_SEARCH_TYPE_DARK) + 1)
 #define DEX_SEARCH_TYPE_SUBMIT   ((DEX_SEARCH_TYPE_DARK) + 2)
 #define DEX_SEARCH_TYPE_CANCEL   ((DEX_SEARCH_TYPE_DARK) + 3)
+#if FAIRY_TYPE
+// The Fairy button comes after cancel in the type grid (sSearchTypeHitboxes), so its value does too.
+#define DEX_SEARCH_TYPE_FAIRY ((DEX_SEARCH_TYPE_DARK) + 4)
+#define DEX_SEARCH_TYPE_COUNT ((DEX_SEARCH_TYPE_FAIRY) + 1)
+#else
+#define DEX_SEARCH_TYPE_COUNT ((DEX_SEARCH_TYPE_CANCEL) + 1)
+#endif
 
 #define DEX_SEARCH_BODYTYPE_QUADRUPED        (NARC_zukan_data_sort_order_body_style_quadruped - NARC_zukan_data_sort_order_body_style_quadruped)
 #define DEX_SEARCH_BODYTYPE_BIPEDAL_TAILLESS (NARC_zukan_data_sort_order_body_style_bipedal_tailless - NARC_zukan_data_sort_order_body_style_quadruped)

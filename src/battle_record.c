@@ -507,7 +507,7 @@ u64 BattleRecordHeader_GetField(BattleRecordHeader *header, enum BattleRecordHea
     switch (field) {
     case BATTLE_RECORD_HEADER_SPECIES:
         GF_ASSERT(index < 12);
-        if (header->species[index] > SPECIES_ARCEUS) {
+        if (header->species[index] > NATIONAL_DEX_COUNT) {
             return 0;
         }
         return header->species[index];

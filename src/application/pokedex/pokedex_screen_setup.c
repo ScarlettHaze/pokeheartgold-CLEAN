@@ -10,11 +10,11 @@
 
 #include "dex_mon_measures.h"
 #include "gf_gfx_loader.h"
-#include "pokedex_util.h"
-#include "sprite_system.h"
-#include "sound_playback.h"
 #include "pokedex_language.h"
 #include "pokedex_language_order.h"
+#include "pokedex_util.h"
+#include "sound_playback.h"
+#include "sprite_system.h"
 
 static void PokedexApp_SetListBgPriorities(void);
 static void PokedexApp_SetSearchBgPriorities(void);
@@ -321,7 +321,7 @@ static const PokedexBgRect sSearchOrderOptionRects[] = {
     { 18, 14, 11, 2 },
 };
 
-static const PokedexBgRect sSearchTypeOptionRects[18] = {
+static const PokedexBgRect sSearchTypeOptionRects[] = {
     { 0,  5,  8, 2 },
     { 8,  5,  8, 2 },
     { 16, 5,  8, 2 },
@@ -340,6 +340,11 @@ static const PokedexBgRect sSearchTypeOptionRects[18] = {
     { 24, 14, 8, 2 },
     { 0,  17, 8, 2 },
     { 8,  17, 8, 2 },
+#if FAIRY_TYPE
+    { 8,  17, 8, 2 }, // OK and cancel aren't highlighted
+    { 8,  17, 8, 2 },
+    { 16, 17, 8, 2 }, // Fairy
+#endif
 };
 
 static const PokedexBgRect sSearchAreaOptionRects[] = {
@@ -1054,6 +1059,26 @@ static void PokedexApp_3DigitNumToTiles(u16 *dest, u16 num, u16 baseTile) {
     }
 }
 
+#if EXPANDED_SPECIES
+// A Pokedex number in a list cell: numbers from #1000 on put their first digit over the caught mark before the
+// other three (the dark digits still tell a caught one).
+static void PokedexApp_DexNumToTiles(u16 *dest, u16 num, u16 baseTile) {
+    if (num >= 1000) {
+        dest[-1] = (baseTile + num / 1000) | 0x1000;
+        PokedexApp_3DigitNumToTiles(dest, num % 1000, baseTile);
+    } else {
+        PokedexApp_3DigitNumToTiles(dest, num, baseTile);
+    }
+}
+
+// The National Dex list is in species order, which from #819 on isn't the National Dex order; the Johto list is in
+// Johto Dex order.
+#define LIST_DEX_NO(pokedexApp, entryIndex) ((pokedexApp)->dexMode ? Pokedex_ConvertToShownDexNo(TRUE, (entryIndex) + 1) : (entryIndex) + 1)
+#else
+#define PokedexApp_DexNumToTiles            PokedexApp_3DigitNumToTiles
+#define LIST_DEX_NO(pokedexApp, entryIndex) ((entryIndex) + 1)
+#endif
+
 u16 *PokedexApp_BuildListNumberTilemap(PokedexAppData *pokedexApp, u32 firstIndex) {
     u16 *ret = Heap_AllocAtEnd(HEAP_ID_POKEDEX_APP, 160 * 10 * sizeof(u16));
     u16 *cellTilemap = BgCellManager_GetCellTilemap(pokedexApp->bgCellManager, 5);
@@ -1068,9 +1093,9 @@ u16 *PokedexApp_BuildListNumberTilemap(PokedexAppData *pokedexApp, u32 firstInde
             }
             if (pokedexApp->listEntries[entryIndex].caughtState == POKEDEXAPP_ENTRY_CAUGHT) {
                 ret[160 * i + 36 + 5 * j] = 0x1002;
-                PokedexApp_3DigitNumToTiles(&ret[160 * i + 37 + 5 * j], entryIndex + 1, 3);
+                PokedexApp_DexNumToTiles(&ret[160 * i + 37 + 5 * j], LIST_DEX_NO(pokedexApp, entryIndex), 3);
             } else {
-                PokedexApp_3DigitNumToTiles(&ret[160 * i + 37 + 5 * j], entryIndex + 1, 14);
+                PokedexApp_DexNumToTiles(&ret[160 * i + 37 + 5 * j], LIST_DEX_NO(pokedexApp, entryIndex), 14);
             }
         }
     }
@@ -1092,9 +1117,9 @@ u16 *PokedexApp_BuildSearchResultNumberTilemap(PokedexAppData *pokedexApp, u32 f
             u32 dexNo = Pokedex_ConvertToShownDexNo(pokedexApp->dexMode, pokedexApp->listEntries[entryIndex].species);
             if (pokedexApp->listEntries[entryIndex].caughtState == POKEDEXAPP_ENTRY_CAUGHT) {
                 ret[160 * i + 36 + 5 * j] = 0x1002;
-                PokedexApp_3DigitNumToTiles(&ret[160 * i + 37 + 5 * j], dexNo, 3);
+                PokedexApp_DexNumToTiles(&ret[160 * i + 37 + 5 * j], dexNo, 3);
             } else {
-                PokedexApp_3DigitNumToTiles(&ret[160 * i + 37 + 5 * j], dexNo, 14);
+                PokedexApp_DexNumToTiles(&ret[160 * i + 37 + 5 * j], dexNo, 14);
             }
         }
     }
@@ -1296,6 +1321,10 @@ void PokedexApp_SetupSearchPage(PokedexAppData *pokedexApp, int searchPage, int 
         break;
     case 3:
         GfGfxLoader_LoadScrnDataFromOpenNarc(pokedexApp->gfxNarc, NARC_zukan_gra_zukan_gra_00000064_NSCR_lz, pokedexApp->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, TRUE, HEAP_ID_POKEDEX_APP);
+#if FAIRY_TYPE
+        // The Fairy button: a copy of the Dark one, two places to its right.
+        CopyToBgTilemapRect(pokedexApp->bgConfig, GF_BG_LYR_MAIN_2, 16, 17, 8, 2, GetBgTilemapBuffer(pokedexApp->bgConfig, GF_BG_LYR_MAIN_2), 0, 17, 32, 32);
+#endif
         PokedexApp_HighlightSearchTypes(pokedexApp);
         PokedexApp_CreateSearchTypeGrid(pokedexApp);
         PokedexApp_DrawSearchMessage(pokedexApp, 4);

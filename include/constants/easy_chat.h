@@ -458,7 +458,19 @@
 #define EC_WORD_UNION_SECRET_BASE  (1494)
 
 #define EC_WORD_NULL (0xFFFF)
-#define EC_GROUP_MAX (11)
+#if EXPANDED_SPECIES
+// The species after Arceus are words after the retail ones, in a group of their own: their names are in the species
+// name bank at their species IDs (GetCategoryAndMsgNoByECWordIdx).
+#define EC_GROUP_NEW_POKEMON         (11)
+#define EC_WORDS_NEW_POKEMON_MIN     (1495)
+#define EC_WORDS_NEW_POKEMON_COUNT   (MAX_SPECIES - SPECIES_ARCEUS)
+#define EC_WORD_NEW_POKEMON(species) (EC_WORDS_NEW_POKEMON_MIN + (species) - (SPECIES_ARCEUS + 1))
+#define EC_WORD_COUNT                (EC_WORDS_NEW_POKEMON_MIN + EC_WORDS_NEW_POKEMON_COUNT)
+#define EC_GROUP_MAX                 (12)
+#else
+#define EC_WORD_COUNT (1495)
+#define EC_GROUP_MAX  (11)
+#endif
 #define EC_WORD_MASK (0xFFF)
 
 #endif // POKEHEARTGOLD_CONSTANTS_EASY_CHAT_H

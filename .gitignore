@@ -123,3 +123,4 @@ files/data/sound/gs_sound_data.sdat
 # Data files with the new species of EXPANDED_SPECIES (files/species_expansion/species_expansion.mk)
 *.expanded.json
 *.expanded.csv
+*.fairy.json

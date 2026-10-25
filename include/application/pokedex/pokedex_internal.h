@@ -111,6 +111,14 @@ enum {
     POKEDEXAPP_MAINSEQ_MAX = 93,
 };
 
+#if FAIRY_TYPE
+#define POKEDEX_WINDOW_COUNT 102 // and the search page's Fairy button
+#else
+#define POKEDEX_WINDOW_COUNT 101
+#endif
+
+#define POKEDEX_LIST_LEN (NATIONAL_DEX_COUNT + 25) // the list, then a page of blank entries
+
 typedef struct PokedexAppData PokedexAppData;
 
 typedef struct PokedexFlashButtonState {
@@ -306,7 +314,7 @@ struct PokedexAppData {
     PokedexArgs *args;                              // 0x0000
     BgConfig *bgConfig;                             // 0x0004
     BgCellManager *bgCellManager;                   // 0x0008
-    Window windows[101];                            // 0x000C
+    Window windows[POKEDEX_WINDOW_COUNT];           // 0x000C
     MsgData *msgData;                               // 0x065C
     MessageFormat *msgFormat;                       // 0x0660
     String *strBufFormatted;                        // 0x0664
@@ -321,7 +329,7 @@ struct PokedexAppData {
     u32 keyInput;                                   // 0x0864
     PokedexSeqState seqState;                       // 0x0868
     PokedexSearchResults searchResults;             // 0x0878
-    PokedexListEntry listEntries[518];              // 0x1030
+    PokedexListEntry listEntries[POKEDEX_LIST_LEN]; // 0x1030
     void *heights;                                  // 0x1848
     void *weights;                                  // 0x184C
     PokedexSliderValue *sliderValues;               // 0x1850

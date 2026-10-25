@@ -49,6 +49,22 @@ retail build:
 | Level-up move at 6 | | learned Razor Leaf | Razor Leaf |
 | Text speed | 1 character per frame | whole words at once | 4 characters per frame |
 
+On the HeartGold build with every setting on (EXPERIENCE_FORMULA_GEN 7), from the same save:
+
+| Test | Result | Expected |
+|---|---|---|
+| Party menu of Chikorita (knows all its level-up moves) | NICKNAME, no REMEMBER | the same |
+| NICKNAME | naming screen; the new name shows, back on the same Pokémon | the same |
+| Experience from a wild Lv4 Rattata, Chikorita Lv5 | 40 | ⌊57 × 4 / 5⌋ × (18/19)^2.5 + 1 = 40 |
+| Battle end (RESTORE_HELD_ITEMS_AFTER_BATTLE, STATIC_HP_BAR on) | back in the field, no problem | the same |
+| VICTORY_POSE: a wild Sentret faints | Chikorita plays its animation after the Sentret sinks, before "fainted!" | the same |
+| TRANSPARENT_TEXTBOX: talking to the following Chikorita | the hedge and path show through the box; the field is normal after it closes | the same |
+| EV_IV_SUMMARY: L, R, SELECT on the stats page | title EVs with all 0, IVs (HP 19, Atk 30, Def 8, ...), SKILLS with HP 20/20 | the same; Atk IV 30 gives 11, 9 with its nature |
+| WILD_DOUBLE_BATTLES (chance set to 100 for the test, a second Pokémon added to the party): walking in Route 29 grass | "A wild SENTRET and PIDGEY appeared!", "Go! CHIKORITA and CHIKORITA!", both sides act; a Poké Ball is refused ("impossible to aim") until Pidgey faints, then it goes to the Sentret, which is caught with its battle HP and both Chikorita get Exp | the same |
+| WILD_DOUBLE_BATTLES_SOLO (chance 100, only Chikorita in the party) | "Go! CHIKORITA!", the trainer's colours right, the target screen shows the empty place, both wild Pokémon attack Chikorita; a ball goes to the one left; when Chikorita faints, "blacked out!" and home | the same |
+| FRIENDSHIP_EFFECTS (test build: friendship read as 255, survive and cure chances 100%): Chikorita poisoned, then 1 HP, in a battle with a Hoothoot | "CHIKORITA cured its poison status so you wouldn't worry!" at the end of the turn, PSN gone; "CHIKORITA toughed it out so you wouldn't feel sad!" at 1/20 HP after a hit that would knock it out | the same; the accuracy, critical-hit and Exp parts are chance and arithmetic changes, not checked on screen |
+| FAIRY_TYPE: the party's Chikorita made a Clefairy with Charm (RAM edit) | summary: Type FAIRY with a pink icon, Charm with a FAIRY icon; in battle the Charm button is pink with the FAIRY icon | the same |
+
 ## Ground rules
 
 1. **The default build must stay byte-identical to retail.** Every change that alters the game sits behind a setting
@@ -106,7 +122,7 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python tools/scripts/boot_t
 
 The retail build shows the intro sunset at about 900 frames.
 
-`tools/scripts/emu_play.py` presses buttons, touches the lower screen, takes screenshots and saves emulator states, so
+`tools/scripts/emu_play.py` presses buttons (J and K are the L and R shoulder buttons), touches the lower screen, takes screenshots and saves emulator states, so
 you can play through a sequence step by step. Emulation runs at about 250 frames per second, roughly 4× real time.
 With A presses and touching the "Touch" button at (215,168), it gets as far as the controls tutorial of the new-game
 intro.
@@ -245,15 +261,41 @@ How it fits in:
   `SPECIES_EGG` instead of 494, which is now Victini. The sound heap is 64 KB larger (`SND_HEAP_SIZE`), taken from
   the main arena's unused ~120 KB: some screens leave under 20 KB of it free, about one retail cry.
 
+- Pokédex: the National Dex list is in species order, which from Rookidee (#821) on skips numbers; the tile list
+  shows a number from #1000 on with its first digit over the caught mark (the digits are dark when caught). With
+  `FAIRY_TYPE` the type search has a Fairy button after Dark (`DEX_SEARCH_TYPE_FAIRY`), and the search-by-type lists
+  are made again from the Fairy types (`tools/scripts/zukan_type_lists.py`).
+- Learnsets: with `EXPANDED_LEARNSETS` (40 moves) every species keeps all its level-up moves; without it, the three
+  with more than 20 lose their extra level 1 moves.
+- Easy Chat: the new species' names are words after the retail ones (`EC_GROUP_NEW_POKEMON` in
+  `include/constants/easy_chat.h`), in the Pokémon lists in alphabetical order
+  (`tools/scripts/gen_easy_chat_species.py` writes `src/data/easy_chat_species_*.h`). A seen check and a word in a
+  saved message use them like the retail ones.
+
+Tested in game (HeartGold, every setting on, a save with the National Dex and some new species seen or caught by
+RAM edit):
+
+| Test | Result |
+|---|---|
+| Pokédex list scrolled to the end | #958 ... #999, then #1000 (Gholdengo, caught), #1007, #1008 (Miraidon) |
+| Gholdengo's entry: info, area, size and forms pages | name, category, types, height and weight, entry text; "Area Unknown"; the size comparison with the player; both sprites |
+| Type search, Fairy | the Fairy button after Dark, TYPE shows Fairy, 1 result: Sylveon #700 |
+| Snivy Lv16 wins a battle | grows to 17, evolves into Servine; the following Pokémon becomes Servine |
+| Rockruff Lv24 in the morning (`EVO_LEVEL_DAY` 25) | evolves into Lycanroc |
+| Stantler Lv30 (level 31) | evolves into Wyrdeer (#899, ID 847) |
+| A Snivy egg with 0 cycles left, walking | "Oh?", "SNIVY hatched from the Egg!", the naming screen with its icon |
+
+Not played: the reversed cry (cry pattern 4: the same archive lookup as the other cries, which play), Easy Chat and
+the Pokéathlon with the new species.
+
 Still missing:
 - The Pokédex area data (they show as found nowhere), and female follower sprites (hg-engine has one sprite per new species).
 - Wild encounters, trainers and gifts: the new species can't be found in the game yet.
-- The tile list in the Pokédex prints three digits, so #1000 and up show their last three there.
-- Three species have more than 20 level-up moves; the extra level 1 moves are left out. The Pokédex type search has
-  no Fairy option, so a Fairy species is listed under its other type only.
-- Not played yet: the Pokédex screens with the new species, evolving into one, breeding.
 
 ### 5. New types, e.g. Fairy (`EXPANDED_TYPES`)
+
+Fairy is done as `FAIRY_TYPE`, in the "???" slot (see the settings table). A type beyond the 18 still needs the steps
+below.
 
 - Type constants are in `include/constants/pokemon.h`. `TYPE_MYSTERY` (9) is the unused "???" slot; Fairy can go
   after `TYPE_DARK` (17).
@@ -290,7 +332,16 @@ as byte patches at retail addresses; here each is a named constant or a few line
 | `NATURAL_GIFT_POWER_GEN6` | 0 | Natural Gift +20 power | `GetNaturalGiftPower`, `src/battle/battle_util.c` |
 | `RESTORE_HELD_ITEMS_AFTER_BATTLE` | 0 | Items used or lost in battle come back, Berries excepted (Gen 9) | `BattleSystem_RestoreHeldItems`, `src/battle/battle_main.c` |
 | `CRITICAL_CAPTURE` | 0 | Critical captures, with one shake | `CriticalCapture_Roll`, `BattleSystem_CalculateBallShakes`, `src/battle/battle_command.c` |
-| `MODERN_BALL_MULTIPLIERS` | 0 | Later Net, Repeat, Dusk, Quick, Nest and Timer Ball values | `BattleSystem_CalculateBallShakes` |
+| `MODERN_BALL_MULTIPLIERS` | 0 | Later Net, Repeat, Dusk, Quick, Nest, Timer and Moon Ball values | `BattleSystem_CalculateBallShakes` |
+| `FRIEND_BALL_FRIENDSHIP` | 200 | Friendship of a Pokémon caught in a Friend Ball (Gen 8 onwards: 150) | `BattleSystem_CalculateBallShakes` |
+| `VICTORY_POSE` | 0 | When a Pokémon faints, the other side's standing Pokémon animate and cry (not in link battles) | `Task_PlayFaintAnimation`, `src/battle/battle_controller_opponent.c` |
+| `EV_IV_SUMMARY` | 0 | On the summary's stats page L shows EVs, R IVs, SELECT the stats; the title says which | `PokemonSummary_HandleInput`, `PokemonSummary_ShowStatsMode` (`src/pokemon_summary*.c`) |
+| `TRANSPARENT_TEXTBOX` | 0 | Field message boxes are alpha-blended over the map (`TRANSPARENT_TEXTBOX_OPACITY`, 12/16) | `DialogBox_LoadFrame` (`src/dialog_box.c`); restored in `ClearFrameAndWindow2` and `RemoveWindow` |
+| `WILD_DOUBLE_BATTLES` | 0 | `WILD_DOUBLE_BATTLE_CHANCE` (10) percent of grass and surfing encounters are two wild Pokémon, when two party Pokémon can battle; balls only once one is left | `FieldSystem_PerformLandOrSurfEncounterCheck`; `BattleController_EmitSelectItem`, `Task_GetPokemon`, `Task_PokemonEncounter`, `subscript_0000_StartEncounter.s` |
+| `WILD_DOUBLE_BATTLES_SOLO` | 0 | Wild double battles also when only one party Pokémon can battle; the second place on the player's side starts empty, as after a faint with nothing to send in | `battle_main.c` (doubles setup), `BattleControllerPlayer_GetBattleMon`, `BtlCmd_PokemonSlideIn`, `BtlCmd_HealthbarSlideInDelay`, `BattleControllerOpponent_GetFirstSendOutMessage` |
+| `FRIENDSHIP_EFFECTS` | 0 | Sword and Shield's friendship bonuses for the player's Pokémon (Serebii's datamined table): 180+ survive a knock-out hit with 1 HP 10%; 220+ 15%, cure its status at the end of the turn 20%, Exp ×1.2; 255 20%, attacks on it 10 less accurate, critical hits twice as likely. Not in link, Safari, Frontier or Pal Park battles | `BattleSystem_GetFriendshipForEffects` (`src/battle/battle_util.c`), `BattleSystem_CheckMoveHit`, `TryCriticalHit`, `BattleContext_TryEndOfTurnAbility`, `Task_GetExp`; subscripts 21 and 190; `msg_0197` rows 1276-1277 |
+| `TYPE_EFFECTIVENESS_GEN` | 4 | 6 or more: Steel no longer resists Ghost and Dark (Gen 6's change without the Fairy type); the AI uses the same chart | `sTypeEffectiveness` (`src/battle/battle_util.c`) |
+| `FAIRY_TYPE` | 0 | The Fairy type in the "???" slot (type 9), as hg-engine does: Gen 6 matchups, name, type icons (hg-engine's graphics), Pokédex icon, move button colours, a Fairy button in the Pokédex type search; Charm, Sweet Kiss and Moonlight become Fairy, Curse Ghost, and the Gen 6 Fairy Pokémon get the type | `sTypeEffectiveness`, `FAIRY_RETYPE` in `personal.json`/`waza_tbl.json`, `files/fairy_type/` (`a/0/0/8` members 74 and 236, `a/0/6/8` member 123), `include/overlay_06.h`, `pokedex_text_util.c`, msg_0735 |
 
 ## Options ported from the G4Patcher patches
 
@@ -312,6 +363,8 @@ SlotMachines, FastTextDefault) as settings. Their text and script changes are in
 Changes from the patches:
 - CatchExp with the Exp. Share: the patch could print "gained 0 Exp." for a small share. Here catch Exp. is split
   exactly as for a fainted Pokémon (half to the team with the key item on, at least 1 each).
+- HMHelpers, played in game: the Pidgeot Call registers to Y; Y opens the Fly map from the field, picking New Bark
+  Town flies there, and Close goes back to the field.
 - HMHelpers: "A wild <helper> helped out by using <move>!" is a new row in bank 211 shown only when the helper does
   the move; your own Pokémon still say "<name> used <move>!". Chuck's wife also says "take this" instead of "take this
   HM" when she gives the Pidgeot Call.
@@ -374,12 +427,17 @@ so no setting is needed.
 | `MART_EXPANSION`, `POKEATHLON_SHOP_EXPANSION`, `EXPAND_TRAINER_PRIZE_MONEY`, `EXPAND_TRAINER_GENDER_TABLE`, `EXPAND_MUSIC_TABLES`, `EXPAND_ROAMERS`, `BUILD_DUMPED_EVENTDATA`, `BUILD_DUMPED_SCR_SEQ` | Source |
 | `STATIC_HP_BAR`, `RESTORE_ITEMS_AT_BATTLE_END`, `DISABLE_END_OF_TURN_WEATHER_MESSAGE`, `ENTIRE_PARTY_AFFECTS_ROCK_SMASH` | Done (`STATIC_HP_BAR`, `RESTORE_HELD_ITEMS_AFTER_BATTLE`, `NO_WEATHER_TURN_MESSAGE`, `ROCK_SMASH_WHOLE_PARTY`) |
 | `IMPLEMENT_REUSABLE_REPELS` | Done (`REPEL_PROMPT`, from the RepelPrompt patch) |
-| `PLAY_MON_VICTORY_POSE` | To do: cosmetic, needs the battle sprite animation calls |
+| `PLAY_MON_VICTORY_POSE` | Done (`VICTORY_POSE`) |
 | Ball generations (`NEST_`, `NET_`, `REPEAT_`, `TIMER_`, `DUSK_`, `QUICK_BALL_GENERATION`), `NATURAL_GIFT_POWER_GEN` | Done (`MODERN_BALL_MULTIPLIERS`, `NATURAL_GIFT_POWER_GEN6`) |
-| `MOON_BALL_GENERATION`, `FRIEND_BALL_GENERATION` | To do, small |
+| `MOON_BALL_GENERATION`, `FRIEND_BALL_GENERATION` | Done (part of `MODERN_BALL_MULTIPLIERS`; `FRIEND_BALL_FRIENDSHIP`) |
 | `IMPLEMENT_CRITICAL_CAPTURE`, `IMPLEMENT_CAPTURE_EXPERIENCE` | Done (`CRITICAL_CAPTURE`, `CATCH_EXPERIENCE`) |
-| `IMPLEMENT_NEW_EV_IV_VIEWER`, `IMPLEMENT_TRANSPARENT_TEXTBOXES`, `IMPLEMENT_WILD_DOUBLE_BATTLES`, `FRIENDSHIP_EFFECTS`, `AI_CAN_GRAB_ITEMS` | To do, medium |
-| `TYPE_EFFECTIVENESS_GEN`, `FAIRY_TYPE_IMPLEMENTED` | Step 5 |
+| `IMPLEMENT_NEW_EV_IV_VIEWER` | Done (`EV_IV_SUMMARY`) |
+| `IMPLEMENT_TRANSPARENT_TEXTBOXES` | Done differently (`TRANSPARENT_TEXTBOX`): blending only, no replaced graphics, blend state saved and restored |
+| `IMPLEMENT_WILD_DOUBLE_BATTLES` | Done (`WILD_DOUBLE_BATTLES`). Also fixed here: the ball's catch rate uses the Pokémon left (not the last move target), the Friend Ball sets the friendship of the one caught, the intro says "Go! {0} and {1}!", and two shiny wild Pokémon sparkling at once no longer free the shared animation data twice (a crash) |
+| `FRIENDSHIP_EFFECTS` | Done (`FRIENDSHIP_EFFECTS`), with the whole Gen 8 set: hg-engine's has only the accuracy drop at 255 |
+| `AI_CAN_GRAB_ITEMS` | To do, medium |
+| `TYPE_EFFECTIVENESS_GEN` | Done for what exists here (`TYPE_EFFECTIVENESS_GEN` 6+: Steel's Ghost and Dark resistances); the Fairy matchups wait for the type |
+| `FAIRY_TYPE_IMPLEMENTED` | Done (`FAIRY_TYPE`), in the "???" slot like hg-engine. Not done: a Pixie Plate and Arceus's Fairy form, Roseli Berry for Natural Gift, Fairy in the Battle Hall |
 | `HIDDEN_ABILITIES` | Step 2, then "New ideas" |
 | `EXPAND_PC_BOXES`, `ITEM_POCKET_EXPANSION`, `MEGA_EVOLUTIONS`, `PRIMAL_REVERSION` | Larger formats (save changes) |
 | `PROTEAN_`, `BATTLE_BOND_`, `SNOW_WARNING_`, `UNSEEN_FIST_GENERATION`, `CORROSIVE_GAS_IMPLIED_BEHAVIOUR`, `VANILLA_PARADOX_BOOSTER_ENERGY_BEHAVIOUR`, `VANILLA_MYTHICALS`, `PREVENT_SELECTING_BERRY_PREREQUISITE_MOVES_GENERATION`, `BLOCK_LEARNING_UNIMPLEMENTED_MOVES`, `CHAMPIONS_*`, `IMPLEMENT_SEASONS`, `IMPLEMENT_DYNAMIC_WILD_SPECIES_FORMS`, `IMPLEMENT_DEXIT_FORMS_MECHANICS`, `THUNDER_STORM_WEATHER_ELECTRIC_TERRAIN`, `FOG_WEATHER_MISTY_TERRAIN`, flags for Mega/Z/Dynamax/Tera | Only matter once later moves, abilities, species or terrains exist |
@@ -387,8 +445,7 @@ so no setting is needed.
 
 ### Still to port
 
-- **Text, display and convenience options:** 60 fps in battle, always having the National Dex, wild double battles,
-  a transparent text box, the EV/IV summary view, the victory pose.
+- **Text, display and convenience options:** 60 fps in battle, always having the National Dex.
 - **Battle mechanics updates:**
   - Fury Cutter: hg-engine stops the boost after 3 uses (2 doublings), which goes with its Gen 6 base power of 40.
     Retail stops after 5 uses, 4 doublings from 10, so both top out at 160. Only change this together with the move's power in

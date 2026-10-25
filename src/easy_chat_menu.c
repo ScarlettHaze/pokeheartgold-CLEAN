@@ -26,11 +26,11 @@ struct ECMenu {
     EasyChatManager *manager;
     u32 categoryCounts[12];
     u32 categoryOffsets[12];
-    u16 categoryWords[1496];
+    u16 categoryWords[EC_WORD_COUNT + 1];
     u32 initialCounts[27];
     u32 initialOffsets[27];
-    u16 initialWords[1495];
-    u8 knownWords[0xBB];
+    u16 initialWords[EC_WORD_COUNT];
+    u8 knownWords[(EC_WORD_COUNT + 7) / 8];
 };
 
 static void ECMenu_BuildCategoryLists(ECMenu *menu);
@@ -51,6 +51,9 @@ u32 ECMenu_GetInitialCount(ECMenu *menu, u32 group);
 void ECMenu_GetInitialWordString(ECMenu *menu, u32 group, u32 index, String *dest);
 u16 ECMenu_GetInitialWord(ECMenu *menu, u32 group, u32 index);
 
+#if EXPANDED_SPECIES
+#include "data/easy_chat_species_pokemon.h"
+#else
 static const u16 sECMenu_Pokemon_AtoL[] = {
     EC_WORD_POKEMON(SPECIES_ABOMASNOW),
     EC_WORD_POKEMON(SPECIES_ABRA),
@@ -551,6 +554,7 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     EC_WORD_POKEMON(SPECIES_ZUBAT),
     0xFFFF,
 };
+#endif // EXPANDED_SPECIES
 
 static const u16 sECMenu_Move_AtoL[] = {
     EC_WORD_MOVE(MOVE_ABSORB),
@@ -1573,6 +1577,9 @@ static const u16 sECMenu_Misc[] = {
     0xFFFF,
 };
 
+#if EXPANDED_SPECIES
+#include "data/easy_chat_species_initials.h"
+#else
 static const u16 sECMenuInitialList00[] = {
     0x04A5,
     0x01CC,
@@ -3162,6 +3169,7 @@ static const u16 sECMenuInitialList26[] = {
     0x0508,
     0xFFFF,
 };
+#endif // EXPANDED_SPECIES
 
 static const ECMenuSpec sECMenuSpecs[] = {
     { ECMenuBuild_Pokemon,       sECMenu_Pokemon_AtoL,      NELEMS(sECMenu_Pokemon_AtoL) - 1      },
@@ -3214,7 +3222,7 @@ ECMenu *ECMenu_New(enum HeapID heapID, EasyChatArgs *args) {
 
     menu->args = args;
     menu->manager = EasyChatManager_New(heapID);
-    for (i = 0; i < 0xBB; i++) {
+    for (i = 0; i < (EC_WORD_COUNT + 7) / 8; i++) {
         menu->knownWords[i] = 0;
     }
     ECMenu_BuildCategoryLists(menu);
@@ -3250,7 +3258,12 @@ static u32 ECMenuBuild_Pokemon(ECMenu *menu, const u16 *words, u32 count, u16 *d
     Pokedex *pokedex = EasyChatArgs_GetPokedex(menu->args);
 
     for (i = 0; i < count; i++) {
+#if EXPANDED_SPECIES
+        u32 species = words[i] >= EC_WORDS_NEW_POKEMON_MIN ? words[i] - EC_WORDS_NEW_POKEMON_MIN + SPECIES_ARCEUS + 1 : words[i];
+        if (Pokedex_CheckMonSeenFlag(pokedex, species)) {
+#else
         if (Pokedex_CheckMonSeenFlag(pokedex, words[i])) {
+#endif
             u32 word = words[i];
             menu->knownWords[word >> 3] |= 1 << (word & 7);
             written++;

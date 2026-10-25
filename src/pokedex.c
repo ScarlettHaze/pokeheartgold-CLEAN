@@ -33,7 +33,7 @@ void Pokedex_Copy(const Pokedex *src, Pokedex *dest) {
 }
 
 BOOL DexSpeciesIsInvalid(u16 species) {
-    if (species == SPECIES_NONE || species > SPECIES_ARCEUS) {
+    if (species == SPECIES_NONE || species > NATIONAL_DEX_COUNT) {
         GF_ASSERT(FALSE);
         return TRUE;
     }

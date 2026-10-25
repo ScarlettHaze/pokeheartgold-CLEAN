@@ -110,7 +110,11 @@ static const TouchscreenHitbox sSearchWeightHitboxes[] = {
 
 static const int sPokedexListMenuHitResults[5] = { 6, 5, 1, 0, 2 };
 
+#if FAIRY_TYPE
+static const u8 sSearchTypeCursorAnims[DEX_SEARCH_TYPE_COUNT] = { 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 35, 35, 38 };
+#else
 static const u8 sSearchTypeCursorAnims[20] = { 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 35, 35 };
+#endif
 
 static const TouchscreenHitbox sPokedexListMenuHitboxes[] = {
     { .rect = { 112, 143, 96, 160 } },
@@ -309,6 +313,9 @@ static const TouchscreenHitbox sSearchTypeHitboxes[] = {
     { .rect = { 136, 151, 67, 124 } },
     { .rect = { 164, 187, 4, 75 } },
     { .rect = { 164, 187, 180, 251 } },
+#if FAIRY_TYPE
+    { .rect = { 136, 151, 131, 188 } }, // Fairy
+#endif
     { .rect = { TOUCHSCREEN_RECTLIST_END } },
 };
 
@@ -380,12 +387,22 @@ static const DpadMenuBox sSearchTypeDpadBoxes[] = {
     { 224, 96,  0, 0, 7,  15, 10, 8  },
     { 32,  120, 0, 0, 8,  16, 15, 13 },
     { 96,  120, 0, 0, 9,  17, 12, 14 },
+#if FAIRY_TYPE
+    { 160, 120, 0, 0, 10, 20, 13, 15 },
+    { 224, 120, 0, 0, 11, 19, 14, 12 },
+    { 32,  144, 0, 0, 12, 18, 20, 17 },
+    { 96,  144, 0, 0, 13, 18, 16, 20 },
+    { 40,  176, 0, 0, 16, 0,  19, 19 },
+    { 216, 176, 0, 0, 15, 3,  18, 18 },
+    { 160, 144, 0, 0, 14, 19, 17, 16 }, // Fairy
+#else
     { 160, 120, 0, 0, 10, 19, 13, 15 },
     { 224, 120, 0, 0, 11, 19, 14, 12 },
     { 32,  144, 0, 0, 12, 18, 17, 17 },
     { 96,  144, 0, 0, 13, 18, 16, 16 },
     { 40,  176, 0, 0, 16, 0,  19, 19 },
     { 216, 176, 0, 0, 15, 3,  18, 18 },
+#endif
 };
 
 static const DpadMenuBox sSearchNameDpadBoxes[] = {

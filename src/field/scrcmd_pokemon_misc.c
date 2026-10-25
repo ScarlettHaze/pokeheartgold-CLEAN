@@ -961,7 +961,7 @@ BOOL ScrCmd_CreatePokeathlonFriendshipRoomStatues(ScriptContext *ctx) {
 
         species = records->friendshipRoomStatues[i].species;
 
-        if (species != SPECIES_NONE && species <= SPECIES_ARCEUS) {
+        if (species != SPECIES_NONE && species <= NATIONAL_DEX_COUNT) {
             FriendshipRoom_CreateStatueObject(fieldSystem->mapObjectManager, (u8)i, species, records->friendshipRoomStatues[i].form, records->friendshipRoomStatues[i].gender, sFriendshipRoomStatuesPositions[i][0], sFriendshipRoomStatuesPositions[i][1], fieldSystem->location->mapId);
         }
     }

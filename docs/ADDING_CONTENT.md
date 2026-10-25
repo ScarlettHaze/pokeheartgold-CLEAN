@@ -82,7 +82,7 @@ The rest of this section is what changing the retail data by hand takes.
 - `src/application/footprint_stamp_nature_effects_and_inks.c`: `gFootprintStampSpeciesFootprints`
 - `src/application/pokewalker/pokewalker_packed_data.c`: `gPokewalkerPictureFiles`
 - `src/pokemon_icon_idx.c`: `sPokemonPalNoBySpeciesAndForm`
-- `src/easy_chat_menu.c`: `sECMenu_Pokemon_AtoL` / `_MtoZ` (alphabetical Easy Chat lists)
+- `src/easy_chat_menu.c`: `sECMenu_Pokemon_AtoL` / `_MtoZ` (alphabetical Easy Chat lists) and `sECMenuInitialList*`; with `EXPANDED_SPECIES`, run `tools/scripts/gen_easy_chat_species.py` again after changing them
 - `src/frontier/battle_hall_sets.c`: `gBattleHallSetSpecies` (Battle Hall)
 - `src/application/main_menu/main_menu_util_templates_and_agb_tables.c`: `gAgbSpeciesMap`,
   `gAgbKeepFirstAbilitySpecies` (Pal Park migration from GBA games)

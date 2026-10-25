@@ -37,6 +37,9 @@ static const u16 sNarcMsgCounts[EC_GROUP_MAX] = {
     EC_WORDS_FEELINGS_COUNT,
     EC_WORDS_TOUGH_WORDS_COUNT,
     EC_WORDS_UNION_COUNT,
+#if EXPANDED_SPECIES
+    EC_WORDS_NEW_POKEMON_COUNT,
+#endif
 };
 
 static const u16 sNarcMsgBanks[EC_GROUP_MAX] = {
@@ -51,6 +54,9 @@ static const u16 sNarcMsgBanks[EC_GROUP_MAX] = {
     NARC_msg_msg_0289_bin, // Feelings
     NARC_msg_msg_0290_bin, // Tough words
     NARC_msg_msg_0291_bin, // Union
+#if EXPANDED_SPECIES
+    NARC_msg_msg_0237_bin, // Species names, after Arceus
+#endif
 };
 
 static const u8 sLanguageToGreetingMap[6][2] = {
@@ -140,6 +146,11 @@ u16 GetECWordIndexByPair(u32 category, u32 msgNo) {
     u32 bank;
     u16 count;
     u16 i;
+#if EXPANDED_SPECIES
+    if (category == NARC_msg_msg_0237_bin && msgNo > SPECIES_ARCEUS) {
+        return EC_WORD_NEW_POKEMON(msgNo);
+    }
+#endif
     for (bank = 0; bank < EC_GROUP_MAX; bank++) {
         if (category == sNarcMsgBanks[bank]) {
             for (i = 0, count = 0; i < bank; i++) {
@@ -162,6 +173,11 @@ BOOL GetCategoryAndMsgNoByECWordIdx(u16 ecWord, u32 *category, u32 *msgNo) {
         if (wordId < count) {
             *category = bank;
             *msgNo = (wordId - (count - sNarcMsgCounts[bank]));
+#if EXPANDED_SPECIES
+            if (bank == EC_GROUP_NEW_POKEMON) {
+                *msgNo += SPECIES_ARCEUS + 1;
+            }
+#endif
             return TRUE;
         }
     }
