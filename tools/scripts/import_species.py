@@ -9,7 +9,8 @@ files/species_expansion/species.json: one record per new species, already in thi
 (files/species_expansion/standins.json) for the moves, abilities, items and evolution methods this game doesn't
 have. Every stand-in used is listed in the record's "notes", so the data can be reviewed and redone later.
 
-New species get IDs from SPECIES_ROTOM_MOW + 1 (508) up, in National Dex order; "dexNo" keeps the real number.
+New species get IDs from 494 (after Arceus) up, in National Dex order, so the ID is the National Dex number up to
+#818; "dexNo" keeps the real number. EXPANDED_SPECIES moves the eggs and the form IDs after the last new species.
 """
 import json
 import os
@@ -20,7 +21,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from c_initializers import read_table
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FIRST_NEW_ID = 508
+FIRST_NEW_ID = 494  # right after Arceus; EXPANDED_SPECIES moves the eggs and form IDs after the new species
 HG_ID_OFFSET = 50  # hg-engine's species ID is the National Dex number + 50 from Victini on
 
 
