@@ -4,7 +4,8 @@
     import_species.py HG_ENGINE_DIR [OUT_JSON]
 
 Reads files/species_expansion/selection.txt (National Dex numbers) and hg-engine's data/Species.c, Evolutions.c,
-BaseExperienceTable.c, IconPaletteTable.c, HeightTable.c, BabyMons.c and data/learnsets/learnsets.json, and writes
+BaseExperienceTable.c, IconPaletteTable.c, HeightTable.c, SpriteOffsets.c, BabyMons.c and
+data/learnsets/learnsets.json (and files/species_expansion/body_shapes.json for the Pokedex body shapes), and writes
 files/species_expansion/species.json: one record per new species, already in this decomp's names, with stand-ins
 (files/species_expansion/standins.json) for the moves, abilities, items and evolution methods this game doesn't
 have. Every stand-in used is listed in the record's "notes", so the data can be reviewed and redone later.
@@ -55,6 +56,8 @@ def main():
     hg = sys.argv[1]
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'files/species_expansion/species.json')
     standins = json.load(open(os.path.join(ROOT, 'files/species_expansion/standins.json')))
+    # hg-engine gives every new species the quadruped body shape; body_shapes.json has the real ones.
+    body_shapes = json.load(open(os.path.join(ROOT, 'files/species_expansion/body_shapes.json')))['bodyTypes']
 
     abilities = defines('include/constants/abilities.h', 'ABILITY_')
     items = defines('include/constants/items.h', 'ITEM_')
@@ -75,6 +78,7 @@ def main():
     base_exp = read_table(open(os.path.join(data, 'BaseExperienceTable.c')).read(), 'BaseExperienceTable')
     icon_pal = read_table(open(os.path.join(data, 'IconPaletteTable.c')).read(), 'gIconPalTable')
     heights = read_table(open(os.path.join(data, 'HeightTable.c')).read(), '__data')
+    sprite_anims = read_table(open(os.path.join(data, 'SpriteOffsets.c')).read(), '__data')
     babies = read_table(open(os.path.join(data, 'BabyMons.c')).read(), 'sBabyMons')
     learnsets = json.load(open(os.path.join(data, 'learnsets/learnsets.json')))
 
@@ -118,7 +122,7 @@ def main():
         text = entry['textData']
         sd = entry['speciesData']
         stats = sd['baseStats']
-        metrics = entry['metricsData']
+        metrics = dict(entry['metricsData'])
         short = name[len('SPECIES_'):]
 
         evos = []
@@ -159,9 +163,12 @@ def main():
         tutor_moves = [tutors[norm('TUTOR' + m[len('MOVE'):])] for m in learnset.get('TutorMoves', [])
                        if norm('TUTOR' + m[len('MOVE'):]) in tutors]
 
+        dex_no = next(d for d in selection if hg_name[d + HG_ID_OFFSET] == name)
+        metrics['bodyType'] = body_shapes[str(dex_no)]
+
         records.append({
             'id': new_id,
-            'dexNo': next(d for d in selection if hg_name[d + HG_ID_OFFSET] == name),
+            'dexNo': dex_no,
             'species': short,
             'constant': name,
             'hgName': name,
@@ -200,6 +207,7 @@ def main():
             'baby': species_ref(babies.get(name, name), notes) or name,
             'iconPalette': icon_pal.get(name, 0),
             'spriteHeights': heights.get(name, [0, 0, 0, 0]),
+            'spriteAnim': sprite_anims[name],
             'metrics': metrics,
             'graphics': 'data/graphics/sprites/' + graphics_dir(short),
             'notes': notes,

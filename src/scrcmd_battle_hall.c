@@ -416,7 +416,7 @@ BOOL ScrCmd_BufferBattleHallStreak(ScriptContext *ctx) {
     if (loadResult != 1) {
         winStreak = 0;
     } else {
-        for (i = 0; i < MAX_SPECIES; i++) {
+        for (i = 0; i < FRONTIER_RECORD_SPECIES_COUNT; i++) {
             winStreak += FrontierSpeciesRecords_Get(fieldSystem->saveData, records, 0, i);
         }
     }
@@ -472,7 +472,7 @@ BOOL ScrCmd_BattleHallCountUsedSpecies(ScriptContext *ctx) {
     if (loadResult != 1) {
         numSpecies = 0;
     } else {
-        for (i = 0; i < MAX_SPECIES; i++) {
+        for (i = 0; i < FRONTIER_RECORD_SPECIES_COUNT; i++) {
             u32 winStreak = 0;
             winStreak += FrontierSpeciesRecords_Get(fieldSystem->saveData, records, 0, i);
             winStreak += FrontierSpeciesRecords_Get(fieldSystem->saveData, records, 1, i);
@@ -502,7 +502,7 @@ BOOL ScrCmd_BattleHallGetTotalStreak(ScriptContext *ctx) {
     }
     void *records = FrontierSpeciesRecords_Load(fieldSystem->saveData, 0x20, &loadResult);
     if (loadResult == 1) {
-        for (u32 i = 0; i < MAX_SPECIES; i++) {
+        for (u32 i = 0; i < FRONTIER_RECORD_SPECIES_COUNT; i++) {
             winStreak += FrontierSpeciesRecords_Get(fieldSystem->saveData, records, 0, i);
         }
     }

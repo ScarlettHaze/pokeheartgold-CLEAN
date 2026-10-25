@@ -1089,7 +1089,7 @@ u16 *PokedexApp_BuildSearchResultNumberTilemap(PokedexAppData *pokedexApp, u32 f
             if (pokedexApp->listEntries[entryIndex].species == SPECIES_NONE) {
                 continue;
             }
-            u32 dexNo = Pokedex_ConvertToCurrentDexNo(pokedexApp->dexMode, pokedexApp->listEntries[entryIndex].species);
+            u32 dexNo = Pokedex_ConvertToShownDexNo(pokedexApp->dexMode, pokedexApp->listEntries[entryIndex].species);
             if (pokedexApp->listEntries[entryIndex].caughtState == POKEDEXAPP_ENTRY_CAUGHT) {
                 ret[160 * i + 36 + 5 * j] = 0x1002;
                 PokedexApp_3DigitNumToTiles(&ret[160 * i + 37 + 5 * j], dexNo, 3);
@@ -1903,6 +1903,12 @@ static void PokedexApp_LoadEncounterMaps(PokedexMapList *mapList, u16 species, i
         base = NARC_zukan_enc_zukan_enc_00003467; // 7 * 495 + 2
         break;
     }
+#if EXPANDED_SPECIES
+    // zukan_enc has no members for the species after Arceus: show them like Bulbasaur, which no table has.
+    if (species > SPECIES_ARCEUS) {
+        species = SPECIES_BULBASAUR;
+    }
+#endif
     // UB: if unexpected a2, r3 is uninitialized
     mapList->maps = GfGfxLoader_LoadFromNarc_GetSizeOut(NARC_application_zukanlist_zkn_data_zukan_enc, base + species, FALSE, HEAP_ID_POKEDEX_APP, FALSE, &size);
     mapList->nMaps = size / sizeof(u32);

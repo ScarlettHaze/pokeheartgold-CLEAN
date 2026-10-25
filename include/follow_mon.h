@@ -1,6 +1,7 @@
 #ifndef POKEHEARTGOLD_FOLLOW_MON_H
 #define POKEHEARTGOLD_FOLLOW_MON_H
 
+#include "expansion_config.h"
 #include "heap.h"
 #include "map_object.h"
 #include "map_object_manager.h"
@@ -38,6 +39,9 @@ s8 FollowMonMood_Get(FollowMonMood *followMood);
 void FollowMonMood_SetMon(FollowMonMood *followMonMood, Pokemon *mon, u16 species, u32 personality);
 void FollowMonMood_MoveTowardsNeutral(FollowMonMood *followMonMood);
 int SpeciesToOverworldModelIndexOffset(int species);
+#if EXPANDED_SPECIES
+int FollowMon_GetModelSpecies(int species);
+#endif
 int OverworldModelLookupFormCount(int species);
 BOOL OverworldModelLookupHasFemaleForm(int species);
 

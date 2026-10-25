@@ -56,9 +56,10 @@
 #define LEVEL_CAP_VAR 0 // retail: 0
 #endif
 
-// With a level cap, Rare Candies stop at the cap too. 0 lets them go up to MAX_LEVEL.
+// With a level cap, Rare Candies stop at the cap too. 0 lets them go up to MAX_LEVEL. This only matters when
+// LEVEL_CAP_VAR is set, so it has no check of its own at the bottom.
 #ifndef LEVEL_CAP_LIMITS_RARE_CANDY
-#define LEVEL_CAP_LIMITS_RARE_CANDY 1
+#define LEVEL_CAP_LIMITS_RARE_CANDY 1 // retail: 1
 #endif
 
 // A Rare Candy can still be used on a Pokémon at its cap (the level cap with LEVEL_CAP_LIMITS_RARE_CANDY, else level
@@ -140,6 +141,85 @@
 #define STATIC_HP_BAR 0 // retail: 0
 #endif
 
+// When a Pokémon faints, the Pokémon on the other side still standing play their animation and cry (Gen 5 onwards).
+// Not in link battles.
+#ifndef VICTORY_POSE
+#define VICTORY_POSE 0 // retail: 0
+#endif
+
+// On the summary's stats page, L shows the Pokémon's EVs, R its IVs and SELECT its stats again; the page title says
+// which (SKILLS, EVs or IVs). In the "L=A" button mode L and R aren't available, so only SELECT works there.
+#ifndef EV_IV_SUMMARY
+#define EV_IV_SUMMARY 0 // retail: 0
+#endif
+
+// Field message boxes (scripts, fishing, follow-Pokémon chats) are see-through: their layer is alpha-blended over the
+// map, at TRANSPARENT_TEXTBOX_OPACITY sixteenths. Any text box frame style works.
+#ifndef TRANSPARENT_TEXTBOX
+#define TRANSPARENT_TEXTBOX 0 // retail: 0
+#endif
+#ifndef TRANSPARENT_TEXTBOX_OPACITY
+#define TRANSPARENT_TEXTBOX_OPACITY 12 // out of 16
+#endif
+#if TRANSPARENT_TEXTBOX_OPACITY < 1 || TRANSPARENT_TEXTBOX_OPACITY > 16
+#error TRANSPARENT_TEXTBOX_OPACITY must be 1 to 16
+#endif
+
+// Walking in grass or surfing, WILD_DOUBLE_BATTLE_CHANCE percent of encounters are two wild Pokémon at once, when the
+// party has two Pokémon that can battle. Poké Balls can be thrown once only one of them is left.
+#ifndef WILD_DOUBLE_BATTLES
+#define WILD_DOUBLE_BATTLES 0 // retail: 0
+#endif
+#ifndef WILD_DOUBLE_BATTLE_CHANCE
+#define WILD_DOUBLE_BATTLE_CHANCE 10 // percent
+#endif
+// With WILD_DOUBLE_BATTLES, two wild Pokémon can also appear when only one party Pokémon can battle: it fights both
+// on its own, the second place on the player's side staying empty.
+#ifndef WILD_DOUBLE_BATTLES_SOLO
+#define WILD_DOUBLE_BATTLES_SOLO 0 // retail: 0
+#endif
+#if WILD_DOUBLE_BATTLES_SOLO && !WILD_DOUBLE_BATTLES
+#error WILD_DOUBLE_BATTLES_SOLO needs WILD_DOUBLE_BATTLES
+#endif
+
+// The player's Pokémon get Sword and Shield's friendship bonuses in battle (not in link, Safari, Battle Frontier or
+// Pal Park battles). Friendship 180+: 10% chance to survive a hit that would knock it out, with 1 HP. 220+: 15% to
+// survive, 20% to cure its own status at the end of a turn, 20% more Exp. 255: 20% to survive, attacks on it are
+// 10 points less accurate, and its critical-hit chance is doubled. hg-engine's FRIENDSHIP_EFFECTS has only the
+// accuracy part.
+#ifndef FRIENDSHIP_EFFECTS
+#define FRIENDSHIP_EFFECTS 0 // retail: 0
+#endif
+
+// The type chart of this generation: 4 is the game's, 6 or more drops Steel's resistance to Ghost and Dark (the Gen 6
+// change that doesn't need the Fairy type, which doesn't exist here). The AI's type checks use the same chart.
+#ifndef TYPE_EFFECTIVENESS_GEN
+#define TYPE_EFFECTIVENESS_GEN 4 // retail: 4
+#endif
+#if TYPE_EFFECTIVENESS_GEN < 4
+#error TYPE_EFFECTIVENESS_GEN must be 4 or more
+#endif
+
+// The Fairy type, in the "???" slot (type 9) as hg-engine does: its Gen 6 matchups, name, icons and move button
+// colours. Charm, Sweet Kiss and Moonlight become Fairy-type, Curse (the one "???" move) becomes Ghost-type as in
+// Gen 5, and the Pokémon that gained the type in Gen 6 get it (FAIRY_RETYPE in the species and move data).
+// 390 more species after Arceus (files/species_expansion: the list, the data imported from hg-engine and the
+// stand-ins for moves, abilities and items the game doesn't have). The eggs and form IDs move after the new species,
+// so the save format changes: a save from another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new
+// species use Bulbasaur's cry, follow as a retail species, and can't be found in the game (docs/EXPANSION_PLAN.md).
+#ifndef EXPANDED_SPECIES
+#define EXPANDED_SPECIES 0 // retail: 0
+#endif
+
+#ifndef FAIRY_TYPE
+#define FAIRY_TYPE 0 // retail: 0
+#endif
+#if FAIRY_TYPE
+#define FAIRY_RETYPE(gen6, retail) gen6
+#else
+#define FAIRY_RETYPE(gen6, retail) retail
+#endif
+
 // No "The sandstorm rages." etc. at the end of every turn; the weather animation and its damage still happen.
 #ifndef NO_WEATHER_TURN_MESSAGE
 #define NO_WEATHER_TURN_MESSAGE 0 // retail: 0
@@ -167,9 +247,15 @@
 #endif
 
 // Later games' Poké Ball multipliers: Net and Repeat Ball 3.5x, Dusk Ball 3x, Quick Ball 5x, Nest Ball (41 - level)/10
-// below level 30, Timer Ball 1 + 0.3 per turn (up to 4x).
+// below level 30, Timer Ball 1 + 0.3 per turn (up to 4x), and the Moon Ball's 4x only for Pokémon that evolve with a
+// Moon Stone, not their whole families.
 #ifndef MODERN_BALL_MULTIPLIERS
 #define MODERN_BALL_MULTIPLIERS 0 // retail: 0
+#endif
+
+// The friendship a Pokémon caught in a Friend Ball starts with: 200 in Gens 2-7, 150 from Gen 8 on.
+#ifndef FRIEND_BALL_FRIENDSHIP
+#define FRIEND_BALL_FRIENDSHIP 200 // retail: 200
 #endif
 
 // ---- Options from the InfiniteTMs, RepelPrompt, ExpShare, CatchExp, ShinyChance and SlotMachines patches ----
@@ -380,6 +466,36 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if MODERN_BALL_MULTIPLIERS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if FRIEND_BALL_FRIENDSHIP != 200
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if VICTORY_POSE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if EV_IV_SUMMARY != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if TRANSPARENT_TEXTBOX != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if WILD_DOUBLE_BATTLES != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if WILD_DOUBLE_BATTLES_SOLO != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if FRIENDSHIP_EFFECTS != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if TYPE_EFFECTIVENESS_GEN != 4
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if FAIRY_TYPE != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if EXPANDED_SPECIES != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

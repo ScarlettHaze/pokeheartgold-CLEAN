@@ -517,7 +517,7 @@ static u16 PokeathlonTrophies_CountMedals(const u8 *medals) {
     u16 count = 0;
 
     GF_ASSERT(medals != NULL);
-    for (i = 0; i < NATIONAL_DEX_COUNT; i++) {
+    for (i = 0; i < POKEATHLON_MEDAL_SPECIES_COUNT; i++) {
         count += MATH_CountPopulation(medals[i]);
     }
     return count;

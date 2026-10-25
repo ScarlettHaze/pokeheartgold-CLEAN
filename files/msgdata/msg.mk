@@ -29,9 +29,21 @@ MSG_OVERRIDES     := files/expansion_overrides.json
 MSG_OVERRIDE_DIR  := $(MSGDATA_DIR)/expansion_gmm
 MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0040.bin msg_0211.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin msg_0436.bin msg_0572_T24.bin)
 
+# Banks with a row per species, which EXPANDED_SPECIES adds the new species to (files/species_expansion/species_expansion.mk).
+MSG_SPECIES_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0237.bin msg_0238.bin $(foreach n,$(shell seq 803 828),msg_0$(n).bin))
+
 $(MSGFILE_BIN): MSGENCFLAGS = -e -c charmap.txt --gmm -H $*.h
-$(filter-out $(MSG_OVERRIDE_BINS),$(MSGFILE_BIN)): %.bin: %.gmm charmap.txt | $(BUILT_GMMS)
+$(filter-out $(MSG_OVERRIDE_BINS) $(MSG_SPECIES_BINS),$(MSGFILE_BIN)): %.bin: %.gmm charmap.txt | $(BUILT_GMMS)
 	$(MSGENC) $(MSGENCFLAGS) $< $@
+
+$(MSG_SPECIES_BINS): %.bin: %.gmm charmap.txt $(SPECIES_DATA_DEPS) | $(BUILT_GMMS)
+ifneq ($(EXPANDED_SPECIES_ON),)
+	@mkdir -p $(MSG_OVERRIDE_DIR)
+	python3 $(EXPAND_SPECIES_DATA) $(SPECIES_EXPANSION_JSON) $< $(MSG_OVERRIDE_DIR)/$(notdir $<)
+	$(MSGENC) $(MSGENCFLAGS) $(MSG_OVERRIDE_DIR)/$(notdir $<) $@
+else
+	$(MSGENC) $(MSGENCFLAGS) $< $@
+endif
 
 $(MSG_OVERRIDE_BINS): %.bin: %.gmm charmap.txt $(MSG_OVERRIDES) include/expansion_config.h tools/scripts/expansion_overrides.py | $(BUILT_GMMS)
 	python3 tools/scripts/expansion_overrides.py gmm $(EXPANSION_CPP) include $< $(MSG_OVERRIDES) $(MSG_OVERRIDE_DIR)/$(notdir $<)

@@ -25,7 +25,19 @@ $(POKE_ICON_DIR)/%.NANR: $(POKE_ICON_DIR)/%.json
 $(POKE_ICON_DIR)/%.NCGR: $(POKE_ICON_DIR)/%.png
 	$(GFX) $< $@ $(POKE_ICON_GFX_FLAGS_ICON)
 
-$(POKE_ICON_NARC): %.narc: $(POKE_ICON_PAL_OBJS) $(POKE_ICON_ANIM_OBJS) $(POKE_ICON_CELL_OBJS) $(POKE_ICON_ICON_OBJS)
+# EXPANDED_SPECIES (files/species_expansion/species_expansion.mk): the icons of the new species, from
+# files/species_expansion/icons/<species>.png, follow the retail ones from member 551 (GetMonIconNaixEx).
+ifneq ($(EXPANDED_SPECIES_ON),)
+POKE_ICON_NEW_PAIRS := $(shell python3 -c "import glob, os; print(' '.join('$(POKE_ICON_DIR)/poke_icon_%08d.NCGR:%s' % (int(os.path.basename(f)[:4]) - 494 + 551, f) for f in sorted(glob.glob('files/species_expansion/icons/*.png'))))")
+POKE_ICON_NEW_OBJS := $(foreach pair,$(POKE_ICON_NEW_PAIRS),$(word 1,$(subst :, ,$(pair))))
+$(foreach pair,$(POKE_ICON_NEW_PAIRS),$(eval $(word 1,$(subst :, ,$(pair))): $(word 2,$(subst :, ,$(pair)))))
+$(POKE_ICON_NEW_OBJS):
+	$(GFX) $< $@ $(POKE_ICON_GFX_FLAGS_ICON)
+endif
+
+# The archive is every built file in the directory: drop the new species' icons when EXPANDED_SPECIES is off.
+$(POKE_ICON_NARC): %.narc: $(POKE_ICON_PAL_OBJS) $(POKE_ICON_ANIM_OBJS) $(POKE_ICON_CELL_OBJS) $(POKE_ICON_ICON_OBJS) $(POKE_ICON_NEW_OBJS) include/expansion_config.h
+	$(RM) $(filter-out $(POKE_ICON_ICON_OBJS) $(POKE_ICON_NEW_OBJS),$(wildcard $(POKE_ICON_DIR)/*.NCGR))
 	$(NARC) -cf $@ --index-namespace $(POKE_ICON_DIR)
 
 clean-poke-icon:

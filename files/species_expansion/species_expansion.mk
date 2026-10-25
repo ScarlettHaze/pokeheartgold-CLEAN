@@ -1,0 +1,47 @@
+# EXPANDED_SPECIES (include/expansion_config.h): the species after Arceus listed in species.json.
+# With it on, each per-species data file is built from a copy with the new species added
+# (tools/scripts/expand_species_data.py); with it off, from the retail file itself.
+SPECIES_EXPANSION_JSON := files/species_expansion/species.json
+EXPAND_SPECIES_DATA    := tools/scripts/expand_species_data.py
+EXPANDED_SPECIES_ON    := $(filter-out 0,$(call expansion_setting,EXPANDED_SPECIES))
+SPECIES_DATA_DEPS      := include/expansion_config.h
+
+# $(call species_data,FILE): FILE, or its copy with the new species when EXPANDED_SPECIES is on.
+species_data = $(if $(EXPANDED_SPECIES_ON),$(patsubst %.json,%.expanded.json,$(1)),$(1))
+
+ifneq ($(EXPANDED_SPECIES_ON),)
+SPECIES_DATA_DEPS += $(SPECIES_EXPANSION_JSON) $(EXPAND_SPECIES_DATA)
+endif
+
+%.expanded.json: %.json $(SPECIES_EXPANSION_JSON) $(EXPAND_SPECIES_DATA)
+	python3 $(EXPAND_SPECIES_DATA) $(SPECIES_EXPANSION_JSON) $< $@
+
+# The battle sprite animations (a/1/8/0, one record per species in member 0): the retail archive, with the new
+# species' records added when EXPANDED_SPECIES is on.
+POKEPIC_ANIM_ARC    := files/a/1/8/0
+POKEPIC_ANIM_RETAIL := files/species_expansion/a180_retail.dat
+$(POKEPIC_ANIM_ARC): $(POKEPIC_ANIM_RETAIL) $(SPECIES_DATA_DEPS)
+ifneq ($(EXPANDED_SPECIES_ON),)
+	python3 $(EXPAND_SPECIES_DATA) $(SPECIES_EXPANSION_JSON) $< $@
+else
+	cp $< $@
+endif
+FS_RULE_OVERRIDES += $(POKEPIC_ANIM_ARC)
+
+# The species each species' eggs hatch as (not an archive: one u16 per species), likewise.
+BABY_SPECIES_FILE   := files/poketool/personal/pms.narc
+BABY_SPECIES_RETAIL := files/species_expansion/pms_retail.dat
+$(BABY_SPECIES_FILE): $(BABY_SPECIES_RETAIL) $(SPECIES_DATA_DEPS)
+ifneq ($(EXPANDED_SPECIES_ON),)
+	python3 $(EXPAND_SPECIES_DATA) $(SPECIES_EXPANSION_JSON) $< $@
+else
+	cp $< $@
+endif
+FS_RULE_OVERRIDES += $(BABY_SPECIES_FILE)
+
+clean-species-expansion:
+	$(RM) $(shell find files -name '*.expanded.json' 2>/dev/null)
+	$(RM) files/application/zukanlist/zkn_data/zukan_hw_data/zukan_hw_data_1_*_expanded.bin
+
+.PHONY: clean-species-expansion
+clean-filesystem: clean-species-expansion

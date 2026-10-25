@@ -1,6 +1,8 @@
 #ifndef POKEHEARTGOLD_CONSTANTS_SPECIES_H
 #define POKEHEARTGOLD_CONSTANTS_SPECIES_H
 
+#include "expansion_config.h"
+
 #define SPECIES_NONE       0
 #define SPECIES_BULBASAUR  1
 #define SPECIES_IVYSAUR    2
@@ -505,6 +507,10 @@
 #define SPECIES_SHAYMIN    492
 #define SPECIES_ARCEUS     493
 
+#if EXPANDED_SPECIES
+// The new species after Arceus, then the eggs and form IDs moved after them.
+#include "constants/species_expanded.h"
+#else
 #define MAX_SPECIES        SPECIES_ARCEUS
 #define NATIONAL_DEX_COUNT SPECIES_ARCEUS
 
@@ -524,7 +530,23 @@
 #define SPECIES_ROTOM_MOW       507
 
 #define NUM_SPECIES SPECIES_ROTOM_MOW
+#endif
 
 #define SPECIES_MANAPHY_EGG SPECIES_BAD_EGG
+
+// The Pokeathlon medals in the save (PokeathlonSavePrefix) are one byte per species with room only up to Arceus, so
+// species after it have no medals.
+#if EXPANDED_SPECIES
+#define POKEATHLON_MEDAL_SPECIES_COUNT SPECIES_ARCEUS
+#else
+#define POKEATHLON_MEDAL_SPECIES_COUNT NATIONAL_DEX_COUNT
+#endif
+
+#if EXPANDED_SPECIES
+// The Pokeathlon stats (poketool/personal/performance.narc) of the species after Arceus follow the 554 retail
+// records, one record each.
+#define POKEATHLON_PERFORMANCE_RETAIL_COUNT 554
+#define POKEATHLON_PERFORMANCE_NEW_SPECIES(species) (POKEATHLON_PERFORMANCE_RETAIL_COUNT + (species) - (SPECIES_ARCEUS + 1))
+#endif
 
 #endif // POKEHEARTGOLD_CONSTANTS_SPECIES_H

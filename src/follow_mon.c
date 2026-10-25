@@ -1994,11 +1994,29 @@ void FollowMonMood_MoveTowardsNeutral(FollowMonMood *followMonMood) {
 
 // following three might be better off in another file? they're not explicitly related to following mons
 
+#if EXPANDED_SPECIES
+#include "data/species_follow_standins.h"
+
+// The species after Arceus have no overworld models yet: each uses the model of a retail species like it.
+int FollowMon_GetModelSpecies(int species) {
+    if (species > SPECIES_ARCEUS && species <= NATIONAL_DEX_COUNT) {
+        return sFollowMonStandIns[species - (SPECIES_ARCEUS + 1)];
+    }
+    return species;
+}
+#endif
+
 int SpeciesToOverworldModelIndexOffset(int species) {
+#if EXPANDED_SPECIES
+    species = FollowMon_GetModelSpecies(species);
+#endif
     return sModelIndexLUT[species];
 }
 
 int OverworldModelLookupFormCount(int species) {
+#if EXPANDED_SPECIES
+    species = FollowMon_GetModelSpecies(species);
+#endif
     if (!(species > 0 && species <= NATIONAL_DEX_COUNT)) {
         GF_ASSERT(FALSE);
         species = 0;
@@ -2009,6 +2027,9 @@ int OverworldModelLookupFormCount(int species) {
 }
 
 BOOL OverworldModelLookupHasFemaleForm(int species) {
+#if EXPANDED_SPECIES
+    species = FollowMon_GetModelSpecies(species);
+#endif
     if (!(species > 0 && species <= NATIONAL_DEX_COUNT)) {
         GF_ASSERT(FALSE);
         species = 0;

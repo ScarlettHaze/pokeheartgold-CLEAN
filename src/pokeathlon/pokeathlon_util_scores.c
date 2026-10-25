@@ -108,7 +108,7 @@ u32 PokeathlonUtil_CountSpeciesWithAllMedals(const u8 *data) {
     int i;
     u16 count = 0;
     GF_ASSERT(data != NULL);
-    for (i = 0; i < NATIONAL_DEX_COUNT; i++) {
+    for (i = 0; i < POKEATHLON_MEDAL_SPECIES_COUNT; i++) {
         if (MATH_CountPopulation(data[i]) == POKEATHLON_MEDALS) {
             count++;
         }

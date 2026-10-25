@@ -5,8 +5,8 @@ ZUKAN_DATA_JSON := $(ZUKAN_DATA_PREF).json
 ZUKAN_DATA_JSON_TXT := $(ZUKAN_DATA_PREF).json.txt
 
 $(ZUKAN_DATA_GIRA_NARC): %_gira.narc: %.narc ;
-$(ZUKAN_DATA_NARC): %.narc: $(ZUKAN_DATA_JSON) $(ZUKAN_DATA_JSON_TXT)
-	$(JSONPROC) $^ $*.s
+$(ZUKAN_DATA_NARC): %.narc: $(call species_data,$(ZUKAN_DATA_JSON)) $(ZUKAN_DATA_JSON_TXT) $(SPECIES_DATA_DEPS)
+	$(JSONPROC) $< $(ZUKAN_DATA_JSON_TXT) $*.s
 	$(WINE) $(MWAS) $(MWASFLAGS) -DPM_ASM -o $*.o $*.s
 	$(O2NARC) $*.o $@ -N -p 0xFF
 	$(WINE) $(MWAS) $(MWASFLAGS) -DGIRA -DPM_ASM -o $*_gira.o $*.s

@@ -444,9 +444,9 @@ static void PokemonSummary_PrintInfo(PokemonSummary *summary) {
     FillWindowPixelBuffer(&summary->pageWindows[5], 0);
 
     {
-        int dexNo = Pokedex_ConvertToCurrentDexNo(summary->args->natDexEnabled, summary->mon.species);
+        int dexNo = Pokedex_ConvertToShownDexNo(summary->args->natDexEnabled, summary->mon.species);
         if (dexNo != 0) {
-            PokemonSummary_FormatNumber(summary, msg_0302_00009, dexNo, 3, PRINTING_MODE_LEADING_ZEROS);
+            PokemonSummary_FormatNumber(summary, msg_0302_00009, dexNo, DEX_NO_DIGITS(dexNo), PRINTING_MODE_LEADING_ZEROS);
         } else {
             ReadMsgDataIntoString(summary->msgData, msg_0302_00022, summary->buffer);
         }

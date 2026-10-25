@@ -594,6 +594,10 @@ typedef enum EvoMethod {
     EVO_CORONET,
     EVO_ETERNA,
     EVO_ROUTE217,
+#if EXPANDED_SPECIES
+    EVO_LEVEL_DAY, // level param or higher, during the day
+    EVO_LEVEL_NIGHT, // level param or higher, at night
+#endif
 } EvoMethod;
 
 typedef enum {

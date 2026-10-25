@@ -18,3 +18,17 @@ u32 Pokedex_ConvertToCurrentDexNo(BOOL natDexFlag, u32 species) {
     }
     return species;
 }
+
+#if EXPANDED_SPECIES
+#include "data/species_national_dex_numbers.h"
+
+u32 Pokedex_ConvertToShownDexNo(BOOL natDexFlag, u32 species) {
+    if (natDexFlag == FALSE) {
+        return SpeciesToJohtoDexNo((u16)species);
+    }
+    if (species >= SPECIES_FIRST_RENUMBERED && species <= MAX_SPECIES) {
+        return sNationalDexNumbers[species - SPECIES_FIRST_RENUMBERED];
+    }
+    return species;
+}
+#endif

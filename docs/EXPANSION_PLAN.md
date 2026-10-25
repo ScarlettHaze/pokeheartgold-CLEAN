@@ -17,7 +17,9 @@ With every setting at its retail value, both games still match retail (checked w
 | Rule settings from hg-engine (12 so far, see "Rule settings") | Done. All compiled together, checked in the disassembly, and the ROM boots. Played in game: fast text, and the Gen 5 experience formula (see "Tested in game"). The rest haven't been played in game |
 | Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
 | Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
-| More TMs, more species, new types (steps 3–5) | Not started |
+| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons and sprite animations for 390 species are in; cries, overworld models and wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary and a wild battle |
+| Fairy type (`FAIRY_TYPE`) | Done |
+| More TMs, new types beyond Fairy (steps 3 and 5) | Not started |
 | Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done, SlotMachines included. Compiled together; play-testing in progress |
 | Critical captures, the remaining hg-engine options | Not started (see "Still to port") |
 | New ideas beyond hg-engine | Listed, not started (see "New ideas") |
@@ -207,22 +209,40 @@ Then:
 
 ### 4. More species (`EXPANDED_SPECIES`)
 
-The largest step. `docs/ADDING_CONTENT.md` lists every file per species. The hard parts:
-- Form IDs sit right after the eggs: `SPECIES_DEOXYS_ATK` (496) and on in `include/constants/species.h`.
-- `src/pokemon_icon_idx.c` hardcodes form slots: `GetMonIconNaixEx` (eggs at 501/502, forms from 503) and
-  `GetMonIconPaletteEx` (forms from 496). These are slots in the icon tables, not species IDs. The two tables don't share a layout
-  either: each has one unused slot, at 506 between Deoxys and Unown in the icon archive and at 526 after Unown in
-  the palette table. So `496` is only equal to `SPECIES_DEOXYS_ATK` by chance. Replace the numbers with per-table constants counted from the egg slot, so new species
-  move all the form slots at once.
-- Save data sized by the species count: `include/pokedex.h` (`NUM_DEX_FLAG_WORDS`, `caughtLanguages`) and
-  `include/frontier_save_access.h:9` `u16 stats[3][495]`. That array is indexed by species ID from 0 to
-  `SPECIES_EGG`, so its size is `SPECIES_EGG + 1`. Its readers loop to `MAX_SPECIES` (`src/scrcmd_battle_hall.c`).
-  The save has a fixed size, so check the room left in each save block (`src/save*.c`).
-- Graphics archives indexed by species: pokegra, icons, footprints, sprite animations `a/1/8/0` (still binary;
-  convert it first, as was done for the move animations).
-- Cries are in the SDAT sound archive, which still needs a tool that can unpack and repack it.
-- Hardcoded species numbers: `src/wifi_club/wifi_club_app.c` `WifiClub_IsPartyValid` used `== 495`; it's now
-  `SPECIES_BAD_EGG` (not built yet; the value is the same).
+390 species after Arceus: Gens 5–7 up to Melmetal, the starters of Gens 8 and 9, and a list of others
+(`files/species_expansion/selection.txt`). Their data comes from hg-engine (`tools/scripts/import_species.py`, which
+writes `files/species_expansion/species.json`), with stand-ins for the moves, abilities, items and evolution
+methods this game doesn't have (`standins.json`; each record's "notes" lists the ones it uses).
+
+How it fits in:
+- IDs: the new species are 494–883 in National Dex order (the ID is the Dex number up to #818;
+  `src/data/species_national_dex_numbers.h` has the rest). The eggs move to 884–885 and the form IDs to 886–897
+  (`include/constants/species_expanded.h`, written by `tools/scripts/gen_species_constants.py`). Tables that keep the
+  retail layout (icon palettes, sprite animations, Pokéathlon stats) are looked up separately for the new species.
+- Data files: with the setting on, each per-species file is built from a copy with the new species added
+  (`tools/scripts/expand_species_data.py`, rules in `files/species_expansion/species_expansion.mk`): base stats,
+  learnsets, evolutions, egg and tutor moves, sprite heights, Johto Dex, Pokéathlon stats, Pokédex data and search
+  lists, the text banks (names, categories, Pokédex entries, heights, weights) and the sprite animations
+  (`a/1/8/0`, moved to `files/species_expansion/a180_retail.dat`).
+- Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`
+  (`tools/scripts/import_species_graphics.py`). The new species have no footprints (a blank one is added), and
+  follow as a retail species with the same body shape (`src/data/species_follow_standins.h`) until their overworld
+  models are imported.
+- The Pokédex body shapes come from PokéAPI (`body_shapes.json`): hg-engine has placeholders.
+- Save: the Pokédex flags grow (it still fits its save block); the Battle Frontier records and the Pokéathlon medals
+  stay at their retail size and cover only the retail species.
+- The ROM is 2 Gbit (`ROM_SIZE` in the Makefile): the new sprites don't fit in 1 Gbit.
+- Pokéwalker: the new species can't be picked (it has no pictures of them).
+
+Still missing:
+- Cries: the new species use Bulbasaur's. hg-engine has the cries as WAV files (`sound/cries/`); adding them needs
+  the SDAT unpacked and rebuilt.
+- Overworld models for following, and the Pokédex area data (they show as found nowhere).
+- Wild encounters, trainers and gifts: the new species can't be found in the game yet.
+- The tile list in the Pokédex prints three digits, so #1000 and up show their last three there.
+- Three species have more than 20 level-up moves; the extra level 1 moves are left out. The Pokédex type search has
+  no Fairy option, so a Fairy species is listed under its other type only.
+- Not played yet: the Pokédex screens with the new species, evolving into one, breeding.
 
 ### 5. New types, e.g. Fairy (`EXPANDED_TYPES`)
 

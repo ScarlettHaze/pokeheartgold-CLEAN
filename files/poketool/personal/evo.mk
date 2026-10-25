@@ -2,8 +2,8 @@ EVO_NARC := files/poketool/personal/evo.narc
 EVO_JSON := files/poketool/personal/evo.json
 EVO_TEMPLATE := files/poketool/personal/evo.json.txt
 
-$(EVO_NARC): %.narc: $(EVO_JSON) $(EVO_TEMPLATE)
-	$(JSONPROC) $^ $*.c
+$(EVO_NARC): %.narc: $(call species_data,$(EVO_JSON)) $(EVO_TEMPLATE) $(SPECIES_DATA_DEPS)
+	$(JSONPROC) $< $(EVO_TEMPLATE) $*.c
 	$(WINE) $(MWCC) $(MWCFLAGS) -c -o $*.o $*.c
 	$(O2NARC) $*.o $@ -n -p 0x00
 	@$(RM) $*.o $*.c

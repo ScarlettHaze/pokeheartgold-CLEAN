@@ -3,8 +3,8 @@ PERSONAL_NARC := $(PERSONAL_DIR).narc
 
 $(PERSONAL_JSON): lib/include/nitro/fx/fx_const.h
 
-$(PERSONAL_NARC): %.narc: %.json %.json.txt | include/global.h
-	$(JSONPROC) $^ $*.c
+$(PERSONAL_NARC): %.narc: $(call species_data,$(PERSONAL_DIR).json) %.json.txt $(SPECIES_DATA_DEPS) | include/global.h
+	$(JSONPROC) $< $*.json.txt $*.c
 	$(WINE) $(MWCC) $(MWCFLAGS) -c -o $*.o $*.c
 	$(O2NARC) -n $*.o $@ -p 0
 	@$(RM) $*.o $*.c

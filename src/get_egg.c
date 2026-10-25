@@ -371,7 +371,12 @@ static u8 LoadEggMoves(Pokemon *mon, u16 *dest) {
     u16 offset = 0;
 
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+#if EXPANDED_SPECIES
+    // The list is longer with the new species; it ends with 0xFFFF.
+    for (i = 0; eggMoveList[i] != 0xFFFF; i++) {
+#else
     for (i = 0; i < 2045; i++) {
+#endif
         if (species + 20000 == eggMoveList[i]) {
             offset = i + 1;
             break;

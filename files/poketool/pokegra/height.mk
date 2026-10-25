@@ -2,8 +2,8 @@ HEIGHT_NARC := files/poketool/pokegra/height.narc
 HEIGHT_JSON := files/poketool/pokegra/height.json
 HEIGHT_TEMPLATE := files/poketool/pokegra/height.json.txt
 
-$(HEIGHT_NARC): %.narc: $(HEIGHT_JSON) $(HEIGHT_TEMPLATE)
-	$(JSONPROC) $(HEIGHT_JSON) $(HEIGHT_TEMPLATE) $*.s
+$(HEIGHT_NARC): %.narc: $(call species_data,$(HEIGHT_JSON)) $(HEIGHT_TEMPLATE) $(SPECIES_DATA_DEPS)
+	$(JSONPROC) $< $(HEIGHT_TEMPLATE) $*.s
 	$(WINE) $(MWAS) $(MWASFLAGS) -DPM_ASM -o $*.o $*.s
 	$(O2NARC) $*.o $@
 	@$(RM) $*.o $*.s

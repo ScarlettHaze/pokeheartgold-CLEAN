@@ -8,6 +8,20 @@
 
 static u16 BoxMonGetForm(BoxPokemon *boxMon);
 
+#if EXPANDED_SPECIES
+// The icons of the species after Arceus follow the retail icons in the archive.
+#define ICON_NAIX_FIRST_NEW_SPECIES 551
+
+#include "data/species_icon_palettes.h"
+
+// sPokemonPalNoBySpeciesAndForm has the retail species, then the eggs and the forms at their retail IDs.
+#define ICON_PALETTE_EGG         494
+#define ICON_PALETTE_MANAPHY_EGG 495
+#else
+#define ICON_PALETTE_EGG         SPECIES_EGG
+#define ICON_PALETTE_MANAPHY_EGG SPECIES_MANAPHY_EGG
+#endif
+
 u32 Boxmon_GetIconNaix(BoxPokemon *boxMon) {
     BOOL encry;
     int species;
@@ -62,6 +76,11 @@ u32 GetMonIconNaixEx(u32 species, BOOL isEgg, u32 form) {
     if (species > MAX_SPECIES) {
         species = 0;
     }
+#if EXPANDED_SPECIES
+    if (species > SPECIES_ARCEUS) {
+        return species - (SPECIES_ARCEUS + 1) + ICON_NAIX_FIRST_NEW_SPECIES;
+    }
+#endif
     return species + 7;
 }
 
@@ -648,11 +667,16 @@ static const u8 sPokemonPalNoBySpeciesAndForm[] = {
 };
 
 const u8 GetMonIconPaletteEx(u32 species, u32 form, u32 isEgg) {
+#if EXPANDED_SPECIES
+    if (isEgg != TRUE && species > SPECIES_ARCEUS && species <= MAX_SPECIES) {
+        return sNewSpeciesIconPalettes[species - (SPECIES_ARCEUS + 1)];
+    }
+#endif
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
-            species = 495;
+            species = ICON_PALETTE_MANAPHY_EGG;
         } else {
-            species = 494;
+            species = ICON_PALETTE_EGG;
         }
     } else if (species > MAX_SPECIES) {
         species = 0;

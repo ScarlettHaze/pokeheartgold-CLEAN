@@ -344,10 +344,10 @@ static void PCBox_PrintDexNumber(PCBoxWork *work, PCBoxMonInfo *monInfo, u32 win
 
     FillWindowPixelBuffer(&work->view->windows[win], 0);
     if (!monInfo->isEgg) {
-        dexno = Pokedex_ConvertToCurrentDexNo(SaveArray_IsNatDexEnabled(work->args->saveData), monInfo->species);
+        dexno = Pokedex_ConvertToShownDexNo(SaveArray_IsNatDexEnabled(work->args->saveData), monInfo->species);
         if (dexno) {
             MessagePrinter_PrintGlyph(work->view->msgPrinter, 2, &work->view->windows[win], 0, 5);
-            BufferIntegerAsString(work->view->msgFormat, 0, dexno, 3, PRINTING_MODE_LEADING_ZEROS, TRUE);
+            BufferIntegerAsString(work->view->msgFormat, 0, dexno, DEX_NO_DIGITS(dexno), PRINTING_MODE_LEADING_ZEROS, TRUE);
             PCBox_PrintExpandedMsg(work->view, work->view->msgData, win, msg_0024_00091, 0x10, 0, 0, 0x10200, 0);
         }
     }

@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "constants/sndseq.h"
+#include "constants/species.h"
 
 #include "msgdata/msg.naix"
 #include "pokeathlon/pokeathlon.h"
@@ -416,6 +417,11 @@ BOOL PokeathlonCourse_RunFinish(PokeathlonCourseData *course) {
 
 // File of a Pokemon's form in NARC poketool/personal_performance.
 int PokeathlonCourse_GetPerformanceFileId(int species, int form) {
+#if EXPANDED_SPECIES
+    if (species > SPECIES_ARCEUS) {
+        return POKEATHLON_PERFORMANCE_NEW_SPECIES(species);
+    }
+#endif
     return form + gPokeathlonPerformanceFileIds[species];
 }
 
@@ -1444,6 +1450,12 @@ static BOOL PokeathlonCourse_HasAllMedalsOfAMon(PokeathlonCourseData *course) {
     for (i = 0; i < POKEATHLON_TEAM_SIZE; i++) {
         u32 index = course->localParticipant.mons[i].species - 1;
         u8 *medals = PokeathlonSave_GetMonMedals(pokeathlon);
+#if EXPANDED_SPECIES
+        if (index >= POKEATHLON_MEDAL_SPECIES_COUNT) {
+            i++;
+            continue;
+        }
+#endif
         if (medals[index] == POKEATHLON_MEDALS_ALL) {
             return TRUE;
         }

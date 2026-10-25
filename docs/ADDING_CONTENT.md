@@ -25,6 +25,11 @@ Data that is a binary archive is marked **(binary)** below.
 
 ## Adding a species
 
+`EXPANDED_SPECIES` adds species from `files/species_expansion/` without editing the files below: see step 4 of
+`docs/EXPANSION_PLAN.md`. To add one more there, put its National Dex number in `selection.txt` and run
+`tools/scripts/import_species.py`, `import_species_graphics.py` and `gen_species_constants.py` on an hg-engine checkout.
+The rest of this section is what changing the retail data by hand takes.
+
 ### Constants
 
 - `include/constants/species.h`: add `SPECIES_*`, and raise `NATIONAL_DEX_COUNT` / `MAX_SPECIES` (both are

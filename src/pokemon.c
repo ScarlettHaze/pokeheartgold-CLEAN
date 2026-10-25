@@ -3001,6 +3001,20 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
                     *method_ret = EVO_ROUTE217;
                 }
                 break;
+#if EXPANDED_SPECIES
+            case EVO_LEVEL_DAY:
+                if (IsNighttime() == 0 && evoTable[i].param <= level) {
+                    target = evoTable[i].target;
+                    *method_ret = EVO_LEVEL_DAY;
+                }
+                break;
+            case EVO_LEVEL_NIGHT:
+                if (IsNighttime() == 1 && evoTable[i].param <= level) {
+                    target = evoTable[i].target;
+                    *method_ret = EVO_LEVEL_NIGHT;
+                }
+                break;
+#endif
             }
             if (target != SPECIES_NONE) {
                 break;
@@ -5037,6 +5051,11 @@ void CalcBoxMonPokeathlonPerformance(BoxPokemon *boxMon, struct PokeathlonTodayP
 
     species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
     form = GetBoxMonData(boxMon, MON_DATA_FORM, NULL);
+#if EXPANDED_SPECIES
+    if (species > SPECIES_ARCEUS) {
+        ReadWholeNarcMemberByIdPair(&data, NARC_poketool_personal_performance, POKEATHLON_PERFORMANCE_NEW_SPECIES(species));
+    } else
+#endif
     ReadWholeNarcMemberByIdPair(&data, NARC_poketool_personal_performance, sPokeathlonPerformanceArcIdxs[species] + form);
     dest->stats[PERFORMANCE_POWER].base = data.base[ARCPERF_POWER];
     dest->stats[PERFORMANCE_POWER].lo = data.minmax[ARCPERF_POWER][0];

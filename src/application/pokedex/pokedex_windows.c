@@ -352,8 +352,8 @@ void PokedexApp_DrawInfoLabel(PokedexAppData *pokedexApp, u32 windowId) {
 void PokedexApp_DrawDexNumber(PokedexAppData *pokedexApp, u32 species, u32 windowId) {
     FillWindowPixelBuffer(&pokedexApp->windows[windowId], 0);
     if (species != SPECIES_NONE) {
-        u32 dexNo = Pokedex_ConvertToCurrentDexNo(pokedexApp->dexMode, species);
-        BufferIntegerAsString(pokedexApp->msgFormat, 0, dexNo, 3, PRINTING_MODE_LEADING_ZEROS, TRUE);
+        u32 dexNo = Pokedex_ConvertToShownDexNo(pokedexApp->dexMode, species);
+        BufferIntegerAsString(pokedexApp->msgFormat, 0, dexNo, DEX_NO_DIGITS(dexNo), PRINTING_MODE_LEADING_ZEROS, TRUE);
         PokedexApp_PrintFormattedMessage(pokedexApp, pokedexApp->msgData, windowId, msg_0802_00009, 1, 0, 4, MAKE_TEXT_COLOR(2, 1, 0), POKEDEX_TEXT_ALIGN_LEFT);
         ScheduleWindowCopyToVram(&pokedexApp->windows[windowId]);
     } else {
@@ -512,7 +512,12 @@ void PokedexApp_DrawForeignDexNumber(PokedexAppData *pokedexApp, u32 species, u3
         charset = 1;
         break;
     }
+#if EXPANDED_SPECIES
+    u32 dexNo = Pokedex_ConvertToShownDexNo(pokedexApp->dexMode, species);
+    BufferIntegerAsString(pokedexApp->msgFormat, 0, dexNo, DEX_NO_DIGITS(dexNo), PRINTING_MODE_LEADING_ZEROS, charset);
+#else
     BufferIntegerAsString(pokedexApp->msgFormat, 0, Pokedex_ConvertToCurrentDexNo(pokedexApp->dexMode, species), 3, PRINTING_MODE_LEADING_ZEROS, charset);
+#endif
     PokedexApp_PrintFormattedMessage(pokedexApp, pokedexApp->msgData, windowId, msg_0802_00009, 0, 0, 0, MAKE_TEXT_COLOR(2, 1, 0), POKEDEX_TEXT_ALIGN_LEFT);
     ScheduleWindowCopyToVram(&pokedexApp->windows[windowId]);
 }

@@ -61,6 +61,11 @@ static u8 PokeathlonMedals_GetPageSpeciesCount(PokeathlonMedals *work) {
 }
 
 static u8 PokeathlonMedals_GetSpeciesMedals(PokeathlonMedals *work, int species) {
+#if EXPANDED_SPECIES
+    if (species > POKEATHLON_MEDAL_SPECIES_COUNT) {
+        return 0;
+    }
+#endif
     return ((u8 *)work->args->speciesMedals)[species - 1];
 }
 

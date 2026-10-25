@@ -481,6 +481,7 @@ else
 %.narc: csvdep :=
 endif
 
+include files/species_expansion/species_expansion.mk
 include files/msgdata/msg.mk
 include files/fielddata/script/scr_seq.mk
 $(SCRIPT_BINS): $(FIRST_MSG_H_GEN)

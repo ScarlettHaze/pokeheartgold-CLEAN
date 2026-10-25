@@ -361,7 +361,12 @@ static void PokewalkerApp_SelectMon_InitOam(PokewalkerSelectMonWork *work) {
 
 static BOOL PokewalkerApp_SelectMon_GetBoxMon(PCStorage *storage, u32 box, u32 slot, PokewalkerBoxMon *mon) {
     BoxPokemon *boxMon = PCStorage_GetMonByIndexPair(storage, box, slot);
+#if EXPANDED_SPECIES
+    // The Pokewalker has no pictures of the species after Arceus: they can't be picked.
+    if (GetBoxMonData(boxMon, MON_DATA_SPECIES_EXISTS, NULL) && GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL) <= SPECIES_ARCEUS) {
+#else
     if (GetBoxMonData(boxMon, MON_DATA_SPECIES_EXISTS, NULL)) {
+#endif
         mon->species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
         mon->personality = GetBoxMonData(boxMon, MON_DATA_PERSONALITY, NULL);
         mon->isEgg = GetBoxMonData(boxMon, MON_DATA_IS_EGG, NULL);

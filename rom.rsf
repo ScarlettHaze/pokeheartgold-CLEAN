@@ -20,7 +20,7 @@ Property
 	MakerCode "01"
 	RemasterVersion 0
 	RomSpeedType 1TROM
-	RomSize 1G
+	RomSize $(ROM_SIZE)
 	RomFootPadding TRUE
 	BannerFile $(BNR)
 }

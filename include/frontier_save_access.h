@@ -4,6 +4,13 @@
 #include "save.h"
 #include "save_frontier.h"
 
+// The Battle Hall's records are kept per species up to Arceus, which is all the Battle Hall uses.
+#if EXPANDED_SPECIES
+#define FRONTIER_RECORD_SPECIES_COUNT SPECIES_ARCEUS
+#else
+#define FRONTIER_RECORD_SPECIES_COUNT MAX_SPECIES
+#endif
+
 struct FrontierSpeciesRecords {
     u32 saveKey;
     u16 stats[3][495];

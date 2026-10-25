@@ -1,5 +1,7 @@
 #include "pokeathlon/pokeathlon_save.h"
 
+#include "constants/species.h"
+
 u32 PokeathlonSave_sizeof() {
     return sizeof(PokeathlonSave);
 }
@@ -57,6 +59,11 @@ BOOL PokeathlonSave_MonHasMedal(PokeathlonSave *pokeathlonSave, int shift, int i
         GF_ASSERT(FALSE);
         return FALSE;
     }
+#if EXPANDED_SPECIES
+    if (index > POKEATHLON_MEDAL_SPECIES_COUNT) {
+        return FALSE;
+    }
+#endif
     if (!(((int)pokeathlonSave->prefix.legacy.bytes1F0[indexMinusOne]) >> shift & 1)) {
         return FALSE;
     }
@@ -82,6 +89,11 @@ void PokeathlonSave_AddMonMedals(PokeathlonSave *pokeathlonSave, int shift, int 
         GF_ASSERT(FALSE);
         return;
     }
+#if EXPANDED_SPECIES
+    if (index > POKEATHLON_MEDAL_SPECIES_COUNT) {
+        return;
+    }
+#endif
     for (i = 0; i < 5; i++) {
         if ((u8)((shift >> i) & 1) != 0) {
             bit = 1 << i;
