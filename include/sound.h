@@ -3,6 +3,7 @@
 
 #include "constants/sndseq.h"
 
+#include "expansion_config.h"
 #include "options.h"
 #include "sound_chatot.h"
 
@@ -10,7 +11,13 @@
 
 typedef struct SND_WORK SND_WORK;
 
+#if EXPANDED_SPECIES
+// 64 KB more for the new species' cries (some screens leave under 20 KB free in the retail heap); it comes out of
+// the main arena, which has about 120 KB left over.
+#define SND_HEAP_SIZE (0xBEAE0 + 0x10000)
+#else
 #define SND_HEAP_SIZE 0xBEAE0
+#endif
 
 enum SoundHandleNo {
     SND_HANDLE_FIELD,

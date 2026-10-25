@@ -17,7 +17,7 @@ With every setting at its retail value, both games still match retail (checked w
 | Rule settings from hg-engine (12 so far, see "Rule settings") | Done. All compiled together, checked in the disassembly, and the ROM boots. Played in game: fast text, and the Gen 5 experience formula (see "Tested in game"). The rest haven't been played in game |
 | Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
 | Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
-| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons and sprite animations for 390 species are in; cries, overworld models and wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary and a wild battle |
+| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons, sprite animations and cries for 390 species are in; overworld models and wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary and a wild battle |
 | Fairy type (`FAIRY_TYPE`) | Done |
 | More TMs, new types beyond Fairy (steps 3 and 5) | Not started |
 | Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done, SlotMachines included. Compiled together; play-testing in progress |
@@ -233,10 +233,15 @@ How it fits in:
   stay at their retail size and cover only the retail species.
 - The ROM is 2 Gbit (`ROM_SIZE` in the Makefile): the new sprites don't fit in 1 Gbit.
 - Pokéwalker: the new species can't be picked (it has no pictures of them).
+- Cries: hg-engine's WAV files, in `files/species_expansion/cries/`. `tools/scripts/sdat_add_cries.py` makes each a
+  PCM8 wave archive, as the retail cries are (a long cry gets a lower sample rate, so none is bigger than the largest
+  retail one), with a bank sharing the retail cry bank file, after the 778 retail banks and wave archives
+  (`GetCryArchiveNo` in `src/sound_playback.c`). The retail archive is
+  `files/species_expansion/gs_sound_data_retail.sdat`. Shaymin's Sky Forme cry, bank 494, is marked with
+  `SPECIES_EGG` instead of 494, which is now Victini. The sound heap is 64 KB larger (`SND_HEAP_SIZE`), taken from
+  the main arena's unused ~120 KB: some screens leave under 20 KB of it free, about one retail cry.
 
 Still missing:
-- Cries: the new species use Bulbasaur's. hg-engine has the cries as WAV files (`sound/cries/`); adding them needs
-  the SDAT unpacked and rebuilt.
 - Overworld models for following, and the Pokédex area data (they show as found nowhere).
 - Wild encounters, trainers and gifts: the new species can't be found in the game yet.
 - The tile list in the Pokédex prints three digits, so #1000 and up show their last three there.

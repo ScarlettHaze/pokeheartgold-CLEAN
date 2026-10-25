@@ -24,8 +24,31 @@ typedef struct CryStopTaskData {
 } CryStopTaskData;
 
 // Cry-bank numbering extends beyond the ordinary species IDs.
+#if EXPANDED_SPECIES
+// Bank and wave archive 494 is Shaymin's Sky Forme cry, but 494 is Victini: mark the Sky Forme cry with SPECIES_EGG,
+// which has none, as retail does with 494 (the retail SPECIES_EGG). The species after Arceus have their cries after
+// the 778 retail banks and wave archives (tools/scripts/sdat_add_cries.py).
+#define CRY_BANK_SHAYMIN_SKY          SPECIES_EGG
+#define CRY_BANK_MAX                  MAX_SPECIES
+#define CRY_ARCHIVE_SHAYMIN_SKY       494
+#define CRY_ARCHIVE_FIRST_NEW_SPECIES 778
+
+// The bank and wave archive of a cry.
+static int GetCryArchiveNo(u16 species) {
+    if (species == CRY_BANK_SHAYMIN_SKY) {
+        return CRY_ARCHIVE_SHAYMIN_SKY;
+    }
+    if (species > SPECIES_ARCEUS) {
+        return CRY_ARCHIVE_FIRST_NEW_SPECIES + species - (SPECIES_ARCEUS + 1);
+    }
+    return species;
+}
+#else
 #define CRY_BANK_SHAYMIN_SKY 494
 #define CRY_BANK_MAX         495
+
+#define GetCryArchiveNo(species) (species)
+#endif
 
 static void Sound_OnBGMStarted(u16 seqNo, enum SoundHandleNo handleNo);
 static BOOL PlayBGMOnBGMPlayer(u16 seqNo, int playerNo, enum SoundHandleNo handleNo);
@@ -322,10 +345,10 @@ BOOL PlayCry(u16 species, u8 form) {
         if (*keepPlaying == 0) {
             StopCry(0);
         }
-        success = Sound_StartSeq(SND_HANDLE_PV, -1, species, -1, 2, 0);
+        success = Sound_StartSeq(SND_HANDLE_PV, -1, GetCryArchiveNo(species), -1, 2, 0);
         Sound_ApplyVoiceChatVolume(species, SND_HANDLE_PV);
     } else {
-        success = Sound_StartSeq(SND_HANDLE_CHORUS, -1, species, -1, 2, 0);
+        success = Sound_StartSeq(SND_HANDLE_CHORUS, -1, GetCryArchiveNo(species), -1, 2, 0);
         Sound_ApplyVoiceChatVolume(species, SND_HANDLE_CHORUS);
     }
     Chatot_SetForceDefaultCry(0);
@@ -455,7 +478,7 @@ BOOL PlayCryEx(u32 pattern, u16 species, int pan, int volume, int heapId, u8 for
         break;
     case 4:
         Sound_AllocWaveOutChannel(14);
-        Sound_PlayReversedWaveArc(species, volume, wavePan, 14, heapId);
+        Sound_PlayReversedWaveArc(GetCryArchiveNo(species), volume, wavePan, 14, heapId);
         Sound_SetWaveOutPan(14, wavePan);
         StartCryStopTask(15, heapId);
         Sound_SetWaveOutSpeed(14, 34304);
@@ -493,7 +516,7 @@ BOOL PlayCryEx(u32 pattern, u16 species, int pan, int volume, int heapId, u8 for
         break;
     case 9:
         Sound_AllocWaveOutChannel(14);
-        Sound_PlayReversedWaveArc(species, volume, wavePan, 14, heapId);
+        Sound_PlayReversedWaveArc(GetCryArchiveNo(species), volume, wavePan, 14, heapId);
         Sound_SetWaveOutPan(14, wavePan);
         StartCryStopTask(13, heapId);
         Sound_SetWaveOutSpeed(14, 26624);
@@ -681,7 +704,7 @@ static void PlayReversedCry(u16 species, int unused, int volume, int pan, int he
     u8 *useChorus = GF_SdatGetAttrPtr(SOUND_ATTR_USE_CHORUS);
     *useChorus = 1;
     Sound_AllocWaveOutChannel(15);
-    Sound_PlayReversedWaveArc(species, volume, pan, 15, heapId);
+    Sound_PlayReversedWaveArc(GetCryArchiveNo(species), volume, pan, 15, heapId);
 }
 
 BOOL PlayFanfare(u16 seqNo) {

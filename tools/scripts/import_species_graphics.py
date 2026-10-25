@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the battle sprites and party icons of the new species from an hg-engine checkout.
+"""Copy the battle sprites, party icons and cries of the new species from an hg-engine checkout.
 
     import_species_graphics.py HG_ENGINE_DIR
 
@@ -7,6 +7,9 @@ For each species in files/species_expansion/species.json, copies hg-engine's dat
 
     {male,female}/{front,back}.png(.key)  -> files/species_expansion/pokegra/<id>/{male,female}/...
     icon.png                              -> files/species_expansion/icons/<id>.png
+
+and sound/cries/<hg-engine species ID>.wav to files/species_expansion/cries/<id>.wav
+(tools/scripts/sdat_add_cries.py adds them to the sound archive).
 
 The sprites are in the layout of files/poketool/pokegra/pokegra/ (an empty PNG for a missing sprite; back.png holds
 the shiny palette), and the icons in that of files/poketool/icongra/poke_icon/, so they build the same way.
@@ -18,6 +21,7 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 EXPANSION = os.path.join(ROOT, 'files', 'species_expansion')
+HG_ID_OFFSET = 50  # hg-engine's species ID is the National Dex number + 50 from Victini on
 
 
 def main():
@@ -37,6 +41,9 @@ def main():
                     shutil.copyfile(png + '.key', os.path.join(dst, gender, facing + '.png.key'))
         os.makedirs(os.path.join(EXPANSION, 'icons'), exist_ok=True)
         shutil.copyfile(os.path.join(src, 'icon.png'), os.path.join(EXPANSION, 'icons', '%04d.png' % sp['id']))
+        os.makedirs(os.path.join(EXPANSION, 'cries'), exist_ok=True)
+        shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
+                        os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))
     print('%d species' % len(species))
 
 

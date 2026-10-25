@@ -39,6 +39,21 @@ else
 endif
 FS_RULE_OVERRIDES += $(BABY_SPECIES_FILE)
 
+# The sound archive: with EXPANDED_SPECIES, the new species' cries (cries/<species>.wav) are added after the retail
+# banks and wave archives (tools/scripts/sdat_add_cries.py).
+SDAT_FILE        := files/data/sound/gs_sound_data.sdat
+SDAT_RETAIL      := files/species_expansion/gs_sound_data_retail.sdat
+SDAT_ADD_CRIES   := tools/scripts/sdat_add_cries.py
+SPECIES_CRIES    := $(wildcard files/species_expansion/cries/*.wav)
+ifneq ($(EXPANDED_SPECIES_ON),)
+$(SDAT_FILE): $(SDAT_RETAIL) $(SPECIES_EXPANSION_JSON) $(SDAT_ADD_CRIES) $(SPECIES_CRIES) include/expansion_config.h
+	python3 $(SDAT_ADD_CRIES) $< $(SPECIES_EXPANSION_JSON) files/species_expansion/cries $@
+else
+$(SDAT_FILE): $(SDAT_RETAIL) include/expansion_config.h
+	cp $< $@
+endif
+FS_RULE_OVERRIDES += $(SDAT_FILE)
+
 clean-species-expansion:
 	$(RM) $(shell find files -name '*.expanded.json' 2>/dev/null)
 	$(RM) files/application/zukanlist/zkn_data/zukan_hw_data/zukan_hw_data_1_*_expanded.bin

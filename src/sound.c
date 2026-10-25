@@ -63,7 +63,7 @@ struct SND_WORK {
     /* 0xBEC80 */ u32 micInitDone : 1;
     /* 0xBEC80 */ u32 micCounter : 31;
     /* 0xBEC84 */ u32 gbSoundsVolume;
-}; // size: 0xBEC88
+}; // size: 0xBEC88 (more with EXPANDED_SPECIES, which enlarges heap_buf)
 
 SND_WORK sSoundWork;
 u32 gSoundState;
