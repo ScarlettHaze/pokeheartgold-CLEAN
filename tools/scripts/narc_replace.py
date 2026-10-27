@@ -4,7 +4,7 @@
     narc_replace.py IN OUT [INDEX=FILE]...
 
 Each INDEX=FILE puts FILE's bytes in member INDEX. INDEX can be an existing member, or the next one after the last
-to add a member. The archive keeps its layout: no file names, members aligned to 4 bytes with 0xFF padding.
+to add a member. INDEX=:OTHER copies the archive's own member OTHER instead. The archive keeps its layout: no file names, members aligned to 4 bytes with 0xFF padding.
 """
 import struct
 import sys
@@ -47,7 +47,7 @@ def main():
     for arg in sys.argv[3:]:
         index, path = arg.split('=', 1)
         index = int(index)
-        data = open(path, 'rb').read()
+        data = members[int(path[1:])] if path.startswith(':') else open(path, 'rb').read()
         if index < len(members):
             members[index] = data
         elif index == len(members):

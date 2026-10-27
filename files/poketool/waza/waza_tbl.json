@@ -8801,20 +8801,20 @@
       "contestType": "CONTEST_TYPE_SMART"
     },
     {
-      "move": "MOVE_UNUSED_468",
-      "effect": "MOVE_EFFECT_HIT",
+      "move": "MOVE_RELIC_SONG",
+      "effect": "EXPANDED_SPECIES_VALUE(MOVE_EFFECT_RELIC_SONG, MOVE_EFFECT_HIT)",
       "category": "CATEGORY_SPECIAL",
-      "power": 100,
+      "power": "EXPANDED_SPECIES_VALUE(75, 100)",
       "type": "TYPE_NORMAL",
       "accuracy": 100,
       "pp": 10,
-      "effectChance": 0,
-      "range": "RANGE_SINGLE_TARGET",
+      "effectChance": "EXPANDED_SPECIES_VALUE(10, 0)",
+      "range": "EXPANDED_SPECIES_VALUE(RANGE_ADJACENT_OPPONENTS, RANGE_SINGLE_TARGET)",
       "priority": 0,
       "flags": [
         "MOVE_FLAG_CAN_PROTECT",
         "MOVE_FLAG_CAN_MIRROR_MOVE",
-        "MOVE_FLAG_CAN_KINGS_ROCK"
+        "EXPANDED_SPECIES_VALUE(0, MOVE_FLAG_CAN_KINGS_ROCK)"
       ],
       "contestEffect": 16,
       "contestType": "CONTEST_TYPE_BEAUTY"

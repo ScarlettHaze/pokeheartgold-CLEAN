@@ -128,4 +128,9 @@
 
 #define NUM_ABILITIES ABILITY_BAD_DREAMS
 
+// EXPANDED_SPECIES: Darmanitan's Zen Mode (Battler_CheckWeatherFormChange). Its name and description are added to the
+// ability text with the setting on (files/expansion_overrides.json). NUM_ABILITIES stays the retail one, as the field
+// code uses it to mean no ability.
+#define ABILITY_ZEN_MODE 124
+
 #endif // POKEHEARTGOLD_CONSTANTS_ABILITIES_H

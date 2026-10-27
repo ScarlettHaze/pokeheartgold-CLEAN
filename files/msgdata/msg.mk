@@ -27,7 +27,7 @@ $(MSGDATA_MSG_DIR).narc: %.narc: $(MSGFILE_BIN)
 # They are encoded from a copy with those rows replaced, which is the bank unchanged when every setting is retail.
 MSG_OVERRIDES     := files/expansion_overrides.json
 MSG_OVERRIDE_DIR  := $(MSGDATA_DIR)/expansion_gmm
-MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0040.bin msg_0211.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin msg_0436.bin msg_0572_T24.bin)
+MSG_OVERRIDE_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0003_EVERYWHERE.bin msg_0040.bin msg_0211.bin msg_0221.bin msg_0222.bin msg_0223.bin msg_0224.bin msg_0300.bin msg_0436.bin msg_0572_T24.bin msg_0720.bin msg_0722.bin msg_0749.bin msg_0750.bin msg_0751.bin)
 
 # Banks with a row per species, which EXPANDED_SPECIES adds the new species to (files/species_expansion/species_expansion.mk).
 MSG_SPECIES_BINS := $(addprefix $(MSGDATA_MSG_DIR)/,msg_0237.bin msg_0238.bin $(foreach n,$(shell seq 803 828),msg_0$(n).bin))

@@ -65,12 +65,19 @@
 #endif
 
 // 156 more species after Arceus: Gen 5, Victini to Genesect (files/species_expansion: the list, the data imported
-// from hg-engine and the stand-ins for moves, abilities and items the game doesn't have). Each one's species ID is its
-// National Dex number. The eggs and form IDs move after the new species, so the save format changes: a save from
-// another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new species can't be found in the game
+// from hg-engine and the stand-ins for moves, abilities and items the game doesn't have), and Black 2/White 2's 19
+// forms (forms.txt), with Darmanitan's Zen Mode and Meloetta's Relic Song to change form in battle. Each one's species
+// ID is its National Dex number. The eggs and form IDs move after the new species, so the save format changes: a save
+// from another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new species can't be found in the game
 // (docs/EXPANSION_PLAN.md).
 #ifndef EXPANDED_SPECIES
 #define EXPANDED_SPECIES 0 // retail: 0
+#endif
+// A value in data that EXPANDED_SPECIES changes, such as Relic Song's in waza_tbl.json.
+#if EXPANDED_SPECIES
+#define EXPANDED_SPECIES_VALUE(expanded, retail) expanded
+#else
+#define EXPANDED_SPECIES_VALUE(expanded, retail) retail
 #endif
 
 // Professor Oak's intro shows Victini instead of Marill: its battle sprite in place of the intro's Marill sprite

@@ -1,6 +1,8 @@
 #ifndef POKEHEARTGOLD_CONSTANTS_MOVES_H
 #define POKEHEARTGOLD_CONSTANTS_MOVES_H
 
+#include "expansion_config.h"
+
 #define MOVE_NONE          0
 #define MOVE_POUND         1
 #define MOVE_KARATE_CHOP   2
@@ -470,12 +472,20 @@
 #define MOVE_OMINOUS_WIND  466
 #define MOVE_SHADOW_FORCE  467
 
-#define NUM_MOVES MOVE_SHADOW_FORCE
-
 // Three placeholder records after the last move in the move data; nothing uses them.
 #define MOVE_UNUSED_468 468
 #define MOVE_UNUSED_469 469
 #define MOVE_UNUSED_470 470
+
+// EXPANDED_SPECIES: Meloetta's Relic Song takes the first placeholder (its data in waza_tbl.json, its animation in
+// move_anim_0468, its text in files/expansion_overrides.json).
+#define MOVE_RELIC_SONG 468
+
+#if EXPANDED_SPECIES
+#define NUM_MOVES MOVE_RELIC_SONG
+#else
+#define NUM_MOVES MOVE_SHADOW_FORCE
+#endif
 
 // Move Attributes
 #define MOVE_ATTRIBUTE_EFFECT         0

@@ -101,6 +101,12 @@ How it fits in:
   battle sprites follow the retail ones in the `otherpoke` archive (`tools/scripts/otherpoke_forms.py`), sprite
   heights in `height_o`, and icons follow the new species' icons. Evolving keeps the form number (a Summer Deerling
   becomes a Summer Sawsbuck). Their data and sprites come from hg-engine, with the species.
+  In battle (`Battler_ChangeForm`, `src/battle/battle_util.c`), Darmanitan with the new ability Zen Mode (124, its
+  second ability, as the game has no hidden abilities) takes its Zen Mode form at half HP or less, and Meloetta
+  switches forms after a Relic Song that hits. Relic Song is a new move in the placeholder record 468: Normal,
+  special, 75 power, both foes, 10% sleep, sound-based; its animation is Hyper Voice's (`a/0/1/0` is built from
+  `species_expansion/a010_retail.dat`), and Meloetta learns it at 50. These forms last while the Pokémon stays in;
+  the party Pokémon keeps its form.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the

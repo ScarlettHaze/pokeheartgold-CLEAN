@@ -104,6 +104,9 @@ BOOL BattlerCheckSubstitute(BattleContext *ctx, int battlerId);
 BOOL BattleContext_IsAttackerPlayerOT(BattleSystem *battleSystem, BattleContext *ctx);
 BOOL BattleSystem_IsPlayerOT(BattleSystem *battleSystem, Pokemon *mon);
 BOOL Battler_CheckWeatherFormChange(BattleSystem *battleSystem, BattleContext *ctx, int *script);
+#if EXPANDED_SPECIES
+BOOL BattleSystem_CheckRelicSongFormChange(BattleSystem *battleSystem, BattleContext *ctx, int *script);
+#endif
 void BattleSystem_InitPartyOrder(BattleSystem *battleSystem, BattleContext *ctx);
 void BattleSystem_MoveMonToFrontOfPartyOrder(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, u8 selectedMonIndex);
 int CalcMoveDamage(BattleSystem *battleSystem, BattleContext *ctx, u32 moveNo, u32 sideCondition, u32 fieldCondition, u16 power, u8 type, u8 battlerIdAttacker, u8 battlerIdTarget, u8 crit);

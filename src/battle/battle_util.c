@@ -3011,7 +3011,10 @@ static u16 sSoundMoves[] = {
     MOVE_GRASS_WHISTLE,
     MOVE_HYPER_VOICE,
     MOVE_BUG_BUZZ,
-    MOVE_CHATTER
+    MOVE_CHATTER,
+#if EXPANDED_SPECIES
+    MOVE_RELIC_SONG,
+#endif
 };
 
 int BattleContext_CheckMoveImmunityFromAbility(BattleContext *ctx, int battlerIdAttacker, int battlerIdTarget) {
@@ -5279,6 +5282,46 @@ BOOL BattleSystem_IsPlayerOT(BattleSystem *battleSystem, Pokemon *mon) {
     return FALSE;
 }
 
+#if EXPANDED_SPECIES
+// Zen Mode and Relic Song change a battler's form, with the stats and types of its form, for as long as it stays in.
+// The Pokémon in the party keeps its form, so it's back to normal after a switch or the battle.
+static void Battler_ChangeForm(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int form) {
+    BattleMon *battleMon = &ctx->battleMons[battlerId];
+    Pokemon *mon = AllocMonZeroed(HEAP_ID_BATTLE);
+
+    CopyPokemonToPokemon(BattleSystem_GetPartyMon(battleSystem, battlerId, ctx->selectedMonIndex[battlerId]), mon);
+    SetMonData(mon, MON_DATA_FORM, &form);
+    CalcMonLevelAndStats(mon);
+    battleMon->atk = GetMonData(mon, MON_DATA_ATK, NULL);
+    battleMon->def = GetMonData(mon, MON_DATA_DEF, NULL);
+    battleMon->speed = GetMonData(mon, MON_DATA_SPEED, NULL);
+    battleMon->spAtk = GetMonData(mon, MON_DATA_SP_ATK, NULL);
+    battleMon->spDef = GetMonData(mon, MON_DATA_SP_DEF, NULL);
+    battleMon->type1 = GetMonBaseStat_HandleAlternateForm(battleMon->species, form, BASE_TYPE1);
+    battleMon->type2 = GetMonBaseStat_HandleAlternateForm(battleMon->species, form, BASE_TYPE2);
+    battleMon->form = form;
+    Heap_Free(mon);
+}
+
+// Meloetta switches between its Aria (0) and Pirouette (1) forms after a Relic Song that hit
+// (BattleControllerPlayer_UpdateMoveHistory).
+BOOL BattleSystem_CheckRelicSongFormChange(BattleSystem *battleSystem, BattleContext *ctx, int *script) {
+    int battlerId = ctx->battlerIdAttacker;
+    BattleMon *battleMon = &ctx->battleMons[battlerId];
+
+    if (ctx->moveNoTemp != MOVE_RELIC_SONG || !(ctx->battleStatus2 & BATTLE_STATUS2_MOVE_SUCCEEDED)) {
+        return FALSE;
+    }
+    if (battleMon->species != SPECIES_MELOETTA || !battleMon->hp || (battleMon->status2 & STATUS2_TRANSFORM)) {
+        return FALSE;
+    }
+    Battler_ChangeForm(battleSystem, ctx, battlerId, battleMon->form == 0 ? 1 : 0);
+    ctx->battlerIdTemp = battlerId;
+    *script = BATTLE_SUBSCRIPT_FORM_CHANGE;
+    return TRUE;
+}
+#endif
+
 BOOL Battler_CheckWeatherFormChange(BattleSystem *battleSystem, BattleContext *ctx, int *script) {
     int i;
     int form;
@@ -5356,6 +5399,19 @@ BOOL Battler_CheckWeatherFormChange(BattleSystem *battleSystem, BattleContext *c
                 break;
             }
         }
+#if EXPANDED_SPECIES
+        // Zen Mode: Darmanitan takes its Zen Mode form (1) at half HP or less, and goes back above it or without the
+        // ability.
+        if (ctx->battleMons[ctx->battlerIdTemp].species == SPECIES_DARMANITAN && ctx->battleMons[ctx->battlerIdTemp].hp && !(ctx->battleMons[ctx->battlerIdTemp].status2 & STATUS2_TRANSFORM)) {
+            form = GetBattlerAbility(ctx, ctx->battlerIdTemp) == ABILITY_ZEN_MODE && ctx->battleMons[ctx->battlerIdTemp].hp <= ctx->battleMons[ctx->battlerIdTemp].maxHp / 2;
+            if (ctx->battleMons[ctx->battlerIdTemp].form != form) {
+                Battler_ChangeForm(battleSystem, ctx, ctx->battlerIdTemp, form);
+                *script = BATTLE_SUBSCRIPT_FORM_CHANGE;
+                ret = TRUE;
+                break;
+            }
+        }
+#endif
         if (ctx->battleMons[ctx->battlerIdTemp].species == SPECIES_ARCEUS && ctx->battleMons[ctx->battlerIdTemp].hp && GetBattlerAbility(ctx, ctx->battlerIdTemp) == ABILITY_MULTITYPE) {
             form = GetArceusTypeByHeldItemEffect(GetItemAttr(ctx->battleMons[ctx->battlerIdTemp].item, ITEMATTR_HOLD_EFFECT, HEAP_ID_BATTLE));
             if (ctx->battleMons[ctx->battlerIdTemp].form != form) {

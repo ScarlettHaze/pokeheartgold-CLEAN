@@ -2,7 +2,7 @@ WAZA_TBL_NARC := files/poketool/waza/waza_tbl.narc
 WAZA_TBL_JSON := files/poketool/waza/waza_tbl.json
 WAZA_TBL_TEMPLATE := files/poketool/waza/waza_tbl.json.txt
 
-$(WAZA_TBL_NARC): %.narc: $(WAZA_TBL_JSON) $(WAZA_TBL_TEMPLATE) include/move.h include/constants/moves.h include/constants/move_effects.h
+$(WAZA_TBL_NARC): %.narc: $(WAZA_TBL_JSON) $(WAZA_TBL_TEMPLATE) include/move.h include/constants/moves.h include/constants/move_effects.h include/expansion_config.h
 	$(JSONPROC) $(WAZA_TBL_JSON) $(WAZA_TBL_TEMPLATE) $*.c
 	$(WINE) $(MWCC) $(MWCFLAGS) -c -o $*.o $*.c
 	$(O2NARC) $*.o $@ -p 0x00

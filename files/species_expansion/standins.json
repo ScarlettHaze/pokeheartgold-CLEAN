@@ -1,5 +1,6 @@
 {
  "_comment": "Stand-ins import_species.py uses for what this game does not have yet. Each one used is listed in the species record notes.",
+ "hiddenAbilitiesInSlotTwo": ["ABILITY_ZEN_MODE"],
  "abilities": {
   "ABILITY_ARMOR_TAIL": "ABILITY_INNER_FOCUS",
   "ABILITY_AURA_BREAK": "ABILITY_PRESSURE",

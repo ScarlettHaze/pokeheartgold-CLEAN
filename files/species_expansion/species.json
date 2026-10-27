@@ -20248,7 +20248,7 @@
     ],
     "abilities": [
      "ABILITY_IRON_FIST",
-     "ABILITY_NONE"
+     "ABILITY_ZEN_MODE"
     ],
     "greatMarshRate": 0,
     "color": 0,
@@ -20547,7 +20547,8 @@
    "notes": [
     "level move MOVE_INCINERATE dropped",
     "level move MOVE_WORK_UP dropped",
-    "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST"
+    "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST",
+    "hidden ability ABILITY_ZEN_MODE in the second slot"
    ]
   },
   {
@@ -51424,6 +51425,10 @@
      "MOVE_U_TURN"
     ],
     [
+     50,
+     "MOVE_RELIC_SONG"
+    ],
+    [
      57,
      "MOVE_PSYCHIC"
     ],
@@ -51634,8 +51639,7 @@
    "notes": [
     "level move MOVE_ROUND dropped",
     "level move MOVE_ACROBATICS dropped",
-    "level move MOVE_ECHOED_VOICE dropped",
-    "level move MOVE_RELIC_SONG dropped"
+    "level move MOVE_ECHOED_VOICE dropped"
    ]
   },
   {
@@ -52313,7 +52317,7 @@
     ],
     "abilities": [
      "ABILITY_IRON_FIST",
-     "ABILITY_NONE"
+     "ABILITY_ZEN_MODE"
     ],
     "greatMarshRate": 0,
     "color": 1,
@@ -52452,7 +52456,8 @@
     "learnset of DARMANITAN",
     "level move MOVE_INCINERATE dropped",
     "level move MOVE_WORK_UP dropped",
-    "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST"
+    "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST",
+    "hidden ability ABILITY_ZEN_MODE in the second slot"
    ],
    "spriteAnim": {
     "frontHeader": {
@@ -56443,6 +56448,10 @@
      "MOVE_U_TURN"
     ],
     [
+     50,
+     "MOVE_RELIC_SONG"
+    ],
+    [
      57,
      "MOVE_PSYCHIC"
     ],
@@ -56500,8 +56509,7 @@
     "learnset of MELOETTA",
     "level move MOVE_ROUND dropped",
     "level move MOVE_ACROBATICS dropped",
-    "level move MOVE_ECHOED_VOICE dropped",
-    "level move MOVE_RELIC_SONG dropped"
+    "level move MOVE_ECHOED_VOICE dropped"
    ],
    "spriteAnim": {
     "frontHeader": {

@@ -131,6 +131,7 @@ def main():
     heights = read_table(open(os.path.join(data, 'HeightTable.c')).read(), '__data')
     sprite_anims = read_table(open(os.path.join(data, 'SpriteOffsets.c')).read(), '__data')
     follower_props = read_table(open(os.path.join(data, 'FollowerProperties.c')).read(), 'FollowerProperties')
+    hidden_abilities = read_table(open(os.path.join(data, 'HiddenAbilityTable.c')).read(), 'HiddenAbilityTable')
     babies = read_table(open(os.path.join(data, 'BabyMons.c')).read(), 'sBabyMons')
     learnsets = json.load(open(os.path.join(data, 'learnsets/learnsets.json')))
 
@@ -231,7 +232,8 @@ def main():
             'friendship': sd['baseFriendship'],
             'growthRate': sd['expRate'][len('GROWTH_'):],
             'eggGroups': [egg_groups.get(norm(g), 'EGG_GROUP_UNDISCOVERED') for g in sd['eggGroups']],
-            'abilities': dedupe_abilities([ability(a, notes) for a in sd['abilities']]),
+            'abilities': with_hidden_ability(dedupe_abilities([ability(a, notes) for a in sd['abilities']]),
+                                             hidden_abilities.get(name), standins, notes),
             'greatMarshRate': sd['safariFleeRate'],
             'color': color,
             'flip': sd['flipSprite'],
@@ -342,6 +344,15 @@ def main():
 BODY_COLORS = {'BODY_COLOR_RED': 0, 'BODY_COLOR_BLUE': 1, 'BODY_COLOR_YELLOW': 2, 'BODY_COLOR_GREEN': 3,
                'BODY_COLOR_BLACK': 4, 'BODY_COLOR_BROWN': 5, 'BODY_COLOR_PURPLE': 6, 'BODY_COLOR_GRAY': 7,
                'BODY_COLOR_WHITE': 8, 'BODY_COLOR_PINK': 9}
+
+
+def with_hidden_ability(pair, hidden, standins, notes):
+    """The game has no hidden abilities: one listed in standins.json's hiddenAbilitiesInSlotTwo (Zen Mode, which the
+    battle code knows) takes an empty second slot."""
+    if pair[1] == 'ABILITY_NONE' and hidden in standins.get('hiddenAbilitiesInSlotTwo', []):
+        notes.append('hidden ability %s in the second slot' % hidden)
+        return [pair[0], hidden]
+    return pair
 
 
 def dedupe_abilities(pair):

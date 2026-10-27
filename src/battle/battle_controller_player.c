@@ -3313,6 +3313,14 @@ static void BattleControllerPlayer_UpdateMoveHistory(BattleSystem *battleSystem,
     BattleControllerPlayer_UpdateTargetMoveHistory(battleSystem, ctx);
     BattleContext_UndoMetronomeItemOnFail(battleSystem, ctx);
     ctx->command = CONTROLLER_COMMAND_40;
+#if EXPANDED_SPECIES
+    int script;
+    if (BattleSystem_CheckRelicSongFormChange(battleSystem, ctx, &script) == TRUE) {
+        ReadBattleScriptFromNarc(ctx, NARC_a_0_0_1, script);
+        ctx->commandNext = CONTROLLER_COMMAND_40;
+        ctx->command = CONTROLLER_COMMAND_RUN_SCRIPT;
+    }
+#endif
 }
 
 static void BattleControllerPlayer_ActionEnd(BattleSystem *battleSystem, BattleContext *ctx) {

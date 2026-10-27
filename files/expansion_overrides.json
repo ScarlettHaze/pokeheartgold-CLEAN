@@ -185,5 +185,57 @@
       "id": "msg_0436_00010",
       "text": "{ALN_CENTER}Tap to insert one Coin."
     }
+  ],
+  "msg_0720": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0720_00124",
+      "text": "Zen Mode"
+    }
+  ],
+  "msg_0722": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0722_00124",
+      "text": "Changes the Pokémon’s\\nform at half HP or less."
+    }
+  ],
+  "msg_0750": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0750_00468",
+      "text": "Relic Song"
+    }
+  ],
+  "msg_0751": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0751_00468",
+      "text": "RELIC SONG"
+    }
+  ],
+  "msg_0749": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0749_00468",
+      "text": "The user sings an\\nancient song. It may\\nalso put foes to\\nsleep. Meloetta\\nchanges its form."
+    }
+  ],
+  "msg_0003_EVERYWHERE": [
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0003_EVERYWHERE_01404",
+      "text": "{STRVAR_1 1, 0, 0} used\\nRelic Song!"
+    },
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0003_EVERYWHERE_01405",
+      "text": "The wild {STRVAR_1 1, 0, 0} used\\nRelic Song!"
+    },
+    {
+      "if": "EXPANDED_SPECIES",
+      "id": "msg_0003_EVERYWHERE_01406",
+      "text": "The foe’s {STRVAR_1 1, 0, 0} used\\nRelic Song!"
+    }
   ]
 }

@@ -278,5 +278,7 @@
 #define MOVE_EFFECT_FLINCH_FREEZE_HIT                  274
 #define MOVE_EFFECT_FLINCH_PARALYZE_HIT                275
 #define MOVE_EFFECT_RAISE_SP_ATK_HIT                   276
+// EXPANDED_SPECIES: Relic Song (effect_script_0277, only in the archive with the setting on).
+#define MOVE_EFFECT_RELIC_SONG                         277
 
 #endif // POKEHEARTGOLD_CONSTANTS_MOVE_EFFECTS_H

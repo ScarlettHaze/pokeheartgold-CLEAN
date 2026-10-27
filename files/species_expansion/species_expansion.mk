@@ -28,6 +28,18 @@ else
 endif
 FS_RULE_OVERRIDES += $(POKEPIC_ANIM_ARC)
 
+# The move animations (a/0/1/0, one member per move): the retail archive, with Relic Song (468, a placeholder in
+# retail) given Hyper Voice's animation (304) when EXPANDED_SPECIES is on.
+MOVE_ANIM_ARC    := files/a/0/1/0
+MOVE_ANIM_RETAIL := files/species_expansion/a010_retail.dat
+$(MOVE_ANIM_ARC): $(MOVE_ANIM_RETAIL) include/expansion_config.h tools/scripts/narc_replace.py
+ifneq ($(EXPANDED_SPECIES_ON),)
+	python3 tools/scripts/narc_replace.py $< $@ 468=:304
+else
+	cp $< $@
+endif
+FS_RULE_OVERRIDES += $(MOVE_ANIM_ARC)
+
 # The species each species' eggs hatch as (not an archive: one u16 per species), likewise.
 BABY_SPECIES_FILE   := files/poketool/personal/pms.narc
 BABY_SPECIES_RETAIL := files/species_expansion/pms_retail.dat
