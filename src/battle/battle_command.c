@@ -7450,8 +7450,8 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         case ITEM_NEST_BALL:
             u8 level = ctx->battleMons[ctx->battlerIdTarget].level;
 #if MODERN_BALL_MULTIPLIERS
-            // Gen 5 onwards: (41 - level)/10 below level 30.
-            if (level < 30) {
+            // Gen 5 onwards: (41 - level)/10 while that is above 1, so up to level 30 (x1.1 there).
+            if (level <= 30) {
                 ballMultiplier = 41 - level;
                 break;
             }

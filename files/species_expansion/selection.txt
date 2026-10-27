@@ -1,26 +1,22 @@
 # National Dex numbers of the species EXPANDED_SPECIES adds (ranges a-b), in order. tools/scripts/import_species.py
 # reads this list.
-494-809   # Gen 5 to 7, Victini to Melmetal
-810-818   # Gen 8 starters
-821-823   # Rookidee, Corvisquire, Corviknight
-840-842   # Applin, Flapple, Appletun
-848-849   # Toxel, Toxtricity
-856-858   # Hatenna, Hattrem, Hatterene
-859-861   # Impidimp, Morgrem, Grimmsnarl
-862-866   # Obstagoon, Perrserker, Cursola, Sirfetch'd, Mr. Rime (evolutions of Johto/Kanto Pokémon)
-884       # Duraludon
-885-887   # Dreepy, Drakloak, Dragapult
-888-890   # Zacian, Zamazenta, Eternatus
-891-892   # Kubfu, Urshifu
-899-901   # Wyrdeer, Kleavor, Ursaluna
-903-904   # Sneasler, Overqwil
-906-914   # Gen 9 starters
-921-923   # Pawmi, Pawmo, Pawmot
-932-934   # Nacli, Naclstack, Garganacl
-935-937   # Charcadet, Armarouge, Ceruledge
-957-959   # Tinkatink, Tinkatuff, Tinkaton
-979       # Annihilape
-981-983   # Farigiraf, Dudunsparce, Kingambit
-996-998   # Frigibax, Arctibax, Baxcalibur
-999-1000  # Gimmighoul, Gholdengo
-1007-1008 # Koraidon, Miraidon
+494-649   # Gen 5, Victini to Genesect
+# Later evolutions of Gen 1-5 Pokemon
+700       # Sylveon (Eevee)
+862       # Obstagoon (Galarian Linoone)
+863       # Perrserker (Galarian Meowth)
+864       # Cursola (Galarian Corsola)
+865       # Sirfetch'd (Galarian Farfetch'd)
+866       # Mr. Rime (Galarian Mr. Mime)
+867       # Runerigus (Galarian Yamask)
+899       # Wyrdeer (Stantler)
+900       # Kleavor (Scyther)
+901       # Ursaluna (Ursaring)
+902       # Basculegion (white-striped Basculin)
+903       # Sneasler (Hisuian Sneasel)
+904       # Overqwil (Hisuian Qwilfish)
+979       # Annihilape (Primeape)
+980       # Clodsire (Paldean Wooper)
+981       # Farigiraf (Girafarig)
+982       # Dudunsparce (Dunsparce)
+983       # Kingambit (Bisharp)

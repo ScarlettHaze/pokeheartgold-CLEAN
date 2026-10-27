@@ -160,258 +160,42 @@
 #define SPECIES_KELDEO          647 // #647
 #define SPECIES_MELOETTA        648 // #648
 #define SPECIES_GENESECT        649 // #649
-#define SPECIES_CHESPIN         650 // #650
-#define SPECIES_QUILLADIN       651 // #651
-#define SPECIES_CHESNAUGHT      652 // #652
-#define SPECIES_FENNEKIN        653 // #653
-#define SPECIES_BRAIXEN         654 // #654
-#define SPECIES_DELPHOX         655 // #655
-#define SPECIES_FROAKIE         656 // #656
-#define SPECIES_FROGADIER       657 // #657
-#define SPECIES_GRENINJA        658 // #658
-#define SPECIES_BUNNELBY        659 // #659
-#define SPECIES_DIGGERSBY       660 // #660
-#define SPECIES_FLETCHLING      661 // #661
-#define SPECIES_FLETCHINDER     662 // #662
-#define SPECIES_TALONFLAME      663 // #663
-#define SPECIES_SCATTERBUG      664 // #664
-#define SPECIES_SPEWPA          665 // #665
-#define SPECIES_VIVILLON        666 // #666
-#define SPECIES_LITLEO          667 // #667
-#define SPECIES_PYROAR          668 // #668
-#define SPECIES_FLABEBE         669 // #669
-#define SPECIES_FLOETTE         670 // #670
-#define SPECIES_FLORGES         671 // #671
-#define SPECIES_SKIDDO          672 // #672
-#define SPECIES_GOGOAT          673 // #673
-#define SPECIES_PANCHAM         674 // #674
-#define SPECIES_PANGORO         675 // #675
-#define SPECIES_FURFROU         676 // #676
-#define SPECIES_ESPURR          677 // #677
-#define SPECIES_MEOWSTIC        678 // #678
-#define SPECIES_HONEDGE         679 // #679
-#define SPECIES_DOUBLADE        680 // #680
-#define SPECIES_AEGISLASH       681 // #681
-#define SPECIES_SPRITZEE        682 // #682
-#define SPECIES_AROMATISSE      683 // #683
-#define SPECIES_SWIRLIX         684 // #684
-#define SPECIES_SLURPUFF        685 // #685
-#define SPECIES_INKAY           686 // #686
-#define SPECIES_MALAMAR         687 // #687
-#define SPECIES_BINACLE         688 // #688
-#define SPECIES_BARBARACLE      689 // #689
-#define SPECIES_SKRELP          690 // #690
-#define SPECIES_DRAGALGE        691 // #691
-#define SPECIES_CLAUNCHER       692 // #692
-#define SPECIES_CLAWITZER       693 // #693
-#define SPECIES_HELIOPTILE      694 // #694
-#define SPECIES_HELIOLISK       695 // #695
-#define SPECIES_TYRUNT          696 // #696
-#define SPECIES_TYRANTRUM       697 // #697
-#define SPECIES_AMAURA          698 // #698
-#define SPECIES_AURORUS         699 // #699
-#define SPECIES_SYLVEON         700 // #700
-#define SPECIES_HAWLUCHA        701 // #701
-#define SPECIES_DEDENNE         702 // #702
-#define SPECIES_CARBINK         703 // #703
-#define SPECIES_GOOMY           704 // #704
-#define SPECIES_SLIGGOO         705 // #705
-#define SPECIES_GOODRA          706 // #706
-#define SPECIES_KLEFKI          707 // #707
-#define SPECIES_PHANTUMP        708 // #708
-#define SPECIES_TREVENANT       709 // #709
-#define SPECIES_PUMPKABOO       710 // #710
-#define SPECIES_GOURGEIST       711 // #711
-#define SPECIES_BERGMITE        712 // #712
-#define SPECIES_AVALUGG         713 // #713
-#define SPECIES_NOIBAT          714 // #714
-#define SPECIES_NOIVERN         715 // #715
-#define SPECIES_XERNEAS         716 // #716
-#define SPECIES_YVELTAL         717 // #717
-#define SPECIES_ZYGARDE         718 // #718
-#define SPECIES_DIANCIE         719 // #719
-#define SPECIES_HOOPA           720 // #720
-#define SPECIES_VOLCANION       721 // #721
-#define SPECIES_ROWLET          722 // #722
-#define SPECIES_DARTRIX         723 // #723
-#define SPECIES_DECIDUEYE       724 // #724
-#define SPECIES_LITTEN          725 // #725
-#define SPECIES_TORRACAT        726 // #726
-#define SPECIES_INCINEROAR      727 // #727
-#define SPECIES_POPPLIO         728 // #728
-#define SPECIES_BRIONNE         729 // #729
-#define SPECIES_PRIMARINA       730 // #730
-#define SPECIES_PIKIPEK         731 // #731
-#define SPECIES_TRUMBEAK        732 // #732
-#define SPECIES_TOUCANNON       733 // #733
-#define SPECIES_YUNGOOS         734 // #734
-#define SPECIES_GUMSHOOS        735 // #735
-#define SPECIES_GRUBBIN         736 // #736
-#define SPECIES_CHARJABUG       737 // #737
-#define SPECIES_VIKAVOLT        738 // #738
-#define SPECIES_CRABRAWLER      739 // #739
-#define SPECIES_CRABOMINABLE    740 // #740
-#define SPECIES_ORICORIO        741 // #741
-#define SPECIES_CUTIEFLY        742 // #742
-#define SPECIES_RIBOMBEE        743 // #743
-#define SPECIES_ROCKRUFF        744 // #744
-#define SPECIES_LYCANROC        745 // #745
-#define SPECIES_WISHIWASHI      746 // #746
-#define SPECIES_MAREANIE        747 // #747
-#define SPECIES_TOXAPEX         748 // #748
-#define SPECIES_MUDBRAY         749 // #749
-#define SPECIES_MUDSDALE        750 // #750
-#define SPECIES_DEWPIDER        751 // #751
-#define SPECIES_ARAQUANID       752 // #752
-#define SPECIES_FOMANTIS        753 // #753
-#define SPECIES_LURANTIS        754 // #754
-#define SPECIES_MORELULL        755 // #755
-#define SPECIES_SHIINOTIC       756 // #756
-#define SPECIES_SALANDIT        757 // #757
-#define SPECIES_SALAZZLE        758 // #758
-#define SPECIES_STUFFUL         759 // #759
-#define SPECIES_BEWEAR          760 // #760
-#define SPECIES_BOUNSWEET       761 // #761
-#define SPECIES_STEENEE         762 // #762
-#define SPECIES_TSAREENA        763 // #763
-#define SPECIES_COMFEY          764 // #764
-#define SPECIES_ORANGURU        765 // #765
-#define SPECIES_PASSIMIAN       766 // #766
-#define SPECIES_WIMPOD          767 // #767
-#define SPECIES_GOLISOPOD       768 // #768
-#define SPECIES_SANDYGAST       769 // #769
-#define SPECIES_PALOSSAND       770 // #770
-#define SPECIES_PYUKUMUKU       771 // #771
-#define SPECIES_TYPE_NULL       772 // #772
-#define SPECIES_SILVALLY        773 // #773
-#define SPECIES_MINIOR          774 // #774
-#define SPECIES_KOMALA          775 // #775
-#define SPECIES_TURTONATOR      776 // #776
-#define SPECIES_TOGEDEMARU      777 // #777
-#define SPECIES_MIMIKYU         778 // #778
-#define SPECIES_BRUXISH         779 // #779
-#define SPECIES_DRAMPA          780 // #780
-#define SPECIES_DHELMISE        781 // #781
-#define SPECIES_JANGMO_O        782 // #782
-#define SPECIES_HAKAMO_O        783 // #783
-#define SPECIES_KOMMO_O         784 // #784
-#define SPECIES_TAPU_KOKO       785 // #785
-#define SPECIES_TAPU_LELE       786 // #786
-#define SPECIES_TAPU_BULU       787 // #787
-#define SPECIES_TAPU_FINI       788 // #788
-#define SPECIES_COSMOG          789 // #789
-#define SPECIES_COSMOEM         790 // #790
-#define SPECIES_SOLGALEO        791 // #791
-#define SPECIES_LUNALA          792 // #792
-#define SPECIES_NIHILEGO        793 // #793
-#define SPECIES_BUZZWOLE        794 // #794
-#define SPECIES_PHEROMOSA       795 // #795
-#define SPECIES_XURKITREE       796 // #796
-#define SPECIES_CELESTEELA      797 // #797
-#define SPECIES_KARTANA         798 // #798
-#define SPECIES_GUZZLORD        799 // #799
-#define SPECIES_NECROZMA        800 // #800
-#define SPECIES_MAGEARNA        801 // #801
-#define SPECIES_MARSHADOW       802 // #802
-#define SPECIES_POIPOLE         803 // #803
-#define SPECIES_NAGANADEL       804 // #804
-#define SPECIES_STAKATAKA       805 // #805
-#define SPECIES_BLACEPHALON     806 // #806
-#define SPECIES_ZERAORA         807 // #807
-#define SPECIES_MELTAN          808 // #808
-#define SPECIES_MELMETAL        809 // #809
-#define SPECIES_GROOKEY         810 // #810
-#define SPECIES_THWACKEY        811 // #811
-#define SPECIES_RILLABOOM       812 // #812
-#define SPECIES_SCORBUNNY       813 // #813
-#define SPECIES_RABOOT          814 // #814
-#define SPECIES_CINDERACE       815 // #815
-#define SPECIES_SOBBLE          816 // #816
-#define SPECIES_DRIZZILE        817 // #817
-#define SPECIES_INTELEON        818 // #818
-#define SPECIES_ROOKIDEE        819 // #821
-#define SPECIES_CORVISQUIRE     820 // #822
-#define SPECIES_CORVIKNIGHT     821 // #823
-#define SPECIES_APPLIN          822 // #840
-#define SPECIES_FLAPPLE         823 // #841
-#define SPECIES_APPLETUN        824 // #842
-#define SPECIES_TOXEL           825 // #848
-#define SPECIES_TOXTRICITY      826 // #849
-#define SPECIES_HATENNA         827 // #856
-#define SPECIES_HATTREM         828 // #857
-#define SPECIES_HATTERENE       829 // #858
-#define SPECIES_IMPIDIMP        830 // #859
-#define SPECIES_MORGREM         831 // #860
-#define SPECIES_GRIMMSNARL      832 // #861
-#define SPECIES_OBSTAGOON       833 // #862
-#define SPECIES_PERRSERKER      834 // #863
-#define SPECIES_CURSOLA         835 // #864
-#define SPECIES_SIRFETCHD       836 // #865
-#define SPECIES_MR_RIME         837 // #866
-#define SPECIES_DURALUDON       838 // #884
-#define SPECIES_DREEPY          839 // #885
-#define SPECIES_DRAKLOAK        840 // #886
-#define SPECIES_DRAGAPULT       841 // #887
-#define SPECIES_ZACIAN          842 // #888
-#define SPECIES_ZAMAZENTA       843 // #889
-#define SPECIES_ETERNATUS       844 // #890
-#define SPECIES_KUBFU           845 // #891
-#define SPECIES_URSHIFU         846 // #892
-#define SPECIES_WYRDEER         847 // #899
-#define SPECIES_KLEAVOR         848 // #900
-#define SPECIES_URSALUNA        849 // #901
-#define SPECIES_SNEASLER        850 // #903
-#define SPECIES_OVERQWIL        851 // #904
-#define SPECIES_SPRIGATITO      852 // #906
-#define SPECIES_FLORAGATO       853 // #907
-#define SPECIES_MEOWSCARADA     854 // #908
-#define SPECIES_FUECOCO         855 // #909
-#define SPECIES_CROCALOR        856 // #910
-#define SPECIES_SKELEDIRGE      857 // #911
-#define SPECIES_QUAXLY          858 // #912
-#define SPECIES_QUAXWELL        859 // #913
-#define SPECIES_QUAQUAVAL       860 // #914
-#define SPECIES_PAWMI           861 // #921
-#define SPECIES_PAWMO           862 // #922
-#define SPECIES_PAWMOT          863 // #923
-#define SPECIES_NACLI           864 // #932
-#define SPECIES_NACLSTACK       865 // #933
-#define SPECIES_GARGANACL       866 // #934
-#define SPECIES_CHARCADET       867 // #935
-#define SPECIES_ARMAROUGE       868 // #936
-#define SPECIES_CERULEDGE       869 // #937
-#define SPECIES_TINKATINK       870 // #957
-#define SPECIES_TINKATUFF       871 // #958
-#define SPECIES_TINKATON        872 // #959
-#define SPECIES_ANNIHILAPE      873 // #979
-#define SPECIES_FARIGIRAF       874 // #981
-#define SPECIES_DUDUNSPARCE     875 // #982
-#define SPECIES_KINGAMBIT       876 // #983
-#define SPECIES_FRIGIBAX        877 // #996
-#define SPECIES_ARCTIBAX        878 // #997
-#define SPECIES_BAXCALIBUR      879 // #998
-#define SPECIES_GIMMIGHOUL      880 // #999
-#define SPECIES_GHOLDENGO       881 // #1000
-#define SPECIES_KORAIDON        882 // #1007
-#define SPECIES_MIRAIDON        883 // #1008
+#define SPECIES_SYLVEON         650 // #700
+#define SPECIES_OBSTAGOON       651 // #862
+#define SPECIES_PERRSERKER      652 // #863
+#define SPECIES_CURSOLA         653 // #864
+#define SPECIES_SIRFETCHD       654 // #865
+#define SPECIES_MR_RIME         655 // #866
+#define SPECIES_RUNERIGUS       656 // #867
+#define SPECIES_WYRDEER         657 // #899
+#define SPECIES_KLEAVOR         658 // #900
+#define SPECIES_URSALUNA        659 // #901
+#define SPECIES_BASCULEGION     660 // #902
+#define SPECIES_SNEASLER        661 // #903
+#define SPECIES_OVERQWIL        662 // #904
+#define SPECIES_ANNIHILAPE      663 // #979
+#define SPECIES_CLODSIRE        664 // #980
+#define SPECIES_FARIGIRAF       665 // #981
+#define SPECIES_DUDUNSPARCE     666 // #982
+#define SPECIES_KINGAMBIT       667 // #983
 
-#define MAX_SPECIES        SPECIES_MIRAIDON
-#define NATIONAL_DEX_COUNT SPECIES_MIRAIDON
+#define MAX_SPECIES        SPECIES_KINGAMBIT
+#define NATIONAL_DEX_COUNT SPECIES_KINGAMBIT
 
-#define SPECIES_EGG             884
-#define SPECIES_BAD_EGG         885
-#define SPECIES_DEOXYS_ATK      886
-#define SPECIES_DEOXYS_DEF      887
-#define SPECIES_DEOXYS_SPD      888
-#define SPECIES_WORMADAM_SANDY  889
-#define SPECIES_WORMADAM_TRASH  890
-#define SPECIES_GIRATINA_ORIGIN 891
-#define SPECIES_SHAYMIN_SKY     892
-#define SPECIES_ROTOM_HEAT      893
-#define SPECIES_ROTOM_WASH      894
-#define SPECIES_ROTOM_FROST     895
-#define SPECIES_ROTOM_FAN       896
-#define SPECIES_ROTOM_MOW       897
+#define SPECIES_EGG             668
+#define SPECIES_BAD_EGG         669
+#define SPECIES_DEOXYS_ATK      670
+#define SPECIES_DEOXYS_DEF      671
+#define SPECIES_DEOXYS_SPD      672
+#define SPECIES_WORMADAM_SANDY  673
+#define SPECIES_WORMADAM_TRASH  674
+#define SPECIES_GIRATINA_ORIGIN 675
+#define SPECIES_SHAYMIN_SKY     676
+#define SPECIES_ROTOM_HEAT      677
+#define SPECIES_ROTOM_WASH      678
+#define SPECIES_ROTOM_FROST     679
+#define SPECIES_ROTOM_FAN       680
+#define SPECIES_ROTOM_MOW       681
 
 #define NUM_SPECIES SPECIES_ROTOM_MOW
 

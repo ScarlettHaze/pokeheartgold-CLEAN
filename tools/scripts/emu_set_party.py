@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Change the species (and form) of party Pokemon in a DeSmuME savestate, for testing new species and forms.
+
+    SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python3 tools/scripts/emu_set_party.py ROM STATE_IN STATE_OUT \
+        SLOT=SPECIES[:FORM] ...
+
+SLOT is the party slot (0-5) and must hold a Pokemon; SPECIES is a SPECIES_* name (include/constants/species*.h) or
+a number, FORM a number. Only the species and form change: the level, stats, moves and nickname stay, so the
+summary shows the new species' sprite, types and abilities with the old Pokemon's numbers. Use it from the field,
+where the party in RAM is the one that counts; the change is saved with the game's own save.
+
+The party is found by its header (6, then the count) followed by a Pokemon whose checksum is right; every copy
+found (the save data and any buffer holding it) is changed. Each Pokemon is
+decrypted and encrypted the way src/pokemon.c does it (GetSubstruct, MonEncryptSegment, CalcMonChecksum).
+"""
+import os
+import re
+import struct
+import sys
+
+from desmume.emulator import DeSmuME
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
+MAIN_RAM = (0x02000000, 0x02400000)
+MON_SIZE = 236  # BoxPokemon (136) and the party part (100)
+BLOCK_ORDERS = [  # GetSubstruct's offsets, indexed by (pid & 0x3E000) >> 13
+    (0, 1, 2, 3), (0, 1, 3, 2), (0, 2, 1, 3), (0, 3, 1, 2), (0, 2, 3, 1), (0, 3, 2, 1),
+    (1, 0, 2, 3), (1, 0, 3, 2), (2, 0, 1, 3), (3, 0, 1, 2), (2, 0, 3, 1), (3, 0, 2, 1),
+    (1, 2, 0, 3), (1, 3, 0, 2), (2, 1, 0, 3), (3, 1, 0, 2), (2, 3, 0, 1), (3, 2, 0, 1),
+    (1, 2, 3, 0), (1, 3, 2, 0), (2, 1, 3, 0), (3, 1, 2, 0), (2, 3, 1, 0), (3, 2, 1, 0),
+    (0, 1, 2, 3), (0, 1, 3, 2), (0, 2, 1, 3), (0, 3, 1, 2), (0, 2, 3, 1), (0, 3, 2, 1),
+    (1, 0, 2, 3), (1, 0, 3, 2),
+]
+
+
+def crypt(data, seed):
+    words = list(struct.unpack('<%dH' % (len(data) // 2), data))
+    for i in range(len(words)):
+        seed = (seed * 1103515245 + 24691) & 0xFFFFFFFF
+        words[i] ^= seed >> 16
+    return struct.pack('<%dH' % len(words), *words)
+
+
+def checksum(blocks):
+    return sum(struct.unpack('<64H', blocks)) & 0xFFFF
+
+
+def block_offset(pid, which):
+    return BLOCK_ORDERS[(pid & 0x3E000) >> 13][which] * 32
+
+
+def species_ids():
+    ids = {}
+    for name in ('include/constants/species.h', 'include/constants/species_expanded.h'):
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            for m in re.finditer(r'#define (SPECIES_\w+)\s+(\d+)', open(path).read()):
+                ids.setdefault(m.group(1), int(m.group(2)))
+    return ids
+
+
+def valid_mon(mon):
+    pid, _, chk = struct.unpack_from('<IHH', mon)
+    return pid != 0 and checksum(crypt(mon[8:136], chk)) == chk
+
+
+def find_parties(ram):
+    found = []
+    for m in re.finditer(re.escape(struct.pack('<I', 6)), ram):
+        at = m.start()
+        if at % 4 or at + 8 + MON_SIZE > len(ram):
+            continue
+        count = struct.unpack_from('<I', ram, at + 4)[0]
+        if 1 <= count <= 6 and valid_mon(ram[at + 8:at + 8 + MON_SIZE]):
+            found.append((at, count))
+    if not found:
+        raise SystemExit('party not found')
+    return found
+
+
+def main():
+    rom, state_in, state_out = sys.argv[1:4]
+    ids = species_ids()
+    emu = DeSmuME()
+    emu.open(rom)
+    emu.savestate.load_file(state_in)
+    ram = emu.memory.unsigned[MAIN_RAM[0]:MAIN_RAM[1]]
+    for at, count in find_parties(ram):
+        print('party at 0x%08X, %d Pokemon' % (MAIN_RAM[0] + at, count))
+        set_party(emu, ram, at, count, ids)
+    emu.savestate.save_file(state_out)
+
+
+def set_party(emu, ram, at, count, ids):
+    for arg in sys.argv[4:]:
+        slot, _, what = arg.partition('=')
+        slot = int(slot)
+        species, _, form = what.partition(':')
+        species = ids[species] if species in ids else int(species)
+        assert slot < count, 'slot %d is empty' % slot
+        base = at + 8 + slot * MON_SIZE
+        mon = bytearray(ram[base:base + 136])
+        pid, flags, chk = struct.unpack_from('<IHH', mon)
+        blocks = bytearray(crypt(bytes(mon[8:136]), chk))
+        a = block_offset(pid, 0)
+        old = struct.unpack_from('<H', blocks, a)[0]
+        struct.pack_into('<H', blocks, a, species)
+        if form:
+            b = block_offset(pid, 1) + 0x18
+            blocks[b] = (blocks[b] & 0x07) | (int(form) << 3)
+        chk = checksum(bytes(blocks))
+        struct.pack_into('<H', mon, 6, chk)
+        mon[8:136] = crypt(bytes(blocks), chk)
+        emu.memory.unsigned[MAIN_RAM[0] + base:MAIN_RAM[0] + base + 136:1] = bytes(mon)
+        print('slot %d: species %d -> %d%s' % (slot, old, species, ', form %s' % form if form else ''))
+
+
+if __name__ == '__main__':
+    main()

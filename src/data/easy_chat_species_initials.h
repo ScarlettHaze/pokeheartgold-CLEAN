@@ -16,7 +16,6 @@ static const u16 sECMenuInitialList00[] = {
     0x0584, // ADORE
     0x0480, // ADULT
     0x055B, // ADVENTURE
-    0x0692, // AEGISLASH
     0x033C, // AERIAL ACE
     0x02A1, // AEROBLAST
     0x008E, // AERODACTYL
@@ -35,7 +34,6 @@ static const u16 sECMenuInitialList00[] = {
     0x0495, // ALLY
     0x063B, // ALOMOMOLA
     0x014E, // ALTARIA
-    0x06A3, // AMAURA
     0x01A8, // AMBIPOM
     0x0275, // AMNESIA
     0x0638, // AMOONGUSS
@@ -45,32 +43,26 @@ static const u16 sECMenuInitialList00[] = {
     0x0429, // ANGER POINT
     0x04F7, // ANGRY
     0x050C, // ANIME
-    0x0752, // ANNIHILAPE
+    0x0680, // ANNIHILAPE
     0x0521, // ANNIVERSARY
     0x015B, // ANORITH
     0xFFFE,
     0x0002, // IVYSAUR
     0x0441, // ANTICIPATION
     0x0599, // ANTICIPATION
-    0x0721, // APPLETUN
-    0x071F, // APPLIN
     0x03B5, // AQUA JET
     0x0378, // AQUA RING
     0x0381, // AQUA TAIL
-    0x06D9, // ARAQUANID
     0x0018, // ARBOK
     0x003B, // ARCANINE
     0x01ED, // ARCEUS
     0x061F, // ARCHEN
     0x0620, // ARCHEOPS
-    0x0757, // ARCTIBAX
     0x041D, // ARENA TRAP
     0x00A8, // ARIADOS
     0x0314, // ARM THRUST
     0x015C, // ARMALDO
-    0x074D, // ARMAROUGE
     0x0328, // AROMATHERAPY
-    0x0694, // AROMATISSE
     0x0130, // ARON
     0x05AB, // ARTERY
     0x0090, // ARTICUNO
@@ -84,9 +76,7 @@ static const u16 sECMenuInitialList00[] = {
     0x0484, // AUNT
     0x037C, // AURA SPHERE
     0x022E, // AURORA BEAM
-    0x06A4, // AURORUS
     0x0393, // AVALANCHE
-    0x06B2, // AVALUGG
     0x064B, // AXEW
     0x01E2, // AZELF
     0x00B8, // AZUMARILL
@@ -100,10 +90,10 @@ static const u16 sECMenuInitialList01[] = {
     0x055D, // BALL
     0x0157, // BALTOY
     0x0162, // BANETTE
-    0x069A, // BARBARACLE
     0x0153, // BARBOACH
     0x027C, // BARRAGE
     0x0260, // BARRIER
+    0x067D, // BASCLEGION
     0x060F, // BASCULIN
     0x019B, // BASTIODON
     0x0516, // BATH
@@ -111,7 +101,6 @@ static const u16 sECMenuInitialList01[] = {
     0x046B, // BATTLE
     0x03DA, // BATTLE ARMOR
     0x05D4, // BATTLE TOWER
-    0x0758, // BAXCALIBUR
     0x0099, // BAYLEEF
     0x064F, // BEARTIC
     0x02EB, // BEAT UP
@@ -123,18 +112,14 @@ static const u16 sECMenuInitialList01[] = {
     0x00B6, // BELLOSSOM
     0x0045, // BELLSPROUT
     0x02AB, // BELLY DRUM
-    0x06B1, // BERGMITE
-    0x06E1, // BEWEAR
     0x0190, // BIBAREL
     0x0531, // BICYCLE
     0x0265, // BIDE
     0x018F, // BIDOOF
-    0x0699, // BINACLE
     0x0204, // BIND
     0x0540, // BIRTHDAY
     0x065A, // BISHARP
     0x021C, // BITE
-    0x070F, // BLACEFALON
     0x0323, // BLAST BURN
     0x0009, // BLASTOISE
     0x0418, // BLAZE
@@ -160,19 +145,15 @@ static const u16 sECMenuInitialList01[] = {
     0x0581, // BORED
     0x065B, // BOUFFALANT
     0x0344, // BOUNCE
-    0x06E2, // BOUNSWEET
     0x047F, // BOY
-    0x0677, // BRAIXEN
     0x038D, // BRAVE BIRD
     0x065D, // BRAVIARY
     0x011E, // BRELOOM
     0x0308, // BRICK BREAK
     0x035A, // BRINE
-    0x06C2, // BRIONNE
     0x01B5, // BRONZONG
     0x01B4, // BRONZOR
     0x0481, // BROTHER
-    0x06F4, // BRUXISH
     0x0281, // BUBBLE
     0x022D, // BUBBLEBEAM
     0x0196, // BUDEW
@@ -185,10 +166,8 @@ static const u16 sECMenuInitialList01[] = {
     0x0392, // BULLET PUNCH
     0x033B, // BULLET SEED
     0x01AB, // BUNEARY
-    0x067C, // BUNNELBY
     0x019C, // BURMY
     0x000C, // BUTTERFREE
-    0x0703, // BUZZWOLE
     0x04F6, // BYE FOR NOW
     0x04E7, // BYE-BYE
     0xFFFF,
@@ -203,7 +182,6 @@ static const u16 sECMenuInitialList02[] = {
     0x0143, // CAMERUPT
     0x0315, // CAMOUFLAGE
     0x03AD, // CAPTIVATE
-    0x06A8, // CARBINK
     0x051A, // CARDS
     0x01C7, // CARNIVINE
     0x061E, // CARRACOSTA
@@ -212,17 +190,13 @@ static const u16 sECMenuInitialList02[] = {
     0x015F, // CASTFORM
     0x000A, // CATERPIE
     0x00FB, // CELEBI
-    0x0706, // CELESTEELA
-    0x074E, // CERULEDGE
     0x0465, // CHALLENGE
     0x064A, // CHANDELURE
     0x0542, // CHANNEL
     0x0071, // CHANSEY
-    0x074C, // CHARCADET
     0x02FC, // CHARGE
     0x03B3, // CHARGE BEAM
     0x0006, // CHARIZARD
-    0x06CA, // CHARJABUG
     0x02BC, // CHARM
     0x0004, // CHARMANDER
     0x0005, // CHARMELEON
@@ -232,8 +206,6 @@ static const u16 sECMenuInitialList02[] = {
     0x04DE, // CHEERS
     0x01A5, // CHERRIM
     0x01A4, // CHERUBI
-    0x0675, // CHESNAUGHT
-    0x0673, // CHESPIN
     0x0098, // CHIKORITA
     0x0186, // CHIMCHAR
     0x0166, // CHIMECHO
@@ -243,18 +215,16 @@ static const u16 sECMenuInitialList02[] = {
     0x03F8, // CHLOROPHYLL
     0x04A1, // CIAO
     0x0626, // CINCCINO
-    0x0718, // CINDERACE
     0x0270, // CLAMP
     0x016E, // CLAMPERL
     0x0533, // CLASS
-    0x069D, // CLAUNCHER
-    0x069E, // CLAWITZER
     0x0158, // CLAYDOL
     0x03F3, // CLEAR BODY
     0x0024, // CLEFABLE
     0x0023, // CLEFAIRY
     0x00AD, // CLEFFA
     0x0574, // CLEVERNESS
+    0x0681, // CLODSIRE
     0x0362, // CLOSE COMBAT
     0x03E3, // CLOUD NINE
     0x005B, // CLOYSTER
@@ -267,7 +237,6 @@ static const u16 sECMenuInitialList02[] = {
     0x0100, // COMBUSKEN
     0x0459, // COME ON
     0x01F4, // COMET PUNCH
-    0x06E5, // COMFEY
     0x0561, // COMICS
     0x052B, // COMPLETE
     0x03E4, // COMPOUNDEYES
@@ -288,19 +257,13 @@ static const u16 sECMenuInitialList02[] = {
     0x05B0, // COPYRIGHT
     0x0155, // CORPHISH
     0x00DE, // CORSOLA
-    0x071E, // CORVIKNITE
-    0x071D, // CORVSQUIRE
     0x0332, // COSMIC POWER
-    0x06FF, // COSMOEM
-    0x06FE, // COSMOG
     0x02A2, // COTTON SPORE
     0x060B, // COTTONEE
     0x0234, // COUNTER
     0x045C, // COURAGE
     0x0347, // COVET
     0x0288, // CRABHAMMER
-    0x06CD, // CRABOMNABL
-    0x06CC, // CRABRAWLER
     0x015A, // CRADILY
     0x0198, // CRANIDOS
     0x0156, // CRAWDAUNT
@@ -309,7 +272,6 @@ static const u16 sECMenuInitialList02[] = {
     0x04BA, // CRIES
     0x01C5, // CROAGUNK
     0x00A9, // CROBAT
-    0x0741, // CROCALOR
     0x009F, // CROCONAW
     0x02DE, // CROSS CHOP
     0x03A8, // CROSS POISON
@@ -323,12 +285,11 @@ static const u16 sECMenuInitialList02[] = {
     0x05A9, // CUBISM
     0x0068, // CUBONE
     0x029E, // CURSE
-    0x072C, // CURSOLA
+    0x0676, // CURSOLA
     0x01FF, // CUT
     0x040E, // CUTE CHARM
     0x04B8, // CUTE LAUGH
     0x0578, // CUTENESS
-    0x06CF, // CUTIEFLY
     0x009B, // CYNDAQUIL
     0xFFFF,
 };
@@ -342,11 +303,8 @@ static const u16 sECMenuInitialList03[] = {
     0x037F, // DARK PULSE
     0x01EB, // DARKRAI
     0x0614, // DARMANITAN
-    0x06BC, // DARTRIX
     0x0613, // DARUMAKA
     0x0544, // DATE
-    0x06BD, // DECIDUEYE
-    0x06A7, // DEDENNE
     0x0632, // DEERLING
     0x03B7, // DEFEND ORDER
     0x025F, // DEFENSE CURL
@@ -355,7 +313,6 @@ static const u16 sECMenuInitialList03[] = {
     0x012D, // DELCATTY
     0x00E1, // DELIBIRD
     0x0572, // DELIGHT
-    0x0678, // DELPHOX
     0x0182, // DEOXYS
     0x057D, // DEPRESSED
     0x054A, // DEPT. STORE
@@ -364,14 +321,10 @@ static const u16 sECMenuInitialList03[] = {
     0x02B5, // DETECT
     0x0057, // DEWGONG
     0x05DF, // DEWOTT
-    0x06D8, // DEWPIDER
-    0x06F6, // DHELMISE
     0x01E3, // DIALGA
-    0x06B8, // DIANCIE
     0x053C, // DIET
     0x059F, // DIFFICULT
     0x024B, // DIG
-    0x067D, // DIGGERSBY
     0x0548, // DIGITAL
     0x0032, // DIGLETT
     0x0222, // DISABLE
@@ -385,7 +338,6 @@ static const u16 sECMenuInitialList03[] = {
     0x0054, // DODUO
     0x00E8, // DONPHAN
     0x0351, // DOOM DESIRE
-    0x0691, // DOUBLADE
     0x05C1, // DOUBLE
     0x03BA, // DOUBLE HIT
     0x0208, // DOUBLE KICK
@@ -394,8 +346,6 @@ static const u16 sECMenuInitialList03[] = {
     0x01F3, // DOUBLESLAP
     0x042E, // DOWNLOAD
     0x03A2, // DRACO METEOR
-    0x069C, // DRAGALGE
-    0x0732, // DRAGAPULT
     0x03D4, // DRAGON
     0x0341, // DRAGON CLAW
     0x034D, // DRAGON DANCE
@@ -406,19 +356,15 @@ static const u16 sECMenuInitialList03[] = {
     0x02D1, // DRAGONBREATH
     0x0095, // DRAGONITE
     0x0389, // DRAIN PUNCH
-    0x0731, // DRAKLOAK
-    0x06F5, // DRAMPA
     0x01C4, // DRAPION
     0x0093, // DRATINI
     0x05C8, // DRAWING
     0x0567, // DREAM
     0x027A, // DREAM EATER
-    0x0730, // DREEPY
     0x01AA, // DRIFBLIM
     0x01A9, // DRIFLOON
     0x05FA, // DRILBUR
     0x0231, // DRILL PECK
-    0x071A, // DRIZZILE
     0x03D8, // DRIZZLE
     0x0588, // DROOLING
     0x041C, // DROUGHT
@@ -426,11 +372,10 @@ static const u16 sECMenuInitialList03[] = {
     0x0656, // DRUDDIGON
     0x042D, // DRY SKIN
     0x062D, // DUCKLETT
-    0x0754, // DUDUNSPARS
+    0x0683, // DUDUNSPARS
     0x0033, // DUGTRIO
     0x00CE, // DUNSPARCE
     0x062B, // DUOSION
-    0x072F, // DURALUDON
     0x0661, // DURANT
     0x0164, // DUSCLOPS
     0x01DD, // DUSKNOIR
@@ -479,8 +424,6 @@ static const u16 sECMenuInitialList04[] = {
     0x030C, // ERUPTION
     0x0636, // ESCAVALIER
     0x00C4, // ESPEON
-    0x068E, // ESPURR
-    0x0735, // ETERNATUS
     0x0546, // EVENT
     0x0499, // EVERYONE
     0x05FB, // EXCADRILL
@@ -503,14 +446,13 @@ static const u16 sECMenuInitialList05[] = {
     0x02BE, // FALSE SWIPE
     0x048A, // FAMILY
     0x0053, // FARFETCH’D
-    0x0753, // FARIGIRAF
+    0x0682, // FARIGIRAF
     0x0559, // FASHION
     0x047E, // FATHER
     0x0016, // FEAROW
     0x0319, // FEATHERDANCE
     0x015D, // FEEBAS
     0x035C, // FEINT
-    0x0676, // FENNEKIN
     0x00A0, // FERALIGATR
     0x063E, // FERROSEED
     0x063F, // FERROTHORN
@@ -528,26 +470,19 @@ static const u16 sECMenuInitialList05[] = {
     0x0543, // FISHING
     0x024A, // FISSURE
     0x00B4, // FLAAFFY
-    0x0686, // FLABÉBÉ
     0x029F, // FLAIL
     0x05B9, // FLAMBE
     0x0407, // FLAME BODY
     0x029C, // FLAME WHEEL
     0x0225, // FLAMETHROWER
-    0x0720, // FLAPPLE
     0x037A, // FLARE BLITZ
     0x0088, // FLAREON
     0x0284, // FLASH
     0x039E, // FLASH CANNON
     0x03E8, // FLASH FIRE
     0x02F4, // FLATTER
-    0x067F, // FLECHINDER
-    0x067E, // FLETCHLING
     0x0366, // FLING
     0x01A3, // FLOATZEL
-    0x0687, // FLOETTE
-    0x073E, // FLORAGATO
-    0x0688, // FLORGES
     0x0450, // FLOWER GIFT
     0x0555, // FLOWERS
     0x0203, // FLY
@@ -558,7 +493,6 @@ static const u16 sECMenuInitialList05[] = {
     0x02F8, // FOCUS PUNCH
     0x0468, // FOE
     0x02FA, // FOLLOW ME
-    0x06DA, // FOMANTIS
     0x0637, // FOONGUS
     0x037B, // FORCE PALM
     0x0411, // FORECAST
@@ -571,15 +505,10 @@ static const u16 sECMenuInitialList05[] = {
     0x0342, // FRENZY PLANT
     0x0494, // FRIEND
     0x05CC, // FRIEND CODE
-    0x0756, // FRIGIBAX
     0x0639, // FRILLISH
     0x044D, // FRISK
-    0x0679, // FROAKIE
-    0x067A, // FROGADIER
     0x01DE, // FROSLASS
     0x02CA, // FRUSTRATION
-    0x0740, // FUECOCO
-    0x068D, // FURFROU
     0x00A2, // FURRET
     0x020F, // FURY ATTACK
     0x02C2, // FURY CUTTER
@@ -597,7 +526,6 @@ static const u16 sECMenuInitialList06[] = {
     0x0622, // GARBODOR
     0x01BD, // GARCHOMP
     0x011A, // GARDEVOIR
-    0x074B, // GARGANACL
     0x005C, // GASTLY
     0x036C, // GASTRO ACID
     0x01A7, // GASTRODON
@@ -605,14 +533,12 @@ static const u16 sECMenuInitialList06[] = {
     0x005E, // GENGAR
     0x0469, // GENIUS
     0x004A, // GEODUDE
-    0x075A, // GHOLDENGO
     0x03CB, // GHOST
     0x01BB, // GIBLE
     0x02BA, // GIGA DRAIN
     0x0390, // GIGA IMPACT
     0x05F7, // GIGALITH
     0x04CA, // GIGGLE
-    0x0759, // GIMMIGHOUL
     0x00CB, // GIRAFARIG
     0x01E7, // GIRATINA
     0x0488, // GIRL
@@ -627,25 +553,20 @@ static const u16 sECMenuInitialList06[] = {
     0x0428, // GLUTTONY
     0x05B6, // GMT
     0x04DD, // GO AHEAD
-    0x068A, // GOGOAT
     0x002A, // GOLBAT
     0x0076, // GOLDEEN
     0x05A2, // GOLDEN RATIO
     0x0037, // GOLDUCK
     0x004C, // GOLEM
     0x0657, // GOLETT
-    0x06E9, // GOLISOPOD
     0x0658, // GOLURK
     0x05AD, // GOMMAGE
     0x04D2, // GOOD-BYE
-    0x06AB, // GOODRA
-    0x06A9, // GOOMY
     0x0170, // GOREBYSS
     0x05CA, // GOTCHA
     0x0627, // GOTHITA
     0x0629, // GOTHITELLE
     0x0628, // GOTHORITA
-    0x06B0, // GOURGEIST
     0x0526, // GOURMET
     0x00D2, // GRANBULL
     0x047C, // GRANDFATHER
@@ -656,10 +577,7 @@ static const u16 sECMenuInitialList06[] = {
     0x004B, // GRAVELER
     0x0354, // GRAVITY
     0x04C4, // GREETINGS
-    0x067B, // GRENINJA
     0x0058, // GRIMER
-    0x0729, // GRIMMSNARL
-    0x0713, // GROOKEY
     0x0184, // GROTLE
     0x017F, // GROUDON
     0x03C8, // GROUND
@@ -668,19 +586,16 @@ static const u16 sECMenuInitialList06[] = {
     0x021D, // GROWL
     0x003A, // GROWLITHE
     0x023A, // GROWTH
-    0x06C9, // GRUBBIN
     0x0310, // GRUDGE
     0x0146, // GRUMPIG
     0x05D5, // GTS
     0x0371, // GUARD SWAP
     0x01FC, // GUILLOTINE
     0x013C, // GULPIN
-    0x06C8, // GUMSHOOS
     0x03A9, // GUNK SHOT
     0x05FE, // GURDURR
     0x0200, // GUST
     0x0414, // GUTS
-    0x0708, // GUZZLORD
     0x04CC, // GWAHAHAHA
     0x0082, // GYARADOS
     0x0358, // GYRO BALL
@@ -691,7 +606,6 @@ static const u16 sECMenuInitialList07[] = {
     0x0524, // HABIT
     0x04E9, // HAHAHA
     0x02F2, // HAIL
-    0x06F8, // HAKAMO-O
     0x04A2, // HALLO
     0x0357, // HAMMER ARM
     0x057C, // HAPPINESS
@@ -700,11 +614,7 @@ static const u16 sECMenuInitialList07[] = {
     0x025A, // HARDEN
     0x0129, // HARIYAMA
     0x058C, // HATE
-    0x0724, // HATENNA
-    0x0726, // HATTERENE
-    0x0725, // HATTREM
     0x005D, // HAUNTER
-    0x06A6, // HAWLUCHA
     0x064D, // HAXORUS
     0x0262, // HAZE
     0x04F1, // HE-HE-HE
@@ -723,8 +633,6 @@ static const u16 sECMenuInitialList07[] = {
     0x04C3, // HEEEY
     0x04F2, // HEH
     0x04BF, // HEHEHE
-    0x06A0, // HELIOLISK
-    0x069F, // HELIOPTILE
     0x049F, // HELLO
     0x04FA, // HELLO?
     0x02FE, // HELPING HAND
@@ -757,9 +665,7 @@ static const u16 sECMenuInitialList07[] = {
     0x0566, // HOLIDAY
     0x050F, // HOME
     0x01AE, // HONCHKROW
-    0x0690, // HONEDGE
     0x044C, // HONEY GATHER
-    0x06B9, // HOOPA
     0x00A3, // HOOTHOOT
     0x00BB, // HOPPIP
     0x020E, // HORN ATTACK
@@ -805,19 +711,15 @@ static const u16 sECMenuInitialList08[] = {
     0x03F9, // ILLUMINATE
     0x013A, // ILLUMISE
     0x03E7, // IMMUNITY
-    0x0727, // IMPIDIMP
     0x05A1, // IMPLANT
     0x0582, // IMPORTANT
     0x030E, // IMPRISON
-    0x06C0, // INCINEROAR
     0x057E, // INCREDIBLE
     0x0188, // INFERNAPE
     0x0536, // INFORMATION
     0x0303, // INGRAIN
-    0x0697, // INKAY
     0x03FD, // INNER FOCUS
     0x03E5, // INSOMNIA
-    0x071B, // INTELEON
     0x03EC, // INTIMIDATE
     0x0472, // INVINCIBLE
     0x033E, // IRON DEFENSE
@@ -831,7 +733,6 @@ static const u16 sECMenuInitialList08[] = {
 };
 
 static const u16 sECMenuInitialList09[] = {
-    0x06F7, // JANGMO-O
     0x063A, // JELLICENT
     0x0027, // JIGGLYPUFF
     0x0181, // JIRACHI
@@ -852,35 +753,29 @@ static const u16 sECMenuInitialList10[] = {
     0x0073, // KANGASKHAN
     0x01F2, // KARATE CHOP
     0x0635, // KARRABLAST
-    0x0707, // KARTANA
     0x0160, // KECLEON
     0x0409, // KEEN EYE
     0x0670, // KELDEO
     0x048F, // KIDS
     0x0568, // KINDERGARTEN
     0x0276, // KINESIS
-    0x0755, // KINGAMBIT
+    0x0684, // KINGAMBIT
     0x00E6, // KINGDRA
     0x0063, // KINGLER
     0x0119, // KIRLIA
     0x0641, // KLANG
-    0x0739, // KLEAVOR
-    0x06AC, // KLEFKI
+    0x067B, // KLEAVOR
     0x0640, // KLINK
     0x0642, // KLINKLANG
     0x043D, // KLUTZ
     0x030A, // KNOCK OFF
     0x006D, // KOFFING
-    0x06F0, // KOMALA
-    0x06F9, // KOMMO-O
     0x049E, // KONNICHIWA
-    0x075B, // KORAIDON
     0x0062, // KRABBY
     0x0191, // KRICKETOT
     0x0192, // KRICKETUNE
     0x0611, // KROKOROK
     0x0612, // KROOKODILE
-    0x0736, // KUBFU
     0x017E, // KYOGRE
     0x066F, // KYUREM
     0xFFFF,
@@ -931,8 +826,6 @@ static const u16 sECMenuInitialList11[] = {
     0x03DD, // LIMBER
     0x0108, // LINOONE
     0x0416, // LIQUID OOZE
-    0x0684, // LITLEO
-    0x06BE, // LITTEN
     0x0648, // LITWICK
     0x02B7, // LOCK-ON
     0x04ED, // LOL
@@ -950,15 +843,12 @@ static const u16 sECMenuInitialList11[] = {
     0x0110, // LUDICOLO
     0x00F9, // LUGIA
     0x01C9, // LUMINEON
-    0x0701, // LUNALA
     0x03BD, // LUNAR DANCE
     0x0151, // LUNATONE
-    0x06DB, // LURANTIS
     0x0317, // LUSTER PURGE
     0x0172, // LUVDISC
     0x0194, // LUXIO
     0x0195, // LUXRAY
-    0x06D2, // LYCANROC
     0xFFFF,
 };
 
@@ -971,7 +861,6 @@ static const u16 sECMenuInitialList12[] = {
     0x052D, // MAGAZINE
     0x00F0, // MAGBY
     0x00DB, // MAGCARGO
-    0x070A, // MAGEARNA
     0x0305, // MAGIC COAT
     0x0438, // MAGIC GUARD
     0x0349, // MAGICAL LEAF
@@ -989,7 +878,6 @@ static const u16 sECMenuInitialList12[] = {
     0x02CE, // MAGNITUDE
     0x0562, // MAIL
     0x0128, // MAKUHITA
-    0x0698, // MALAMAR
     0x01D9, // MAMOSWINE
     0x01EA, // MANAPHY
     0x065F, // MANDIBUZZ
@@ -998,11 +886,9 @@ static const u16 sECMenuInitialList12[] = {
     0x00E2, // MANTINE
     0x01CA, // MANTYKE
     0x0615, // MARACTUS
-    0x06D4, // MAREANIE
     0x00B3, // MAREEP
     0x00B7, // MARILL
     0x0069, // MAROWAK
-    0x070B, // MARSHADOW
     0x0103, // MARSHTOMP
     0x0415, // MARVEL SCALE
     0x011C, // MASQUERAIN
@@ -1021,11 +907,8 @@ static const u16 sECMenuInitialList12[] = {
     0x01F5, // MEGA PUNCH
     0x02D0, // MEGAHORN
     0x009A, // MEGANIUM
-    0x0712, // MELMETAL
     0x0671, // MELOETTA
-    0x0711, // MELTAN
     0x02F6, // MEMENTO
-    0x068F, // MEOWSTIC
     0x0034, // MEOWTH
     0x01E1, // MESPRIT
     0x0563, // MESSAGE
@@ -1039,7 +922,6 @@ static const u16 sECMenuInitialList12[] = {
     0x0325, // METEOR MASH
     0x0266, // METRONOME
     0x0097, // MEW
-    0x073F, // MEWSCARADA
     0x0096, // MEWTWO
     0x0654, // MIENFOO
     0x0655, // MIENSHAO
@@ -1049,15 +931,12 @@ static const u16 sECMenuInitialList12[] = {
     0x00F1, // MILTANK
     0x01B7, // MIME JR.
     0x0256, // MIMIC
-    0x06F3, // MIMIKYU
     0x0625, // MINCCINO
     0x029A, // MIND READER
     0x025B, // MINIMIZE
-    0x06EF, // MINIOR
     0x0138, // MINUN
     0x0410, // MINUS
     0x0355, // MIRACLE EYE
-    0x075C, // MIRAIDON
     0x02E3, // MIRROR COAT
     0x0267, // MIRROR MOVE
     0x039D, // MIRROR SHOT
@@ -1073,8 +952,6 @@ static const u16 sECMenuInitialList12[] = {
     0x05A5, // MONEY RATE
     0x0187, // MONFERNO
     0x02DC, // MOONLIGHT
-    0x06DC, // MORELULL
-    0x0728, // MORGREM
     0x02DA, // MORNING SUN
     0x047B, // MOTHER
     0x019E, // MOTHIM
@@ -1083,16 +960,14 @@ static const u16 sECMenuInitialList12[] = {
     0x0510, // MOVIE
     0x0490, // MR.
     0x007A, // MR. MIME
-    0x072E, // MR. RIME
+    0x0678, // MR. RIME
     0x0491, // MS.
     0x039A, // MUD BOMB
     0x0345, // MUD SHOT
     0x031C, // MUD SPORT
     0x02AD, // MUD-SLAP
-    0x06D6, // MUDBRAY
     0x033A, // MUDDY WATER
     0x0102, // MUDKIP
-    0x06D7, // MUDSDALE
     0x04F8, // MUFUFU
     0x04EC, // MUHAHAHA
     0x0059, // MUK
@@ -1107,9 +982,6 @@ static const u16 sECMenuInitialList12[] = {
 };
 
 static const u16 sECMenuInitialList13[] = {
-    0x0749, // NACLI
-    0x074A, // NACLSTACK
-    0x070D, // NAGANADEL
     0x054F, // NAME
     0x0557, // NAP
     0x0391, // NASTY PLOT
@@ -1117,7 +989,6 @@ static const u16 sECMenuInitialList13[] = {
     0x03F4, // NATURAL CURE
     0x035B, // NATURAL GIFT
     0x02FB, // NATURE POWER
-    0x0709, // NECROZMA
     0x031E, // NEEDLE ARM
     0x0591, // NERVOUS
     0x05B3, // NEUTRINO
@@ -1132,7 +1003,6 @@ static const u16 sECMenuInitialList13[] = {
     0x0255, // NIGHT SHADE
     0x0380, // NIGHT SLASH
     0x029B, // NIGHTMARE
-    0x0702, // NIHILEGO
     0x0122, // NINCADA
     0x0026, // NINETALES
     0x0123, // NINJASK
@@ -1146,8 +1016,6 @@ static const u16 sECMenuInitialList13[] = {
     0x0596, // NO WAY
     0x0453, // NO. 1
     0x00A4, // NOCTOWL
-    0x06B3, // NOIBAT
-    0x06B4, // NOIVERN
     0x04AA, // NOPE
     0x03C4, // NORMAL
     0x0436, // NORMALIZE
@@ -1159,7 +1027,7 @@ static const u16 sECMenuInitialList13[] = {
 
 static const u16 sECMenuInitialList14[] = {
     0x03E2, // OBLIVIOUS
-    0x072A, // OBSTAGOON
+    0x0674, // OBSTAGOON
     0x02AE, // OCTAZOOKA
     0x00E0, // OCTILLERY
     0x002B, // ODDISH
@@ -1179,13 +1047,11 @@ static const u16 sECMenuInitialList14[] = {
     0x005F, // ONIX
     0x04C5, // OOPS
     0x0478, // OPPONENT
-    0x06E6, // ORANGURU
-    0x06CE, // ORICORIO
     0x05DE, // OSHAWOTT
     0x02B8, // OUTRAGE
     0x0417, // OVERGROW
     0x032B, // OVERHEAT
-    0x073C, // OVERQWIL
+    0x067F, // OVERQWIL
     0x03EA, // OWN TEMPO
     0xFFFF,
 };
@@ -1194,10 +1060,7 @@ static const u16 sECMenuInitialList15[] = {
     0x01A1, // PACHIRISU
     0x02CC, // PAIN SPLIT
     0x01E4, // PALKIA
-    0x06EB, // PALOSSAND
     0x0601, // PALPITOAD
-    0x068B, // PANCHAM
-    0x068C, // PANGORO
     0x05EC, // PANPOUR
     0x05E8, // PANSAGE
     0x05EA, // PANSEAR
@@ -1207,26 +1070,20 @@ static const u16 sECMenuInitialList15[] = {
     0x0485, // PARENT
     0x0471, // PARTNER
     0x0553, // PARTY
-    0x06E7, // PASSIMIAN
     0x05E1, // PATRAT
-    0x0746, // PAWMI
-    0x0747, // PAWMO
-    0x0748, // PAWMOT
     0x0659, // PAWNIARD
     0x01F6, // PAY DAY
     0x0363, // PAYBACK
     0x0230, // PECK
     0x0117, // PELIPPER
     0x02B3, // PERISH SONG
-    0x072B, // PERRSERKER
+    0x0675, // PERRSERKER
     0x0035, // PERSIAN
     0x0496, // PERSON
     0x0240, // PETAL DANCE
     0x060D, // PETILIL
     0x05BB, // PH BALANCE
     0x00E7, // PHANPY
-    0x06AD, // PHANTUMP
-    0x0704, // PHEROMOSA
     0x01E9, // PHIONE
     0x054D, // PHONE
     0x00AC, // PICHU
@@ -1237,7 +1094,6 @@ static const u16 sECMenuInitialList15[] = {
     0x05F0, // PIDOVE
     0x05DC, // PIGNITE
     0x0019, // PIKACHU
-    0x06C4, // PIKIPEK
     0x00DD, // PILOSWINE
     0x021A, // PIN MISSILE
     0x00CC, // PINECO
@@ -1252,7 +1108,6 @@ static const u16 sECMenuInitialList15[] = {
     0x0513, // POCKET MONEY
     0x05D2, // POFFIN
     0x046E, // POINTS
-    0x070C, // POIPOLE
     0x03C7, // POISON
     0x0321, // POISON FANG
     0x027B, // POISON GAS
@@ -1270,7 +1125,6 @@ static const u16 sECMenuInitialList15[] = {
     0x05BD, // POLYPHENOL
     0x004D, // PONYTA
     0x0105, // POOCHYENA
-    0x06C1, // POPPLIO
     0x0551, // POPULARITY
     0x0089, // PORYGON
     0x01DA, // PORYGON-Z
@@ -1285,7 +1139,6 @@ static const u16 sECMenuInitialList15[] = {
     0x0454, // PREPARATION
     0x02C9, // PRESENT
     0x0404, // PRESSURE
-    0x06C3, // PRIMARINA
     0x0039, // PRIMEAPE
     0x018A, // PRINPLUP
     0x01DC, // PROBOPASS
@@ -1302,33 +1155,25 @@ static const u16 sECMenuInitialList15[] = {
     0x0367, // PSYCHO SHIFT
     0x0036, // PSYDUCK
     0x0285, // PSYWAVE
-    0x06AF, // PUMPKABOO
     0x0372, // PUNISHMENT
     0x00F7, // PUPITAR
     0x0420, // PURE POWER
     0x05E6, // PURRLOIN
     0x02D4, // PURSUIT
     0x01B0, // PURUGLY
-    0x0685, // PYROAR
-    0x06EC, // PYUKUMUKU
     0xFFFF,
 };
 
 static const u16 sECMenuInitialList16[] = {
     0x00C3, // QUAGSIRE
-    0x0745, // QUAQUAVAL
-    0x0743, // QUAXLY
-    0x0744, // QUAXWELL
     0x0252, // QUICK ATTACK
     0x0435, // QUICK FEET
     0x009C, // QUILAVA
-    0x0674, // QUILLADIN
     0x00D3, // QWILFISH
     0xFFFF,
 };
 
 static const u16 sECMenuInitialList17[] = {
-    0x0717, // RABOOT
     0x056B, // RADIO
     0x0253, // RAGE
     0x001A, // RAICHU
@@ -1373,8 +1218,6 @@ static const u16 sECMenuInitialList17[] = {
     0x0070, // RHYDON
     0x006F, // RHYHORN
     0x01D0, // RHYPERIOR
-    0x06D0, // RIBOMBEE
-    0x0715, // RILLABOOM
     0x01BF, // RIOLU
     0x049A, // RIVAL
     0x0425, // RIVALRY
@@ -1390,21 +1233,19 @@ static const u16 sECMenuInitialList17[] = {
     0x0248, // ROCK THROW
     0x032D, // ROCK TOMB
     0x03A7, // ROCK WRECKER
-    0x06D1, // ROCKRUFF
     0x058D, // ROFL
     0x05F5, // ROGGENROLA
     0x0300, // ROLE PLAY
     0x020B, // ROLLING KICK
     0x02BD, // ROLLOUT
-    0x071C, // ROOKIDEE
     0x0353, // ROOST
     0x013B, // ROSELIA
     0x0197, // ROSERADE
     0x01DF, // ROTOM
     0x03EE, // ROUGH SKIN
-    0x06BB, // ROWLET
     0x065C, // RUFFLET
     0x0408, // RUN AWAY
+    0x0679, // RUNERIGUS
     0xFFFF,
 };
 
@@ -1414,8 +1255,6 @@ static const u16 sECMenuInitialList18[] = {
     0x0577, // SADNESS
     0x02CB, // SAFEGUARD
     0x0175, // SALAMENCE
-    0x06DE, // SALANDIT
-    0x06DF, // SALAZZLE
     0x05E0, // SAMUROTT
     0x0403, // SAND STREAM
     0x0338, // SAND TOMB
@@ -1425,17 +1264,14 @@ static const u16 sECMenuInitialList18[] = {
     0x001B, // SANDSHREW
     0x001C, // SANDSLASH
     0x02B9, // SANDSTORM
-    0x06EA, // SANDYGAST
     0x0593, // SATISFIED
     0x0604, // SAWK
     0x0633, // SAWSBUCK
     0x02A8, // SCARY FACE
-    0x0681, // SCATTERBUG
     0x00FE, // SCEPTILE
     0x051D, // SCHOOL
     0x00D4, // SCIZOR
     0x060A, // SCOLIPEDE
-    0x0716, // SCORBUNNY
     0x0619, // SCRAFTY
     0x0618, // SCRAGGY
     0x0447, // SCRAPPY
@@ -1483,7 +1319,6 @@ static const u16 sECMenuInitialList18[] = {
     0x03E9, // SHIELD DUST
     0x019A, // SHIELDON
     0x0113, // SHIFTRY
-    0x06DD, // SHIINOTIC
     0x0193, // SHINX
     0x034F, // SHOCK WAVE
     0x051B, // SHOPPING
@@ -1495,7 +1330,6 @@ static const u16 sECMenuInitialList18[] = {
     0x061A, // SIGILYPH
     0x0334, // SIGNAL BEAM
     0x010A, // SILCOON
-    0x06EE, // SILVALLY
     0x032E, // SILVER WIND
     0x05ED, // SIMIPOUR
     0x05E9, // SIMISAGE
@@ -1506,19 +1340,16 @@ static const u16 sECMenuInitialList18[] = {
     0x059D, // SIMPLE
     0x021F, // SING
     0x05C0, // SINGLE
-    0x072D, // SIRFETCH’D
+    0x0677, // SIRFETCH’D
     0x0482, // SISTER
     0x00E3, // SKARMORY
-    0x0742, // SKELEDIRGE
     0x0296, // SKETCH
-    0x0689, // SKIDDO
     0x0432, // SKILL LINK
     0x030D, // SKILL SWAP
     0x058A, // SKILLFUL
     0x00BC, // SKIPLOOM
     0x012C, // SKITTY
     0x01C3, // SKORUPI
-    0x069B, // SKRELP
     0x0272, // SKULL BASH
     0x01B3, // SKUNTANK
     0x027F, // SKY ATTACK
@@ -1530,7 +1361,6 @@ static const u16 sECMenuInitialList18[] = {
     0x0293, // SLASH
     0x023F, // SLEEP POWDER
     0x02C6, // SLEEP TALK
-    0x06AA, // SLIGGOO
     0x0446, // SLOW START
     0x0050, // SLOWBRO
     0x00C7, // SLOWKING
@@ -1538,7 +1368,6 @@ static const u16 sECMenuInitialList18[] = {
     0x026C, // SLUDGE
     0x02AC, // SLUDGE BOMB
     0x00DA, // SLUGMA
-    0x0696, // SLURPUFF
     0x00EB, // SMEARGLE
     0x02F9, // SMELLINGSALT
     0x059A, // SMILE
@@ -1547,7 +1376,7 @@ static const u16 sECMenuInitialList18[] = {
     0x00EE, // SMOOCHUM
     0x0311, // SNATCH
     0x00D7, // SNEASEL
-    0x073B, // SNEASLER
+    0x067E, // SNEASLER
     0x04B7, // SNICKER
     0x0437, // SNIPER
     0x05D8, // SNIVY
@@ -1560,12 +1389,10 @@ static const u16 sECMenuInitialList18[] = {
     0x044B, // SNOW WARNING
     0x00D1, // SNUBBULL
     0x04D7, // SO SORRY
-    0x0719, // SOBBLE
     0x0277, // SOFTBOILED
     0x053A, // SOFTWARE
     0x0434, // SOLAR POWER
     0x023C, // SOLARBEAM
-    0x0700, // SOLGALEO
     0x044A, // SOLID ROCK
     0x062A, // SOLOSIS
     0x0152, // SOLROCK
@@ -1579,7 +1406,6 @@ static const u16 sECMenuInitialList18[] = {
     0x0015, // SPEAROW
     0x0520, // SPECTATE
     0x03D9, // SPEED BOOST
-    0x0682, // SPEWPA
     0x016B, // SPHEAL
     0x0299, // SPIDER WEB
     0x0273, // SPIKE CANNON
@@ -1595,10 +1421,7 @@ static const u16 sECMenuInitialList18[] = {
     0x0283, // SPORE
     0x0537, // SPORTS
     0x05B5, // SPREADSHEET
-    0x073D, // SPRIGATITO
-    0x0693, // SPRITZEE
     0x0007, // SQUIRTLE
-    0x070E, // STAKATAKA
     0x043A, // STALL
     0x00EA, // STANTLER
     0x018E, // STARAPTOR
@@ -1613,7 +1436,6 @@ static const u16 sECMenuInitialList18[] = {
     0x03CC, // STEEL
     0x02C3, // STEEL WING
     0x00D0, // STEELIX
-    0x06E3, // STEENEE
     0x03D7, // STENCH
     0x0412, // STICKY HOLD
     0x05BA, // STOCK PRICES
@@ -1633,7 +1455,6 @@ static const u16 sECMenuInitialList18[] = {
     0x0295, // STRUGGLE
     0x055A, // STUDY
     0x0552, // STUFFED TOY
-    0x06E0, // STUFFUL
     0x023E, // STUN SPORE
     0x0653, // STUNFISK
     0x01B2, // STUNKY
@@ -1671,11 +1492,10 @@ static const u16 sECMenuInitialList18[] = {
     0x0271, // SWIFT
     0x03F7, // SWIFT SWIM
     0x00DC, // SWINUB
-    0x0695, // SWIRLIX
     0x038F, // SWITCHEROO
     0x05F9, // SWOOBAT
     0x01FE, // SWORDS DANCE
-    0x06A5, // SYLVEON
+    0x0673, // SYLVEON
     0x03F2, // SYNCHRONIZE
     0x02DB, // SYNTHESIS
     0x0530, // SYSTEM
@@ -1692,14 +1512,9 @@ static const u16 sECMenuInitialList19[] = {
     0x0467, // TAKE IT EASY
     0x045D, // TALENT
     0x0515, // TALK
-    0x0680, // TALONFLAME
     0x0072, // TANGELA
     0x0423, // TANGLED FEET
     0x01D1, // TANGROWTH
-    0x06FC, // TAPU BULU
-    0x06FD, // TAPU FINI
-    0x06FA, // TAPU KOKO
-    0x06FB, // TAPU LELE
     0x02FD, // TAUNT
     0x0080, // TAUROS
     0x0539, // TEACHER
@@ -1728,16 +1543,11 @@ static const u16 sECMenuInitialList19[] = {
     0x01F9, // THUNDERPUNCH
     0x0244, // THUNDERSHOCK
     0x066B, // THUNDURUS
-    0x0714, // THWACKEY
     0x0331, // TICKLE
     0x05FD, // TIMBURR
-    0x074F, // TINKATINK
-    0x0751, // TINKATON
-    0x0750, // TINKATUFF
     0x0444, // TINTED LENS
     0x061D, // TIRTOUGA
     0x0523, // TODAY
-    0x06F2, // TOGEDEMARU
     0x01D4, // TOGEKISS
     0x00AF, // TOGEPI
     0x00B0, // TOGETIC
@@ -1746,19 +1556,14 @@ static const u16 sECMenuInitialList19[] = {
     0x0144, // TORKOAL
     0x02F3, // TORMENT
     0x066A, // TORNADUS
-    0x06BF, // TORRACAT
     0x0419, // TORRENT
     0x0185, // TORTERRA
     0x009E, // TOTODILE
-    0x06C6, // TOUCANNON
     0x0585, // TOUGHNESS
     0x053D, // TOURNAMENT
-    0x06D5, // TOXAPEX
-    0x0722, // TOXEL
     0x024C, // TOXIC
     0x0376, // TOXIC SPIKES
     0x01C6, // TOXICROAK
-    0x0723, // TOXTRICITY
     0x0518, // TOYS
     0x03FA, // TRACE
     0x054C, // TRAIN
@@ -1770,7 +1575,6 @@ static const u16 sECMenuInitialList19[] = {
     0x053F, // TRAVEL
     0x053E, // TREASURE
     0x00FC, // TREECKO
-    0x06AE, // TREVENANT
     0x0291, // TRI ATTACK
     0x02FF, // TRICK
     0x03A1, // TRICK ROOM
@@ -1778,10 +1582,7 @@ static const u16 sECMenuInitialList19[] = {
     0x0165, // TROPIUS
     0x040C, // TRUANT
     0x0621, // TRUBBISH
-    0x06C5, // TRUMBEAK
     0x0368, // TRUMP CARD
-    0x06E4, // TSAREENA
-    0x06F1, // TURTONATOR
     0x0183, // TURTWIG
     0x04DB, // TUT
     0x0219, // TWINEEDLE
@@ -1789,12 +1590,9 @@ static const u16 sECMenuInitialList19[] = {
     0x05B1, // TWO-STEP
     0x0600, // TYMPOLE
     0x0643, // TYNAMO
-    0x06ED, // TYPE: NULL
     0x009D, // TYPHLOSION
     0x00F8, // TYRANITAR
-    0x06A2, // TYRANTRUM
     0x00EC, // TYROGUE
-    0x06A1, // TYRUNT
     0xFFFF,
 };
 
@@ -1813,9 +1611,8 @@ static const u16 sECMenuInitialList20[] = {
     0x00C9, // UNOWN
     0x02ED, // UPROAR
     0x04B1, // URGH
-    0x073A, // URSALUNA
+    0x067C, // URSALUNA
     0x00D9, // URSARING
-    0x0737, // URSHIFU
     0x0587, // USELESS
     0x01E0, // UXIE
     0xFFFF,
@@ -1842,16 +1639,13 @@ static const u16 sECMenuInitialList21[] = {
     0x0047, // VICTREEBEL
     0x051F, // VIEWING
     0x0120, // VIGOROTH
-    0x06CB, // VIKAVOLT
     0x002D, // VILEPLUME
     0x0206, // VINE WHIP
     0x0669, // VIRIZION
     0x041E, // VITAL SPIRIT
     0x02D9, // VITAL THROW
-    0x0683, // VIVILLON
     0x05CE, // VOICE CHAT
     0x0139, // VOLBEAT
-    0x06BA, // VOLCANION
     0x0666, // VOLCARONA
     0x03E0, // VOLT ABSORB
     0x0348, // VOLT TACKLE
@@ -1902,12 +1696,10 @@ static const u16 sECMenuInitialList22[] = {
     0x05CF, // WI-FI
     0x0028, // WIGGLYTUFF
     0x02F5, // WILL-O-WISP
-    0x06E8, // WIMPOD
     0x0201, // WING ATTACK
     0x0116, // WINGULL
     0x0455, // WINS
     0x0301, // WISH
-    0x06D3, // WISHIWASHI
     0x025E, // WITHDRAW
     0x00CA, // WOBBUFFET
     0x03EF, // WONDER GUARD
@@ -1925,15 +1717,13 @@ static const u16 sECMenuInitialList22[] = {
     0x04B5, // WROOOAAR!
     0x0109, // WURMPLE
     0x0168, // WYNAUT
-    0x0738, // WYRDEER
+    0x067A, // WYRDEER
     0xFFFF,
 };
 
 static const u16 sECMenuInitialList23[] = {
     0x0384, // X-SCISSOR
     0x00B2, // XATU
-    0x06B5, // XERNEAS
-    0x0705, // XURKITREE
     0xFFFF,
 };
 
@@ -1952,27 +1742,21 @@ static const u16 sECMenuInitialList24[] = {
     0x0522, // YESTERDAY
     0x04FE, // YO
     0x047A, // YOU
-    0x06C7, // YUNGOOS
-    0x06B6, // YVELTAL
     0xFFFF,
 };
 
 static const u16 sECMenuInitialList25[] = {
-    0x0733, // ZACIAN
-    0x0734, // ZAMAZENTA
     0x014F, // ZANGOOSE
     0x02B0, // ZAP CANNON
     0x0091, // ZAPDOS
     0x05F4, // ZEBSTRIKA
     0x066D, // ZEKROM
     0x039C, // ZEN HEADBUTT
-    0x0710, // ZERAORA
     0x0107, // ZIGZAGOON
     0x0624, // ZOROARK
     0x0623, // ZORUA
     0x0029, // ZUBAT
     0x0663, // ZWEILOUS
-    0x06B7, // ZYGARDE
     0xFFFF,
 };
 

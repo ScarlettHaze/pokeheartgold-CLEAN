@@ -200,17 +200,19 @@
 #error TYPE_EFFECTIVENESS_GEN must be 4 or more
 #endif
 
-// The Fairy type, in the "???" slot (type 9) as hg-engine does: its Gen 6 matchups, name, icons and move button
-// colours. Charm, Sweet Kiss and Moonlight become Fairy-type, Curse (the one "???" move) becomes Ghost-type as in
-// Gen 5, and the Pokémon that gained the type in Gen 6 get it (FAIRY_RETYPE in the species and move data).
-// 390 more species after Arceus (files/species_expansion: the list, the data imported from hg-engine and the
+// 174 more species after Arceus: Gen 5 (Victini to Genesect) and the later evolutions of Gen 1-5 Pokémon, such as
+// Sylveon, Kleavor and Kingambit (files/species_expansion: the list, the data imported from hg-engine and the
 // stand-ins for moves, abilities and items the game doesn't have). The eggs and form IDs move after the new species,
 // so the save format changes: a save from another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new
-// species can't be found in the game (docs/EXPANSION_PLAN.md).
+// species can't be found in the game, and the regional forms that some of the evolutions come from
+// (docs/EXPANSION_PLAN.md).
 #ifndef EXPANDED_SPECIES
 #define EXPANDED_SPECIES 0 // retail: 0
 #endif
 
+// The Fairy type, in the "???" slot (type 9) as hg-engine does: its Gen 6 matchups, name, icons and move button
+// colours. Charm, Sweet Kiss and Moonlight become Fairy-type, Curse (the one "???" move) becomes Ghost-type as in
+// Gen 5, and the Pokémon that gained the type in Gen 6 get it (FAIRY_RETYPE in the species and move data).
 #ifndef FAIRY_TYPE
 #define FAIRY_TYPE 0 // retail: 0
 #endif

@@ -17,7 +17,8 @@ With every setting at its retail value, both games still match retail (checked w
 | Rule settings from hg-engine (12 so far, see "Rule settings") | Done. All compiled together, checked in the disassembly, and the ROM boots. Played in game: fast text, and the Gen 5 experience formula (see "Tested in game"). The rest haven't been played in game |
 | Headless emulator testing (`tools/scripts/boot_test.py`, `emu_play.py`) | Done: `emu_new_game_route29.txt` plays a new game up to a battery save on Route 29, which builds with other settings load |
 | Abilities above 255 (step 2) | Researched: a save-compatible layout is proposed below, waiting for a decision |
-| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons, sprite animations, cries and following Pokémon for 390 species are in; wild encounters are not. Played in game: a new game to Route 29, Snivy and Gholdengo in the party, summary, a wild battle, cries, Snivy and Reshiram following |
+| More species (step 4, `EXPANDED_SPECIES`) | Data, text, battle sprites, icons, sprite animations, cries and following Pokémon for 174 species are in: Gen 5 and the later evolutions of Gen 1–5 Pokémon. Wild encounters and regional forms are not. Played in game with the earlier 390-species list: a new game to Route 29, Snivy in the party, summary, a wild battle, cries, Snivy and Reshiram following |
+| Forms (Gen 5 forms and regional forms of Gen 1–5 Pokémon) | Not started; next (see "Forms" under step 4) |
 | Fairy type (`FAIRY_TYPE`) | Done |
 | More TMs, new types beyond Fairy (steps 3 and 5) | Not started |
 | Options from the G4Patcher patches (see "Options ported from the G4Patcher patches") | Done, SlotMachines included. Compiled together; play-testing in progress |
@@ -105,6 +106,18 @@ To test a set of settings and then go back to retail:
 2. Build and test.
 3. Copy it back with `cp -p`.
 
+After a build with `EXPANDED_SPECIES` (or any setting that changes data in `files/`), the generated files it left in
+`files/` must go before a retail build. Some archives are packed from every file in a folder, such as the party
+icons in `files/poketool/icongra/poke_icon/`, so leftovers from the changed build end up in the retail archives. The
+same goes for a changed build after the species list shrinks. To clean up:
+1. Run `touch /tmp/before-switch` before the changed build.
+2. Afterwards, delete the git-ignored files it wrote:
+   `find files -type f -newer /tmp/before-switch | git check-ignore --stdin | xargs rm -f`.
+
+`make clean-fs` also works, but then everything in `files/` is rebuilt. If that deletes `.naix` files, build their
+`.narc` files first (`./scripts/build.sh COMPARE=0 files/.../x.narc`): a `.naix` is only written along with its
+`.narc`, and the objects that include one ask for it by absolute path, which no rule makes.
+
 `cp -p` keeps the old timestamp, so the retail objects aren't recompiled; changing `expansion_config.h` otherwise
 recompiles nearly everything (about 30 minutes). `files/poketool/personal/wotbl.narc` must then be rebuilt by
 deleting it. If a compare then fails only on `files/a/0/3/3`, run it again: the numbered copy is refreshed from
@@ -122,7 +135,9 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python tools/scripts/boot_t
 
 The retail build shows the intro sunset at about 900 frames.
 
-`tools/scripts/emu_play.py` presses buttons (J and K are the L and R shoulder buttons), touches the lower screen, takes screenshots and saves emulator states, so
+`tools/scripts/emu_set_party.py` changes the species (and form) of party Pokémon in a savestate. It decrypts and
+re-encrypts them the way `src/pokemon.c` does, so new species and forms can be looked at without finding them in
+the game. `tools/scripts/emu_play.py` presses buttons (J and K are the L and R shoulder buttons), touches the lower screen, takes screenshots and saves emulator states, so
 you can play through a sequence step by step. Emulation runs at about 250 frames per second, roughly 4× real time.
 With A presses and touching the "Touch" button at (215,168), it gets as far as the controls tutorial of the new-game
 intro.
@@ -225,14 +240,20 @@ Then:
 
 ### 4. More species (`EXPANDED_SPECIES`)
 
-390 species after Arceus: Gens 5–7 up to Melmetal, the starters of Gens 8 and 9, and a list of others
-(`files/species_expansion/selection.txt`). Their data comes from hg-engine (`tools/scripts/import_species.py`, which
+174 species after Arceus (`files/species_expansion/selection.txt`): Gen 5 (Victini to Genesect, #494–649), and
+the 18 later evolutions of Gen 1–5 Pokémon. Those are Sylveon, Obstagoon, Perrserker, Cursola, Sirfetch'd, Mr. Rime,
+Runerigus, Wyrdeer, Kleavor, Ursaluna, Basculegion, Sneasler, Overqwil, Annihilape, Clodsire, Farigiraf, Dudunsparce
+and Kingambit. (The list had 390 species, Gens 5–7 and some of Gens 8–9, until it was cut down to fit a Kanto remake.
+To change it, edit `selection.txt` and run `import_species.py`, `import_species_graphics.py`,
+`gen_species_constants.py` and `gen_easy_chat_species.py` in that order; a new species may need a body shape in
+`body_shapes.json` and stand-ins in `standins.json`.) Their data comes from hg-engine (`tools/scripts/import_species.py`, which
 writes `files/species_expansion/species.json`), with stand-ins for the moves, abilities, items and evolution
 methods this game doesn't have (`standins.json`; each record's "notes" lists the ones it uses).
 
 How it fits in:
-- IDs: the new species are 494–883 in National Dex order (the ID is the Dex number up to #818;
-  `src/data/species_national_dex_numbers.h` has the rest). The eggs move to 884–885 and the form IDs to 886–897
+- IDs: the new species are 494–667 in National Dex order (the ID is the Dex number up to #649 Genesect; Sylveon is
+  650 and so on, and `src/data/species_national_dex_numbers.h` has their numbers). The eggs move to 668–669 and the
+  form IDs to 670–681
   (`include/constants/species_expanded.h`, written by `tools/scripts/gen_species_constants.py`). Tables that keep the
   retail layout (icon palettes, sprite animations, Pokéathlon stats) are looked up separately for the new species.
 - Data files: with the setting on, each per-species file is built from a copy with the new species added
@@ -261,8 +282,9 @@ How it fits in:
   `SPECIES_EGG` instead of 494, which is now Victini. The sound heap is 64 KB larger (`SND_HEAP_SIZE`), taken from
   the main arena's unused ~120 KB: some screens leave under 20 KB of it free, about one retail cry.
 
-- Pokédex: the National Dex list is in species order, which from Rookidee (#821) on skips numbers; the tile list
-  shows a number from #1000 on with its first digit over the caught mark (the digits are dark when caught). With
+- Pokédex: the National Dex list is in species order, which from Sylveon (#700) on skips numbers. The tile list
+  shows a number from #1000 on with its first digit over the caught mark (the digits are dark when caught); no kept
+  species has one now. With
   `FAIRY_TYPE` the type search has a Fairy button after Dark (`DEX_SEARCH_TYPE_FAIRY`), and the search-by-type lists
   are made again from the Fairy types (`tools/scripts/zukan_type_lists.py`).
 - Learnsets: with `EXPANDED_LEARNSETS` (40 moves) every species keeps all its level-up moves; without it, the three
@@ -272,8 +294,9 @@ How it fits in:
   (`tools/scripts/gen_easy_chat_species.py` writes `src/data/easy_chat_species_*.h`). A seen check and a word in a
   saved message use them like the retail ones.
 
-Tested in game (HeartGold, every setting on, a save with the National Dex and some new species seen or caught by
-RAM edit):
+Tested in game with the earlier 390-species list (HeartGold, every setting on, a save with the National Dex and some
+new species seen or caught by RAM edit). Gholdengo, Miraidon and Rockruff are no longer in the list, and Wyrdeer is
+now ID 657:
 
 | Test | Result |
 |---|---|
@@ -287,6 +310,35 @@ RAM edit):
 
 Not played: the reversed cry (cry pattern 4: the same archive lookup as the other cries, which play), Easy Chat and
 the Pokéathlon with the new species.
+
+Tested in game with the 174-species list (HeartGold with `EXPANDED_SPECIES`, `FAIRY_TYPE` and `EXPANDED_LEARNSETS`):
+- A new game plays through to the save on Route 29 (`emu_new_game_route29.txt`).
+- The starter turned into new species with `tools/scripts/emu_set_party.py`, then its summary opened. Each shows its
+  name, battle sprite, icon and types:
+  - Sylveon (650): Fairy;
+  - Kingambit (667, the last ID): Dark/Steel;
+  - Victini (494, the first): Psychic/Fire;
+  - Clodsire (664): Poison/Ground.
+
+  Dex No. shows ??? because the Pokédex hasn't registered them.
+
+Evolutions that need a regional form: the Galarian evolutions (Obstagoon, Perrserker, Cursola, Sirfetch'd,
+Mr. Rime) are attached to the normal forms for now. So a Kanto Meowth traded holding a Metal Coat becomes Perrserker,
+and a normal Corsola becomes Cursola at 38, which isn't how the later games work. Runerigus, Basculegion and Clodsire
+have no pre-evolution yet (Galarian Yamask, white-striped Basculin, Paldean Wooper). The forms step below fixes both.
+
+#### Forms (next)
+
+Asked for: every form of the Gen 1–5 Pokémon.
+- **Gen 5's own forms:** Basculin blue/white-striped, Darmanitan Zen Mode, Deerling and Sawsbuck seasons, the
+  Therian forms of Tornadus, Thundurus and Landorus, Black and White Kyurem, Keldeo Resolute, Meloetta Pirouette,
+  and Genesect's drives.
+- **Regional forms of Gen 1–5 Pokémon:** Alolan, Galarian, Hisuian and Paldean.
+
+Then the Galarian/Hisuian/Paldean evolutions above move onto their forms. hg-engine has the data
+(`data/PokeFormDataTbl.c`, `FormToSpeciesMapping.c`, the `*_ALOLAN`/`*_GALARIAN`/… species). Here the form IDs come
+after the eggs (`include/constants/species_expanded.h`), and `ResolveMonForm` in `src/pokemon.c` maps a species and
+form to them.
 
 Still missing:
 - The Pokédex area data (they show as found nowhere), and female follower sprites (hg-engine has one sprite per new species).
@@ -455,6 +507,9 @@ so no setting is needed.
   steps above.
 
 ### Bugs looked at in the retail code
+
+- `MODERN_BALL_MULTIPLIERS`' Nest Ball used (41 − level)/10 only below level 30, so a level 30 Pokémon got ×1.0
+  instead of ×1.1. It now applies up to level 30.
 
 - `BtlCmd_CalcExpGain` divides by the number of standing participants, which can be 0, for example when the last
   participant fainted together with the foe while a party member holds an Exp. Share. On this runtime `_s32_div`
