@@ -67,8 +67,14 @@ def trim_level_moves(moves):
     return moves
 
 
+# The new forms (forms.txt) come after the retail forms, at the end of each list by data ID.
+def new_forms(extra):
+    return extra.get('forms', [])
+
+
 def personal(data, species, extra):
     data['baseStats'] = insert_after_arceus(data['baseStats'], 'species', [sp['personal'] for sp in species])
+    data['baseStats'] += [form['personal'] for form in new_forms(extra)]
 
 
 def wotbl(data, species, extra):
@@ -76,6 +82,9 @@ def wotbl(data, species, extra):
             'learnset': [{'level': level, 'move': move} for level, move in trim_level_moves(sp['levelMoves'])]}
            for sp in species]
     data['learnsets'] = insert_after_arceus(data['learnsets'], 'species', new)
+    data['learnsets'] += [{'species': form['constant'],
+                           'learnset': [{'level': level, 'move': move} for level, move in trim_level_moves(form['levelMoves'])]}
+                          for form in new_forms(extra)]
 
 
 def evo(data, species, extra):
@@ -83,6 +92,9 @@ def evo(data, species, extra):
     by_species = {entry['baseSpecies']: entry for entry in table}
     additions = [{'baseSpecies': sp['constant'], 'evos': sp['evolutions']} for sp in species if sp['evolutions']]
     additions += extra['oldSpeciesEvolutions']
+    # A form's evolutions are read through its data ID (LoadMonEvolutionTable with ResolveMonForm).
+    additions += [{'baseSpecies': form['constant'], 'evos': form['evolutions']} for form in new_forms(extra)
+                  if form['evolutions']]
     for add in additions:
         entry = by_species.get(add['baseSpecies'])
         if entry is None:
@@ -102,6 +114,7 @@ def kowaza_list(data, species, extra):
 def waza_oshie(data, species, extra):
     data['tutor'] = insert_after_arceus(data['tutor'], 'mon', [{'mon': sp['constant'], 'moves': sp['tutorMoves']}
                                                                for sp in species])
+    data['tutor'] += [{'mon': form['constant'], 'moves': form['tutorMoves']} for form in new_forms(extra)]
 
 
 def height(data, species, extra):
@@ -112,6 +125,17 @@ def height(data, species, extra):
             if value >= 0:
                 entry[key] = value
         data['heights'].append(entry)
+
+
+def height_o(data, species, extra):
+    # Two entries per form, back then front (GetMonPicHeightBySpeciesGenderForm): the male sprite's, as the form
+    # pictures are the male ones (import_species_graphics.py).
+    for form in new_forms(extra):
+        female_back, male_back, female_front, male_front = form['spriteHeights']
+        for facing, height in (('back', male_back if male_back >= 0 else female_back),
+                               ('front', male_front if male_front >= 0 else female_front)):
+            data['heights'].append({'species': form['baseSpecies'], 'form': form['form'], 'facing': facing,
+                                    'height': max(height, 0)})
 
 
 def johtozukan(data, species, extra):
@@ -275,7 +299,7 @@ def retail_species_ids():
             if int(value) <= LAST_RETAIL_SPECIES}
 
 
-def baby_species(retail, species):
+def baby_species(retail, species, forms=()):
     table = list(struct.unpack('<%dH' % (len(retail) // 2), retail))
     ids = retail_species_ids()
     ids.update({sp['constant']: sp['id'] for sp in species})
@@ -283,6 +307,8 @@ def baby_species(retail, species):
     # After the species, the eggs and forms are their own entries, at their new IDs.
     after = list(range(species[-1]['id'] + 1, species[-1]['id'] + 1 + len(table) - (LAST_RETAIL_SPECIES + 1)))
     table = table[:LAST_RETAIL_SPECIES + 1] + new + after
+    # A form hatches as what its species hatches as.
+    table += [table[ids[form['baseSpecies']]] for form in forms]
     return struct.pack('<%dH' % len(table), *table)
 
 
@@ -404,6 +430,7 @@ JSON_KINDS = {
     'kowaza_list.json': kowaza_list,
     'waza_oshie.json': waza_oshie,
     'height.json': height,
+    'height_o.json': height_o,
     'johtozukan.json': johtozukan,
     'performance.json': performance,
     'zukan_data.json': zukan_data,
@@ -442,7 +469,7 @@ def main():
                                                        str(f['unk2_0']).lower(), str(f['hover']).lower(), f['unk3'])
         open(dst, 'w', encoding='utf-8').write(text)
     elif name == 'pms_retail.dat':
-        open(dst, 'wb').write(baby_species(open(src, 'rb').read(), species))
+        open(dst, 'wb').write(baby_species(open(src, 'rb').read(), species, new_forms(manifest)))
     else:
         sys.exit('expand_species_data.py: no rule for %s' % name)
 

@@ -29,6 +29,16 @@ typedef u16 LevelUpLearnsetEntry;
 #define LEVEL_UP_LEARNSET_MOVE(x) ((u16)(((x) & LEVEL_UP_LEARNSET_MOVEID_MASK) >> LEVEL_UP_LEARNSET_MOVEID_SHIFT))
 #define LEVEL_UP_LEARNSET_LVL(x)  (((x) & LEVEL_UP_LEARNSET_LEVEL_MASK) >> LEVEL_UP_LEARNSET_LEVEL_SHIFT)
 
+#if EXPANDED_SPECIES
+// The forms of files/species_expansion/forms.txt. As with the retail forms, their pictures are in the otherpoke
+// archive and their sprite heights in height_o, after the retail ones.
+#define OTHERPOKE_FIRST_NEW_FORM 261 // after the retail forms, Substitute and the shadow
+#define HEIGHT_O_FIRST_NEW_FORM  160 // after the retail forms' 80 back and front heights
+
+int GetNewFormIndex(int species, int form);
+u8 GetNewFormIconPalette(int index);
+#endif
+
 #define MOVE_APPEND_FULL  0xFFFFu
 #define MOVE_APPEND_KNOWN 0xFFFEu
 

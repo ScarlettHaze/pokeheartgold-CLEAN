@@ -72,6 +72,12 @@ u32 GetMonIconNaixEx(u32 species, BOOL isEgg, u32 form) {
         } else if (species == SPECIES_ROTOM) {
             return form + 542 - 1;
         }
+#if EXPANDED_SPECIES
+        // The icons of the new forms follow those of the new species.
+        if (GetNewFormIndex(species, form) >= 0) {
+            return ICON_NAIX_FIRST_NEW_SPECIES + (MAX_SPECIES - SPECIES_ARCEUS) + GetNewFormIndex(species, form);
+        }
+#endif
     }
     if (species > MAX_SPECIES) {
         species = 0;
@@ -113,6 +119,9 @@ static u16 BoxMonGetForm(BoxPokemon *boxMon) {
     case SPECIES_GIRATINA:
     case SPECIES_SHAYMIN:
     case SPECIES_ROTOM:
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+#endif
         return GetBoxMonData(boxMon, MON_DATA_FORM, NULL);
     default:
         return 0;
@@ -668,6 +677,9 @@ static const u8 sPokemonPalNoBySpeciesAndForm[] = {
 
 const u8 GetMonIconPaletteEx(u32 species, u32 form, u32 isEgg) {
 #if EXPANDED_SPECIES
+    if (isEgg != TRUE && GetNewFormIndex(species, form) >= 0) {
+        return GetNewFormIconPalette(GetNewFormIndex(species, form));
+    }
     if (isEgg != TRUE && species > SPECIES_ARCEUS && species <= MAX_SPECIES) {
         return sNewSpeciesIconPalettes[species - (SPECIES_ARCEUS + 1)];
     }

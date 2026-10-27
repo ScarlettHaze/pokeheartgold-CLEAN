@@ -1397,6 +1397,9 @@ static int GtsSelectMon_GetFormRestriction(BoxPokemon *boxMon) {
         case SPECIES_ROTOM:
         case SPECIES_GIRATINA:
         case SPECIES_SHAYMIN:
+#if EXPANDED_SPECIES
+        CASE_SPECIES_WITH_NEW_FORMS // the retail games on the other end don't have them
+#endif
             return GTS_FORM_SPECIAL;
         case SPECIES_PICHU:
             return GTS_FORM_SPIKY_PICHU;

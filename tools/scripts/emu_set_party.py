@@ -2,11 +2,12 @@
 """Change the species (and form) of party Pokemon in a DeSmuME savestate, for testing new species and forms.
 
     SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python3 tools/scripts/emu_set_party.py ROM STATE_IN STATE_OUT \
-        SLOT=SPECIES[:FORM] ...
+        SLOT=SPECIES[:FORM][@EXP] ...
 
 SLOT is the party slot (0-5) and must hold a Pokemon; SPECIES is a SPECIES_* name (include/constants/species*.h) or
-a number, FORM a number. Only the species and form change: the level, stats, moves and nickname stay, so the
-summary shows the new species' sprite, types and abilities with the old Pokemon's numbers. Use it from the field,
+a number, FORM a number, and EXP sets the experience points. Only these change: the level, stats, moves and nickname
+stay, so the summary shows the new species' sprite, types and abilities with the old Pokemon's numbers. With EXP above
+the current level's, the next battle won levels the Pokemon up to the level EXP gives (and evolves it). Use it from the field,
 where the party in RAM is the one that counts; the change is saved with the game's own save.
 
 The party is found by its header (6, then the count) followed by a Pokemon whose checksum is right; every copy
@@ -95,6 +96,7 @@ def set_party(emu, ram, at, count, ids):
     for arg in sys.argv[4:]:
         slot, _, what = arg.partition('=')
         slot = int(slot)
+        what, _, exp = what.partition('@')
         species, _, form = what.partition(':')
         species = ids[species] if species in ids else int(species)
         assert slot < count, 'slot %d is empty' % slot
@@ -105,6 +107,8 @@ def set_party(emu, ram, at, count, ids):
         a = block_offset(pid, 0)
         old = struct.unpack_from('<H', blocks, a)[0]
         struct.pack_into('<H', blocks, a, species)
+        if exp:
+            struct.pack_into('<I', blocks, a + 8, int(exp))
         if form:
             b = block_offset(pid, 1) + 0x18
             blocks[b] = (blocks[b] & 0x07) | (int(form) << 3)
@@ -112,7 +116,8 @@ def set_party(emu, ram, at, count, ids):
         struct.pack_into('<H', mon, 6, chk)
         mon[8:136] = crypt(bytes(blocks), chk)
         emu.memory.unsigned[MAIN_RAM[0] + base:MAIN_RAM[0] + base + 136:1] = bytes(mon)
-        print('slot %d: species %d -> %d%s' % (slot, old, species, ', form %s' % form if form else ''))
+        print('slot %d: species %d -> %d%s%s' % (slot, old, species, ', form %s' % form if form else '',
+                                                ', exp %s' % exp if exp else ''))
 
 
 if __name__ == '__main__':

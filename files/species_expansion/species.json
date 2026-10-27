@@ -51968,5 +51968,3266 @@
    ]
   }
  ],
+ "forms": [
+  {
+   "id": 664,
+   "species": "BASCULIN_BLUE_STRIPED",
+   "constant": "SPECIES_BASCULIN_BLUE_STRIPED",
+   "baseSpecies": "SPECIES_BASCULIN",
+   "form": 1,
+   "personal": {
+    "species": "BASCULIN_BLUE_STRIPED",
+    "hp": 70,
+    "atk": 92,
+    "def": 65,
+    "speed": 98,
+    "spatk": 80,
+    "spdef": 55,
+    "types": [
+     "TYPE_WATER",
+     "TYPE_WATER"
+    ],
+    "catchRate": 25,
+    "expYield": 161,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 2,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_DEEPSEASCALE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 40,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_WATER_2",
+     "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+     "ABILITY_ROCK_HEAD",
+     "ABILITY_ADAPTABILITY"
+    ],
+    "greatMarshRate": 0,
+    "color": 3,
+    "flip": 0,
+    "tms": [
+     3,
+     6,
+     7,
+     10,
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     21,
+     27,
+     32,
+     42,
+     43,
+     44,
+     45,
+     55,
+     58,
+     68,
+     82,
+     87,
+     90
+    ],
+    "hms": [
+     1,
+     3,
+     5,
+     7
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_TAIL_WHIP"
+    ],
+    [
+     1,
+     "MOVE_WATER_GUN"
+    ],
+    [
+     4,
+     "MOVE_TACKLE"
+    ],
+    [
+     8,
+     "MOVE_FLAIL"
+    ],
+    [
+     12,
+     "MOVE_AQUA_JET"
+    ],
+    [
+     16,
+     "MOVE_BITE"
+    ],
+    [
+     20,
+     "MOVE_SCARY_FACE"
+    ],
+    [
+     24,
+     "MOVE_HEADBUTT"
+    ],
+    [
+     32,
+     "MOVE_CRUNCH"
+    ],
+    [
+     36,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     48,
+     "MOVE_THRASH"
+    ],
+    [
+     52,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     56,
+     "MOVE_HEAD_SMASH"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_AQUA_TAIL",
+    "TUTOR_BOUNCE",
+    "TUTOR_ENDEAVOR",
+    "TUTOR_ICY_WIND",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER",
+    "TUTOR_UPROAR",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    3,
+    3,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/basculin_blue_striped",
+   "notes": [
+    "learnset of BASCULIN",
+    "level move MOVE_SOAK dropped",
+    "level move MOVE_FINAL_GAMBIT dropped",
+    "level move MOVE_WAVE_CRASH dropped"
+   ]
+  },
+  {
+   "id": 665,
+   "species": "DARMANITAN_ZEN_MODE",
+   "constant": "SPECIES_DARMANITAN_ZEN_MODE",
+   "baseSpecies": "SPECIES_DARMANITAN",
+   "form": 1,
+   "personal": {
+    "species": "DARMANITAN_ZEN_MODE",
+    "hp": 105,
+    "atk": 30,
+    "def": 105,
+    "speed": 55,
+    "spatk": 140,
+    "spdef": 105,
+    "types": [
+     "TYPE_FIRE",
+     "TYPE_PSYCHIC"
+    ],
+    "catchRate": 60,
+    "expYield": 189,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 2,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_SLOW",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_IRON_FIST",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 1,
+    "flip": 0,
+    "tms": [
+     5,
+     6,
+     8,
+     10,
+     11,
+     12,
+     15,
+     17,
+     21,
+     22,
+     26,
+     27,
+     28,
+     29,
+     31,
+     32,
+     35,
+     38,
+     39,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     50,
+     52,
+     56,
+     58,
+     61,
+     66,
+     68,
+     71,
+     74,
+     80,
+     82,
+     86,
+     87,
+     89,
+     90
+    ],
+    "hms": [
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_HAMMER_ARM"
+    ],
+    [
+     1,
+     "MOVE_HAMMER_ARM"
+    ],
+    [
+     1,
+     "MOVE_EMBER"
+    ],
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     1,
+     "MOVE_TAUNT"
+    ],
+    [
+     1,
+     "MOVE_BITE"
+    ],
+    [
+     20,
+     "MOVE_FIRE_FANG"
+    ],
+    [
+     24,
+     "MOVE_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_FIRE_PUNCH"
+    ],
+    [
+     32,
+     "MOVE_UPROAR"
+    ],
+    [
+     38,
+     "MOVE_BELLY_DRUM"
+    ],
+    [
+     44,
+     "MOVE_FLARE_BLITZ"
+    ],
+    [
+     50,
+     "MOVE_THRASH"
+    ],
+    [
+     56,
+     "MOVE_SUPERPOWER"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_ENDEAVOR",
+    "TUTOR_FIRE_PUNCH",
+    "TUTOR_HEAT_WAVE",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER",
+    "TUTOR_UPROAR",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/darmanitan_zen_mode",
+   "notes": [
+    "learnset of DARMANITAN",
+    "level move MOVE_INCINERATE dropped",
+    "level move MOVE_WORK_UP dropped",
+    "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST"
+   ]
+  },
+  {
+   "id": 666,
+   "species": "DEERLING_SUMMER",
+   "constant": "SPECIES_DEERLING_SUMMER",
+   "baseSpecies": "SPECIES_DEERLING",
+   "form": 1,
+   "personal": {
+    "species": "DEERLING_SUMMER",
+    "hp": 60,
+    "atk": 60,
+    "def": 50,
+    "speed": 75,
+    "spatk": 40,
+    "spdef": 50,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 190,
+    "expYield": 67,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 3,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     70,
+     73,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": []
+   },
+   "evolutions": [
+    {
+     "method": "EVO_LEVEL",
+     "param": 34,
+     "target": "SPECIES_SAWSBUCK"
+    }
+   ],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     4,
+     "MOVE_GROWL"
+    ],
+    [
+     7,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     32,
+     "MOVE_CHARM"
+    ],
+    [
+     37,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     42,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 1,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/deerling_summer",
+   "notes": [
+    "learnset of DEERLING",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 667,
+   "species": "DEERLING_AUTUMN",
+   "constant": "SPECIES_DEERLING_AUTUMN",
+   "baseSpecies": "SPECIES_DEERLING",
+   "form": 2,
+   "personal": {
+    "species": "DEERLING_AUTUMN",
+    "hp": 60,
+    "atk": 60,
+    "def": 50,
+    "speed": 75,
+    "spatk": 40,
+    "spdef": 50,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 190,
+    "expYield": 67,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 0,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     70,
+     73,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": []
+   },
+   "evolutions": [
+    {
+     "method": "EVO_LEVEL",
+     "param": 34,
+     "target": "SPECIES_SAWSBUCK"
+    }
+   ],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     4,
+     "MOVE_GROWL"
+    ],
+    [
+     7,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     32,
+     "MOVE_CHARM"
+    ],
+    [
+     37,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     42,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/deerling_autumn",
+   "notes": [
+    "learnset of DEERLING",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 668,
+   "species": "DEERLING_WINTER",
+   "constant": "SPECIES_DEERLING_WINTER",
+   "baseSpecies": "SPECIES_DEERLING",
+   "form": 3,
+   "personal": {
+    "species": "DEERLING_WINTER",
+    "hp": 60,
+    "atk": 60,
+    "def": 50,
+    "speed": 75,
+    "spatk": 40,
+    "spdef": 50,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 190,
+    "expYield": 67,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 5,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     70,
+     73,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": []
+   },
+   "evolutions": [
+    {
+     "method": "EVO_LEVEL",
+     "param": 34,
+     "target": "SPECIES_SAWSBUCK"
+    }
+   ],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     4,
+     "MOVE_GROWL"
+    ],
+    [
+     7,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     32,
+     "MOVE_CHARM"
+    ],
+    [
+     37,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     42,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 2,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/deerling_winter",
+   "notes": [
+    "learnset of DEERLING",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 669,
+   "species": "SAWSBUCK_SUMMER",
+   "constant": "SPECIES_SAWSBUCK_SUMMER",
+   "baseSpecies": "SPECIES_SAWSBUCK",
+   "form": 1,
+   "personal": {
+    "species": "SAWSBUCK_SUMMER",
+    "hp": 80,
+    "atk": 100,
+    "def": 70,
+    "speed": 95,
+    "spatk": 60,
+    "spdef": 70,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 75,
+    "expYield": 186,
+    "hp_yield": 0,
+    "atk_yield": 2,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 5,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     68,
+     70,
+     73,
+     75,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": [
+     1,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     1,
+     "MOVE_GROWL"
+    ],
+    [
+     1,
+     "MOVE_MEGAHORN"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     36,
+     "MOVE_CHARM"
+    ],
+    [
+     44,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     52,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 1,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/sawsbuck_summer",
+   "notes": [
+    "learnset of SAWSBUCK",
+    "level move MOVE_HORN_LEECH dropped",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 670,
+   "species": "SAWSBUCK_AUTUMN",
+   "constant": "SPECIES_SAWSBUCK_AUTUMN",
+   "baseSpecies": "SPECIES_SAWSBUCK",
+   "form": 2,
+   "personal": {
+    "species": "SAWSBUCK_AUTUMN",
+    "hp": 80,
+    "atk": 100,
+    "def": 70,
+    "speed": 95,
+    "spatk": 60,
+    "spdef": 70,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 75,
+    "expYield": 186,
+    "hp_yield": 0,
+    "atk_yield": 2,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 5,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     68,
+     70,
+     73,
+     75,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": [
+     1,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     1,
+     "MOVE_GROWL"
+    ],
+    [
+     1,
+     "MOVE_MEGAHORN"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     36,
+     "MOVE_CHARM"
+    ],
+    [
+     44,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     52,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 1,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/sawsbuck_autumn",
+   "notes": [
+    "learnset of SAWSBUCK",
+    "level move MOVE_HORN_LEECH dropped",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 671,
+   "species": "SAWSBUCK_WINTER",
+   "constant": "SPECIES_SAWSBUCK_WINTER",
+   "baseSpecies": "SPECIES_SAWSBUCK",
+   "form": 3,
+   "personal": {
+    "species": "SAWSBUCK_WINTER",
+    "hp": 80,
+    "atk": 100,
+    "def": 70,
+    "speed": 95,
+    "spatk": 60,
+    "spdef": 70,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_GRASS"
+    ],
+    "catchRate": 75,
+    "expYield": 186,
+    "hp_yield": 0,
+    "atk_yield": 2,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.5,
+    "eggCycles": 20,
+    "friendship": 70,
+    "growthRate": "MEDIUM_FAST",
+    "eggGroups": [
+     "EGG_GROUP_FIELD",
+     "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+     "ABILITY_CHLOROPHYLL",
+     "ABILITY_LEAF_GUARD"
+    ],
+    "greatMarshRate": 0,
+    "color": 5,
+    "flip": 0,
+    "tms": [
+     6,
+     9,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     27,
+     28,
+     30,
+     32,
+     42,
+     43,
+     44,
+     45,
+     53,
+     58,
+     68,
+     70,
+     73,
+     75,
+     82,
+     86,
+     87,
+     90
+    ],
+    "hms": [
+     1,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_SAND_ATTACK"
+    ],
+    [
+     1,
+     "MOVE_TACKLE"
+    ],
+    [
+     1,
+     "MOVE_GROWL"
+    ],
+    [
+     1,
+     "MOVE_MEGAHORN"
+    ],
+    [
+     10,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     13,
+     "MOVE_LEECH_SEED"
+    ],
+    [
+     16,
+     "MOVE_BULLET_SEED"
+    ],
+    [
+     20,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     24,
+     "MOVE_ZEN_HEADBUTT"
+    ],
+    [
+     28,
+     "MOVE_ENERGY_BALL"
+    ],
+    [
+     36,
+     "MOVE_CHARM"
+    ],
+    [
+     44,
+     "MOVE_DOUBLE_EDGE"
+    ],
+    [
+     52,
+     "MOVE_SOLAR_BEAM"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BOUNCE",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_SEED_BOMB",
+    "TUTOR_SNORE",
+    "TUTOR_SYNTHESIS",
+    "TUTOR_WORRY_SEED"
+   ],
+   "iconPalette": 1,
+   "spriteHeights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/sawsbuck_winter",
+   "notes": [
+    "learnset of SAWSBUCK",
+    "level move MOVE_HORN_LEECH dropped",
+    "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
+   ]
+  },
+  {
+   "id": 672,
+   "species": "TORNADUS_THERIAN",
+   "constant": "SPECIES_TORNADUS_THERIAN",
+   "baseSpecies": "SPECIES_TORNADUS",
+   "form": 1,
+   "personal": {
+    "species": "TORNADUS_THERIAN",
+    "hp": 79,
+    "atk": 100,
+    "def": 80,
+    "speed": 121,
+    "spatk": 110,
+    "spdef": 90,
+    "types": [
+     "TYPE_FLYING",
+     "TYPE_FLYING"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 3,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.0,
+    "eggCycles": 120,
+    "friendship": 90,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_NATURAL_CURE",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 3,
+    "flip": 0,
+    "tms": [
+     6,
+     8,
+     10,
+     11,
+     12,
+     15,
+     17,
+     18,
+     21,
+     23,
+     27,
+     29,
+     31,
+     32,
+     36,
+     37,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     52,
+     56,
+     58,
+     63,
+     66,
+     68,
+     79,
+     82,
+     86,
+     87,
+     89,
+     90
+    ],
+    "hms": [
+     2,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_GUST"
+    ],
+    [
+     1,
+     "MOVE_ASTONISH"
+    ],
+    [
+     5,
+     "MOVE_LEER"
+    ],
+    [
+     10,
+     "MOVE_SWAGGER"
+    ],
+    [
+     15,
+     "MOVE_BITE"
+    ],
+    [
+     20,
+     "MOVE_AIR_CUTTER"
+    ],
+    [
+     25,
+     "MOVE_AGILITY"
+    ],
+    [
+     30,
+     "MOVE_TAILWIND"
+    ],
+    [
+     35,
+     "MOVE_AIR_SLASH"
+    ],
+    [
+     40,
+     "MOVE_CRUNCH"
+    ],
+    [
+     45,
+     "MOVE_EXTRASENSORY"
+    ],
+    [
+     50,
+     "MOVE_UPROAR"
+    ],
+    [
+     55,
+     "MOVE_HAMMER_ARM"
+    ],
+    [
+     60,
+     "MOVE_RAIN_DANCE"
+    ],
+    [
+     70,
+     "MOVE_THRASH"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_HEAT_WAVE",
+    "TUTOR_ICY_WIND",
+    "TUTOR_KNOCK_OFF",
+    "TUTOR_ROLE_PLAY",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER",
+    "TUTOR_TAILWIND",
+    "TUTOR_UPROAR"
+   ],
+   "iconPalette": 1,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/tornadus_therian",
+   "notes": [
+    "learnset of TORNADUS",
+    "level move MOVE_HURRICANE dropped",
+    "level move MOVE_BLEAKWIND_STORM dropped",
+    "ABILITY_REGENERATOR -> ABILITY_NATURAL_CURE"
+   ]
+  },
+  {
+   "id": 673,
+   "species": "THUNDURUS_THERIAN",
+   "constant": "SPECIES_THUNDURUS_THERIAN",
+   "baseSpecies": "SPECIES_THUNDURUS",
+   "form": 1,
+   "personal": {
+    "species": "THUNDURUS_THERIAN",
+    "hp": 79,
+    "atk": 105,
+    "def": 70,
+    "speed": 101,
+    "spatk": 145,
+    "spdef": 80,
+    "types": [
+     "TYPE_ELECTRIC",
+     "TYPE_FLYING"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 3,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.0,
+    "eggCycles": 120,
+    "friendship": 90,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_VOLT_ABSORB",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 1,
+    "flip": 0,
+    "tms": [
+     6,
+     8,
+     10,
+     11,
+     12,
+     15,
+     17,
+     18,
+     21,
+     23,
+     24,
+     25,
+     27,
+     29,
+     31,
+     32,
+     36,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     52,
+     56,
+     57,
+     58,
+     63,
+     66,
+     68,
+     73,
+     79,
+     82,
+     86,
+     87,
+     89,
+     90,
+     91
+    ],
+    "hms": [
+     2,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_THUNDER_SHOCK"
+    ],
+    [
+     1,
+     "MOVE_ASTONISH"
+    ],
+    [
+     5,
+     "MOVE_LEER"
+    ],
+    [
+     10,
+     "MOVE_SWAGGER"
+    ],
+    [
+     15,
+     "MOVE_BITE"
+    ],
+    [
+     20,
+     "MOVE_SHOCK_WAVE"
+    ],
+    [
+     25,
+     "MOVE_AGILITY"
+    ],
+    [
+     30,
+     "MOVE_CHARGE"
+    ],
+    [
+     40,
+     "MOVE_CRUNCH"
+    ],
+    [
+     45,
+     "MOVE_DISCHARGE"
+    ],
+    [
+     50,
+     "MOVE_UPROAR"
+    ],
+    [
+     55,
+     "MOVE_HAMMER_ARM"
+    ],
+    [
+     60,
+     "MOVE_RAIN_DANCE"
+    ],
+    [
+     65,
+     "MOVE_THUNDER"
+    ],
+    [
+     70,
+     "MOVE_THRASH"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_KNOCK_OFF",
+    "TUTOR_ROLE_PLAY",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER",
+    "TUTOR_THUNDER_PUNCH",
+    "TUTOR_UPROAR"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/thundurus_therian",
+   "notes": [
+    "learnset of THUNDURUS",
+    "level move MOVE_VOLT_SWITCH dropped",
+    "level move MOVE_WILDBOLT_STORM dropped"
+   ]
+  },
+  {
+   "id": 674,
+   "species": "LANDORUS_THERIAN",
+   "constant": "SPECIES_LANDORUS_THERIAN",
+   "baseSpecies": "SPECIES_LANDORUS",
+   "form": 1,
+   "personal": {
+    "species": "LANDORUS_THERIAN",
+    "hp": 89,
+    "atk": 145,
+    "def": 90,
+    "speed": 91,
+    "spatk": 105,
+    "spdef": 80,
+    "types": [
+     "TYPE_GROUND",
+     "TYPE_FLYING"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 3,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 0.0,
+    "eggCycles": 120,
+    "friendship": 90,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_INTIMIDATE",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 5,
+    "flip": 0,
+    "tms": [
+     4,
+     6,
+     8,
+     10,
+     11,
+     12,
+     15,
+     17,
+     18,
+     21,
+     23,
+     26,
+     27,
+     28,
+     29,
+     31,
+     32,
+     36,
+     37,
+     39,
+     42,
+     43,
+     44,
+     45,
+     52,
+     56,
+     58,
+     64,
+     66,
+     68,
+     69,
+     71,
+     75,
+     76,
+     80,
+     82,
+     86,
+     87,
+     89,
+     90
+    ],
+    "hms": [
+     2,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_SAND_TOMB"
+    ],
+    [
+     5,
+     "MOVE_LEER"
+    ],
+    [
+     10,
+     "MOVE_BLOCK"
+    ],
+    [
+     20,
+     "MOVE_ROCK_TOMB"
+    ],
+    [
+     30,
+     "MOVE_IMPRISON"
+    ],
+    [
+     35,
+     "MOVE_ROCK_SLIDE"
+    ],
+    [
+     40,
+     "MOVE_EARTH_POWER"
+    ],
+    [
+     45,
+     "MOVE_EXTRASENSORY"
+    ],
+    [
+     50,
+     "MOVE_STONE_EDGE"
+    ],
+    [
+     55,
+     "MOVE_HAMMER_ARM"
+    ],
+    [
+     60,
+     "MOVE_SANDSTORM"
+    ],
+    [
+     65,
+     "MOVE_EARTHQUAKE"
+    ],
+    [
+     70,
+     "MOVE_OUTRAGE"
+    ],
+    [
+     75,
+     "MOVE_FISSURE"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BLOCK",
+    "TUTOR_EARTH_POWER",
+    "TUTOR_GRAVITY",
+    "TUTOR_KNOCK_OFF",
+    "TUTOR_OUTRAGE",
+    "TUTOR_ROLE_PLAY",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/landorus_therian",
+   "notes": [
+    "learnset of LANDORUS",
+    "level move MOVE_SMACK_DOWN dropped",
+    "level move MOVE_BULLDOZE dropped",
+    "level move MOVE_SANDSEAR_STORM dropped"
+   ]
+  },
+  {
+   "id": 675,
+   "species": "KYUREM_WHITE",
+   "constant": "SPECIES_KYUREM_WHITE",
+   "baseSpecies": "SPECIES_KYUREM",
+   "form": 1,
+   "personal": {
+    "species": "KYUREM_WHITE",
+    "hp": 125,
+    "atk": 120,
+    "def": 90,
+    "speed": 95,
+    "spatk": 170,
+    "spdef": 100,
+    "types": [
+     "TYPE_DRAGON",
+     "TYPE_ICE"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 3,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_MOLD_BREAKER",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 7,
+    "flip": 1,
+    "tms": [
+     2,
+     5,
+     6,
+     7,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     27,
+     29,
+     30,
+     32,
+     33,
+     39,
+     40,
+     42,
+     43,
+     44,
+     47,
+     51,
+     52,
+     56,
+     58,
+     59,
+     65,
+     66,
+     68,
+     71,
+     72,
+     80,
+     82,
+     87,
+     90,
+     91
+    ],
+    "hms": [
+     1,
+     2,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_DRAGON_BREATH"
+    ],
+    [
+     1,
+     "MOVE_ANCIENT_POWER"
+    ],
+    [
+     8,
+     "MOVE_SLASH"
+    ],
+    [
+     16,
+     "MOVE_ENDEAVOR"
+    ],
+    [
+     24,
+     "MOVE_DRAGON_PULSE"
+    ],
+    [
+     32,
+     "MOVE_ICE_BEAM"
+    ],
+    [
+     40,
+     "MOVE_HYPER_VOICE"
+    ],
+    [
+     56,
+     "MOVE_BLIZZARD"
+    ],
+    [
+     64,
+     "MOVE_IMPRISON"
+    ],
+    [
+     72,
+     "MOVE_OUTRAGE"
+    ],
+    [
+     88,
+     "MOVE_SHEER_COLD"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_EARTH_POWER",
+    "TUTOR_ENDEAVOR",
+    "TUTOR_ICY_WIND",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_OUTRAGE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/kyurem_white",
+   "notes": [
+    "level move MOVE_NOBLE_ROAR dropped",
+    "level move MOVE_FREEZE_DRY dropped",
+    "level move MOVE_FUSION_FLARE dropped",
+    "level move MOVE_ICE_BURN dropped",
+    "ABILITY_TURBOBLAZE -> ABILITY_MOLD_BREAKER"
+   ]
+  },
+  {
+   "id": 676,
+   "species": "KYUREM_BLACK",
+   "constant": "SPECIES_KYUREM_BLACK",
+   "baseSpecies": "SPECIES_KYUREM",
+   "form": 2,
+   "personal": {
+    "species": "KYUREM_BLACK",
+    "hp": 125,
+    "atk": 170,
+    "def": 100,
+    "speed": 95,
+    "spatk": 120,
+    "spdef": 90,
+    "types": [
+     "TYPE_DRAGON",
+     "TYPE_ICE"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 3,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_MOLD_BREAKER",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 7,
+    "flip": 1,
+    "tms": [
+     2,
+     5,
+     6,
+     7,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     27,
+     29,
+     30,
+     32,
+     33,
+     39,
+     40,
+     42,
+     43,
+     44,
+     47,
+     51,
+     52,
+     56,
+     58,
+     59,
+     65,
+     66,
+     68,
+     71,
+     72,
+     80,
+     82,
+     87,
+     90,
+     91
+    ],
+    "hms": [
+     1,
+     2,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_DRAGON_BREATH"
+    ],
+    [
+     1,
+     "MOVE_ANCIENT_POWER"
+    ],
+    [
+     8,
+     "MOVE_SLASH"
+    ],
+    [
+     16,
+     "MOVE_ENDEAVOR"
+    ],
+    [
+     24,
+     "MOVE_DRAGON_PULSE"
+    ],
+    [
+     32,
+     "MOVE_ICE_BEAM"
+    ],
+    [
+     40,
+     "MOVE_HYPER_VOICE"
+    ],
+    [
+     56,
+     "MOVE_BLIZZARD"
+    ],
+    [
+     64,
+     "MOVE_IMPRISON"
+    ],
+    [
+     72,
+     "MOVE_OUTRAGE"
+    ],
+    [
+     88,
+     "MOVE_SHEER_COLD"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_EARTH_POWER",
+    "TUTOR_ENDEAVOR",
+    "TUTOR_ICY_WIND",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_OUTRAGE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": true,
+    "unk2_0": true,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/kyurem_black",
+   "notes": [
+    "level move MOVE_NOBLE_ROAR dropped",
+    "level move MOVE_FREEZE_DRY dropped",
+    "level move MOVE_FUSION_BOLT dropped",
+    "level move MOVE_FREEZE_SHOCK dropped",
+    "ABILITY_TERAVOLT -> ABILITY_MOLD_BREAKER"
+   ]
+  },
+  {
+   "id": 677,
+   "species": "KELDEO_RESOLUTE",
+   "constant": "SPECIES_KELDEO_RESOLUTE",
+   "baseSpecies": "SPECIES_KELDEO",
+   "form": 1,
+   "personal": {
+    "species": "KELDEO_RESOLUTE",
+    "hp": 91,
+    "atk": 72,
+    "def": 90,
+    "speed": 108,
+    "spatk": 129,
+    "spdef": 90,
+    "types": [
+     "TYPE_WATER",
+     "TYPE_FIGHTING"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 0,
+    "def_yield": 0,
+    "speed_yield": 0,
+    "spatk_yield": 3,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 80,
+    "friendship": 35,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_STEADFAST",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 2,
+    "flip": 1,
+    "tms": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     11,
+     12,
+     15,
+     17,
+     18,
+     20,
+     21,
+     27,
+     31,
+     32,
+     33,
+     40,
+     42,
+     43,
+     44,
+     52,
+     54,
+     58,
+     68,
+     71,
+     75,
+     77,
+     81,
+     82,
+     84,
+     87,
+     90
+    ],
+    "hms": [
+     1,
+     3,
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_LEER"
+    ],
+    [
+     1,
+     "MOVE_HELPING_HAND"
+    ],
+    [
+     1,
+     "MOVE_AQUA_JET"
+    ],
+    [
+     7,
+     "MOVE_BUBBLE_BEAM"
+    ],
+    [
+     21,
+     "MOVE_DOUBLE_KICK"
+    ],
+    [
+     35,
+     "MOVE_AQUA_TAIL"
+    ],
+    [
+     42,
+     "MOVE_TAKE_DOWN"
+    ],
+    [
+     56,
+     "MOVE_SWORDS_DANCE"
+    ],
+    [
+     63,
+     "MOVE_HYDRO_PUMP"
+    ],
+    [
+     70,
+     "MOVE_CLOSE_COMBAT"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_AQUA_TAIL",
+    "TUTOR_BOUNCE",
+    "TUTOR_ENDEAVOR",
+    "TUTOR_HELPING_HAND",
+    "TUTOR_ICY_WIND",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_LOW_KICK",
+    "TUTOR_SNORE",
+    "TUTOR_SUPERPOWER"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": true,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/keldeo_resolute",
+   "notes": [
+    "learnset of KELDEO",
+    "level move MOVE_WORK_UP dropped",
+    "level move MOVE_SECRET_SWORD dropped",
+    "level move MOVE_QUICK_GUARD dropped",
+    "level move MOVE_RETALIATE dropped",
+    "level move MOVE_SACRED_SWORD dropped",
+    "ABILITY_JUSTIFIED -> ABILITY_STEADFAST"
+   ]
+  },
+  {
+   "id": 678,
+   "species": "MELOETTA_PIROUETTE",
+   "constant": "SPECIES_MELOETTA_PIROUETTE",
+   "baseSpecies": "SPECIES_MELOETTA",
+   "form": 1,
+   "personal": {
+    "species": "MELOETTA_PIROUETTE",
+    "hp": 100,
+    "atk": 128,
+    "def": 90,
+    "speed": 128,
+    "spatk": 77,
+    "spdef": 77,
+    "types": [
+     "TYPE_NORMAL",
+     "TYPE_FIGHTING"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 1,
+    "def_yield": 1,
+    "speed_yield": 1,
+    "spatk_yield": 0,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_STAR_PIECE",
+     "ITEM_STAR_PIECE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 100,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_SERENE_GRACE",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 8,
+    "flip": 1,
+    "tms": [
+     1,
+     4,
+     6,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     24,
+     25,
+     27,
+     29,
+     30,
+     31,
+     32,
+     42,
+     43,
+     44,
+     48,
+     52,
+     53,
+     56,
+     57,
+     58,
+     60,
+     63,
+     65,
+     66,
+     68,
+     70,
+     71,
+     73,
+     75,
+     77,
+     82,
+     85,
+     86,
+     87,
+     89,
+     90,
+     92
+    ],
+    "hms": [
+     4,
+     6
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_SING"
+    ],
+    [
+     1,
+     "MOVE_CONFUSION"
+    ],
+    [
+     1,
+     "MOVE_QUICK_ATTACK"
+    ],
+    [
+     21,
+     "MOVE_TEETER_DANCE"
+    ],
+    [
+     31,
+     "MOVE_PSYBEAM"
+    ],
+    [
+     43,
+     "MOVE_U_TURN"
+    ],
+    [
+     57,
+     "MOVE_PSYCHIC"
+    ],
+    [
+     64,
+     "MOVE_HYPER_VOICE"
+    ],
+    [
+     71,
+     "MOVE_ROLE_PLAY"
+    ],
+    [
+     78,
+     "MOVE_CLOSE_COMBAT"
+    ],
+    [
+     85,
+     "MOVE_PERISH_SONG"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_FIRE_PUNCH",
+    "TUTOR_GRAVITY",
+    "TUTOR_HEAL_BELL",
+    "TUTOR_HELPING_HAND",
+    "TUTOR_ICE_PUNCH",
+    "TUTOR_KNOCK_OFF",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_LOW_KICK",
+    "TUTOR_MAGIC_COAT",
+    "TUTOR_ROLE_PLAY",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_THUNDER_PUNCH",
+    "TUTOR_TRICK",
+    "TUTOR_UPROAR",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 0,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/meloetta_pirouette",
+   "notes": [
+    "learnset of MELOETTA",
+    "level move MOVE_ROUND dropped",
+    "level move MOVE_ACROBATICS dropped",
+    "level move MOVE_ECHOED_VOICE dropped",
+    "level move MOVE_RELIC_SONG dropped"
+   ]
+  },
+  {
+   "id": 679,
+   "species": "GENESECT_DOUSE_DRIVE",
+   "constant": "SPECIES_GENESECT_DOUSE_DRIVE",
+   "baseSpecies": "SPECIES_GENESECT",
+   "form": 1,
+   "personal": {
+    "species": "GENESECT_DOUSE_DRIVE",
+    "hp": 71,
+    "atk": 120,
+    "def": 95,
+    "speed": 99,
+    "spatk": 120,
+    "spdef": 95,
+    "types": [
+     "TYPE_BUG",
+     "TYPE_STEEL"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 1,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 1,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_DOWNLOAD",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 6,
+    "flip": 0,
+    "tms": [
+     6,
+     10,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     21,
+     22,
+     24,
+     25,
+     27,
+     29,
+     32,
+     33,
+     35,
+     40,
+     42,
+     43,
+     44,
+     53,
+     57,
+     58,
+     64,
+     65,
+     68,
+     69,
+     70,
+     73,
+     79,
+     81,
+     82,
+     87,
+     89,
+     90,
+     91
+    ],
+    "hms": [
+     2
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_FURY_CUTTER"
+    ],
+    [
+     1,
+     "MOVE_QUICK_ATTACK"
+    ],
+    [
+     7,
+     "MOVE_SCREECH"
+    ],
+    [
+     14,
+     "MOVE_METAL_CLAW"
+    ],
+    [
+     35,
+     "MOVE_METAL_SOUND"
+    ],
+    [
+     42,
+     "MOVE_X_SCISSOR"
+    ],
+    [
+     49,
+     "MOVE_MAGNET_RISE"
+    ],
+    [
+     56,
+     "MOVE_BUG_BUZZ"
+    ],
+    [
+     70,
+     "MOVE_ZAP_CANNON"
+    ],
+    [
+     77,
+     "MOVE_LOCK_ON"
+    ],
+    [
+     91,
+     "MOVE_SELFDESTRUCT"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BUG_BITE",
+    "TUTOR_GRAVITY",
+    "TUTOR_GUNK_SHOT",
+    "TUTOR_IRON_DEFENSE",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_MAGIC_COAT",
+    "TUTOR_MAGNET_RISE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 2,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/genesect_douse_drive",
+   "notes": [
+    "learnset of GENESECT",
+    "level move MOVE_FELL_STINGER dropped",
+    "level move MOVE_FLAME_CHARGE dropped",
+    "level move MOVE_SIMPLE_BEAM dropped",
+    "level move MOVE_TECHNO_BLAST dropped"
+   ]
+  },
+  {
+   "id": 680,
+   "species": "GENESECT_SHOCK_DRIVE",
+   "constant": "SPECIES_GENESECT_SHOCK_DRIVE",
+   "baseSpecies": "SPECIES_GENESECT",
+   "form": 2,
+   "personal": {
+    "species": "GENESECT_SHOCK_DRIVE",
+    "hp": 71,
+    "atk": 120,
+    "def": 95,
+    "speed": 99,
+    "spatk": 120,
+    "spdef": 95,
+    "types": [
+     "TYPE_BUG",
+     "TYPE_STEEL"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 1,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 1,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_DOWNLOAD",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 6,
+    "flip": 0,
+    "tms": [
+     6,
+     10,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     21,
+     22,
+     24,
+     25,
+     27,
+     29,
+     32,
+     33,
+     35,
+     40,
+     42,
+     43,
+     44,
+     53,
+     57,
+     58,
+     64,
+     65,
+     68,
+     69,
+     70,
+     73,
+     79,
+     81,
+     82,
+     87,
+     89,
+     90,
+     91
+    ],
+    "hms": [
+     2
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_FURY_CUTTER"
+    ],
+    [
+     1,
+     "MOVE_QUICK_ATTACK"
+    ],
+    [
+     7,
+     "MOVE_SCREECH"
+    ],
+    [
+     14,
+     "MOVE_METAL_CLAW"
+    ],
+    [
+     35,
+     "MOVE_METAL_SOUND"
+    ],
+    [
+     42,
+     "MOVE_X_SCISSOR"
+    ],
+    [
+     49,
+     "MOVE_MAGNET_RISE"
+    ],
+    [
+     56,
+     "MOVE_BUG_BUZZ"
+    ],
+    [
+     70,
+     "MOVE_ZAP_CANNON"
+    ],
+    [
+     77,
+     "MOVE_LOCK_ON"
+    ],
+    [
+     91,
+     "MOVE_SELFDESTRUCT"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BUG_BITE",
+    "TUTOR_GRAVITY",
+    "TUTOR_GUNK_SHOT",
+    "TUTOR_IRON_DEFENSE",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_MAGIC_COAT",
+    "TUTOR_MAGNET_RISE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 2,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/genesect_shock_drive",
+   "notes": [
+    "learnset of GENESECT",
+    "level move MOVE_FELL_STINGER dropped",
+    "level move MOVE_FLAME_CHARGE dropped",
+    "level move MOVE_SIMPLE_BEAM dropped",
+    "level move MOVE_TECHNO_BLAST dropped"
+   ]
+  },
+  {
+   "id": 681,
+   "species": "GENESECT_BURN_DRIVE",
+   "constant": "SPECIES_GENESECT_BURN_DRIVE",
+   "baseSpecies": "SPECIES_GENESECT",
+   "form": 3,
+   "personal": {
+    "species": "GENESECT_BURN_DRIVE",
+    "hp": 71,
+    "atk": 120,
+    "def": 95,
+    "speed": 99,
+    "spatk": 120,
+    "spdef": 95,
+    "types": [
+     "TYPE_BUG",
+     "TYPE_STEEL"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 1,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 1,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_DOWNLOAD",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 6,
+    "flip": 0,
+    "tms": [
+     6,
+     10,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     21,
+     22,
+     24,
+     25,
+     27,
+     29,
+     32,
+     33,
+     35,
+     40,
+     42,
+     43,
+     44,
+     53,
+     57,
+     58,
+     64,
+     65,
+     68,
+     69,
+     70,
+     73,
+     79,
+     81,
+     82,
+     87,
+     89,
+     90,
+     91
+    ],
+    "hms": [
+     2
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_FURY_CUTTER"
+    ],
+    [
+     1,
+     "MOVE_QUICK_ATTACK"
+    ],
+    [
+     7,
+     "MOVE_SCREECH"
+    ],
+    [
+     14,
+     "MOVE_METAL_CLAW"
+    ],
+    [
+     35,
+     "MOVE_METAL_SOUND"
+    ],
+    [
+     42,
+     "MOVE_X_SCISSOR"
+    ],
+    [
+     49,
+     "MOVE_MAGNET_RISE"
+    ],
+    [
+     56,
+     "MOVE_BUG_BUZZ"
+    ],
+    [
+     70,
+     "MOVE_ZAP_CANNON"
+    ],
+    [
+     77,
+     "MOVE_LOCK_ON"
+    ],
+    [
+     91,
+     "MOVE_SELFDESTRUCT"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BUG_BITE",
+    "TUTOR_GRAVITY",
+    "TUTOR_GUNK_SHOT",
+    "TUTOR_IRON_DEFENSE",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_MAGIC_COAT",
+    "TUTOR_MAGNET_RISE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 2,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/genesect_burn_drive",
+   "notes": [
+    "learnset of GENESECT",
+    "level move MOVE_FELL_STINGER dropped",
+    "level move MOVE_FLAME_CHARGE dropped",
+    "level move MOVE_SIMPLE_BEAM dropped",
+    "level move MOVE_TECHNO_BLAST dropped"
+   ]
+  },
+  {
+   "id": 682,
+   "species": "GENESECT_CHILL_DRIVE",
+   "constant": "SPECIES_GENESECT_CHILL_DRIVE",
+   "baseSpecies": "SPECIES_GENESECT",
+   "form": 4,
+   "personal": {
+    "species": "GENESECT_CHILL_DRIVE",
+    "hp": 71,
+    "atk": 120,
+    "def": 95,
+    "speed": 99,
+    "spatk": 120,
+    "spdef": 95,
+    "types": [
+     "TYPE_BUG",
+     "TYPE_STEEL"
+    ],
+    "catchRate": 3,
+    "expYield": 255,
+    "hp_yield": 0,
+    "atk_yield": 1,
+    "def_yield": 0,
+    "speed_yield": 1,
+    "spatk_yield": 1,
+    "spdef_yield": 0,
+    "items": [
+     "ITEM_NONE",
+     "ITEM_NONE"
+    ],
+    "genderRatio": 2.0,
+    "eggCycles": 120,
+    "friendship": 0,
+    "growthRate": "SLOW",
+    "eggGroups": [
+     "EGG_GROUP_UNDISCOVERED",
+     "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+     "ABILITY_DOWNLOAD",
+     "ABILITY_NONE"
+    ],
+    "greatMarshRate": 0,
+    "color": 6,
+    "flip": 0,
+    "tms": [
+     6,
+     10,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     21,
+     22,
+     24,
+     25,
+     27,
+     29,
+     32,
+     33,
+     35,
+     40,
+     42,
+     43,
+     44,
+     53,
+     57,
+     58,
+     64,
+     65,
+     68,
+     69,
+     70,
+     73,
+     79,
+     81,
+     82,
+     87,
+     89,
+     90,
+     91
+    ],
+    "hms": [
+     2
+    ]
+   },
+   "evolutions": [],
+   "levelMoves": [
+    [
+     1,
+     "MOVE_FURY_CUTTER"
+    ],
+    [
+     1,
+     "MOVE_QUICK_ATTACK"
+    ],
+    [
+     7,
+     "MOVE_SCREECH"
+    ],
+    [
+     14,
+     "MOVE_METAL_CLAW"
+    ],
+    [
+     35,
+     "MOVE_METAL_SOUND"
+    ],
+    [
+     42,
+     "MOVE_X_SCISSOR"
+    ],
+    [
+     49,
+     "MOVE_MAGNET_RISE"
+    ],
+    [
+     56,
+     "MOVE_BUG_BUZZ"
+    ],
+    [
+     70,
+     "MOVE_ZAP_CANNON"
+    ],
+    [
+     77,
+     "MOVE_LOCK_ON"
+    ],
+    [
+     91,
+     "MOVE_SELFDESTRUCT"
+    ]
+   ],
+   "tutorMoves": [
+    "TUTOR_BUG_BITE",
+    "TUTOR_GRAVITY",
+    "TUTOR_GUNK_SHOT",
+    "TUTOR_IRON_DEFENSE",
+    "TUTOR_IRON_HEAD",
+    "TUTOR_LAST_RESORT",
+    "TUTOR_MAGIC_COAT",
+    "TUTOR_MAGNET_RISE",
+    "TUTOR_SIGNAL_BEAM",
+    "TUTOR_SNORE",
+    "TUTOR_ZEN_HEADBUTT"
+   ],
+   "iconPalette": 2,
+   "spriteHeights": [
+    -1,
+    0,
+    -1,
+    0
+   ],
+   "follower": {
+    "unk0": 0,
+    "tooTall": false,
+    "unk2_0": false,
+    "hover": false,
+    "unk3": 0
+   },
+   "graphics": "data/graphics/sprites/genesect_chill_drive",
+   "notes": [
+    "learnset of GENESECT",
+    "level move MOVE_FELL_STINGER dropped",
+    "level move MOVE_FLAME_CHARGE dropped",
+    "level move MOVE_SIMPLE_BEAM dropped",
+    "level move MOVE_TECHNO_BLAST dropped"
+   ]
+  }
+ ],
  "oldSpeciesEvolutions": []
 }

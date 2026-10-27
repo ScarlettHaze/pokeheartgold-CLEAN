@@ -57,6 +57,19 @@ def read_selection():
     return numbers
 
 
+NUM_EGGS = 2  # SPECIES_EGG, SPECIES_BAD_EGG
+NUM_RETAIL_FORMS = 12  # SPECIES_DEOXYS_ATK to SPECIES_ROTOM_MOW
+
+
+def read_forms():
+    forms = []
+    for line in open(os.path.join(ROOT, 'files/species_expansion/forms.txt'), encoding='utf-8'):
+        line = line.split('#')[0].split()
+        if line:
+            forms.append((line[0], int(line[1]), line[2]))
+    return forms
+
+
 def gender_ratio(value):
     # GENDER_RATIO(frac) is (u8)(frac * 254.75): the middle of the step gives back exactly value.
     return {0: 0.0, 31: 0.125, 63: 0.25, 127: 0.5, 191: 0.75, 254: 1.0, 255: 2.0}.get(value, round((value + 0.5) / 254.75, 6))
@@ -113,7 +126,7 @@ def main():
 
     def species_ref(name, notes):
         """A species constant as this decomp names it, or None."""
-        name = re.sub(r'MON_WITH_FORM\((SPECIES_\w+),.*\)', r'\1', name)
+        name = re.sub(r'MON_WITH_FORM\((SPECIES_\w+)\s*,.*\)', r'\1', name)
         if name in new_ids:
             return name
         if norm(name) in old_species:
@@ -139,16 +152,7 @@ def main():
     def move(name):
         return moves.get(norm(name))
 
-    records = []
-    for name, new_id in new_ids.items():
-        notes = []
-        entry = species_data[name]
-        text = entry['textData']
-        sd = entry['speciesData']
-        stats = sd['baseStats']
-        metrics = dict(entry['metricsData'])
-        short = name[len('SPECIES_'):]
-
+    def evolutions_of(name, notes):
         evos = []
         extra = standins['evolutions'].get(name)
         source = extra if extra is not None else [e for e in evolutions.get(name, {'entries': []})['entries']
@@ -165,8 +169,9 @@ def main():
             if method is None:
                 continue
             evos.append({'method': method, 'param': param, 'target': target})
+        return evos
 
-        learnset = learnsets.get(name, {})
+    def moves_of(learnset, notes):
         level_moves = []
         for lm in learnset.get('LevelMoves', []):
             m = move(lm['Move'])
@@ -186,6 +191,48 @@ def main():
         egg_moves = [move(m) for m in learnset.get('EggMoves', []) if move(m)]
         tutor_moves = [tutors[norm('TUTOR' + m[len('MOVE'):])] for m in learnset.get('TutorMoves', [])
                        if norm('TUTOR' + m[len('MOVE'):]) in tutors]
+        return level_moves, tms, hms, egg_moves, tutor_moves
+
+    def personal_of(name, short, tms, hms, notes, base=None):
+        sd = species_data[name]['speciesData']
+        color = BODY_COLORS.get(sd['bodyColor'])
+        if color is None:  # hg-engine has a few placeholders (Hisuian Lilligant: BODY_COLOR_EGG)
+            color = BODY_COLORS[species_data[base]['speciesData']['bodyColor']]
+            notes.append('body colour %s -> that of %s' % (sd['bodyColor'], base))
+        stats = sd['baseStats']
+        return {
+            'species': short,
+            'hp': stats['hp'], 'atk': stats['attack'], 'def': stats['defense'], 'speed': stats['speed'],
+            'spatk': stats['spAttack'], 'spdef': stats['spDefense'],
+            'types': gen5_types(sd['types'], notes),
+            'catchRate': sd['catchRate'],
+            'expYield': min(base_exp.get(name, 0), 255),
+            'hp_yield': sd['evYields']['hp'], 'atk_yield': sd['evYields']['attack'],
+            'def_yield': sd['evYields']['defense'], 'speed_yield': sd['evYields']['speed'],
+            'spatk_yield': sd['evYields']['spAttack'], 'spdef_yield': sd['evYields']['spDefense'],
+            'items': [item(sd['wildHeldItems']['common'], notes), item(sd['wildHeldItems']['rare'], notes)],
+            'genderRatio': gender_ratio(sd['genderRatio']),
+            'eggCycles': sd['hatchCycles'],
+            'friendship': sd['baseFriendship'],
+            'growthRate': sd['expRate'][len('GROWTH_'):],
+            'eggGroups': [egg_groups.get(norm(g), 'EGG_GROUP_UNDISCOVERED') for g in sd['eggGroups']],
+            'abilities': dedupe_abilities([ability(a, notes) for a in sd['abilities']]),
+            'greatMarshRate': sd['safariFleeRate'],
+            'color': color,
+            'flip': sd['flipSprite'],
+            'tms': sorted(tms),
+            'hms': sorted(hms),
+        }
+
+    records = []
+    for name, new_id in new_ids.items():
+        notes = []
+        entry = species_data[name]
+        text = entry['textData']
+        metrics = dict(entry['metricsData'])
+        short = name[len('SPECIES_'):]
+        evos = evolutions_of(name, notes)
+        level_moves, tms, hms, egg_moves, tutor_moves = moves_of(learnsets.get(name, {}), notes)
 
         dex_no = next(d for d in selection if hg_name[d + HG_ID_OFFSET] == name)
         metrics['bodyType'] = body_shapes[str(dex_no)]
@@ -201,29 +248,7 @@ def main():
             'pokedexEntry': text['pokedexEntry'],
             'heightText': text['height'],
             'weightText': text['weight'],
-            'personal': {
-                'species': short,
-                'hp': stats['hp'], 'atk': stats['attack'], 'def': stats['defense'], 'speed': stats['speed'],
-                'spatk': stats['spAttack'], 'spdef': stats['spDefense'],
-                'types': gen5_types(sd['types'], notes),
-                'catchRate': sd['catchRate'],
-                'expYield': min(base_exp.get(name, 0), 255),
-                'hp_yield': sd['evYields']['hp'], 'atk_yield': sd['evYields']['attack'],
-                'def_yield': sd['evYields']['defense'], 'speed_yield': sd['evYields']['speed'],
-                'spatk_yield': sd['evYields']['spAttack'], 'spdef_yield': sd['evYields']['spDefense'],
-                'items': [item(sd['wildHeldItems']['common'], notes), item(sd['wildHeldItems']['rare'], notes)],
-                'genderRatio': gender_ratio(sd['genderRatio']),
-                'eggCycles': sd['hatchCycles'],
-                'friendship': sd['baseFriendship'],
-                'growthRate': sd['expRate'][len('GROWTH_'):],
-                'eggGroups': [egg_groups.get(norm(g), 'EGG_GROUP_UNDISCOVERED') for g in sd['eggGroups']],
-                'abilities': dedupe_abilities([ability(a, notes) for a in sd['abilities']]),
-                'greatMarshRate': sd['safariFleeRate'],
-                'color': BODY_COLORS[sd['bodyColor']],
-                'flip': sd['flipSprite'],
-                'tms': sorted(tms),
-                'hms': sorted(hms),
-            },
+            'personal': personal_of(name, short, tms, hms, notes),
             'evolutions': evos,
             'levelMoves': level_moves,
             'eggMoves': egg_moves,
@@ -238,6 +263,49 @@ def main():
             'notes': notes,
         })
 
+    # The forms (forms.txt): each gets a data entry after the retail forms, like the retail forms that change stats.
+    # A form without its own learnset in hg-engine (the look-only ones) takes its species' learnset.
+    forms = []
+    first_form_id = FIRST_NEW_ID + len(records) + NUM_EGGS + NUM_RETAIL_FORMS
+    retail_ids = {m.group(1): int(m.group(2)) for m in re.finditer(r'#define (SPECIES_\w+)\s+(\d+)\b',
+                  open(os.path.join(ROOT, 'include/constants/species.h')).read())}
+
+    def species_id(base):
+        constant = 'SPECIES_' + base
+        return new_ids[constant] if constant in new_ids else retail_ids[old_species[norm(constant)]]
+
+    # As in the retail game, the forms of a species have consecutive IDs: sort by species, then form.
+    for base, form_no, hg_form in sorted(read_forms(), key=lambda f: (species_id(f[0]), f[1])):
+        notes = []
+        base_constant = 'SPECIES_' + base
+        if base_constant not in new_ids and norm(base_constant) not in old_species:
+            sys.exit('import_species.py: forms.txt names an unknown species %s' % base)
+        name = 'SPECIES_' + hg_form
+        if name not in species_data:
+            sys.exit('import_species.py: hg-engine has no %s' % name)
+        short = hg_form
+        evos = evolutions_of(name, notes)
+        learnset_name = name if name in learnsets else 'SPECIES_' + base
+        if learnset_name != name:
+            notes.append('learnset of %s' % base)
+        level_moves, tms, hms, egg_moves, tutor_moves = moves_of(learnsets.get(learnset_name, {}), notes)
+        forms.append({
+            'id': first_form_id + len(forms),
+            'species': short,
+            'constant': name,
+            'baseSpecies': base_constant if base_constant in new_ids else old_species[norm(base_constant)],
+            'form': form_no,
+            'personal': personal_of(name, short, tms, hms, notes, 'SPECIES_' + base),
+            'evolutions': evos,
+            'levelMoves': level_moves,
+            'tutorMoves': tutor_moves,
+            'iconPalette': icon_pal.get(name, 0),
+            'spriteHeights': heights.get(name, [0, 0, 0, 0]),
+            'follower': follower(follower_props.get(name, {})),
+            'graphics': 'data/graphics/sprites/' + graphics_dir(short),
+            'notes': notes,
+        })
+
     # Evolutions this adds to Pokémon already in the game (to the new species).
     old_evolutions = []
     for base, evos in standins['oldSpeciesEvolutions'].items():
@@ -248,9 +316,9 @@ def main():
             out.append({'method': method, 'param': param, 'target': target})
         old_evolutions.append({'baseSpecies': base, 'evos': out})
 
-    json.dump({'firstId': FIRST_NEW_ID, 'species': records, 'oldSpeciesEvolutions': old_evolutions},
+    json.dump({'firstId': FIRST_NEW_ID, 'species': records, 'forms': forms, 'oldSpeciesEvolutions': old_evolutions},
               open(out_path, 'w'), indent=1, ensure_ascii=False)
-    print('wrote %d species to %s' % (len(records), out_path))
+    print('wrote %d species and %d forms to %s' % (len(records), len(forms), out_path))
 
 
 BODY_COLORS = {'BODY_COLOR_RED': 0, 'BODY_COLOR_BLUE': 1, 'BODY_COLOR_YELLOW': 2, 'BODY_COLOR_GREEN': 3,
@@ -279,7 +347,7 @@ def convert_evolution(method, param, standins, items, moves, notes):
         return 'EVO_TRADE', 0
     if method in same:
         if isinstance(param, str) and param.startswith('SPECIES_'):
-            param = re.sub(r'MON_WITH_FORM\((SPECIES_\w+),.*\)', r'\1', param)
+            param = re.sub(r'MON_WITH_FORM\((SPECIES_\w+)\s*,.*\)', r'\1', param)
         return method, param
     if method in item_methods:
         if norm(param) in items:

@@ -2216,6 +2216,21 @@ void GetMonSpriteCharAndPlttNarcIdsEx(PokepicTemplate *pokepicTemplate, u16 spec
     pokepicTemplate->personality = 0;
     form = SanitizeMonForm(species, form);
     switch (species) {
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+        if (form != 0) {
+            // Back and front sprite, then normal and shiny palette, for each form (tools/scripts/otherpoke_forms.py).
+            int index = GetNewFormIndex(species, form);
+            pokepicTemplate->narcID = NARC_poketool_pokegra_otherpoke;
+            pokepicTemplate->charDataID = (u16)(OTHERPOKE_FIRST_NEW_FORM + index * 4 + whichFacing / 2);
+            pokepicTemplate->palDataID = (u16)(OTHERPOKE_FIRST_NEW_FORM + index * 4 + 2 + shiny);
+            break;
+        }
+        pokepicTemplate->narcID = NARC_poketool_pokegra_pokegra;
+        pokepicTemplate->charDataID = (u16)(species * 6 + whichFacing + (gender == MON_FEMALE ? 0 : 1));
+        pokepicTemplate->palDataID = (u16)(shiny + (species * 6 + 4));
+        break;
+#endif
     case SPECIES_BURMY:
         pokepicTemplate->narcID = NARC_poketool_pokegra_otherpoke;
         pokepicTemplate->charDataID = (u16)(whichFacing / 2 + 0x48 + form * 2);
@@ -2306,6 +2321,13 @@ void GetMonSpriteCharAndPlttNarcIdsEx(PokepicTemplate *pokepicTemplate, u16 spec
 
 u8 SanitizeMonForm(u16 species, u8 form) {
     switch (species) {
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+        if (GetNewFormIndex(species, form) < 0) {
+            form = 0;
+        }
+        break;
+#endif
     case SPECIES_BURMY:
         if (form > BURMY_FORM_MAX - 1) {
             form = 0;
@@ -2531,6 +2553,18 @@ u8 GetMonPicHeightBySpeciesGenderForm(u16 species, u8 gender, u8 whichFacing, u8
 
     form = SanitizeMonForm(species, form);
     switch (species) {
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+        if (form != 0) {
+            // Back then front for each form, after the retail forms' (expand_species_data.py, height_o.json).
+            narcId = NARC_poketool_pokegra_height_o;
+            fileId = HEIGHT_O_FIRST_NEW_FORM + GetNewFormIndex(species, form) * 2 + whichFacing / 2;
+            break;
+        }
+        narcId = NARC_poketool_pokegra_height;
+        fileId = species * 4 + whichFacing + (gender != MON_FEMALE ? 1 : 0);
+        break;
+#endif
     case SPECIES_BURMY:
         narcId = NARC_poketool_pokegra_height_o;
         fileId = 0x48 + whichFacing / 2 + form * 2;
@@ -2838,7 +2872,12 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
         method_ret = &method_local;
     }
     evoTable = Heap_Alloc(HEAP_ID_DEFAULT, MAX_EVOS_PER_POKE * sizeof(struct Evolution));
+#if EXPANDED_SPECIES
+    // A form evolves as its own data says (Galarian Meowth into Perrserker); the form number carries over.
+    LoadMonEvolutionTable(ResolveMonForm(species, GetMonData(mon, MON_DATA_FORM, NULL)), evoTable);
+#else
     LoadMonEvolutionTable(species, evoTable);
+#endif
     switch (context) {
     case EVOCTX_LEVELUP:
         level = (u8)GetMonData(mon, MON_DATA_LEVEL, NULL);
@@ -4030,8 +4069,39 @@ PokemonDataBlock *GetSubstruct(BoxPokemon *boxMon, u32 pid, u8 which) {
     return (PokemonDataBlock *)((char *)boxMon->dataBlocks + offsets[pid][which]);
 }
 
+#if EXPANDED_SPECIES
+#include "data/species_forms.h"
+
+// The index in sNewForms of the form of species (files/species_expansion/forms.txt), or -1 if it isn't one of them.
+int GetNewFormIndex(int species, int form) {
+    int i;
+    if (form == 0) {
+        return -1;
+    }
+    for (i = 0; i < NUM_NEW_FORMS; i++) {
+        if (sNewForms[i].species == species && sNewForms[i].form == form) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+u8 GetNewFormIconPalette(int index) {
+    return sNewForms[index].iconPalette;
+}
+#endif
+
 int ResolveMonForm(int species, int form) {
     switch (species) {
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS {
+        int index = GetNewFormIndex(species, form);
+        if (index >= 0) {
+            return SPECIES_FIRST_NEW_FORM + index;
+        }
+        break;
+    }
+#endif
     case SPECIES_DEOXYS:
         if (form != DEOXYS_NORMAL && form <= DEOXYS_FORM_MAX - 1) {
             return SPECIES_DEOXYS_ATK + form - DEOXYS_ATTACK;
@@ -5031,6 +5101,9 @@ void CalcBoxMonPokeathlonPerformance(BoxPokemon *boxMon, struct PokeathlonTodayP
     species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
     form = GetBoxMonData(boxMon, MON_DATA_FORM, NULL);
 #if EXPANDED_SPECIES
+    if (GetNewFormIndex(species, form) >= 0) {
+        form = 0; // the new forms have no Pokeathlon stats of their own
+    }
     if (species > SPECIES_ARCEUS) {
         ReadWholeNarcMemberByIdPair(&data, NARC_poketool_personal_performance, POKEATHLON_PERFORMANCE_NEW_SPECIES(species));
     } else

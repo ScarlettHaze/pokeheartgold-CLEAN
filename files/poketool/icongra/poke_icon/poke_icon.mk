@@ -29,6 +29,8 @@ $(POKE_ICON_DIR)/%.NCGR: $(POKE_ICON_DIR)/%.png
 # files/species_expansion/icons/<species>.png, follow the retail ones from member 551 (GetMonIconNaixEx).
 ifneq ($(EXPANDED_SPECIES_ON),)
 POKE_ICON_NEW_PAIRS := $(shell python3 -c "import glob, os; print(' '.join('$(POKE_ICON_DIR)/poke_icon_%08d.NCGR:%s' % (int(os.path.basename(f)[:4]) - 494 + 551, f) for f in sorted(glob.glob('files/species_expansion/icons/*.png'))))")
+# The icons of the new forms, from files/species_expansion/form_icons/<form ID>.png, follow those of the new species.
+POKE_ICON_NEW_PAIRS += $(shell python3 -c "import glob, os; n = len(glob.glob('files/species_expansion/icons/*.png')); print(' '.join('$(POKE_ICON_DIR)/poke_icon_%08d.NCGR:%s' % (551 + n + k, f) for k, f in enumerate(sorted(glob.glob('files/species_expansion/form_icons/*.png')))))")
 POKE_ICON_NEW_OBJS := $(foreach pair,$(POKE_ICON_NEW_PAIRS),$(word 1,$(subst :, ,$(pair))))
 $(foreach pair,$(POKE_ICON_NEW_PAIRS),$(eval $(word 1,$(subst :, ,$(pair))): $(word 2,$(subst :, ,$(pair)))))
 $(POKE_ICON_NEW_OBJS):

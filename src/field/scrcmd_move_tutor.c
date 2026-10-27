@@ -149,6 +149,12 @@ BOOL ScrCmd_MonCanLearnHeadbuttFromTutor(ScriptContext *ctx) {
 
 static u16 GetMoveTutorLearnsetIndex(u16 species, u8 form) {
     u16 index;
+    // BUG: index is only set for the forms below. For every other species (and form 0) the retail code returns the
+    // species because the compiled function happens to keep species in index's register; C doesn't promise that, so
+    // a changed build sets it.
+#if EXPANDED_SPECIES
+    index = species;
+#endif
     // subtract 2 because SPECIES_EGG and SPECIES_BAD_EGG are missing
     switch (species) {
     case SPECIES_DEOXYS:
@@ -177,6 +183,13 @@ static u16 GetMoveTutorLearnsetIndex(u16 species, u8 form) {
             index = SPECIES_SHAYMIN_SKY - 2;
         }
         break;
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+        if (GetNewFormIndex(species, form) >= 0) {
+            index = ResolveMonForm(species, form) - 2; // the tutor lists skip the eggs, as for the retail forms
+        }
+        break;
+#endif
     case SPECIES_ROTOM:
         if (form == ROTOM_HEAT) {
             index = SPECIES_ROTOM_HEAT - 2;

@@ -92,6 +92,15 @@ How it fits in:
   (`tools/scripts/recolor_bw_sprites.py`); the few colours with no close match keep hg-engine's. Footprints are
   Black/White's, from `tools/scripts/import_bw_footprints.py`; they follow Arceus's in
   `files/poketool/pokefoot/pokefoot.narc`.
+- Forms: Black 2/White 2's 19 (`files/species_expansion/forms.txt`): Blue-Striped Basculin, Zen Mode Darmanitan,
+  Deerling's and Sawsbuck's seasons, the Therian forms of Tornadus, Thundurus and Landorus, White and Black Kyurem,
+  Resolute Keldeo, Pirouette Meloetta and Genesect's four Drives. They work like the retail forms (Deoxys, Rotom):
+  the form is the Pokémon's form number (`MON_DATA_FORM`, which `SanitizeMonForm` resets to 0 for a form the
+  species doesn't have), and each form has its own data entry after the retail forms, IDs 664–682 (`ResolveMonForm`,
+  `src/data/species_forms.h`, `CASE_SPECIES_WITH_NEW_FORMS`): stats, types, abilities, moves and evolutions. Their
+  battle sprites follow the retail ones in the `otherpoke` archive (`tools/scripts/otherpoke_forms.py`), sprite
+  heights in `height_o`, and icons follow the new species' icons. Evolving keeps the form number (a Summer Deerling
+  becomes a Summer Sawsbuck). Their data and sprites come from hg-engine, with the species.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the

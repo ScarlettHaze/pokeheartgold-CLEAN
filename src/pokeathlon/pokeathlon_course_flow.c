@@ -418,6 +418,9 @@ BOOL PokeathlonCourse_RunFinish(PokeathlonCourseData *course) {
 // File of a Pokemon's form in NARC poketool/personal_performance.
 int PokeathlonCourse_GetPerformanceFileId(int species, int form) {
 #if EXPANDED_SPECIES
+    if (GetNewFormIndex(species, form) >= 0) {
+        form = 0; // the new forms have no Pokeathlon stats of their own
+    }
     if (species > SPECIES_ARCEUS) {
         return POKEATHLON_PERFORMANCE_NEW_SPECIES(species);
     }

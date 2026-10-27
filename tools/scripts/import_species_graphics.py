@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Copy the battle sprites, party icons, overworld sprites and cries of the new species from an hg-engine checkout.
+"""Copy the battle sprites, party icons, overworld sprites and cries of the new species, and the sprites and icons of
+the new forms, from an hg-engine checkout.
 
     import_species_graphics.py HG_ENGINE_DIR
 
@@ -54,7 +55,22 @@ def main():
         if not os.path.exists(os.path.join(EXPANSION, 'cries', '%04d.swar' % sp['id'])):
             shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
                             os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))
-    print('%d species' % len(species))
+    # The forms (forms.txt), in the layout of files/poketool/pokegra/otherpoke/: the back and front sprite of each
+    # (the male one, as the retail form sprites have no female ones), and its icon.
+    forms = json.load(open(os.path.join(EXPANSION, 'species.json'), encoding='utf-8'))['forms']
+    for form in forms:
+        src = os.path.join(hg, form['graphics'])
+        dst = os.path.join(EXPANSION, 'otherpoke', form['species'].lower())
+        os.makedirs(dst, exist_ok=True)
+        for facing in ('front', 'back'):
+            png = os.path.join(src, 'male', facing + '.png')
+            if os.path.getsize(png) == 0:
+                png = os.path.join(src, 'female', facing + '.png')
+            shutil.copyfile(png, os.path.join(dst, facing + '.png'))
+            shutil.copyfile(png + '.key', os.path.join(dst, facing + '.png.key'))
+        os.makedirs(os.path.join(EXPANSION, 'form_icons'), exist_ok=True)
+        shutil.copyfile(os.path.join(src, 'icon.png'), os.path.join(EXPANSION, 'form_icons', '%04d.png' % form['id']))
+    print('%d species, %d forms' % (len(species), len(forms)))
 
 
 if __name__ == '__main__':

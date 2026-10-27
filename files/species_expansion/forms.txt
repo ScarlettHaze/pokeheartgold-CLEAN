@@ -1,0 +1,38 @@
+# The forms EXPANDED_SPECIES adds, with their data and pictures imported from hg-engine by
+# tools/scripts/import_species.py. They work like the retail game's forms (Deoxys, Rotom, Burmy): the form is the
+# Pokémon's form number (MON_DATA_FORM), SanitizeMonForm resets one a species doesn't have, a form whose stats,
+# types, abilities or evolutions differ gets its own data entry after the retail forms (ResolveMonForm), and the
+# pictures are in the otherpoke archive after the retail ones.
+#
+#   BASE_SPECIES  FORM  HG_ENGINE_SPECIES
+#
+# BASE_SPECIES is the species (without SPECIES_), FORM its form number (1 up; 0 is the normal form), and
+# HG_ENGINE_SPECIES hg-engine's constant for that form. As in the retail game an evolving Pokémon keeps its form
+# number, so the numbers line up along each family (Summer Deerling and Summer Sawsbuck are both 1).
+#
+# Only the forms of Black 2 and White 2, as the new species stop at Gen 5. Left out: the regional forms (Alolan,
+# Galarian, Hisuian, Paldean), White-Striped Basculin, Pikachu's and Eevee's later forms, Mega Evolutions,
+# Gigantamax and Primal forms, totem and noble Pokémon, and the forms the game already has (Deoxys, Wormadam,
+# Giratina, Shaymin, Rotom, and the look-only Unown, Burmy, Shellos, Gastrodon, Castform, Cherrim, Arceus and
+# spiky-eared Pichu).
+
+# Gen 5's own forms
+BASCULIN    1 BASCULIN_BLUE_STRIPED
+DARMANITAN  1 DARMANITAN_ZEN_MODE
+DEERLING    1 DEERLING_SUMMER
+DEERLING    2 DEERLING_AUTUMN
+DEERLING    3 DEERLING_WINTER
+SAWSBUCK    1 SAWSBUCK_SUMMER
+SAWSBUCK    2 SAWSBUCK_AUTUMN
+SAWSBUCK    3 SAWSBUCK_WINTER
+TORNADUS    1 TORNADUS_THERIAN
+THUNDURUS   1 THUNDURUS_THERIAN
+LANDORUS    1 LANDORUS_THERIAN
+KYUREM      1 KYUREM_WHITE
+KYUREM      2 KYUREM_BLACK
+KELDEO      1 KELDEO_RESOLUTE
+MELOETTA    1 MELOETTA_PIROUETTE
+GENESECT    1 GENESECT_DOUSE_DRIVE
+GENESECT    2 GENESECT_SHOCK_DRIVE
+GENESECT    3 GENESECT_BURN_DRIVE
+GENESECT    4 GENESECT_CHILL_DRIVE
