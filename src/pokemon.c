@@ -4089,6 +4089,15 @@ int GetNewFormIndex(int species, int form) {
 u8 GetNewFormIconPalette(int index) {
     return sNewForms[index].iconPalette;
 }
+
+int GetPokepicAnimSpecies(int species, int form) {
+    int index = GetNewFormIndex(species, form);
+    return index >= 0 ? SPECIES_FIRST_NEW_FORM + index : species;
+}
+
+int GetNewFormFollower(int index) {
+    return sNewForms[index].follower == NO_FORM_FOLLOWER ? -1 : sNewForms[index].follower;
+}
 #endif
 
 int ResolveMonForm(int species, int form) {

@@ -17,6 +17,14 @@
 #define FOLLOWER_MON_FIRST_NEW_SPECIES        566
 #define SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES 1050
 #define SPRITE_FOLLOWER_MON_LAST_NEW_SPECIES  (SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + MAX_SPECIES - (SPECIES_ARCEUS + 1))
+// Then those of the new forms that have a sprite of their own (FollowMon_GetNewFormModelIndex).
+#define FOLLOWER_MON_FIRST_NEW_FORM        (FOLLOWER_MON_FIRST_NEW_SPECIES + MAX_SPECIES - SPECIES_ARCEUS)
+#define SPRITE_FOLLOWER_MON_FIRST_NEW_FORM (SPRITE_FOLLOWER_MON_LAST_NEW_SPECIES + 1)
+#define SPRITE_FOLLOWER_MON_LAST_NEW_FORM  (SPRITE_FOLLOWER_MON_FIRST_NEW_FORM + NUM_NEW_FORM_FOLLOWERS - 1)
+// The tp_param row of a following Pokemon: the retail game reads the species' row, a new form has its own.
+#define FOLLOW_MON_PARAM_ROW(species, form) FollowMon_GetParamRow(species, form)
+#else
+#define FOLLOW_MON_PARAM_ROW(species, form) SpeciesToOverworldModelIndexOffset(species)
 #endif
 
 LocalMapObject *FollowMon_InitMapObject(MapObjectManager *mapObjectManager, int x, int y, int direction, u32 mapNo);
@@ -52,6 +60,8 @@ void FollowMonMood_MoveTowardsNeutral(FollowMonMood *followMonMood);
 int SpeciesToOverworldModelIndexOffset(int species);
 #if EXPANDED_SPECIES
 int FollowMon_GetStandInSpecies(int species);
+int FollowMon_GetNewFormModelIndex(int species, int form);
+int FollowMon_GetParamRow(int species, int form);
 #endif
 int OverworldModelLookupFormCount(int species);
 BOOL OverworldModelLookupHasFemaleForm(int species);

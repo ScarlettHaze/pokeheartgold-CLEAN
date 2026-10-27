@@ -41,6 +41,9 @@ static void InheritMoves(Pokemon *egg, BoxPokemon *father, BoxPokemon *mother);
 static u16 Daycare_BreedingIncenseCheck(u16 species, Daycare *dayCare);
 static void Daycare_LightBallCheck(Pokemon *egg, Daycare *dayCare);
 static u16 Daycare_GetEggSpecies(Daycare *dayCare, u8 *gender_idx);
+#if EXPANDED_SPECIES
+static u8 Daycare_GetEggForm(Daycare *dayCare, u16 species, u8 *gender_idx);
+#endif
 static void SetBreedEggStats(Pokemon *mon, u16 species, Daycare *dayCare, u32 otId, u8 form);
 static u8 GetEggCyclesToSubtract(Party *party);
 static BOOL EggGroupsHaveMatch(const u16 *eggGroups_1, const u16 *eggGroups_2);
@@ -563,6 +566,29 @@ static u16 Daycare_GetEggSpecies(Daycare *dayCare, u8 *gender_idx) {
     return eggSpecies;
 }
 
+#if EXPANDED_SPECIES
+// The retail game gives the egg the mother's form (Shellos, Burmy). A new form passes down like in Sword and Shield:
+// the mother's form if the egg's species has it (a Blue-Striped Basculin's egg, but not a Zen Mode Darmanitan's),
+// else the father's if he holds an Everstone. The other parent counts as the mother with a Ditto.
+static u8 Daycare_GetEggForm(Daycare *dayCare, u16 species, u8 *gender_idx) {
+    BoxPokemon *mother = Daycare_GetBoxMonI(dayCare, gender_idx[0]);
+    BoxPokemon *father = Daycare_GetBoxMonI(dayCare, gender_idx[1]);
+    u16 motherSpecies = GetBoxMonData(mother, MON_DATA_SPECIES, NULL);
+    u8 form = GetBoxMonData(mother, MON_DATA_FORM, NULL);
+
+    if (GetNewFormIndex(motherSpecies, form) >= 0) {
+        return GetNewFormIndex(species, form) >= 0 ? form : 0;
+    }
+    if (form == 0 && GetBoxMonData(father, MON_DATA_HELD_ITEM, NULL) == ITEM_EVERSTONE) {
+        u8 fatherForm = GetBoxMonData(father, MON_DATA_FORM, NULL);
+        if (GetNewFormIndex(GetBoxMonData(father, MON_DATA_SPECIES, NULL), fatherForm) >= 0 && GetNewFormIndex(species, fatherForm) >= 0) {
+            return fatherForm;
+        }
+    }
+    return form; // retail
+}
+
+#endif
 void SetEggStats(Pokemon *mon, int species, u8 metLocation, PlayerProfile *profile, int trainerMemoStrat, int eggLocation) {
     u16 pokeball;
     u8 metLevel;
@@ -645,7 +671,11 @@ void GiveEggToPlayer(Daycare *dayCare, Party *party, PlayerProfile *profile) {
     Pokemon *mon = AllocMonZeroed(HEAP_ID_FIELD1);
     u16 species = Daycare_BreedingIncenseCheck(Daycare_GetEggSpecies(dayCare, gender_idx), dayCare);
     u32 otId = PlayerProfile_GetTrainerID(profile);
+#if EXPANDED_SPECIES
+    u8 mom_form = Daycare_GetEggForm(dayCare, species, gender_idx);
+#else
     u8 mom_form = GetBoxMonData(Daycare_GetBoxMonI(dayCare, gender_idx[0]), MON_DATA_FORM, NULL);
+#endif
     SetBreedEggStats(mon, species, dayCare, otId, mom_form);
     InheritIVs(mon, dayCare);
     InheritMoves(mon, Daycare_GetBoxMonI(dayCare, gender_idx[1]), Daycare_GetBoxMonI(dayCare, gender_idx[0]));

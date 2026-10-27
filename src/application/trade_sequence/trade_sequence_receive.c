@@ -339,7 +339,7 @@ static BOOL TradeSequenceReceive_ShowMon(TradeSequenceReceive *receive, u32 *sta
     case TRADE_RECEIVE_MON_WAIT_BRIGHTNESS:
         if (TradeSequenceReceive_IsBrightnessDone(receive)) {
             if (!GetBoxMonData(TradeSequence_GetReceivedBoxMon(receive->ts), MON_DATA_IS_EGG, NULL)) {
-                NARC_ReadPokepicCryDelay(receive->pokeAnimNarc, cryDelay, TradeSequence_GetReceivedSpecies(receive->ts), 1);
+                NARC_ReadPokepicCryDelay(receive->pokeAnimNarc, cryDelay, POKEPIC_ANIM_ID(TradeSequence_GetReceivedSpecies(receive->ts), TradeSequence_GetReceivedForm(receive->ts)), 1);
                 u16 species = TradeSequence_GetReceivedSpecies(receive->ts);
                 int form = TradeSequence_GetReceivedForm(receive->ts);
                 PlayCryDelayed(species, cryDelay[0], form);
@@ -464,7 +464,7 @@ static Pokepic *TradeSequenceReceive_CreateMonPic(TradeSequenceReceive *receive)
     BoxPokemon *boxMon = TradeSequence_GetReceivedBoxMon(receive->ts);
 
     GetBoxmonSpriteCharAndPlttNarcIds(&template, boxMon, 2, FALSE);
-    NARC_ReadPokepicAnimScript(receive->pokeAnimNarc, receive->animScript, TradeSequence_GetReceivedSpecies(receive->ts), 1);
+    NARC_ReadPokepicAnimScript(receive->pokeAnimNarc, receive->animScript, POKEPIC_ANIM_ID(TradeSequence_GetReceivedSpecies(receive->ts), TradeSequence_GetReceivedForm(receive->ts)), 1);
     y = GetBoxMonPicHeightEx(boxMon, 2, FALSE) + 80;
     return PokepicManager_CreatePokepic(receive->pokepicManager, &template, 128, y, 0, 0, receive->animScript, NULL);
 }

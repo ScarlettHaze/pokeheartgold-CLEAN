@@ -607,7 +607,7 @@ static void CertificatesApp_SetupSpriteRenderer(CertificatesApp_Data *data) {
     G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(data->spriteRenderer), FX32_CONST(0), FX32_CONST(GX_LCD_SIZE_Y));
 
     u8 tp_param_data[4];
-    ReadWholeNarcMemberByIdPair(tp_param_data, NARC_fielddata_tsurepoke_tp_param, SpeciesToOverworldModelIndexOffset(GetMonData(data->frontPokemon, MON_DATA_SPECIES, NULL)));
+    ReadWholeNarcMemberByIdPair(tp_param_data, NARC_fielddata_tsurepoke_tp_param, FOLLOW_MON_PARAM_ROW(GetMonData(data->frontPokemon, MON_DATA_SPECIES, NULL), GetMonData(data->frontPokemon, MON_DATA_FORM, NULL)));
     data->monSpriteSize = tp_param_data[1];
 }
 
@@ -719,6 +719,10 @@ static u32 CertificatesApp_GetMonMmodelId(int species, int form, int gender) {
     u32 ret;
     if (species <= SPECIES_NONE || species > MAX_SPECIES) {
         ret = 1;
+#if EXPANDED_SPECIES
+    } else if (FollowMon_GetNewFormModelIndex(species, form) >= 0) {
+        ret = MMODEL_FOLLOWER_MON_BASE + FollowMon_GetNewFormModelIndex(species, form);
+#endif
     } else {
         ret = MMODEL_FOLLOWER_MON_BASE + SpeciesToOverworldModelIndexOffset(species);
         if (OverworldModelLookupHasFemaleForm(species)) {

@@ -331,7 +331,7 @@ static BOOL TradeSequenceSend_ShowMessages(TradeSequenceSend *send, u32 *state) 
             if (!GetBoxMonData(TradeSequence_GetSentBoxMon(send->ts), MON_DATA_IS_EGG, NULL)) {
                 u8 cryDelay;
                 Pokepic_StartAnim(send->pokepic, 1);
-                NARC_ReadPokepicCryDelay(send->pokeAnimNarc, &cryDelay, TradeSequence_GetSentSpecies(send->ts), 1);
+                NARC_ReadPokepicCryDelay(send->pokeAnimNarc, &cryDelay, POKEPIC_ANIM_ID(TradeSequence_GetSentSpecies(send->ts), TradeSequence_GetSentForm(send->ts)), 1);
                 u16 species = TradeSequence_GetSentSpecies(send->ts);
                 PlayCryDelayed(species, cryDelay, TradeSequence_GetSentForm(send->ts));
             }
@@ -423,7 +423,7 @@ static Pokepic *TradeSequenceSend_CreateMonPic(TradeSequenceSend *send) {
     BoxPokemon *boxMon = TradeSequence_GetSentBoxMon(send->ts);
 
     GetBoxmonSpriteCharAndPlttNarcIds(&template, boxMon, 2, FALSE);
-    NARC_ReadPokepicAnimScript(send->pokeAnimNarc, send->animScript, TradeSequence_GetSentSpecies(send->ts), 1);
+    NARC_ReadPokepicAnimScript(send->pokeAnimNarc, send->animScript, POKEPIC_ANIM_ID(TradeSequence_GetSentSpecies(send->ts), TradeSequence_GetSentForm(send->ts)), 1);
     {
         int y = GetBoxMonPicHeightEx(boxMon, 2, FALSE) + 80;
         return PokepicManager_CreatePokepic(send->pokepicManager, &template, 128, y, 0, 0, send->animScript, NULL);

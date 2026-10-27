@@ -15,9 +15,11 @@ gets a copy with the new species added where the game looks them up; IN's file n
                                          go at the end (see GetPokeathlonPerformanceIndex in src/pokemon.c)
     zukan_data.json                      Pokedex heights, weights, body shapes and the search lists
     zukan_hw_data_1_*.bin                Pokedex search areas, one byte per species
-    a180_retail.dat                      battle sprite animations (files/a/1/8/0), one record per species in member 0
+    a180_retail.dat                      battle sprite animations (files/a/1/8/0), one record per species in member 0,
+                                         then one per new form at its ID
     tp_param.csv                         following Pokemon parameters, one row per model: the new species' models go at
-                                         the end (SpeciesToOverworldModelIndexOffset in src/follow_mon.c)
+                                         the end (SpeciesToOverworldModelIndexOffset in src/follow_mon.c), then those
+                                         of the forms with their own (FollowMon_GetNewFormModelIndex)
     pms_retail.dat                       the species an egg hatches as (files/poketool/personal/pms.narc, not an
                                          archive): one u16 per species, egg and form
     msg_NNNN.gmm                         the per-species text banks: names, categories, Pokedex entries, heights,
@@ -266,7 +268,7 @@ def area_masks(retail, species):
     return retail + bytes([retail[0]]) * len(species)
 
 
-def pokepic_anims(retail, species):
+def pokepic_anims(retail, species, extra):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from narc_replace import read_narc, write_narc
     header, btnf, members = read_narc(retail)
@@ -274,6 +276,13 @@ def pokepic_anims(retail, species):
         sys.exit('expand_species_data.py: a/1/8/0 member 0 is not one record per retail species')
     for sp in species:
         members[0] += pack_pokepic_anim(sp['spriteAnim'])
+    # The new forms' records are at their IDs (POKEPIC_ANIM_ID); the eggs and retail forms, which use their species'
+    # records, get empty ones.
+    forms = new_forms(extra)
+    if forms:
+        members[0] += bytes(POKEPIC_ANIM_SIZE) * (forms[0]['id'] - species[-1]['id'] - 1)
+        for form in forms:
+            members[0] += pack_pokepic_anim(form['spriteAnim'])
     return write_narc(header, btnf, members)
 
 
@@ -458,12 +467,12 @@ def main():
     elif re.match(r'zukan_hw_data_1_\w+\.bin$', name):
         open(dst, 'wb').write(area_masks(open(src, 'rb').read(), species))
     elif name == 'a180_retail.dat':
-        open(dst, 'wb').write(pokepic_anims(open(src, 'rb').read(), species))
+        open(dst, 'wb').write(pokepic_anims(open(src, 'rb').read(), species, manifest))
     elif name == 'tp_param.csv':
         text = open(src, encoding='utf-8').read()
         if not text.endswith('\n'):
             text += '\n'
-        for sp in species:
+        for sp in species + [f for f in new_forms(manifest) if f['overworld']]:
             f = sp['follower']
             text += 'TSURE_POKE_%s,%d,%s,%s,%s,%d\n' % (sp['species'], f['unk0'], str(f['tooTall']).lower(),
                                                        str(f['unk2_0']).lower(), str(f['hover']).lower(), f['unk3'])

@@ -52131,7 +52131,147 @@
     "level move MOVE_SOAK dropped",
     "level move MOVE_FINAL_GAMBIT dropped",
     "level move MOVE_WAVE_CRASH dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -4,
+    "shadowXOffset": 1,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 665,
@@ -52313,7 +52453,147 @@
     "level move MOVE_INCINERATE dropped",
     "level move MOVE_WORK_UP dropped",
     "ABILITY_SHEER_FORCE -> ABILITY_IRON_FIST"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -15,
+    "shadowXOffset": 4,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 666,
@@ -52474,7 +52754,147 @@
    "notes": [
     "learnset of DEERLING",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -14,
+    "shadowXOffset": 2,
+    "shadowSize": 1
+   },
+   "overworld": true
   },
   {
    "id": 667,
@@ -52635,7 +53055,147 @@
    "notes": [
     "learnset of DEERLING",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -14,
+    "shadowXOffset": 2,
+    "shadowSize": 1
+   },
+   "overworld": true
   },
   {
    "id": 668,
@@ -52796,7 +53356,147 @@
    "notes": [
     "learnset of DEERLING",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -14,
+    "shadowXOffset": 2,
+    "shadowSize": 1
+   },
+   "overworld": true
   },
   {
    "id": 669,
@@ -52962,7 +53662,147 @@
     "learnset of SAWSBUCK",
     "level move MOVE_HORN_LEECH dropped",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": 4,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 670,
@@ -53128,7 +53968,147 @@
     "learnset of SAWSBUCK",
     "level move MOVE_HORN_LEECH dropped",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": 4,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 671,
@@ -53294,7 +54274,147 @@
     "learnset of SAWSBUCK",
     "level move MOVE_HORN_LEECH dropped",
     "ABILITY_SAP_SIPPER -> ABILITY_LEAF_GUARD"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": 4,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 672,
@@ -53477,7 +54597,147 @@
     "level move MOVE_HURRICANE dropped",
     "level move MOVE_BLEAKWIND_STORM dropped",
     "ABILITY_REGENERATOR -> ABILITY_NATURAL_CURE"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": -7,
+    "shadowSize": 3
+   },
+   "overworld": true
   },
   {
    "id": 673,
@@ -53660,7 +54920,147 @@
     "learnset of THUNDURUS",
     "level move MOVE_VOLT_SWITCH dropped",
     "level move MOVE_WILDBOLT_STORM dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": 5,
+    "shadowXOffset": 2,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 674,
@@ -53844,7 +55244,147 @@
     "level move MOVE_SMACK_DOWN dropped",
     "level move MOVE_BULLDOZE dropped",
     "level move MOVE_SANDSEAR_STORM dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": 2,
+    "shadowXOffset": 0,
+    "shadowSize": 3
+   },
+   "overworld": true
   },
   {
    "id": 675,
@@ -54018,7 +55558,147 @@
     "level move MOVE_FUSION_FLARE dropped",
     "level move MOVE_ICE_BURN dropped",
     "ABILITY_TURBOBLAZE -> ABILITY_MOLD_BREAKER"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": 0,
+    "shadowXOffset": -1,
+    "shadowSize": 3
+   },
+   "overworld": true
   },
   {
    "id": 676,
@@ -54192,7 +55872,147 @@
     "level move MOVE_FUSION_BOLT dropped",
     "level move MOVE_FREEZE_SHOCK dropped",
     "ABILITY_TERAVOLT -> ABILITY_MOLD_BREAKER"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": 1,
+    "shadowSize": 3
+   },
+   "overworld": true
   },
   {
    "id": 677,
@@ -54358,7 +56178,147 @@
     "level move MOVE_RETALIATE dropped",
     "level move MOVE_SACRED_SWORD dropped",
     "ABILITY_JUSTIFIED -> ABILITY_STEADFAST"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -5,
+    "shadowXOffset": 3,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 678,
@@ -54542,7 +56502,147 @@
     "level move MOVE_ACROBATICS dropped",
     "level move MOVE_ECHOED_VOICE dropped",
     "level move MOVE_RELIC_SONG dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 2,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -1,
+    "shadowXOffset": 0,
+    "shadowSize": 2
+   },
+   "overworld": true
   },
   {
    "id": 679,
@@ -54713,7 +56813,147 @@
     "level move MOVE_FLAME_CHARGE dropped",
     "level move MOVE_SIMPLE_BEAM dropped",
     "level move MOVE_TECHNO_BLAST dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 7,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -4,
+    "shadowXOffset": 7,
+    "shadowSize": 2
+   },
+   "overworld": false
   },
   {
    "id": 680,
@@ -54884,7 +57124,147 @@
     "level move MOVE_FLAME_CHARGE dropped",
     "level move MOVE_SIMPLE_BEAM dropped",
     "level move MOVE_TECHNO_BLAST dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 7,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -4,
+    "shadowXOffset": 7,
+    "shadowSize": 2
+   },
+   "overworld": false
   },
   {
    "id": 681,
@@ -55055,7 +57435,147 @@
     "level move MOVE_FLAME_CHARGE dropped",
     "level move MOVE_SIMPLE_BEAM dropped",
     "level move MOVE_TECHNO_BLAST dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 7,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -4,
+    "shadowXOffset": 7,
+    "shadowSize": 2
+   },
+   "overworld": false
   },
   {
    "id": 682,
@@ -55226,7 +57746,147 @@
     "level move MOVE_FLAME_CHARGE dropped",
     "level move MOVE_SIMPLE_BEAM dropped",
     "level move MOVE_TECHNO_BLAST dropped"
-   ]
+   ],
+   "spriteAnim": {
+    "frontHeader": {
+     "cryDelay": 0,
+     "animation": 7,
+     "animationDelay": 0
+    },
+    "frontFrames": [
+     {
+      "frameNo": 0,
+      "duration": 4,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 10,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "backHeader": {
+     "cryDelay": 9,
+     "animation": 5,
+     "animationDelay": 11
+    },
+    "backFrames": [
+     {
+      "frameNo": 0,
+      "duration": 11,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": 1,
+      "duration": 15,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     },
+     {
+      "frameNo": -1,
+      "duration": 0,
+      "horizontalShift": 0,
+      "verticalShift": 0
+     }
+    ],
+    "spriteYOffset": -4,
+    "shadowXOffset": 7,
+    "shadowSize": 2
+   },
+   "overworld": false
   }
  ],
  "oldSpeciesEvolutions": []

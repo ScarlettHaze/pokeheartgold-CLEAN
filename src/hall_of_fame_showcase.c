@@ -693,7 +693,7 @@ static void HallOfFameShowcase_ShowMonDetail(HallOfFameShowcase *showcase, u32 i
     }
     Save_HOF_GetMonStatsByIndexPair(showcase->hallOfFame, showcase->record, index, &showcase->mon);
     gender = GetGenderBySpeciesAndPersonality(showcase->mon.species, showcase->mon.personality);
-    ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowHeight)(showcase->pokegraNarc, yOffset, showcase->mon.species);
+    ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowHeight)(showcase->pokegraNarc, yOffset, POKEPIC_ANIM_ID(showcase->mon.species, showcase->mon.form));
     height = GetMonPicHeightBySpeciesGenderForm(showcase->mon.species, gender, 2, showcase->mon.form, showcase->mon.personality);
     sprites = showcase->sprites;
     ManagedSprite_SetPositionXYWithSubscreenOffset(showcase->sprites[slot], 64, height + 64 - yOffset[0], FX32_CONST(512));
@@ -754,7 +754,7 @@ static void HallOfFameShowcase_CreatePartyIcon(HallOfFameShowcase *showcase, u32
     ManagedSprite **sprites;
     u16 member;
 
-    ReadWholeNarcMemberByIdPair(modelInfo, NARC_fielddata_tsurepoke_tp_param, SpeciesToOverworldModelIndexOffset(showcase->mon.species));
+    ReadWholeNarcMemberByIdPair(modelInfo, NARC_fielddata_tsurepoke_tp_param, FOLLOW_MON_PARAM_ROW(showcase->mon.species, showcase->mon.form));
     narc = NARC_New(NARC_a_0_9_7, HEAP_ID_59);
     if (modelInfo[1]) {
         cellAnimResId = 0xDCC2;
@@ -812,6 +812,10 @@ static int HallOfFameShowcase_GetOverworldModelFileId(int species, int form, int
 
     if (species <= SPECIES_NONE || species > NATIONAL_DEX_COUNT) {
         member = 1;
+#if EXPANDED_SPECIES
+    } else if (FollowMon_GetNewFormModelIndex(species, form) >= 0) {
+        member = FollowMon_GetNewFormModelIndex(species, form) + 0x129;
+#endif
     } else {
         member = SpeciesToOverworldModelIndexOffset(species) + 0x129;
         if (OverworldModelLookupHasFemaleForm(species)) {

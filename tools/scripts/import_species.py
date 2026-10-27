@@ -61,6 +61,21 @@ NUM_EGGS = 2  # SPECIES_EGG, SPECIES_BAD_EGG
 NUM_RETAIL_FORMS = 12  # SPECIES_DEOXYS_ATK to SPECIES_ROTOM_MOW
 
 
+def own_overworld(hg, form_dir, base_dir):
+    """Whether hg-engine has a following Pokemon sprite of a form's own: some are Bulbasaur placeholders (the
+    Paldean Tauros) or the normal form's (Partner Pikachu); those forms follow as the normal form."""
+    from PIL import Image
+    sprites = os.path.join(hg, 'data', 'graphics', 'sprites')
+
+    def pixels(name):
+        return Image.open(os.path.join(sprites, name, 'overworld.png')).convert('RGBA').tobytes()
+    own = pixels(form_dir)
+    return own != pixels('bulbasaur') and own != pixels(base_dir)
+
+
+LEARNSET_OF = {'SPECIES_DARMANITAN_ZEN_MODE_GALARIAN': 'SPECIES_DARMANITAN_GALARIAN'}
+
+
 def read_forms():
     forms = []
     for line in open(os.path.join(ROOT, 'files/species_expansion/forms.txt'), encoding='utf-8'):
@@ -285,9 +300,10 @@ def main():
             sys.exit('import_species.py: hg-engine has no %s' % name)
         short = hg_form
         evos = evolutions_of(name, notes)
-        learnset_name = name if name in learnsets else 'SPECIES_' + base
+        # Galarian Zen Mode Darmanitan has no learnset of its own in hg-engine; it is a Galarian Darmanitan.
+        learnset_name = name if name in learnsets else LEARNSET_OF.get(name, 'SPECIES_' + base)
         if learnset_name != name:
-            notes.append('learnset of %s' % base)
+            notes.append('learnset of %s' % learnset_name[len('SPECIES_'):])
         level_moves, tms, hms, egg_moves, tutor_moves = moves_of(learnsets.get(learnset_name, {}), notes)
         forms.append({
             'id': first_form_id + len(forms),
@@ -301,8 +317,10 @@ def main():
             'tutorMoves': tutor_moves,
             'iconPalette': icon_pal.get(name, 0),
             'spriteHeights': heights.get(name, [0, 0, 0, 0]),
+            'spriteAnim': sprite_anims[name],
             'follower': follower(follower_props.get(name, {})),
             'graphics': 'data/graphics/sprites/' + graphics_dir(short),
+            'overworld': own_overworld(hg, graphics_dir(short), graphics_dir(base)),
             'notes': notes,
         })
 

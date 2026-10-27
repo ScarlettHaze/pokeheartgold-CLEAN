@@ -7,11 +7,12 @@ MMODEL_NSBTX := $(wildcard $(MMODEL_ROOT)/*.NSBTX)
 MMODEL_NARC := $(MMODEL_ROOT).narc
 
 # EXPANDED_SPECIES (files/species_expansion/species_expansion.mk): the following Pokemon models of the new species,
-# made from files/species_expansion/overworlds/, follow the retail members from 863 (FollowMon_GetSpriteID).
+# made from files/species_expansion/overworlds/, follow the retail members from 863 (FollowMon_GetSpriteID), and
+# those of the new forms with their own (form_overworlds/) come after them.
 MMODEL_FOLLOWER_TOOL := tools/scripts/make_follower_model.py
 MMODEL_FOLLOWER_TEMPLATES := $(MMODEL_ROOT)/mmodel_00000297.NSBTX $(MMODEL_ROOT)/mmodel_00000579.NSBTX
 ifneq ($(EXPANDED_SPECIES_ON),)
-MMODEL_NEW_PAIRS := $(shell python3 -c "import glob, os; print(' '.join('$(MMODEL_ROOT)/mmodel_%08d.NSBTX:%s' % (int(os.path.basename(f)[:4]) - 494 + 863, f[:-4]) for f in sorted(glob.glob('files/species_expansion/overworlds/[0-9][0-9][0-9][0-9].png'))))")
+MMODEL_NEW_PAIRS := $(shell python3 -c "import glob; print(' '.join('$(MMODEL_ROOT)/mmodel_%08d.NSBTX:%s' % (863 + k, f[:-4]) for k, f in enumerate(sorted(glob.glob('files/species_expansion/overworlds/[0-9][0-9][0-9][0-9].png')) + sorted(glob.glob('files/species_expansion/form_overworlds/[0-9][0-9][0-9][0-9].png')))))")
 MMODEL_NEW_NSBTX := $(foreach pair,$(MMODEL_NEW_PAIRS),$(word 1,$(subst :, ,$(pair))))
 $(foreach pair,$(MMODEL_NEW_PAIRS),$(eval $(word 1,$(subst :, ,$(pair))): $(addprefix $(word 2,$(subst :, ,$(pair))),.png _normal.pal _shiny.pal)))
 $(MMODEL_NEW_NSBTX): $(MMODEL_FOLLOWER_TOOL) $(MMODEL_FOLLOWER_TEMPLATES)

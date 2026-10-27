@@ -201,6 +201,8 @@
 #define SPECIES_GENESECT_BURN_DRIVE   681 // SPECIES_GENESECT form 3
 #define SPECIES_GENESECT_CHILL_DRIVE  682 // SPECIES_GENESECT form 4
 #define NUM_NEW_FORMS (SPECIES_GENESECT_CHILL_DRIVE - SPECIES_FIRST_NEW_FORM + 1)
+// The forms with a following Pokemon sprite of their own (the others follow as the normal form).
+#define NUM_NEW_FORM_FOLLOWERS 15
 
 // The species with forms from forms.txt, as case labels for the switches over species with forms.
 // (Not for the assembler, whose preprocessor mishandles a long macro over several lines.)

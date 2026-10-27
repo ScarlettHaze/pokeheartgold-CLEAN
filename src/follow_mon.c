@@ -1645,6 +1645,8 @@ u32 FollowMon_GetSpriteID(int species, u16 form, u32 gender) {
     if (species <= 0 || species > NATIONAL_DEX_COUNT) {
         ret = SPRITE_FOLLOWER_MON_BULBASAUR;
 #if EXPANDED_SPECIES
+    } else if (FollowMon_GetNewFormModelIndex(species, form) >= 0) {
+        ret = SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + FollowMon_GetNewFormModelIndex(species, form) - FOLLOWER_MON_FIRST_NEW_SPECIES;
     } else if (species > SPECIES_ARCEUS) {
         ret = SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + species - (SPECIES_ARCEUS + 1);
 #endif
@@ -1886,6 +1888,12 @@ static void FollowMon_SetObjectForm(LocalMapObject *mapObject, int species, u8 f
     int offset = SpeciesToOverworldModelIndexOffset(species);
     int formCount = OverworldModelLookupFormCount(species);
 
+#if EXPANDED_SPECIES
+    if (FollowMon_GetNewFormModelIndex(species, form) >= 0) {
+        offset = FollowMon_GetNewFormModelIndex(species, form);
+        formCount = 0;
+    }
+#endif
     if (formCount > 0) {
         if (form <= formCount) {
             offset += form;
@@ -2008,6 +2016,21 @@ int FollowMon_GetStandInSpecies(int species) {
         return sFollowMonStandIns[species - (SPECIES_ARCEUS + 1)];
     }
     return species;
+}
+
+// The model (overworld model index, so tp_param row) of a new form with a following Pokemon sprite of its own, or -1
+// if it follows as the normal form.
+int FollowMon_GetNewFormModelIndex(int species, int form) {
+    int index = GetNewFormIndex(species, form);
+    if (index < 0 || GetNewFormFollower(index) < 0) {
+        return -1;
+    }
+    return FOLLOWER_MON_FIRST_NEW_FORM + GetNewFormFollower(index);
+}
+
+int FollowMon_GetParamRow(int species, int form) {
+    int model = FollowMon_GetNewFormModelIndex(species, form);
+    return model >= 0 ? model : SpeciesToOverworldModelIndexOffset(species);
 }
 #endif
 

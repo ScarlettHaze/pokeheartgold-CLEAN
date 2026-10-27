@@ -1840,9 +1840,9 @@ static void BattleAnimUtil_LoadMonIntoPic(BattleAnimBattlerPicParams *params, in
         Pokepic_SetAttr(params->pokepics[params->battler], POKEPIC_Y, y + height);
         if (facing == 2) {
             NARC *narc = NARC_New(NARC_a_1_8_0, heapId);
-            ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowHeight)(narc, &shadow.shadowHeight, species);
-            ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowXOffset)(narc, &shadow.shadowXOffset, species);
-            ((void (*)(NARC *, u8 *, u16))NARC_ReadPokepicShadowSize)(narc, &shadow.shadowSize, species);
+            ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowHeight)(narc, &shadow.shadowHeight, POKEPIC_ANIM_ID(species, form));
+            ((void (*)(NARC *, s8 *, u16))NARC_ReadPokepicShadowXOffset)(narc, &shadow.shadowXOffset, POKEPIC_ANIM_ID(species, form));
+            ((void (*)(NARC *, u8 *, u16))NARC_ReadPokepicShadowSize)(narc, &shadow.shadowSize, POKEPIC_ANIM_ID(species, form));
             NARC_Delete(narc);
             Pokepic_SetAttr(params->pokepics[params->battler], POKEPIC_SHADOW_SIZE, shadow.shadowSize);
             y += 36;

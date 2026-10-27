@@ -1932,10 +1932,10 @@ static void OpponentData_PokemonEncounter(BattleSystem *battleSystem, OpponentDa
 
     GetMonSpriteCharAndPlttNarcIdsEx(&pokepicTemplate, packet->species, packet->gender, work->facing, packet->shiny != 0, packet->form, packet->personality);
     height = GetMonPicHeightBySpeciesGenderForm(packet->species, packet->gender, work->facing, packet->form, packet->personality);
-    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &anim.shadowHeight, packet->species);
-    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &anim.shadowXOffset, packet->species);
-    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &anim.shadowSize, packet->species);
-    NARC_ReadPokepicAnimScript(opponentData->pokepicAnimNarc, anim.scripts, packet->species, opponentData->battlerType);
+    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &anim.shadowHeight, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &anim.shadowXOffset, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &anim.shadowSize, POKEPIC_ANIM_ID(packet->species, packet->form));
+    NARC_ReadPokepicAnimScript(opponentData->pokepicAnimNarc, anim.scripts, POKEPIC_ANIM_ID(packet->species, packet->form), opponentData->battlerType);
 
     battlerType = opponentData->battlerType;
     work->pokepic = opponentData->pokepic = BattleControllerOpponent_CreatePokepic(battleSystem, pokepicManager, &pokepicTemplate, gBattlerPokepicPositions[0][battlerType][0], gBattlerPokepicPositions[0][battlerType][1], gBattlerPokepicPositions[0][battlerType][2], height, anim.shadowHeight, anim.shadowXOffset, anim.shadowSize, opponentData->battlerId, anim.scripts, NULL);
@@ -1984,9 +1984,9 @@ static void OpponentData_PokemonSlideIn(BattleSystem *battleSystem, OpponentData
     }
     GetMonSpriteCharAndPlttNarcIdsEx(&work->pokepicTemplate, packet->species, packet->gender, work->facing, packet->shiny != 0, packet->form, packet->personality);
     work->height = GetMonPicHeightBySpeciesGenderForm(packet->species, packet->gender, work->facing, packet->form, packet->personality);
-    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &work->shadowHeight, packet->species);
-    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &work->shadowXOffset, packet->species);
-    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &work->shadowSize, packet->species);
+    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &work->shadowHeight, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &work->shadowXOffset, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &work->shadowSize, POKEPIC_ANIM_ID(packet->species, packet->form));
     OpponentData_ResetCursorPosition(opponentData);
 
     work->battleSystem = battleSystem;
@@ -2032,9 +2032,9 @@ static void OpponentData_PokemonSendOut(BattleSystem *battleSystem, OpponentData
     }
     GetMonSpriteCharAndPlttNarcIdsEx(&work->pokepicTemplate, packet->species, packet->gender, work->facing, packet->shiny != 0, packet->form, packet->personality);
     work->height = GetMonPicHeightBySpeciesGenderForm(packet->species, packet->gender, work->facing, packet->form, packet->personality);
-    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &work->shadowHeight, packet->species);
-    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &work->shadowXOffset, packet->species);
-    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &work->shadowSize, packet->species);
+    READ_POKEPIC_SHADOW_HEIGHT(opponentData->pokepicAnimNarc, &work->shadowHeight, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_X_OFFSET(opponentData->pokepicAnimNarc, &work->shadowXOffset, POKEPIC_ANIM_ID(packet->species, packet->form));
+    READ_POKEPIC_SHADOW_SIZE(opponentData->pokepicAnimNarc, &work->shadowSize, POKEPIC_ANIM_ID(packet->species, packet->form));
     OpponentData_ResetCursorPosition(opponentData);
 
     work->battleSystem = battleSystem;
@@ -3166,7 +3166,7 @@ static void Task_PokemonSlideIn(SysTask *task, void *data) {
             work->delay = 0;
         }
         pokepicManager = BattleSystem_GetPokepicManager(work->battleSystem);
-        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, work->species, work->battlerType);
+        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, POKEPIC_ANIM_ID(work->species, work->form), work->battlerType);
         work->opponentData->pokepic = BattleControllerOpponent_CreatePokepic(work->battleSystem, pokepicManager, &work->pokepicTemplate, gBattlerSlideInTargetX[work->battlerType][0], gBattlerPokepicPositions[0][work->battlerType][1], gBattlerPokepicPositions[0][work->battlerType][2], work->height, work->shadowHeight, work->shadowXOffset, work->shadowSize, work->battlerId, scripts, NULL);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEW, 0);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEH, 0);
@@ -3289,7 +3289,7 @@ static void Task_FollowMonSlideIn(SysTask *task, void *data) {
             work->delay = 0;
         }
         pokepicManager = BattleSystem_GetPokepicManager(work->battleSystem);
-        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, work->species, work->battlerType);
+        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, POKEPIC_ANIM_ID(work->species, work->form), work->battlerType);
         work->opponentData->pokepic = BattleControllerOpponent_CreatePokepic(work->battleSystem, pokepicManager, &work->pokepicTemplate, gBattlerPokepicPositions[1][work->battlerType][0], gBattlerPokepicPositions[1][work->battlerType][1], gBattlerPokepicPositions[0][work->battlerType][2], work->height, work->shadowHeight, work->shadowXOffset, work->shadowSize, work->battlerId, scripts, NULL);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEW, 0x100);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEH, 0x100);
@@ -3389,7 +3389,7 @@ static void Task_PokemonSendOut(SysTask *task, void *data) {
         work->ballData = BallThrow_New(&ballParams);
         {
             PokepicManager *pokepicManager = BattleSystem_GetPokepicManager(work->battleSystem);
-            NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, work->species, work->battlerType);
+            NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, POKEPIC_ANIM_ID(work->species, work->form), work->battlerType);
             work->opponentData->pokepic = BattleControllerOpponent_CreatePokepic(work->battleSystem, pokepicManager, &work->pokepicTemplate, gBattlerSlideInTargetX[work->battlerType][0], gBattlerPokepicPositions[0][work->battlerType][1], gBattlerPokepicPositions[0][work->battlerType][2], work->height, work->shadowHeight, work->shadowXOffset, work->shadowSize, work->battlerId, scripts, NULL);
         }
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEW, 0);
@@ -3520,7 +3520,7 @@ static void Task_FollowMonSendOut(SysTask *task, void *data) {
     switch (state) {
     case FOLLOW_SEND_OUT_STATE_CREATE_POKEPIC: {
         PokepicManager *pokepicManager = BattleSystem_GetPokepicManager(work->battleSystem);
-        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, work->species, work->battlerType);
+        NARC_ReadPokepicAnimScript(work->opponentData->pokepicAnimNarc, scripts, POKEPIC_ANIM_ID(work->species, work->form), work->battlerType);
         work->opponentData->pokepic = BattleControllerOpponent_CreatePokepic(work->battleSystem, pokepicManager, &work->pokepicTemplate, gBattlerPokepicPositions[1][work->battlerType][0], gBattlerPokepicPositions[1][work->battlerType][1], gBattlerPokepicPositions[0][work->battlerType][2], work->height, work->shadowHeight, work->shadowXOffset, work->shadowSize, work->battlerId, scripts, NULL);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEW, 0x100);
         Pokepic_SetAttr(work->opponentData->pokepic, POKEPIC_AFFINEH, 0x100);
@@ -7096,8 +7096,8 @@ void BattleControllerOpponent_PlayMonAnimAndCry(BattleSystem *battleSystem, int 
 
     if (BattleSystem_AreBattleAnimationsOn(battleSystem) == TRUE) {
         Pokepic_StartAnim(pokepic, 1);
-        NARC_StartPokepicAnim(narc, BattleSystem_GetPokepicAnimManager(battleSystem), pokepic, species, facing, 0, battlerId);
-        NARC_ReadPokepicCryDelay(narc, &cryDelay, species, battlerType);
+        NARC_StartPokepicAnim(narc, BattleSystem_GetPokepicAnimManager(battleSystem), pokepic, POKEPIC_ANIM_ID(species, form), facing, 0, battlerId);
+        NARC_ReadPokepicCryDelay(narc, &cryDelay, POKEPIC_ANIM_ID(species, form), battlerType);
     }
     if (facing == 2) {
         pan = 117;

@@ -526,7 +526,7 @@ void HatchEggApp_CreatePokepic(HatchEggApp *app) {
     PokepicAnimScript animScript[10];
     SetMonData(mon, MON_DATA_IS_EGG, &isEgg);
     GetPokemonSpriteCharAndPlttNarcIds(&template, mon, 2);
-    NARC_ReadPokepicAnimScript(app->gfx.narc, animScript, species, 1);
+    NARC_ReadPokepicAnimScript(app->gfx.narc, animScript, (u16)POKEPIC_ANIM_ID(species, GetMonData(mon, MON_DATA_FORM, NULL)), 1);
     app->pokepic = PokepicManager_CreatePokepic(app->gfx.pokepicManager, &template, 128, yOffset + 96, 0, 0, animScript, NULL);
 }
 
@@ -534,7 +534,7 @@ void HatchEggApp_StartPokepicAnim(HatchEggApp *app) {
     u32 species = GetMonData(app->args->args.mon, MON_DATA_SPECIES, NULL);
     GetMonNature(app->args->args.mon);
     Pokepic_StartAnim(app->pokepic, 1);
-    NARC_StartPokepicAnim(app->gfx.narc, app->picManager, app->pokepic, species, 2, 0, 0);
+    NARC_StartPokepicAnim(app->gfx.narc, app->picManager, app->pokepic, (u16)POKEPIC_ANIM_ID(species, GetMonData(app->args->args.mon, MON_DATA_FORM, NULL)), 2, 0, 0);
 }
 
 void HatchEggApp_DeletePokepic(HatchEggApp *app) {

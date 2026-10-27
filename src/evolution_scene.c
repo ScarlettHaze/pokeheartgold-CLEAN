@@ -586,8 +586,8 @@ EvolutionTaskData *EvolutionScene_New(Party *party, Pokemon *mon, int species, O
     data->heapId = heapID;
     data->summaryApp = NULL;
     data->pokegraNarc = NARC_New(NARC_a_1_8_0, heapID);
-    NARC_ReadPokepicCryDelay(data->pokegraNarc, &data->speciesCryDelay, data->species, 1);
-    NARC_ReadPokepicCryDelay(data->pokegraNarc, &data->newSpeciesCryDelay, data->newSpecies, 1);
+    NARC_ReadPokepicCryDelay(data->pokegraNarc, &data->speciesCryDelay, POKEPIC_ANIM_ID(data->species, GetMonData(data->mon, MON_DATA_FORM, NULL)), 1);
+    NARC_ReadPokepicCryDelay(data->pokegraNarc, &data->newSpeciesCryDelay, POKEPIC_ANIM_ID(data->newSpecies, GetMonData(data->mon, MON_DATA_FORM, NULL)), 1);
 
     data->paletteData = PaletteData_Init(heapID);
     PaletteData_SetAutoTransparent(data->paletteData, TRUE);
@@ -752,8 +752,8 @@ static void EvolutionScene_Run(EvolutionTaskData *data) {
         if (PaletteData_GetSelectedBuffersBitmask(data->paletteData) == 0) {
             PokepicAnimScript animScript[10];
 
-            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->oldPokepic, data->species, 2, 0, 0);
-            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, data->species, 1);
+            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->oldPokepic, POKEPIC_ANIM_ID(data->species, GetMonData(data->mon, MON_DATA_FORM, NULL)), 2, 0, 0);
+            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, POKEPIC_ANIM_ID(data->species, GetMonData(data->mon, MON_DATA_FORM, NULL)), 1);
             Pokepic_SetAnimScript(data->oldPokepic, animScript);
             Pokepic_StartAnim(data->oldPokepic, 0);
             PlayCry(data->species, data->form);
@@ -843,8 +843,8 @@ static void EvolutionScene_Run(EvolutionTaskData *data) {
         if (PaletteData_GetSelectedBuffersBitmask(data->paletteData) == 0 && !ParticleScene_IsActive(data->particleScene)) {
             PokepicAnimScript animScript[10];
 
-            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->newPokepic, data->newSpecies, 2, 0, 0);
-            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, data->newSpecies, 1);
+            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->newPokepic, POKEPIC_ANIM_ID(data->newSpecies, GetMonData(data->mon, MON_DATA_FORM, NULL)), 2, 0, 0);
+            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, POKEPIC_ANIM_ID(data->newSpecies, GetMonData(data->mon, MON_DATA_FORM, NULL)), 1);
             Pokepic_SetAnimScript(data->newPokepic, animScript);
             Pokepic_StartAnim(data->newPokepic, 0);
             PlayCry(data->newSpecies, data->form);
@@ -1101,8 +1101,8 @@ static void EvolutionScene_Run(EvolutionTaskData *data) {
         if (PaletteData_GetSelectedBuffersBitmask(data->paletteData) == 0) {
             PokepicAnimScript animScript[10];
 
-            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->oldPokepic, data->species, 2, 0, 0);
-            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, data->species, 1);
+            NARC_StartPokepicAnim(data->pokegraNarc, data->pokepicAnimManager, data->oldPokepic, POKEPIC_ANIM_ID(data->species, GetMonData(data->mon, MON_DATA_FORM, NULL)), 2, 0, 0);
+            NARC_ReadPokepicAnimScript(data->pokegraNarc, animScript, POKEPIC_ANIM_ID(data->species, GetMonData(data->mon, MON_DATA_FORM, NULL)), 1);
             Pokepic_SetAnimScript(data->oldPokepic, animScript);
             Pokepic_StartAnim(data->oldPokepic, 0);
             PlayCry(data->species, data->form);

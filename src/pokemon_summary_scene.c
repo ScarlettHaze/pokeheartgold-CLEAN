@@ -250,7 +250,7 @@ void PokemonSummary_CreatePokepic(PokemonSummary *summary) {
     } else {
         GetPokemonSpriteCharAndPlttNarcIds(&pokepicTemplate, mon, MON_PIC_FACING_FRONT);
     }
-    NARC_ReadPokepicAnimScript(summary->pokepicAnimNarc, summary->pokepicAnimScript, summary->mon.species, 1);
+    NARC_ReadPokepicAnimScript(summary->pokepicAnimNarc, summary->pokepicAnimScript, POKEPIC_ANIM_ID(summary->mon.species, summary->mon.form), 1);
     summary->pokepicAnimReverseX = 0;
     summary->pokepic = PokepicManager_CreatePokepic(summary->pokepicManager, &pokepicTemplate, 0xd0, 0x68, 0, 0, summary->pokepicAnimScript, NULL);
     Pokepic_SetAttr(summary->pokepic, POKEPIC_VANISHED, 1);
@@ -262,7 +262,7 @@ void PokemonSummary_StartPokepicAnim(PokemonSummary *summary) {
         NARC_StartPokepicAnim(summary->pokepicAnimNarc, summary->pokepicAnimManager, summary->pokepic, 0, 2, summary->pokepicAnimReverseX, 0);
     } else {
         Pokepic_StartAnim(summary->pokepic, 1);
-        NARC_StartPokepicAnim(summary->pokepicAnimNarc, summary->pokepicAnimManager, summary->pokepic, summary->mon.species, 2, summary->pokepicAnimReverseX, 0);
+        NARC_StartPokepicAnim(summary->pokepicAnimNarc, summary->pokepicAnimManager, summary->pokepic, POKEPIC_ANIM_ID(summary->mon.species, summary->mon.form), 2, summary->pokepicAnimReverseX, 0);
     }
 }
 

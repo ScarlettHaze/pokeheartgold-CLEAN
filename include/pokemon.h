@@ -37,6 +37,16 @@ typedef u16 LevelUpLearnsetEntry;
 
 int GetNewFormIndex(int species, int form);
 u8 GetNewFormIconPalette(int index);
+int GetNewFormFollower(int index); // -1 if the form follows as the normal form
+int GetPokepicAnimSpecies(int species, int form);
+#endif
+
+// The record of a Pokemon's battle sprite animation and shadow in a/1/8/0 (NARC_ReadPokepic*): its species', or with
+// EXPANDED_SPECIES a new form's own, at its ID.
+#if EXPANDED_SPECIES
+#define POKEPIC_ANIM_ID(species, form) GetPokepicAnimSpecies(species, form)
+#else
+#define POKEPIC_ANIM_ID(species, form) (species)
 #endif
 
 #define MOVE_APPEND_FULL  0xFFFFu

@@ -2013,15 +2013,15 @@ static void RegisterHallOfFame_GetPartyDetails(RegisterHallOfFameData *data) {
             } else {
                 hofMon->printGender = TRUE;
             }
-            ReadWholeNarcMemberByIdPair(hofMon->followPokeParam, NARC_fielddata_tsurepoke_tp_param, SpeciesToOverworldModelIndexOffset(hofMon->species));
+            ReadWholeNarcMemberByIdPair(hofMon->followPokeParam, NARC_fielddata_tsurepoke_tp_param, FOLLOW_MON_PARAM_ROW(hofMon->species, hofMon->form));
             GetPokemonSpriteCharAndPlttNarcIds(&pokepicTemplate, pokemon, MON_PIC_FACING_FRONT);
             CharTiles_LoadMonRectAsObjFromNarc((NarcId)pokepicTemplate.narcID, pokepicTemplate.charDataID, HEAP_ID_REGISTER_HALL_OF_FAME, &tileRects[0], hofMon->frontspriteCharbuf[0], hofMon->personality, TRUE, 2, hofMon->species);
             CharTiles_LoadMonRectAsObjFromNarc((NarcId)pokepicTemplate.narcID, pokepicTemplate.charDataID, HEAP_ID_REGISTER_HALL_OF_FAME, &tileRects[1], hofMon->frontspriteCharbuf[1], hofMon->personality, TRUE, 2, hofMon->species);
             GetPokemonSpriteCharAndPlttNarcIds(&pokepicTemplate, pokemon, MON_PIC_FACING_BACK);
             CharTiles_LoadMonRectAsObjFromNarc((NarcId)pokepicTemplate.narcID, pokepicTemplate.charDataID, HEAP_ID_REGISTER_HALL_OF_FAME, &tileRects[0], hofMon->backspriteCharbuf[0], hofMon->personality, TRUE, 0, hofMon->species);
             CharTiles_LoadMonRectAsObjFromNarc((NarcId)pokepicTemplate.narcID, pokepicTemplate.charDataID, HEAP_ID_REGISTER_HALL_OF_FAME, &tileRects[1], hofMon->backspriteCharbuf[1], hofMon->personality, TRUE, 0, hofMon->species);
-            NARC_ReadPokepicAnimScript(narc, hofMon->frontspriteAnim, hofMon->species, 1);
-            NARC_ReadPokepicAnimScript(narc, hofMon->backspriteAnim, hofMon->species, 0);
+            NARC_ReadPokepicAnimScript(narc, hofMon->frontspriteAnim, POKEPIC_ANIM_ID(hofMon->species, hofMon->form), 1);
+            NARC_ReadPokepicAnimScript(narc, hofMon->backspriteAnim, POKEPIC_ANIM_ID(hofMon->species, hofMon->form), 0);
             ++data->numMons;
         }
         ReleaseMonLock(pokemon, encry);
@@ -2071,6 +2071,10 @@ static int RegisterHallOfFame_GetMmodelBySpeciesFormGender(int species, u8 form,
 
     if (species <= 0 || species > NATIONAL_DEX_COUNT) {
         ret = NARC_mmodel_mmodel_00000001_NSBTX;
+#if EXPANDED_SPECIES
+    } else if (FollowMon_GetNewFormModelIndex(species, form) >= 0) {
+        ret = FollowMon_GetNewFormModelIndex(species, form) + NARC_mmodel_mmodel_00000297_NSBTX;
+#endif
     } else {
         ret = SpeciesToOverworldModelIndexOffset(species) + NARC_mmodel_mmodel_00000297_NSBTX;
         if (OverworldModelLookupHasFemaleForm(species)) {
@@ -2109,7 +2113,7 @@ static void Task_RegisterHallOfFame_IndivMonAnimAndCry(SysTask *task, void *task
     u8 cryDelay;
     RegisterHofTaskData_IndivMonAnimAndCry *showPic = (RegisterHofTaskData_IndivMonAnimAndCry *)taskData;
     if (showPic->startCry == TRUE) {
-        NARC_ReadPokepicCryDelay(showPic->narc, &cryDelay, showPic->hofMon->species, showPic->isFrontpic);
+        NARC_ReadPokepicCryDelay(showPic->narc, &cryDelay, POKEPIC_ANIM_ID(showPic->hofMon->species, showPic->hofMon->form), showPic->isFrontpic);
         if (showPic->hofMon->species == SPECIES_CHATOT) {
             Chatot_PlayCryWithDelayedFallback(NULL, 0, 100, 0, cryDelay);
         } else {

@@ -1359,7 +1359,7 @@ void PokemonSummary_ReadMon(PokemonSummary *summary, Pokemon *mon, PokemonSummar
 static void PokemonSummary_PlayCry(PokemonSummary *summary) {
     u8 delay;
     if (!summary->mon.isEgg) {
-        NARC_ReadPokepicCryDelay(summary->pokepicAnimNarc, &delay, summary->mon.species, 1);
+        NARC_ReadPokepicCryDelay(summary->pokepicAnimNarc, &delay, POKEPIC_ANIM_ID(summary->mon.species, summary->mon.form), 1);
         if (summary->mon.species == SPECIES_CHATOT) {
             Chatot_PlayCryWithDelayedFallback((SOUND_CHATOT *)summary->args->chatot, 0, 100, 0, delay);
         } else {

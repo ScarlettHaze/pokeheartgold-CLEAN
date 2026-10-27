@@ -297,7 +297,7 @@ BillboardObject *MapObject_GetBillboard(LocalMapObject *object) {
         return ((FollowMonBillboardWork *)MapObject_GetDrawData(object))->billboard;
     }
 #if EXPANDED_SPECIES
-    if (spriteId >= SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES && spriteId <= SPRITE_FOLLOWER_MON_LAST_NEW_SPECIES) {
+    if (spriteId >= SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES && spriteId <= SPRITE_FOLLOWER_MON_LAST_NEW_FORM) {
         return ((void **)MapObject_GetDrawData(object))[0];
     }
 #endif

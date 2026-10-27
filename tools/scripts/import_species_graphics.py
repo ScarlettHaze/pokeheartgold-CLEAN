@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Copy the battle sprites, party icons, overworld sprites and cries of the new species, and the sprites and icons of
-the new forms, from an hg-engine checkout.
+"""Copy the battle sprites, party icons, overworld sprites and cries of the new species, and the sprites, icons and
+overworld sprites of the new forms, from an hg-engine checkout.
 
     import_species_graphics.py HG_ENGINE_DIR
 
@@ -29,6 +29,13 @@ EXPANSION = os.path.join(ROOT, 'files', 'species_expansion')
 HG_ID_OFFSET = 50  # hg-engine's species ID is the National Dex number + 50 from Victini on
 
 
+def copy_overworld(src, dst, number):
+    os.makedirs(dst, exist_ok=True)
+    shutil.copyfile(os.path.join(src, 'overworld.png'), os.path.join(dst, '%04d.png' % number))
+    for pal, kind in (('tsure_poke0', 'normal'), ('tsure_poke1', 'shiny')):
+        shutil.copyfile(os.path.join(src, 'overworld-%s.pal' % pal), os.path.join(dst, '%04d_%s.pal' % (number, kind)))
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -46,17 +53,14 @@ def main():
                     shutil.copyfile(png + '.key', os.path.join(dst, gender, facing + '.png.key'))
         os.makedirs(os.path.join(EXPANSION, 'icons'), exist_ok=True)
         shutil.copyfile(os.path.join(src, 'icon.png'), os.path.join(EXPANSION, 'icons', '%04d.png' % sp['id']))
-        os.makedirs(os.path.join(EXPANSION, 'overworlds'), exist_ok=True)
-        shutil.copyfile(os.path.join(src, 'overworld.png'), os.path.join(EXPANSION, 'overworlds', '%04d.png' % sp['id']))
-        for pal, kind in (('tsure_poke0', 'normal'), ('tsure_poke1', 'shiny')):
-            shutil.copyfile(os.path.join(src, 'overworld-%s.pal' % pal),
-                            os.path.join(EXPANSION, 'overworlds', '%04d_%s.pal' % (sp['id'], kind)))
+        copy_overworld(src, os.path.join(EXPANSION, 'overworlds'), sp['id'])
         os.makedirs(os.path.join(EXPANSION, 'cries'), exist_ok=True)
         if not os.path.exists(os.path.join(EXPANSION, 'cries', '%04d.swar' % sp['id'])):
             shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
                             os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))
     # The forms (forms.txt), in the layout of files/poketool/pokegra/otherpoke/: the back and front sprite of each
-    # (the male one, as the retail form sprites have no female ones), and its icon.
+    # (the male one, as the retail form sprites have no female ones), its icon, and its following Pokemon sprite if
+    # it has its own (to form_overworlds/<id>, as the species' are in overworlds/).
     forms = json.load(open(os.path.join(EXPANSION, 'species.json'), encoding='utf-8'))['forms']
     for form in forms:
         src = os.path.join(hg, form['graphics'])
@@ -70,6 +74,8 @@ def main():
             shutil.copyfile(png + '.key', os.path.join(dst, facing + '.png.key'))
         os.makedirs(os.path.join(EXPANSION, 'form_icons'), exist_ok=True)
         shutil.copyfile(os.path.join(src, 'icon.png'), os.path.join(EXPANSION, 'form_icons', '%04d.png' % form['id']))
+        if form['overworld']:
+            copy_overworld(src, os.path.join(EXPANSION, 'form_overworlds'), form['id'])
     print('%d species, %d forms' % (len(species), len(forms)))
 
 

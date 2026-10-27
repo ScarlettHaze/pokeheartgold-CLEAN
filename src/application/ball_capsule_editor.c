@@ -3208,7 +3208,7 @@ static void BallCapsuleEditor_CreatePreviewPokepic(BallCapsuleEditor *editor) {
     species = GetMonData(editor->previewMon, MON_DATA_SPECIES, NULL);
     y = GetBoxMonPicHeight((BoxPokemon *)editor->previewMon, 2);
     editor->display.pokepicY = y;
-    NARC_ReadPokepicAnimScript(editor->pokepicAnimNarc, animScript, species, 1);
+    NARC_ReadPokepicAnimScript(editor->pokepicAnimNarc, animScript, (u16)POKEPIC_ANIM_ID(species, GetMonData(editor->previewMon, MON_DATA_FORM, NULL)), 1);
     editor->display.pokepic = PokepicManager_CreatePokepic(editor->display.pokepicManager, &template, 192, y + 48, -640, 0, animScript, NULL);
 }
 
@@ -3217,7 +3217,7 @@ static void BallCapsuleEditor_StartPreviewPokepicAnim(BallCapsuleEditor *editor)
 
     GetMonNature(editor->previewMon);
     Pokepic_StartAnim(editor->display.pokepic, 1);
-    NARC_StartPokepicAnim(editor->pokepicAnimNarc, editor->pokepicAnim, editor->display.pokepic, species, 2, 0, 0);
+    NARC_StartPokepicAnim(editor->pokepicAnimNarc, editor->pokepicAnim, editor->display.pokepic, (u16)POKEPIC_ANIM_ID(species, GetMonData(editor->previewMon, MON_DATA_FORM, NULL)), 2, 0, 0);
 }
 
 static void BallCapsuleEditor_ClearPreviewPokepicScale(BallCapsuleEditor *editor) {
