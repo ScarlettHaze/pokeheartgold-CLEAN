@@ -83,7 +83,7 @@
 #error OAK_INTRO_VICTINI needs EXPANDED_SPECIES
 #endif
 
-// For testing: a new game starts with the Pokédex in hand, the National Pokédex, and every species seen and caught,
+// For testing: a new game starts with the Bag and the Pokédex in hand, the National Pokédex, and every species seen and caught,
 // in both genders and every form the Pokédex records.
 #ifndef DEBUG_COMPLETE_POKEDEX
 #define DEBUG_COMPLETE_POKEDEX 0 // retail: 0

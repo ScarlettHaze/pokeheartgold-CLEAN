@@ -299,6 +299,8 @@ static void DebugPokedex_Complete(SaveData *saveData) {
     Pokedex_SetNatDexFlag(pokedex);
     Pokedex_EnableFormDetection(pokedex);
     SetScriptFlag(Save_VarsFlags_Get(saveData), FLAG_GOT_POKEDEX);
+    // The field menu only opens once the Bag is unlocked.
+    SetScriptFlag(Save_VarsFlags_Get(saveData), FLAG_GOT_BAG);
 }
 #endif
 

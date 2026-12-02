@@ -5,6 +5,7 @@
 
 COMMANDS, separated by spaces:
   A3 B2 S1 E1      press A, B, Start, Select (the number is how many times)
+  X1 Y1            press X, Y
   U4 D4 L4 R4      press a direction
   W60              wait 60 frames
   T215,168         touch the lower screen at x,y
@@ -18,7 +19,7 @@ from desmume.emulator import DeSmuME
 from desmume.controls import Keys, keymask
 emu = DeSmuME(); emu.open(sys.argv[1])
 if sys.argv[2] != '-': emu.savestate.load_file(sys.argv[2])
-K = {'A': Keys.KEY_A, 'B': Keys.KEY_B, 'S': Keys.KEY_START, 'E': Keys.KEY_SELECT, 'U': Keys.KEY_UP, 'D': Keys.KEY_DOWN, 'L': Keys.KEY_LEFT, 'R': Keys.KEY_RIGHT}
+K = {'A': Keys.KEY_A, 'B': Keys.KEY_B, 'S': Keys.KEY_START, 'E': Keys.KEY_SELECT, 'U': Keys.KEY_UP, 'D': Keys.KEY_DOWN, 'L': Keys.KEY_LEFT, 'R': Keys.KEY_RIGHT, 'X': Keys.KEY_X, 'Y': Keys.KEY_Y}
 def run(n):
     for _ in range(n): emu.cycle(with_joystick=False)
 shot = 0
