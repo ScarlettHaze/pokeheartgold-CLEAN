@@ -36,6 +36,16 @@ def defines(path, prefix):
     return {norm(n): n for n in names}
 
 
+def gen5_types(types, notes):
+    """The Fairy type isn't in this game: a Pokémon that got it in Gen 6 (Cottonee, Whimsicott) keeps its Gen 5
+    typing, its other type alone."""
+    if 'TYPE_FAIRY' not in types:
+        return list(types)
+    other = [t for t in types if t != 'TYPE_FAIRY'] or ['TYPE_NORMAL']
+    notes.append('type TYPE_FAIRY dropped')
+    return [other[0], other[0]]
+
+
 def read_selection():
     numbers = []
     for line in open(os.path.join(ROOT, 'files/species_expansion/selection.txt')):
@@ -195,7 +205,7 @@ def main():
                 'species': short,
                 'hp': stats['hp'], 'atk': stats['attack'], 'def': stats['defense'], 'speed': stats['speed'],
                 'spatk': stats['spAttack'], 'spdef': stats['spDefense'],
-                'types': [t for t in sd['types']],
+                'types': gen5_types(sd['types'], notes),
                 'catchRate': sd['catchRate'],
                 'expYield': min(base_exp.get(name, 0), 255),
                 'hp_yield': sd['evYields']['hp'], 'atk_yield': sd['evYields']['attack'],

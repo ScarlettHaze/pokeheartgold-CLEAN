@@ -17170,7 +17170,7 @@
     "spdef": 50,
     "types": [
      "TYPE_GRASS",
-     "TYPE_FAIRY"
+     "TYPE_GRASS"
     ],
     "catchRate": 190,
     "expYield": 56,
@@ -17484,7 +17484,8 @@
     "level move MOVE_COTTON_GUARD dropped",
     "held item ITEM_ABSORB_BULB dropped",
     "ABILITY_PRANKSTER -> ABILITY_FRISK",
-    "ABILITY_INFILTRATOR -> ABILITY_KEEN_EYE"
+    "ABILITY_INFILTRATOR -> ABILITY_KEEN_EYE",
+    "type TYPE_FAIRY dropped"
    ]
   },
   {
@@ -17508,7 +17509,7 @@
     "spdef": 75,
     "types": [
      "TYPE_GRASS",
-     "TYPE_FAIRY"
+     "TYPE_GRASS"
     ],
     "catchRate": 75,
     "expYield": 168,
@@ -17839,7 +17840,8 @@
     "level move MOVE_FAIRY_WIND dropped",
     "held item ITEM_ABSORB_BULB dropped",
     "ABILITY_PRANKSTER -> ABILITY_FRISK",
-    "ABILITY_INFILTRATOR -> ABILITY_KEEN_EYE"
+    "ABILITY_INFILTRATOR -> ABILITY_KEEN_EYE",
+    "type TYPE_FAIRY dropped"
    ]
   },
   {
