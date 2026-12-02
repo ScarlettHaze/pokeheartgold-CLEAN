@@ -73,6 +73,16 @@
 #define EXPANDED_SPECIES 0 // retail: 0
 #endif
 
+// Professor Oak's intro shows Victini instead of Marill: its battle sprite in place of the intro's Marill sprite
+// (files/species_expansion/oak_intro, made by tools/scripts/make_oak_intro_sprite.py) and its cry. Needs
+// EXPANDED_SPECIES.
+#ifndef OAK_INTRO_VICTINI
+#define OAK_INTRO_VICTINI 0 // retail: 0
+#endif
+#if OAK_INTRO_VICTINI && !EXPANDED_SPECIES
+#error OAK_INTRO_VICTINI needs EXPANDED_SPECIES
+#endif
+
 // No "The sandstorm rages." etc. at the end of every turn; the weather animation and its damage still happen.
 #ifndef NO_WEATHER_TURN_MESSAGE
 #define NO_WEATHER_TURN_MESSAGE 0 // retail: 0
@@ -253,6 +263,9 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if EXPANDED_SPECIES != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if OAK_INTRO_VICTINI != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

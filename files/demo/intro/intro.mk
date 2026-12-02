@@ -69,8 +69,16 @@ INTRO_DEMO_FILES := \
 	intro_00000065.NCER \
 	intro_00000066.NANR
 
-$(INTRO_DEMO_NARC): $(addprefix $(INTRO_DEMO_DIR)/,$(INTRO_DEMO_FILES))
+# OAK_INTRO_VICTINI: Victini's sprite replaces the intro's Marill (members 63-65).
+OAK_INTRO_VICTINI_ON := $(filter-out 0,$(call expansion_setting,OAK_INTRO_VICTINI))
+OAK_INTRO_DIR := files/species_expansion/oak_intro
+OAK_INTRO_FILES := $(OAK_INTRO_DIR)/intro_00000063.NCLR $(OAK_INTRO_DIR)/intro_00000064.NCGR $(OAK_INTRO_DIR)/intro_00000065.NCER
+
+$(INTRO_DEMO_NARC): $(addprefix $(INTRO_DEMO_DIR)/,$(INTRO_DEMO_FILES)) include/expansion_config.h $(if $(OAK_INTRO_VICTINI_ON),$(OAK_INTRO_FILES))
 	$(NARC) -cf $@ --index-namespace $(INTRO_DEMO_DIR)
+ifneq ($(OAK_INTRO_VICTINI_ON),)
+	python3 tools/scripts/narc_replace.py $@ $@ 63=$(OAK_INTRO_DIR)/intro_00000063.NCLR 64=$(OAK_INTRO_DIR)/intro_00000064.NCGR 65=$(OAK_INTRO_DIR)/intro_00000065.NCER
+endif
 
 clean-intro:
 	$(RM) $(INTRO_DEMO_NARC)

@@ -1863,7 +1863,11 @@ static BOOL OakSpeech_DoMainTask(OakSpeechData *data) {
             G2_SetBlendBrightness(GX_BLEND_PLANEMASK_OBJ, data->playerPicShrinkAnimStep);
             if (data->playerPicShrinkAnimStep == 0) {
                 Sprite_SetAnimCtrlSeq(data->sprites[5], 2);
+#if OAK_INTRO_VICTINI
+                PlayCry(SPECIES_VICTINI, 0);
+#else
                 PlayCry(SPECIES_MARILL, 0);
+#endif
                 data->state = OAK_SPEECH_MAIN_STATE_WAIT_MARILL_CRY;
             }
         }

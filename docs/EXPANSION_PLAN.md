@@ -28,6 +28,7 @@ value, so the default build is still the retail game.
 | `MOVE_REMINDER_MENU` | 0 | "Remember" in the party menu opens the move relearner; `MOVE_REMINDER_NICKNAME` adds "Nickname" | `src/party_menu.c`, `src/start_menu.c` |
 | `SLOT_MACHINES` | 0 | The Japanese Game Corner slot machines next to Voltorb Flip: 1 the odd-numbered machines, 2 all | `asm/slot_machine.s` (overlay OVY_77), `files/slot_machine/` |
 | `EXPANDED_SPECIES` | 0 | 156 species after Arceus: Gen 5, Victini to Genesect | see below |
+| `OAK_INTRO_VICTINI` | 0 | Professor Oak's intro shows Victini (sprite and cry) instead of Marill; needs `EXPANDED_SPECIES` | `src/oaks_speech.c`, `files/demo/intro/intro.mk`, `files/species_expansion/oak_intro/` (`tools/scripts/make_oak_intro_sprite.py`) |
 
 `REUSABLE_TMS` and `INFINITE_TMS` overlap: turn on only one. The same goes for `SHINY_ODDS` and `SHINY_CHANCE_ODDS`.
 Text the patches change is in `files/expansion_overrides.json`: those rows are replaced or added only when their
