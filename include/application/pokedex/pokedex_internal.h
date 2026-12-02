@@ -111,11 +111,7 @@ enum {
     POKEDEXAPP_MAINSEQ_MAX = 93,
 };
 
-#if FAIRY_TYPE
-#define POKEDEX_WINDOW_COUNT 102 // and the search page's Fairy button
-#else
 #define POKEDEX_WINDOW_COUNT 101
-#endif
 
 #define POKEDEX_LIST_LEN (NATIONAL_DEX_COUNT + 25) // the list, then a page of blank entries
 

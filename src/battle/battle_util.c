@@ -4597,12 +4597,7 @@ int GetHeldItemModifier(BattleContext *ctx, int battlerId, int flag) {
 
 int GetNaturalGiftPower(BattleContext *ctx, int battlerId) {
     u16 itemNo = GetBattlerHeldItem(ctx, battlerId);
-#if NATURAL_GIFT_POWER_GEN6
-    int power = GetItemVar(ctx, itemNo, ITEM_NATURAL_GIFT_POWER);
-    return power != 0 ? power + 20 : 0; // 0: not a Berry, so Natural Gift fails
-#else
     return GetItemVar(ctx, itemNo, ITEM_NATURAL_GIFT_POWER);
-#endif
 }
 
 int GetNaturalGiftType(BattleContext *ctx, int battlerId) {

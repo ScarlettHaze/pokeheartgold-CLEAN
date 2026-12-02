@@ -1,22 +1,3 @@
 # National Dex numbers of the species EXPANDED_SPECIES adds (ranges a-b), in order. tools/scripts/import_species.py
 # reads this list.
 494-649   # Gen 5, Victini to Genesect
-# Later evolutions of Gen 1-5 Pokemon
-700       # Sylveon (Eevee)
-862       # Obstagoon (Galarian Linoone)
-863       # Perrserker (Galarian Meowth)
-864       # Cursola (Galarian Corsola)
-865       # Sirfetch'd (Galarian Farfetch'd)
-866       # Mr. Rime (Galarian Mr. Mime)
-867       # Runerigus (Galarian Yamask)
-899       # Wyrdeer (Stantler)
-900       # Kleavor (Scyther)
-901       # Ursaluna (Ursaring)
-902       # Basculegion (white-striped Basculin)
-903       # Sneasler (Hisuian Sneasel)
-904       # Overqwil (Hisuian Qwilfish)
-979       # Annihilape (Primeape)
-980       # Clodsire (Paldean Wooper)
-981       # Farigiraf (Girafarig)
-982       # Dudunsparce (Dunsparce)
-983       # Kingambit (Bisharp)

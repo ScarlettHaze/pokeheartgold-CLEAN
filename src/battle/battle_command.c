@@ -1260,11 +1260,7 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
         }
         totalExp = GetMonBaseStat(ctx->battleMons[ctx->battlerIdFainted].species, BASE_EXP_YIELD);
-#if EXP_FORMULA_SCALED
-        totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 5; // scaled per receiver in Task_GetExp
-#else
         totalExp = (totalExp * ctx->battleMons[ctx->battlerIdFainted].level) / 7;
-#endif
         // expMonsCnt counts only participants still standing, so it is 0 when the last one fainted with the foe.
         // The division by 0 then gives an unused value (only standing participants get gainedExp) and doesn't trap.
 #if EXP_SHARE_KEY_ITEM
@@ -1280,16 +1276,6 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
         } else
 #endif
-#if EXP_FORMULA_NO_SPLIT
-        // Gen 6 onwards: no splitting. Each Pokémon that battled gets it all, each Exp. Share holder half.
-        if (expShareMonsCnt) {
-            ctx->gainedExp = totalExp ? totalExp : 1;
-            ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
-        } else {
-            ctx->gainedExp = totalExp ? totalExp : 1;
-            ctx->partyGainedExp = 0;
-        }
-#else
         if (expShareMonsCnt) {
             ctx->gainedExp = (totalExp / 2) / expMonsCnt;
             if (ctx->gainedExp == 0) {
@@ -1306,7 +1292,6 @@ BOOL BtlCmd_CalcExpGain(BattleSystem *battleSystem, BattleContext *ctx) {
             }
             ctx->partyGainedExp = 0;
         }
-#endif
     } else {
         BattleScriptIncrementPointer(ctx, adrs);
     }
@@ -2836,11 +2821,7 @@ BOOL BtlCmd_TryDisable(BattleSystem *battleSystem, BattleContext *ctx) {
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledMove = ctx->moveTemp;
         // The counter runs down once at the end of every turn, this one included, and the effect ends a turn after it
         // reaches 0, so it lasts disabledTurns + 1 turns.
-#if DISABLE_TURNS
-        ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledTurns = DISABLE_TURNS - 1;
-#else
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.disabledTurns = BattleSystem_Random(battleSystem) % 4 + 3;
-#endif
     } else {
         BattleScriptIncrementPointer(ctx, adrs);
     }
@@ -2926,11 +2907,7 @@ BOOL BtlCmd_TryEncore(BattleSystem *battleSystem, BattleContext *ctx) {
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredMove = ctx->moveTemp;
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredMoveIndex = encoredMoveIndex;
         // Lasts encoredTurns + 1 turns, as for Disable above.
-#if ENCORE_TURNS
-        ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredTurns = ENCORE_TURNS - 1;
-#else
         ctx->battleMons[ctx->battlerIdTarget].moveEffectData.encoredTurns = BattleSystem_Random(battleSystem) % 5 + 3;
-#endif
     } else {
         ctx->moveStatusFlag |= 64;
         BattleScriptIncrementPointer(ctx, adrs);
@@ -6053,39 +6030,6 @@ extern TempStatsStruct sLevelUpStatNameParams;
 extern TempStatsStruct sLevelUpDiffStatParams;
 extern TempStatsStruct sLevelUpNewStatParams;
 
-#if EXP_FORMULA_SCALED
-static u32 IntSqrt64(u64 n) {
-    u64 result = 0;
-    u64 bit = (u64)1 << 62;
-    while (bit > n) {
-        bit >>= 2;
-    }
-    while (bit != 0) {
-        if (n >= result + bit) {
-            n -= result + bit;
-            result = (result >> 1) + bit;
-        } else {
-            result >>= 1;
-        }
-        bit >>= 2;
-    }
-    return (u32)result;
-}
-
-// x^2.5 in 16.16 fixed point
-static u64 PowTwoAndAHalf(u32 x) {
-    return (u64)x * x * IntSqrt64((u64)x << 32);
-}
-
-// Black/White experience scaling: exp * ((2L + 10) / (L + Lp + 10))^2.5 + 1, for a defeated Pokémon of level
-// defeatedLevel and a receiver of level receiverLevel.
-static u32 ScaleExpByLevels(u32 exp, u32 defeatedLevel, u32 receiverLevel) {
-    u64 top = PowTwoAndAHalf(2 * defeatedLevel + 10);
-    u64 bottom = PowTwoAndAHalf(defeatedLevel + receiverLevel + 10);
-    return (u32)(exp * top / bottom) + 1;
-}
-#endif
-
 static void Task_GetExp(SysTask *task, void *inData) {
     int i;
     int slot;
@@ -6144,7 +6088,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
         // "{0} gained {1} Exp. Points!"
         msg.id = msg_0197_00001;
 
-        if (GetMonData(mon, MON_DATA_HP, NULL) && MonLevelCanGainExp(GetMonData(mon, MON_DATA_LEVEL, NULL))) {
+        if (GetMonData(mon, MON_DATA_HP, NULL) && GetMonData(mon, MON_DATA_LEVEL, NULL) != 100) {
             if (data->ctx->expEarnFlags[side] & MaskOfFlagNo(slot)) {
                 totalExp = data->ctx->gainedExp;
             }
@@ -6152,12 +6096,6 @@ static void Task_GetExp(SysTask *task, void *inData) {
             if (MonSharesExp(mon, itemEffect)) {
                 totalExp += data->ctx->partyGainedExp;
             }
-
-#if EXP_FORMULA_SCALED
-            if (totalExp != 0) {
-                totalExp = ScaleExpByLevels(totalExp, data->ctx->battleMons[data->ctx->battlerIdFainted].level, GetMonData(mon, MON_DATA_LEVEL, NULL));
-            }
-#endif
 
             if (itemEffect == HOLD_EFFECT_EXP_UP) {
                 totalExp = totalExp * 150 / 100;
@@ -6179,9 +6117,6 @@ static void Task_GetExp(SysTask *task, void *inData) {
 
             u32 newExp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
             data->tempData[DATA_GET_EXP_PREV_PROGRESS_TO_NEXT_LEVEL] = newExp - GetMonBaseExperienceAtCurrentLevel(mon);
-#if LEVEL_CAP_VAR
-            totalExp = LevelCap_LimitExp(GetMonData(mon, MON_DATA_SPECIES, NULL), newExp, newExp + totalExp) - newExp;
-#endif
             newExp += totalExp;
 
             if (slot == data->ctx->selectedMonIndex[expBattler]) {
@@ -6777,26 +6712,13 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         return FALSE;
     }
     totalExp = GetMonBaseStat(ctx->battleMons[battlerId].species, BASE_EXP_YIELD);
-#if EXP_FORMULA_SCALED
-    totalExp = (totalExp * ctx->battleMons[battlerId].level) / 5; // scaled per receiver in Task_GetExp
-#else
     totalExp = (totalExp * ctx->battleMons[battlerId].level) / 7;
-#endif
 #if EXP_SHARE_KEY_ITEM
     if (ExpShare_IsOn()) {
         ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
         ctx->gainedExp = totalExp - totalExp / 2 ? totalExp - totalExp / 2 : 1;
     } else
 #endif
-#if EXP_FORMULA_NO_SPLIT
-    if (expShareMonsCnt) {
-        ctx->gainedExp = totalExp ? totalExp : 1;
-        ctx->partyGainedExp = totalExp / 2 ? totalExp / 2 : 1;
-    } else {
-        ctx->gainedExp = totalExp ? totalExp : 1;
-        ctx->partyGainedExp = 0;
-    }
-#else
     if (expShareMonsCnt) {
         ctx->gainedExp = (totalExp / 2) / expMonsCnt ? (totalExp / 2) / expMonsCnt : 1;
         ctx->partyGainedExp = (totalExp / 2) / expShareMonsCnt ? (totalExp / 2) / expShareMonsCnt : 1;
@@ -6804,7 +6726,6 @@ static BOOL CatchExp_Start(GetterWork *catchWork, int battlerId) {
         ctx->gainedExp = totalExp / expMonsCnt ? totalExp / expMonsCnt : 1;
         ctx->partyGainedExp = 0;
     }
-#endif
     ctx->battlerIdFainted = battlerId;
 
     ctx->getterWork = Heap_Alloc(HEAP_ID_BATTLE, sizeof(GetterWork));
@@ -7433,11 +7354,7 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         switch (ctx->itemTemp) {
         case ITEM_NET_BALL: {
             if (targetMonType1 == TYPE_WATER || targetMonType2 == TYPE_WATER || targetMonType1 == TYPE_BUG || targetMonType2 == TYPE_BUG) {
-#if MODERN_BALL_MULTIPLIERS
-                ballMultiplier = 35; // Gen 7 onwards
-#else
                 ballMultiplier = 30;
-#endif
                 break;
             }
             break;
@@ -7449,14 +7366,6 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
             break;
         case ITEM_NEST_BALL:
             u8 level = ctx->battleMons[ctx->battlerIdTarget].level;
-#if MODERN_BALL_MULTIPLIERS
-            // Gen 5 onwards: (41 - level)/10 while that is above 1, so up to level 30 (x1.1 there).
-            if (level <= 30) {
-                ballMultiplier = 41 - level;
-                break;
-            }
-            break;
-#endif
             if (level < 40) {
                 // Up to a 40/10 multiplier (x4).
                 ballMultiplier = 40 - level;
@@ -7471,21 +7380,12 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
         }
         case ITEM_REPEAT_BALL:
             if (BattleSystem_CheckMonCaught(bsys, ctx->battleMons[ctx->battlerIdTarget].species) == TRUE) {
-#if MODERN_BALL_MULTIPLIERS
-                ballMultiplier = 35; // Gen 7 onwards
-#else
                 ballMultiplier = 30;
-#endif
             }
             break;
         case ITEM_TIMER_BALL:
-#if MODERN_BALL_MULTIPLIERS
-            // Gen 5 onwards: 1 + 0.3 per turn (1229/4096).
-            ballMultiplier = 10 + ctx->totalTurns * 3;
-#else
             // Use the (turn count + 10)/10 as the multiplier.
             ballMultiplier = ctx->totalTurns + 10;
-#endif
 
             // Then cap it at 40/10 multiplier (x4).
             if (ballMultiplier > 40) {
@@ -7494,20 +7394,12 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
             break;
         case ITEM_DUSK_BALL:
             if (BattleSystem_GetTimezone(bsys) == RTC_TIMEOFDAY_NITE || BattleSystem_GetTimezone(bsys) == RTC_TIMEOFDAY_LATE || BattleSystem_GetTerrainId(bsys) == TERRAIN_CAVE) {
-#if MODERN_BALL_MULTIPLIERS
-                ballMultiplier = 30; // Gen 7 onwards
-#else
                 ballMultiplier = 35;
-#endif
             }
             break;
         case ITEM_QUICK_BALL:
             if (ctx->totalTurns < 1) {
-#if MODERN_BALL_MULTIPLIERS
-                ballMultiplier = 50; // Gen 5 onwards
-#else
                 ballMultiplier = 40;
-#endif
             }
             break;
 

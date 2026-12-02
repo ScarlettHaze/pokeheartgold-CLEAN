@@ -380,32 +380,6 @@ BOOL Battle_BattleMain(OverlayManager *man) {
     return battleSystem->battleFinished;
 }
 
-#if RESTORE_HELD_ITEMS_AFTER_BATTLE
-// RESTORE_HELD_ITEMS_AFTER_BATTLE (Gen 9): each of the player's Pokémon gets back the item it held before the battle,
-// if it was used up, knocked off, stolen or swapped. Berries stay used. An item it gained in a wild battle (Thief,
-// Trick) goes to the Bag instead; one from a trainer is gone. A Pokémon that held nothing keeps what it got (Pickup).
-static void BattleSystem_RestoreHeldItems(BattleSystem *battleSystem, BattleSetup *setup) {
-    Party *before = setup->party[BATTLER_PLAYER];
-    Party *after = battleSystem->trainerParty[BATTLER_PLAYER];
-    int count = Party_GetCount(before); // a Pokémon caught in the battle joins after these
-    if (Party_GetCount(after) < count) {
-        return;
-    }
-    for (int slot = 0; slot < count; slot++) {
-        Pokemon *mon = Party_GetMonByIndex(after, slot);
-        u16 oldItem = GetMonData(Party_GetMonByIndex(before, slot), MON_DATA_HELD_ITEM, NULL);
-        u16 newItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
-        if (oldItem == ITEM_NONE || oldItem == newItem || ItemIdIsBerry(oldItem)) {
-            continue;
-        }
-        if (newItem != ITEM_NONE && !(battleSystem->battleType & BATTLE_TYPE_TRAINER)) {
-            Bag_AddItem(battleSystem->bag, newItem, 1, HEAP_ID_BATTLE);
-        }
-        SetMonData(mon, MON_DATA_HELD_ITEM, &oldItem);
-    }
-}
-#endif
-
 
 void Battle_BattleExit(OverlayManager *man) {
     BattleSystem *battleSystem = OverlayManager_GetData(man);
@@ -430,9 +404,6 @@ void Battle_BattleExit(OverlayManager *man) {
     }
     SetMasterBrightnessByColor(PM_LCD_TOP, color);
     SetMasterBrightnessByColor(PM_LCD_BOTTOM, color);
-#if RESTORE_HELD_ITEMS_AFTER_BATTLE
-    BattleSystem_RestoreHeldItems(battleSystem, setup);
-#endif
     BattleSystem_TryChangeForm(battleSystem);
     if (battleSystem->battleOutcomeFlag != BATTLE_OUTCOME_MON_CAUGHT) {
         BattleSystem_EmptyMonFunc(battleSystem, Party_GetMonByIndex(battleSystem->trainerParty[1], 0));

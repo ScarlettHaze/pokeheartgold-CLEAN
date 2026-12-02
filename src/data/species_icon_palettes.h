@@ -157,22 +157,4 @@ static const u8 sNewSpeciesIconPalettes[] = {
     0, // KELDEO
     1, // MELOETTA
     2, // GENESECT
-    0, // SYLVEON
-    0, // OBSTAGOON
-    0, // PERRSERKER
-    0, // CURSOLA
-    1, // SIRFETCHD
-    0, // MR_RIME
-    2, // RUNERIGUS
-    0, // WYRDEER
-    2, // KLEAVOR
-    2, // URSALUNA
-    1, // BASCULEGION
-    2, // SNEASLER
-    2, // OVERQWIL
-    0, // ANNIHILAPE
-    0, // CLODSIRE
-    0, // FARIGIRAF
-    0, // DUDUNSPARCE
-    0, // KINGAMBIT
 };

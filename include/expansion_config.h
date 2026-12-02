@@ -10,31 +10,7 @@
 //
 // A new setting must also get a check at the bottom that sets EXPANSION_CHANGES_GAME when it differs from retail.
 
-// ---- Data formats ----
-
-// Level-up learnset entries become a 16-bit move and a 16-bit level instead of a 9-bit move and a 7-bit level,
-// so any move ID can be learned by level up, and a learnset can hold up to 40 moves instead of 20.
-// files/poketool/personal/wotbl.json is unchanged; only the built archive and the code reading it change.
-#ifndef EXPANDED_LEARNSETS
-#define EXPANDED_LEARNSETS 0 // retail: 0
-#endif
-
 // ---- Rules ----
-
-// Friendship needed for friendship evolutions (Golbat, Chansey, Eevee, ...). Later games use 160.
-#ifndef FRIENDSHIP_EVOLUTION_THRESHOLD
-#define FRIENDSHIP_EVOLUTION_THRESHOLD 220 // retail: 220
-#endif
-
-// Highest EV in one stat that vitamins (HP Up, Protein, ...) can reach. Later games use 252.
-#ifndef VITAMIN_EV_CAP
-#define VITAMIN_EV_CAP 100 // retail: 100
-#endif
-
-// Poisoned Pokémon lose 1 HP every 4 steps outside battle. 0 turns this off, as in later games.
-#ifndef OVERWORLD_POISON_DAMAGE
-#define OVERWORLD_POISON_DAMAGE 1 // retail: 1
-#endif
 
 // TMs aren't used up when taught, like HMs.
 #ifndef REUSABLE_TMS
@@ -45,53 +21,6 @@
 // either way.
 #ifndef DELETABLE_HMS
 #define DELETABLE_HMS 0 // retail: 0
-#endif
-
-// A level cap: the script variable (a VAR_* from include/constants/vars.h) that holds the highest level Pokémon can
-// reach through experience. 0 in that variable, or a value above MAX_LEVEL, means no cap; scripts raise it with
-// SetVar as the story goes on. Pokémon at the cap gain no experience from battles (and, like level 100 Pokémon in
-// this game, no EVs from battles either), the Day Care or the Pokéwalker; Pokémon already above it keep their
-// experience. 0 here turns the feature off.
-#ifndef LEVEL_CAP_VAR
-#define LEVEL_CAP_VAR 0 // retail: 0
-#endif
-
-// With a level cap, Rare Candies stop at the cap too. 0 lets them go up to MAX_LEVEL. This only matters when
-// LEVEL_CAP_VAR is set, so it has no check of its own at the bottom.
-#ifndef LEVEL_CAP_LIMITS_RARE_CANDY
-#define LEVEL_CAP_LIMITS_RARE_CANDY 1 // retail: 1
-#endif
-
-// A Rare Candy can still be used on a Pokémon at its cap (the level cap with LEVEL_CAP_LIMITS_RARE_CANDY, else level
-// 100) when the Pokémon can evolve by level: it evolves without gaining a level.
-#ifndef RARE_CANDY_EVOLVES_AT_CAP
-#define RARE_CANDY_EVOLVES_AT_CAP 0 // retail: 0
-#endif
-
-// Experience formula. 4: retail, base experience x level / 7, the same for every Pokémon that gets a share.
-// 5: as in Black/White, base experience x level / 5, scaled by ((2L + 10) / (L + Lp + 10))^2.5 + 1, where L is the
-// defeated Pokémon's level and Lp the receiver's, so lower-level Pokémon get more and higher-level ones less. It is
-// computed with integers (no floating point, which the DS does in software) and can differ from Black/White by a
-// point because the trainer bonus is applied after the + 1.
-// 6: as in X/Y, base experience x level / 7 without the scaling, and not split: every Pokémon that battled gets it
-// all, and an Exp. Share holder half. 7: as in Sun/Moon onwards, the scaled formula of 5 without splitting.
-#ifndef EXPERIENCE_FORMULA_GEN
-#define EXPERIENCE_FORMULA_GEN 4 // retail: 4
-#endif
-#if EXPERIENCE_FORMULA_GEN < 4 || EXPERIENCE_FORMULA_GEN > 7
-#error EXPERIENCE_FORMULA_GEN must be 4, 5, 6 or 7
-#endif
-#define EXP_FORMULA_SCALED   (EXPERIENCE_FORMULA_GEN == 5 || EXPERIENCE_FORMULA_GEN == 7)
-#define EXP_FORMULA_NO_SPLIT (EXPERIENCE_FORMULA_GEN >= 6)
-
-// How many turns Encore and Disable last, counting the turn they're used. 0 keeps the retail random lengths (Encore
-// 4-8 turns, Disable 4-7); later games use Encore 3 and Disable 4. (hg-engine stores 3 and 4 straight into the turn
-// counters, but a counter of N lasts N + 1 turns here, so its Encore and Disable last a turn longer than intended.)
-#ifndef ENCORE_TURNS
-#define ENCORE_TURNS 0 // retail: 0
-#endif
-#ifndef DISABLE_TURNS
-#define DISABLE_TURNS 0 // retail: 0
 #endif
 
 // Fast text: when not 0, text always prints at the fastest speed whatever the option says, and this many characters
@@ -106,12 +35,6 @@
 #endif
 #if NEW_GAME_TEXT_SPEED < 0 || NEW_GAME_TEXT_SPEED > 2
 #error NEW_GAME_TEXT_SPEED must be 0, 1 or 2
-#endif
-
-// The Bag can't be used in trainer battles ("Items can't be used here", as in link battles). Opponents still use
-// their items.
-#ifndef NO_ITEMS_IN_TRAINER_BATTLES
-#define NO_ITEMS_IN_TRAINER_BATTLES 0 // retail: 0
 #endif
 
 // A Pokémon is shiny when its personality and its trainer's ID XOR to less than this, out of 65536: 8 is 1 in 8192,
@@ -141,85 +64,13 @@
 #define STATIC_HP_BAR 0 // retail: 0
 #endif
 
-// When a Pokémon faints, the Pokémon on the other side still standing play their animation and cry (Gen 5 onwards).
-// Not in link battles.
-#ifndef VICTORY_POSE
-#define VICTORY_POSE 0 // retail: 0
-#endif
-
-// On the summary's stats page, L shows the Pokémon's EVs, R its IVs and SELECT its stats again; the page title says
-// which (SKILLS, EVs or IVs). In the "L=A" button mode L and R aren't available, so only SELECT works there.
-#ifndef EV_IV_SUMMARY
-#define EV_IV_SUMMARY 0 // retail: 0
-#endif
-
-// Field message boxes (scripts, fishing, follow-Pokémon chats) are see-through: their layer is alpha-blended over the
-// map, at TRANSPARENT_TEXTBOX_OPACITY sixteenths. Any text box frame style works.
-#ifndef TRANSPARENT_TEXTBOX
-#define TRANSPARENT_TEXTBOX 0 // retail: 0
-#endif
-#ifndef TRANSPARENT_TEXTBOX_OPACITY
-#define TRANSPARENT_TEXTBOX_OPACITY 12 // out of 16
-#endif
-#if TRANSPARENT_TEXTBOX_OPACITY < 1 || TRANSPARENT_TEXTBOX_OPACITY > 16
-#error TRANSPARENT_TEXTBOX_OPACITY must be 1 to 16
-#endif
-
-// Walking in grass or surfing, WILD_DOUBLE_BATTLE_CHANCE percent of encounters are two wild Pokémon at once, when the
-// party has two Pokémon that can battle. Poké Balls can be thrown once only one of them is left.
-#ifndef WILD_DOUBLE_BATTLES
-#define WILD_DOUBLE_BATTLES 0 // retail: 0
-#endif
-#ifndef WILD_DOUBLE_BATTLE_CHANCE
-#define WILD_DOUBLE_BATTLE_CHANCE 10 // percent
-#endif
-// With WILD_DOUBLE_BATTLES, two wild Pokémon can also appear when only one party Pokémon can battle: it fights both
-// on its own, the second place on the player's side staying empty.
-#ifndef WILD_DOUBLE_BATTLES_SOLO
-#define WILD_DOUBLE_BATTLES_SOLO 0 // retail: 0
-#endif
-#if WILD_DOUBLE_BATTLES_SOLO && !WILD_DOUBLE_BATTLES
-#error WILD_DOUBLE_BATTLES_SOLO needs WILD_DOUBLE_BATTLES
-#endif
-
-// The player's Pokémon get Sword and Shield's friendship bonuses in battle (not in link, Safari, Battle Frontier or
-// Pal Park battles). Friendship 180+: 10% chance to survive a hit that would knock it out, with 1 HP. 220+: 15% to
-// survive, 20% to cure its own status at the end of a turn, 20% more Exp. 255: 20% to survive, attacks on it are
-// 10 points less accurate, and its critical-hit chance is doubled. hg-engine's FRIENDSHIP_EFFECTS has only the
-// accuracy part.
-#ifndef FRIENDSHIP_EFFECTS
-#define FRIENDSHIP_EFFECTS 0 // retail: 0
-#endif
-
-// The type chart of this generation: 4 is the game's, 6 or more drops Steel's resistance to Ghost and Dark (the Gen 6
-// change that doesn't need the Fairy type, which doesn't exist here). The AI's type checks use the same chart.
-#ifndef TYPE_EFFECTIVENESS_GEN
-#define TYPE_EFFECTIVENESS_GEN 4 // retail: 4
-#endif
-#if TYPE_EFFECTIVENESS_GEN < 4
-#error TYPE_EFFECTIVENESS_GEN must be 4 or more
-#endif
-
-// 174 more species after Arceus: Gen 5 (Victini to Genesect) and the later evolutions of Gen 1-5 Pokémon, such as
-// Sylveon, Kleavor and Kingambit (files/species_expansion: the list, the data imported from hg-engine and the
-// stand-ins for moves, abilities and items the game doesn't have). The eggs and form IDs move after the new species,
-// so the save format changes: a save from another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new
-// species can't be found in the game, and the regional forms that some of the evolutions come from
+// 156 more species after Arceus: Gen 5, Victini to Genesect (files/species_expansion: the list, the data imported
+// from hg-engine and the stand-ins for moves, abilities and items the game doesn't have). Each one's species ID is its
+// National Dex number. The eggs and form IDs move after the new species, so the save format changes: a save from
+// another build doesn't load. The ROM becomes 2 Gbit. Not done yet: the new species can't be found in the game
 // (docs/EXPANSION_PLAN.md).
 #ifndef EXPANDED_SPECIES
 #define EXPANDED_SPECIES 0 // retail: 0
-#endif
-
-// The Fairy type, in the "???" slot (type 9) as hg-engine does: its Gen 6 matchups, name, icons and move button
-// colours. Charm, Sweet Kiss and Moonlight become Fairy-type, Curse (the one "???" move) becomes Ghost-type as in
-// Gen 5, and the Pokémon that gained the type in Gen 6 get it (FAIRY_RETYPE in the species and move data).
-#ifndef FAIRY_TYPE
-#define FAIRY_TYPE 0 // retail: 0
-#endif
-#if FAIRY_TYPE
-#define FAIRY_RETYPE(gen6, retail) gen6
-#else
-#define FAIRY_RETYPE(gen6, retail) retail
 #endif
 
 // No "The sandstorm rages." etc. at the end of every turn; the weather animation and its damage still happen.
@@ -227,37 +78,10 @@
 #define NO_WEATHER_TURN_MESSAGE 0 // retail: 0
 #endif
 
-// The abilities of the whole party (not just the lead) raise the odds and quality of items from Rock Smash.
-#ifndef ROCK_SMASH_WHOLE_PARTY
-#define ROCK_SMASH_WHOLE_PARTY 0 // retail: 0
-#endif
-
-// Natural Gift is 20 stronger with every Berry, as from Gen 6 on (60 becomes 80, and so on).
-#ifndef NATURAL_GIFT_POWER_GEN6
-#define NATURAL_GIFT_POWER_GEN6 0 // retail: 0
-#endif
-
-// Held items used up or lost in battle come back afterwards, except Berries (Gen 9). See BattleSystem_RestoreHeldItems.
-#ifndef RESTORE_HELD_ITEMS_AFTER_BATTLE
-#define RESTORE_HELD_ITEMS_AFTER_BATTLE 0 // retail: 0
-#endif
-
 // Critical captures (Gen 5 onwards): once more than 30 Pokémon are caught, a throw can be critical, and then a single
 // shake check decides it. The chance grows with the number caught.
 #ifndef CRITICAL_CAPTURE
 #define CRITICAL_CAPTURE 0 // retail: 0
-#endif
-
-// Later games' Poké Ball multipliers: Net and Repeat Ball 3.5x, Dusk Ball 3x, Quick Ball 5x, Nest Ball (41 - level)/10
-// below level 30, Timer Ball 1 + 0.3 per turn (up to 4x), and the Moon Ball's 4x only for Pokémon that evolve with a
-// Moon Stone, not their whole families.
-#ifndef MODERN_BALL_MULTIPLIERS
-#define MODERN_BALL_MULTIPLIERS 0 // retail: 0
-#endif
-
-// The friendship a Pokémon caught in a Friend Ball starts with: 200 in Gens 2-7, 150 from Gen 8 on.
-#ifndef FRIEND_BALL_FRIENDSHIP
-#define FRIEND_BALL_FRIENDSHIP 200 // retail: 200
 #endif
 
 // ---- Options from the InfiniteTMs, RepelPrompt, ExpShare, CatchExp, ShinyChance and SlotMachines patches ----
@@ -304,7 +128,7 @@
 #endif
 
 // Catching a Pokémon gives Experience to the Pokémon that battled it, as if it had fainted (X/Y onwards). It comes
-// after "Gotcha!", before the Pokédex entry and the nickname, and follows EXPERIENCE_FORMULA_GEN and the Exp. Share
+// after "Gotcha!", before the Pokédex entry and the nickname, and goes through the Exp. Share
 // (held, or with EXP_SHARE_KEY_ITEM on, the whole team).
 #ifndef CATCH_EXPERIENCE
 #define CATCH_EXPERIENCE 0 // retail: 0
@@ -374,43 +198,16 @@
 // ---- Whether the game differs from retail ----
 
 // One check per setting: the assembler's preprocessor can't take a long joined condition.
-#if EXPANDED_LEARNSETS != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if FRIENDSHIP_EVOLUTION_THRESHOLD != 220
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if VITAMIN_EV_CAP != 100
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if OVERWORLD_POISON_DAMAGE != 1
-#define EXPANSION_CHANGES_GAME 1
-#endif
 #if REUSABLE_TMS != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if DELETABLE_HMS != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
-#if LEVEL_CAP_VAR != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if EXPERIENCE_FORMULA_GEN != 4
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if ENCORE_TURNS != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if DISABLE_TURNS != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
 #if FAST_TEXT_CHARS_PER_FRAME != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if NEW_GAME_TEXT_SPEED != 1
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if NO_ITEMS_IN_TRAINER_BATTLES != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if SHINY_ODDS != 8
@@ -446,55 +243,13 @@
 #if SLOT_MACHINES != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
-#if RARE_CANDY_EVOLVES_AT_CAP != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
 #if STATIC_HP_BAR != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if NO_WEATHER_TURN_MESSAGE != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
-#if ROCK_SMASH_WHOLE_PARTY != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if NATURAL_GIFT_POWER_GEN6 != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if RESTORE_HELD_ITEMS_AFTER_BATTLE != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
 #if CRITICAL_CAPTURE != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if MODERN_BALL_MULTIPLIERS != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if FRIEND_BALL_FRIENDSHIP != 200
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if VICTORY_POSE != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if EV_IV_SUMMARY != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if TRANSPARENT_TEXTBOX != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if WILD_DOUBLE_BATTLES != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if WILD_DOUBLE_BATTLES_SOLO != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if FRIENDSHIP_EFFECTS != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if TYPE_EFFECTIVENESS_GEN != 4
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if FAIRY_TYPE != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if EXPANDED_SPECIES != 0

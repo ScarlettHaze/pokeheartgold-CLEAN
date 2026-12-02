@@ -67,11 +67,7 @@ BOOL CanUseItemOnPokemon(Pokemon *mon, u16 itemID, s32 moveIdx, enum HeapID heap
         return TRUE;
     }
 
-#if RARE_CANDY_EVOLVES_AT_CAP
-    if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP) && (GetMonData(mon, MON_DATA_LEVEL, NULL) < GetRareCandyLevelCap() || RareCandy_EvolvesAtCap(mon))) {
-#else
-    if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP) && GetMonData(mon, MON_DATA_LEVEL, NULL) < GetRareCandyLevelCap()) {
-#endif
+    if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP) && GetMonData(mon, MON_DATA_LEVEL, NULL) < MAX_LEVEL) {
         Heap_Free(itemData);
         return TRUE;
     }
@@ -296,7 +292,7 @@ BOOL UseItemOnPokemon(Pokemon *mon, u16 itemID, u16 moveIdx, u16 location, enum 
 
     sp5C = GetMonData(mon, MON_DATA_LEVEL, NULL);
     if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_LEVEL_UP)) {
-        if (sp5C < GetRareCandyLevelCap()) {
+        if (sp5C < MAX_LEVEL) {
             AddMonData(mon, MON_DATA_EXPERIENCE, CalcMonExpToNextLevel(mon));
             CalcMonLevelAndStats(mon);
             if (sp54 == 0) {
@@ -305,11 +301,6 @@ BOOL UseItemOnPokemon(Pokemon *mon, u16 itemID, u16 moveIdx, u16 location, enum 
             }
             hadEffect = TRUE;
         }
-#if RARE_CANDY_EVOLVES_AT_CAP
-        else if (RareCandy_EvolvesAtCap(mon)) {
-            hadEffect = TRUE; // no level, but the party menu evolves it
-        }
-#endif
         effectFound = TRUE;
     }
 

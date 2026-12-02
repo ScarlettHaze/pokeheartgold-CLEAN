@@ -15,18 +15,7 @@
 #include "sound_chatot.h"
 
 // A level-up learnset is a list of entries, each holding a move and the level it's learned at, ending with
-// LEVEL_UP_LEARNSET_END. EXPANDED_LEARNSETS (expansion_config.h) widens the entries.
-#if EXPANDED_LEARNSETS
-typedef u32 LevelUpLearnsetEntry;
-
-#define LEVEL_UP_LEARNSET_END 0xFFFFFFFF
-#define LEVEL_UP_LEARNSET_MAX 41
-
-#define LEVEL_UP_LEARNSET_MOVEID_MASK  0x0000FFFF
-#define LEVEL_UP_LEARNSET_MOVEID_SHIFT 0
-#define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFFFF0000
-#define LEVEL_UP_LEARNSET_LEVEL_SHIFT  16
-#else
+// LEVEL_UP_LEARNSET_END.
 typedef u16 LevelUpLearnsetEntry;
 
 #define LEVEL_UP_LEARNSET_END 0xFFFF
@@ -36,33 +25,9 @@ typedef u16 LevelUpLearnsetEntry;
 #define LEVEL_UP_LEARNSET_MOVEID_SHIFT 0
 #define LEVEL_UP_LEARNSET_LEVEL_MASK   0xFE00
 #define LEVEL_UP_LEARNSET_LEVEL_SHIFT  9
-#endif
 
 #define LEVEL_UP_LEARNSET_MOVE(x) ((u16)(((x) & LEVEL_UP_LEARNSET_MOVEID_MASK) >> LEVEL_UP_LEARNSET_MOVEID_SHIFT))
 #define LEVEL_UP_LEARNSET_LVL(x)  (((x) & LEVEL_UP_LEARNSET_LEVEL_MASK) >> LEVEL_UP_LEARNSET_LEVEL_SHIFT)
-
-// Level cap (LEVEL_CAP_VAR in expansion_config.h). Without one the cap is MAX_LEVEL.
-#if LEVEL_CAP_VAR
-u32 GetLevelCap(void);
-u32 LevelCap_LimitExp(u16 species, u32 oldExp, u32 newExp);
-#define MonLevelCanGainExp(level) ((level) < GetLevelCap())
-#else
-#define GetLevelCap()             MAX_LEVEL
-#define MonLevelCanGainExp(level) ((level) != MAX_LEVEL)
-#endif
-
-#if LEVEL_CAP_VAR && LEVEL_CAP_LIMITS_RARE_CANDY
-#define GetRareCandyLevelCap() GetLevelCap()
-#else
-#define GetRareCandyLevelCap() MAX_LEVEL
-#endif
-
-// RARE_CANDY_EVOLVES_AT_CAP: a Rare Candy on a Pokémon at GetRareCandyLevelCap() that can evolve by level evolves it.
-#if RARE_CANDY_EVOLVES_AT_CAP
-#define RareCandy_EvolvesAtCap(mon) (GetMonData(mon, MON_DATA_LEVEL, NULL) >= GetRareCandyLevelCap() && GetMonEvolution(NULL, mon, EVOCTX_LEVELUP, 0, NULL) != SPECIES_NONE)
-#else
-#define RareCandy_EvolvesAtCap(mon) FALSE
-#endif
 
 #define MOVE_APPEND_FULL  0xFFFFu
 #define MOVE_APPEND_KNOWN 0xFFFEu

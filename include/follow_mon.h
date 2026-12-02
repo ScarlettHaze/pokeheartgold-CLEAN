@@ -13,7 +13,7 @@
 #if EXPANDED_SPECIES
 // The following Pokemon of the species after Arceus come after the retail ones: their models (overworld model index,
 // so tp_param row, and mmodel member MMODEL_FOLLOWER_MON_BASE + index) after the 566 retail ones, and their sprites
-// after the last retail sprite (src/data/species_follow_sprites.h).
+// after the last retail sprite (asm/include/species_follow_sprites.inc).
 #define FOLLOWER_MON_FIRST_NEW_SPECIES        566
 #define SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES 1050
 #define SPRITE_FOLLOWER_MON_LAST_NEW_SPECIES  (SPRITE_FOLLOWER_MON_FIRST_NEW_SPECIES + MAX_SPECIES - (SPECIES_ARCEUS + 1))

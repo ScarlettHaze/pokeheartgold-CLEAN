@@ -31,7 +31,7 @@ import struct
 import sys
 
 LAST_RETAIL_SPECIES = 493  # SPECIES_ARCEUS
-# LEVEL_UP_LEARNSET_MAX less the terminator: 20, or 40 with EXPANDED_LEARNSETS (wotbl.mk passes it)
+# LEVEL_UP_LEARNSET_MAX less the terminator: 20 (wotbl.mk passes it)
 LEVEL_UP_MOVES_MAX = 20
 EGG_MOVES_MAX = 16  # MAX_EGG_MOVES
 EVOS_PER_SPECIES_MAX = 7  # MAX_EVOS_PER_POKE

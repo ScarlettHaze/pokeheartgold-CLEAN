@@ -15,7 +15,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x01A8, // AMBIPOM
     0x0638, // AMOONGUSS
     0x00B5, // AMPHAROS
-    0x0680, // ANNIHILAPE
     0x015B, // ANORITH
     0x0018, // ARBOK
     0x003B, // ARCANINE
@@ -35,7 +34,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0157, // BALTOY
     0x0162, // BANETTE
     0x0153, // BARBOACH
-    0x067D, // BASCLEGION
     0x060F, // BASCULIN
     0x019B, // BASTIODON
     0x0099, // BAYLEEF
@@ -95,7 +93,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0024, // CLEFABLE
     0x0023, // CLEFAIRY
     0x00AD, // CLEFFA
-    0x0681, // CLODSIRE
     0x005B, // CLOYSTER
     0x0667, // COBALION
     0x061C, // COFAGRIGUS
@@ -116,7 +113,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0650, // CRYOGONAL
     0x064E, // CUBCHOO
     0x0068, // CUBONE
-    0x0676, // CURSOLA
     0x009B, // CYNDAQUIL
     0x01EB, // DARKRAI
     0x0614, // DARMANITAN
@@ -144,7 +140,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0060, // DROWZEE
     0x0656, // DRUDDIGON
     0x062D, // DUCKLETT
-    0x0683, // DUDUNSPARS
     0x0033, // DUGTRIO
     0x00CE, // DUNSPARCE
     0x062B, // DUOSION
@@ -175,7 +170,6 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0067, // EXEGGUTOR
     0x0127, // EXPLOUD
     0x0053, // FARFETCH’D
-    0x0682, // FARIGIRAF
     0x0016, // FEAROW
     0x015D, // FEEBAS
     0x00A0, // FERALIGATR
@@ -276,12 +270,10 @@ static const u16 sECMenu_Pokemon_AtoL[] = {
     0x0635, // KARRABLAST
     0x0160, // KECLEON
     0x0670, // KELDEO
-    0x0684, // KINGAMBIT
     0x00E6, // KINGDRA
     0x0063, // KINGLER
     0x0119, // KIRLIA
     0x0641, // KLANG
-    0x067B, // KLEAVOR
     0x0640, // KLINK
     0x0642, // KLINKLANG
     0x006D, // KOFFING
@@ -380,7 +372,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x0187, // MONFERNO
     0x019E, // MOTHIM
     0x007A, // MR. MIME
-    0x0678, // MR. RIME
     0x0102, // MUDKIP
     0x0059, // MUK
     0x01BE, // MUNCHLAX
@@ -401,14 +392,12 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x012B, // NOSEPASS
     0x0142, // NUMEL
     0x0112, // NUZLEAF
-    0x0674, // OBSTAGOON
     0x00E0, // OCTILLERY
     0x002B, // ODDISH
     0x008A, // OMANYTE
     0x008B, // OMASTAR
     0x005F, // ONIX
     0x05DE, // OSHAWOTT
-    0x067F, // OVERQWIL
     0x01A1, // PACHIRISU
     0x01E4, // PALKIA
     0x0601, // PALPITOAD
@@ -420,7 +409,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x05E1, // PATRAT
     0x0659, // PAWNIARD
     0x0117, // PELIPPER
-    0x0675, // PERRSERKER
     0x0035, // PERSIAN
     0x060D, // PETILIL
     0x00E7, // PHANPY
@@ -481,7 +469,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x0197, // ROSERADE
     0x01DF, // ROTOM
     0x065C, // RUFFLET
-    0x0679, // RUNERIGUS
     0x012E, // SABLEYE
     0x0175, // SALAMENCE
     0x05E0, // SAMUROTT
@@ -525,7 +512,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x05ED, // SIMIPOUR
     0x05E9, // SIMISAGE
     0x05EB, // SIMISEAR
-    0x0677, // SIRFETCH’D
     0x00E3, // SKARMORY
     0x00BC, // SKIPLOOM
     0x012C, // SKITTY
@@ -540,7 +526,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x00EB, // SMEARGLE
     0x00EE, // SMOOCHUM
     0x00D7, // SNEASEL
-    0x067E, // SNEASLER
     0x05D8, // SNIVY
     0x008F, // SNORLAX
     0x0169, // SNORUNT
@@ -578,7 +563,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x0115, // SWELLOW
     0x00DC, // SWINUB
     0x05F9, // SWOOBAT
-    0x0673, // SYLVEON
     0x0114, // TAILLOW
     0x0072, // TANGELA
     0x01D1, // TANGROWTH
@@ -615,7 +599,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x00C5, // UMBREON
     0x05F2, // UNFEZANT
     0x00C9, // UNOWN
-    0x067C, // URSALUNA
     0x00D9, // URSARING
     0x01E0, // UXIE
     0x0630, // VANILLISH
@@ -659,7 +642,6 @@ static const u16 sECMenu_Pokemon_MtoZ[] = {
     0x019D, // WORMADAM
     0x0109, // WURMPLE
     0x0168, // WYNAUT
-    0x067A, // WYRDEER
     0x00B2, // XATU
     0x061B, // YAMASK
     0x00C1, // YANMA

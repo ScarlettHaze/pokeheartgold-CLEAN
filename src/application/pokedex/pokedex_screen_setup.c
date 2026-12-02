@@ -340,11 +340,6 @@ static const PokedexBgRect sSearchTypeOptionRects[] = {
     { 24, 14, 8, 2 },
     { 0,  17, 8, 2 },
     { 8,  17, 8, 2 },
-#if FAIRY_TYPE
-    { 8,  17, 8, 2 }, // OK and cancel aren't highlighted
-    { 8,  17, 8, 2 },
-    { 16, 17, 8, 2 }, // Fairy
-#endif
 };
 
 static const PokedexBgRect sSearchAreaOptionRects[] = {
@@ -1321,10 +1316,6 @@ void PokedexApp_SetupSearchPage(PokedexAppData *pokedexApp, int searchPage, int 
         break;
     case 3:
         GfGfxLoader_LoadScrnDataFromOpenNarc(pokedexApp->gfxNarc, NARC_zukan_gra_zukan_gra_00000064_NSCR_lz, pokedexApp->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, TRUE, HEAP_ID_POKEDEX_APP);
-#if FAIRY_TYPE
-        // The Fairy button: a copy of the Dark one, two places to its right.
-        CopyToBgTilemapRect(pokedexApp->bgConfig, GF_BG_LYR_MAIN_2, 16, 17, 8, 2, GetBgTilemapBuffer(pokedexApp->bgConfig, GF_BG_LYR_MAIN_2), 0, 17, 32, 32);
-#endif
         PokedexApp_HighlightSearchTypes(pokedexApp);
         PokedexApp_CreateSearchTypeGrid(pokedexApp);
         PokedexApp_DrawSearchMessage(pokedexApp, 4);

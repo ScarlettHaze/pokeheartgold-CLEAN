@@ -144,13 +144,9 @@ static int Save_Daycare_MoveMonToParty(Party *party, DaycareMon *daycareMon, Mes
     u16 species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
 
     CopyBoxPokemonToPokemon(boxMon, mon);
-    if (MonLevelCanGainExp(GetMonData(mon, MON_DATA_LEVEL, NULL))) {
+    if (GetMonData(mon, MON_DATA_LEVEL, NULL) != MAX_LEVEL) {
         u32 exp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
-#if LEVEL_CAP_VAR
-        exp = LevelCap_LimitExp(species, exp, exp + DaycareMon_GetSteps(daycareMon));
-#else
         exp += DaycareMon_GetSteps(daycareMon);
-#endif
         SetMonData(mon, MON_DATA_EXPERIENCE, &exp);
         Daycare_LearnLevelUpMoves(mon);
     }
@@ -175,11 +171,7 @@ static int GetDaycareUpdatedLevel(BoxPokemon *boxMon, u32 steps) {
     BoxPokemon *tempBoxMon = Mon_GetBoxMon(tempMon);
     CopyBoxPokemonToBoxPokemon(boxMon, tempBoxMon);
     u32 exp = GetBoxMonData(tempBoxMon, MON_DATA_EXPERIENCE, NULL);
-#if LEVEL_CAP_VAR
-    exp = LevelCap_LimitExp(GetBoxMonData(tempBoxMon, MON_DATA_SPECIES, NULL), exp, exp + steps);
-#else
     exp += steps;
-#endif
     SetBoxMonData(tempBoxMon, MON_DATA_EXPERIENCE, &exp);
     u32 level = CalcBoxMonLevel(tempBoxMon);
     Heap_Free(tempMon);

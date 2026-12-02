@@ -43,7 +43,6 @@ static const u16 sECMenuInitialList00[] = {
     0x0429, // ANGER POINT
     0x04F7, // ANGRY
     0x050C, // ANIME
-    0x0680, // ANNIHILAPE
     0x0521, // ANNIVERSARY
     0x015B, // ANORITH
     0xFFFE,
@@ -93,7 +92,6 @@ static const u16 sECMenuInitialList01[] = {
     0x0153, // BARBOACH
     0x027C, // BARRAGE
     0x0260, // BARRIER
-    0x067D, // BASCLEGION
     0x060F, // BASCULIN
     0x019B, // BASTIODON
     0x0516, // BATH
@@ -224,7 +222,6 @@ static const u16 sECMenuInitialList02[] = {
     0x0023, // CLEFAIRY
     0x00AD, // CLEFFA
     0x0574, // CLEVERNESS
-    0x0681, // CLODSIRE
     0x0362, // CLOSE COMBAT
     0x03E3, // CLOUD NINE
     0x005B, // CLOYSTER
@@ -285,7 +282,6 @@ static const u16 sECMenuInitialList02[] = {
     0x05A9, // CUBISM
     0x0068, // CUBONE
     0x029E, // CURSE
-    0x0676, // CURSOLA
     0x01FF, // CUT
     0x040E, // CUTE CHARM
     0x04B8, // CUTE LAUGH
@@ -372,7 +368,6 @@ static const u16 sECMenuInitialList03[] = {
     0x0656, // DRUDDIGON
     0x042D, // DRY SKIN
     0x062D, // DUCKLETT
-    0x0683, // DUDUNSPARS
     0x0033, // DUGTRIO
     0x00CE, // DUNSPARCE
     0x062B, // DUOSION
@@ -446,7 +441,6 @@ static const u16 sECMenuInitialList05[] = {
     0x02BE, // FALSE SWIPE
     0x048A, // FAMILY
     0x0053, // FARFETCH’D
-    0x0682, // FARIGIRAF
     0x0559, // FASHION
     0x047E, // FATHER
     0x0016, // FEAROW
@@ -759,12 +753,10 @@ static const u16 sECMenuInitialList10[] = {
     0x048F, // KIDS
     0x0568, // KINDERGARTEN
     0x0276, // KINESIS
-    0x0684, // KINGAMBIT
     0x00E6, // KINGDRA
     0x0063, // KINGLER
     0x0119, // KIRLIA
     0x0641, // KLANG
-    0x067B, // KLEAVOR
     0x0640, // KLINK
     0x0642, // KLINKLANG
     0x043D, // KLUTZ
@@ -960,7 +952,6 @@ static const u16 sECMenuInitialList12[] = {
     0x0510, // MOVIE
     0x0490, // MR.
     0x007A, // MR. MIME
-    0x0678, // MR. RIME
     0x0491, // MS.
     0x039A, // MUD BOMB
     0x0345, // MUD SHOT
@@ -1027,7 +1018,6 @@ static const u16 sECMenuInitialList13[] = {
 
 static const u16 sECMenuInitialList14[] = {
     0x03E2, // OBLIVIOUS
-    0x0674, // OBSTAGOON
     0x02AE, // OCTAZOOKA
     0x00E0, // OCTILLERY
     0x002B, // ODDISH
@@ -1051,7 +1041,6 @@ static const u16 sECMenuInitialList14[] = {
     0x02B8, // OUTRAGE
     0x0417, // OVERGROW
     0x032B, // OVERHEAT
-    0x067F, // OVERQWIL
     0x03EA, // OWN TEMPO
     0xFFFF,
 };
@@ -1077,7 +1066,6 @@ static const u16 sECMenuInitialList15[] = {
     0x0230, // PECK
     0x0117, // PELIPPER
     0x02B3, // PERISH SONG
-    0x0675, // PERRSERKER
     0x0035, // PERSIAN
     0x0496, // PERSON
     0x0240, // PETAL DANCE
@@ -1245,7 +1233,6 @@ static const u16 sECMenuInitialList17[] = {
     0x03EE, // ROUGH SKIN
     0x065C, // RUFFLET
     0x0408, // RUN AWAY
-    0x0679, // RUNERIGUS
     0xFFFF,
 };
 
@@ -1340,7 +1327,6 @@ static const u16 sECMenuInitialList18[] = {
     0x059D, // SIMPLE
     0x021F, // SING
     0x05C0, // SINGLE
-    0x0677, // SIRFETCH’D
     0x0482, // SISTER
     0x00E3, // SKARMORY
     0x0296, // SKETCH
@@ -1376,7 +1362,6 @@ static const u16 sECMenuInitialList18[] = {
     0x00EE, // SMOOCHUM
     0x0311, // SNATCH
     0x00D7, // SNEASEL
-    0x067E, // SNEASLER
     0x04B7, // SNICKER
     0x0437, // SNIPER
     0x05D8, // SNIVY
@@ -1495,7 +1480,6 @@ static const u16 sECMenuInitialList18[] = {
     0x038F, // SWITCHEROO
     0x05F9, // SWOOBAT
     0x01FE, // SWORDS DANCE
-    0x0673, // SYLVEON
     0x03F2, // SYNCHRONIZE
     0x02DB, // SYNTHESIS
     0x0530, // SYSTEM
@@ -1611,7 +1595,6 @@ static const u16 sECMenuInitialList20[] = {
     0x00C9, // UNOWN
     0x02ED, // UPROAR
     0x04B1, // URGH
-    0x067C, // URSALUNA
     0x00D9, // URSARING
     0x0587, // USELESS
     0x01E0, // UXIE
@@ -1717,7 +1700,6 @@ static const u16 sECMenuInitialList22[] = {
     0x04B5, // WROOOAAR!
     0x0109, // WURMPLE
     0x0168, // WYNAUT
-    0x067A, // WYRDEER
     0xFFFF,
 };
 

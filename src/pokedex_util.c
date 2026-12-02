@@ -26,9 +26,11 @@ u32 Pokedex_ConvertToShownDexNo(BOOL natDexFlag, u32 species) {
     if (natDexFlag == FALSE) {
         return SpeciesToJohtoDexNo((u16)species);
     }
+#if SPECIES_RENUMBERED_COUNT
     if (species >= SPECIES_FIRST_RENUMBERED && species <= MAX_SPECIES) {
         return sNationalDexNumbers[species - SPECIES_FIRST_RENUMBERED];
     }
+#endif
     return species;
 }
 #endif

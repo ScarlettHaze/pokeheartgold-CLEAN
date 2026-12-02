@@ -27,11 +27,7 @@ static const WindowTemplate sPokedexEntryMenuWindowTemplates[] = {
     { .bgId = GF_BG_LYR_MAIN_1, .left = 10, .top = 10, .width = 15, .height = 2, .palette = 1, .baseTile = 0x1E2 },
 };
 
-#if FAIRY_TYPE
-static const u16 sSearchTypeMsgIds[DEX_SEARCH_TYPE_COUNT] = { 58, 50, 60, 56, 54, 48, 63, 53, 59, 61, 62, 51, 55, 49, 52, 57, 47, 64, 64, 64, msg_0802_00176 };
-#else
 static const u16 sSearchTypeMsgIds[] = { 58, 50, 60, 56, 54, 48, 63, 53, 59, 61, 62, 51, 55, 49, 52, 57, 47, 64 };
-#endif
 
 static const WindowTemplate sSizeCheckWindowTemplates[] = {
     { .bgId = GF_BG_LYR_SUB_1,  .left = 2,  .top = 0,  .width = 9,  .height = 2, .palette = 2, .baseTile = 0x3EE },
@@ -210,9 +206,6 @@ static const WindowTemplate sSearchWindowTemplates[] = {
     { .bgId = GF_BG_LYR_MAIN_0, .left = 11, .top = 11, .width = 3,  .height = 2,  .palette = 9, .baseTile = 0x3C4 },
     { .bgId = GF_BG_LYR_MAIN_0, .left = 27, .top = 11, .width = 3,  .height = 2,  .palette = 9, .baseTile = 0x3BE },
     { .bgId = GF_BG_LYR_MAIN_0, .left = 27, .top = 11, .width = 3,  .height = 2,  .palette = 9, .baseTile = 0x3B8 },
-#if FAIRY_TYPE
-    { .bgId = GF_BG_LYR_MAIN_0, .left = 16, .top = 17, .width = 8,  .height = 2,  .palette = 2, .baseTile = 0xA2  }, // Fairy
-#endif
 };
 
 // Window ids of the list screen: 0-1 seen / caught labels, 2-5 the counts (two of each, alternating),
@@ -830,11 +823,7 @@ void PokedexApp_DrawSearchTypePage(PokedexAppData *pokedexApp) {
     FillWindowPixelBuffer(&pokedexApp->windows[44], 0);
     PokedexApp_PrintMessage(&pokedexApp->windows[44], pokedexApp->msgData, msg_0802_00028, 28, 0, 0, MAKE_TEXT_COLOR(2, 1, 0), POKEDEX_TEXT_ALIGN_CENTER);
     // the type names' message ids (u16) are addressed relative to the window template table after them
-#if FAIRY_TYPE
-    msgNo = sSearchTypeMsgIds + 47; // the longer table moves that one
-#else
     msgNo = (const u16 *)&sSizeCheckWindowTemplates[7].top;
-#endif
     i = 47;
     window = &pokedexApp->windows[47];
     for (; i <= 64; i++) {
@@ -843,10 +832,6 @@ void PokedexApp_DrawSearchTypePage(PokedexAppData *pokedexApp) {
         window++;
         msgNo++;
     }
-#if FAIRY_TYPE
-    FillWindowPixelBuffer(&pokedexApp->windows[POKEDEX_WINDOW_COUNT - 1], 0);
-    PokedexApp_PrintMessage(&pokedexApp->windows[POKEDEX_WINDOW_COUNT - 1], pokedexApp->msgData, msg_0802_00176, 32, 0, 4, MAKE_TEXT_COLOR(2, 1, 0), 2);
-#endif
     PokedexApp_DrawSearchButton(pokedexApp, 17, msg_0802_00039);
     PokedexApp_DrawSearchButton(pokedexApp, 19, msg_0802_00040);
     PokedexApp_DrawSearchTypeValue(pokedexApp, pokedexApp->dexSearchCriteria[DEX_SEARCH_CRITERIA_TYPE1], 45, 29);
@@ -857,9 +842,6 @@ void PokedexApp_DrawSearchTypePage(PokedexAppData *pokedexApp) {
         ScheduleWindowCopyToVram(window);
         window++;
     }
-#if FAIRY_TYPE
-    ScheduleWindowCopyToVram(&pokedexApp->windows[POKEDEX_WINDOW_COUNT - 1]);
-#endif
 }
 
 void PokedexApp_DrawSearchHeightPage(PokedexAppData *pokedexApp) {

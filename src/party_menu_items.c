@@ -574,15 +574,6 @@ int PartyMenu_Subtask_SacredAsh(PartyMenu *partyMenu) {
 
 static int PartyMenu_ItemUseFunc_LevelUp(PartyMenu *partyMenu) {
     Pokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
-#if RARE_CANDY_EVOLVES_AT_CAP
-    if (GetMonData(mon, MON_DATA_LEVEL, NULL) >= GetRareCandyLevelCap()) {
-        // At the cap: no level up, no stats, no moves; straight to the evolution check (CanUseItemOnPokemon allowed
-        // it only because the Pokémon can evolve).
-        partyMenu->itemUseCallback = PartyMenu_ItemUseFunc_LevelUpLearnMovesLoop;
-        partyMenu->levelUpLearnMovesLoopState = 6;
-        return PARTY_MENU_STATE_ITEM_USE_CB;
-    }
-#endif
     partyMenu->levelUpStatsTmp[0] = GetMonData(mon, MON_DATA_MAX_HP, NULL);
     partyMenu->levelUpStatsTmp[1] = GetMonData(mon, MON_DATA_ATK, NULL);
     partyMenu->levelUpStatsTmp[2] = GetMonData(mon, MON_DATA_DEF, NULL);

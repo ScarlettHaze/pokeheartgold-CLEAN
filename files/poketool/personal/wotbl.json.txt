@@ -5,22 +5,13 @@
 #include "expansion_config.h"
 
 // Each entry is a move and the level it's learned at. Retail packs them into 16 bits (move in the low 9 bits, level
-// above) and ends the list with 0xFFFF; EXPANDED_LEARNSETS uses a 16-bit move and a 16-bit level.
-#if EXPANDED_LEARNSETS
-	.macro LevelUpMove level, move
-	.short \move, \level
-	.endm
-	.macro LevelUpLearnsetEnd
-	.short 0xFFFF, 0xFFFF
-	.endm
-#else
+// above) and ends the list with 0xFFFF.
 	.macro LevelUpMove level, move
 	.short \move | (\level << 9)
 	.endm
 	.macro LevelUpLearnsetEnd
 	.short 0xFFFF
 	.endm
-#endif
 
 	.rodata
 ## for entry in learnsets

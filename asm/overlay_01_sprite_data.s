@@ -6,6 +6,7 @@
 #include "constants/maps.h"
 #include "constants/mmodel.h"
 #include "constants/items.h"
+#include "expansion_config.h"
 #include "msgdata/msg/msg_0096_D31R0201.h"
 #include "msgdata/msg/msg_0066_D23R0102.h"
 	.include "asm/macros.inc"
@@ -1336,6 +1337,9 @@ gObjectEventGraphicsInfos:
 	.short SPRITE_FOLLOWER_MON_STATIC_TYPHLOSION, MMODEL_FOLLOWER_MON_TYPHLOSION, 0x227 | (19 << 10)
 	.short SPRITE_FOLLOWER_MON_STATIC_MEGANIUM, MMODEL_FOLLOWER_MON_MEGANIUM, 0x227 | (19 << 10)
 	.short SPRITE_FOLLOWER_MON_STATIC_FERALIGATR, MMODEL_FOLLOWER_MON_FERALIGATR, 0x227 | (19 << 10)
+#if EXPANDED_SPECIES
+	.include "asm/include/species_follow_sprites.inc"
+#endif
 	.short 0xFFFF, 0x0000, 0x000 | (63 << 10)
 
 	.data

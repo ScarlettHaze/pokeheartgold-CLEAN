@@ -258,11 +258,6 @@ void PokedexApp_FilterByType(u32 type, u16 *dst, u32 *dstCount, const u16 *src, 
     case DEX_SEARCH_TYPE_DARK:
         matches = PokedexApp_LoadSortData(DEX_SORT_FILE(NARC_zukan_data_sort_order_types_dark), &matchCount);
         break;
-#if FAIRY_TYPE
-    case DEX_SEARCH_TYPE_FAIRY:
-        matches = PokedexApp_LoadSortData(DEX_SORT_FILE(NARC_zukan_data_sort_order_types_fairy), &matchCount);
-        break;
-#endif
     default:
         GF_ASSERT(FALSE);
         break;
