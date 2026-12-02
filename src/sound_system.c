@@ -5,6 +5,8 @@
 
 #include "global.h"
 
+#include "expansion_config.h"
+
 #include "communication_core_internal.h"
 #include "heap.h"
 #include "sound.h"
@@ -805,6 +807,14 @@ void Sound_SetWaveOutVolume(int channel, int volume) {
     }
 }
 
+#if EXPANDED_SPECIES
+// The new species' cries (wave archives from 778 on, CRY_ARCHIVE_FIRST_NEW_SPECIES) are the Black/White ones, whose
+// sample rates vary; the retail cries are all 13379 Hz. Read from the wave archive when channel 14 loads it, and
+// used again for channel 15, which plays the same buffer.
+#define FIRST_NEW_CRY_WAVE_ARC 778
+static u16 sReversedWaveRate = 13379;
+#endif
+
 BOOL Sound_PlayReversedWaveArc(int waveArcNo, int volume, int pan, int channel, int heapId) {
     GetSoundDataPointer();
     void **buffer = GF_SdatGetAttrPtr(SOUND_ATTR_REVERSED_WAVE_BUFFER);
@@ -835,6 +845,17 @@ BOOL Sound_PlayReversedWaveArc(int waveArcNo, int volume, int pan, int channel, 
             GF_ASSERT(FALSE);
             return FALSE;
         }
+#if EXPANDED_SPECIES
+        sReversedWaveRate = 13379;
+        if (waveArcNo >= FIRST_NEW_CRY_WAVE_ARC) {
+            // SWAR: the first wave's offset at 0x3C; the wave starts with type, loop flag and the u16 rate.
+            const u8 *swar = *buffer;
+            u32 waveOffset = swar[0x3C] | (swar[0x3D] << 8) | (swar[0x3E] << 16) | (swar[0x3F] << 24);
+            if (waveOffset + 4 <= size) {
+                sReversedWaveRate = swar[waveOffset + 2] | (swar[waveOffset + 3] << 8);
+            }
+        }
+#endif
         Sound_ReverseWaveBuffer(*buffer, size);
     }
     param.handle = Sound_GetWaveOutHandle(channel);
@@ -843,7 +864,11 @@ BOOL Sound_PlayReversedWaveArc(int waveArcNo, int volume, int pan, int channel, 
     param.loopFlag = 0;
     param.loopStartSample = 0;
     param.samples = size;
+#if EXPANDED_SPECIES
+    param.sampleRate = sReversedWaveRate;
+#else
     param.sampleRate = 13379;
+#endif
     param.volume = volume;
     param.speed = 24576;
     param.pan = pan;

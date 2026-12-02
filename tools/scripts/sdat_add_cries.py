@@ -3,15 +3,17 @@
 
     sdat_add_cries.py SDAT_IN SPECIES_JSON CRIES_DIR SDAT_OUT
 
-CRIES_DIR has one WAV file per new species, <species ID>.wav (files/species_expansion/cries/). Each becomes a wave
-archive holding one PCM8 wave, as the retail cries are, and a bank using the retail cry bank file with that wave
-archive. They come after the 778 retail banks and wave archives, in species order (GetCryArchiveNo in
+CRIES_DIR has one file per new species (files/species_expansion/cries/): <species ID>.swar, a wave archive taken
+as it is (the Black/White cries, tools/scripts/import_bw_cries.py), or else <species ID>.wav, which becomes a wave
+archive holding one PCM8 wave, as the retail cries are. Each gets a bank using the retail cry bank file with that
+wave archive. They come after the 778 retail banks and wave archives, in species order (GetCryArchiveNo in
 src/sound_playback.c).
 
 The retail archive is kept as it is; the bank and wave archive lists are rewritten at the end of the INFO block, the
 new files go at the end of the FILE block, and the FAT gets their entries.
 """
 import json
+import os
 import struct
 import sys
 import wave
@@ -106,9 +108,12 @@ def main():
     wave_arc_entries = {}
     for sp in species:
         no = cry_archive_no(sp['id'])
-        samples, rate = read_wav('%s/%04d.wav' % (cries_dir, sp['id']))
         file_id = file_count + len(new_files)
-        new_files.append(make_swar(samples, rate))
+        swar = '%s/%04d.swar' % (cries_dir, sp['id'])
+        if os.path.exists(swar):
+            new_files.append(open(swar, 'rb').read())
+        else:
+            new_files.append(make_swar(*read_wav('%s/%04d.wav' % (cries_dir, sp['id']))))
         wave_arc_entries[no] = entries_base + len(new_info)
         new_info += struct.pack('<I', file_id)
         bank_entries[no] = entries_base + len(new_info)

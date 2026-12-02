@@ -87,7 +87,10 @@ How it fits in:
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the
   end of `gObjectEventGraphicsInfos` in `asm/overlay_01_sprite_data.s`).
-- Cries: hg-engine's WAV files in `files/species_expansion/cries/`, packed by `tools/scripts/sdat_add_cries.py`.
+- Cries: the Black/White cries, copied unchanged from that game's sound archive by `tools/scripts/import_bw_cries.py`
+  (`files/species_expansion/cries/<id>.swar`) and packed by `tools/scripts/sdat_add_cries.py`, which also takes a
+  WAV (`<id>.wav`, like hg-engine's) for a species with no `.swar`. Their sample rates vary, so a reversed cry of a
+  new species plays at its own rate (`Sound_PlayReversedWaveArc`).
   The sound heap is 64 KB larger (`SND_HEAP_SIZE`).
 - Easy Chat: the new species' names are words after the retail ones (`gen_easy_chat_species.py`).
 - Save: the save format changes (the egg and form IDs move), so a save from another build doesn't load. The Battle

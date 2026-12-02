@@ -11,8 +11,9 @@ For each species in files/species_expansion/species.json, copies hg-engine's dat
                                              following Pokemon, top to bottom; tools/scripts/make_follower_model.py)
     overworld-tsure_poke{0,1}.pal         -> files/species_expansion/overworlds/<id>_{normal,shiny}.pal
 
-and sound/cries/<hg-engine species ID>.wav to files/species_expansion/cries/<id>.wav
-(tools/scripts/sdat_add_cries.py adds them to the sound archive).
+and sound/cries/<hg-engine species ID>.wav to files/species_expansion/cries/<id>.wav, unless the species already has
+the Black/White cry (<id>.swar, tools/scripts/import_bw_cries.py). tools/scripts/sdat_add_cries.py adds them to the
+sound archive.
 
 The sprites are in the layout of files/poketool/pokegra/pokegra/ (an empty PNG for a missing sprite; back.png holds
 the shiny palette), and the icons in that of files/poketool/icongra/poke_icon/, so they build the same way.
@@ -50,8 +51,9 @@ def main():
             shutil.copyfile(os.path.join(src, 'overworld-%s.pal' % pal),
                             os.path.join(EXPANSION, 'overworlds', '%04d_%s.pal' % (sp['id'], kind)))
         os.makedirs(os.path.join(EXPANSION, 'cries'), exist_ok=True)
-        shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
-                        os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))
+        if not os.path.exists(os.path.join(EXPANSION, 'cries', '%04d.swar' % sp['id'])):
+            shutil.copyfile(os.path.join(hg, 'sound', 'cries', '%03d.wav' % (sp['dexNo'] + HG_ID_OFFSET)),
+                            os.path.join(EXPANSION, 'cries', '%04d.wav' % sp['id']))
     print('%d species' % len(species))
 
 
