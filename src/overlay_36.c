@@ -28,6 +28,11 @@
 #include "safari_zone.h"
 #include "sav_system_info.h"
 #include "sys_flags.h"
+
+#include "constants/flags.h"
+
+#include "expansion_config.h"
+#include "pokedex.h"
 #include "sys_vars.h"
 #include "igt_counter.h"
 #include "friend_group_access.h"
@@ -248,6 +253,55 @@ static void Continue_LoadSaveData_HandleError(enum HeapID heapID, SaveData *save
     }
 }
 
+#if DEBUG_COMPLETE_POKEDEX
+static int DebugPokedex_FormCount(int species) {
+    switch (species) {
+    case SPECIES_UNOWN:
+        return 28;
+    case SPECIES_ROTOM:
+        return 6;
+    case SPECIES_DEOXYS:
+        return 4;
+    case SPECIES_BURMY:
+    case SPECIES_WORMADAM:
+        return 3;
+    case SPECIES_PICHU:
+    case SPECIES_SHELLOS:
+    case SPECIES_GASTRODON:
+    case SPECIES_SHAYMIN:
+    case SPECIES_GIRATINA:
+        return 2;
+    default:
+        return 1;
+    }
+}
+
+// Every species seen and caught: personality 0 and 0xFF give both genders where the species has two.
+static void DebugPokedex_Complete(SaveData *saveData) {
+    Pokedex *pokedex = Save_Pokedex_Get(saveData);
+    Pokemon *mon = AllocMonZeroed(HEAPID_OV36);
+    int species;
+    int form;
+    int i;
+
+    for (species = 1; species <= NATIONAL_DEX_COUNT; species++) {
+        for (i = 0; i < 2; i++) {
+            for (form = 0; form < DebugPokedex_FormCount(species); form++) {
+                CreateMon(mon, species, 5, 32, TRUE, i == 0 ? 0 : 0xFF, 0, 0);
+                SetMonData(mon, MON_DATA_FORM, &form);
+                Pokedex_SetMonSeenFlag(pokedex, mon);
+                Pokedex_SetMonCaughtFlag(pokedex, mon);
+            }
+        }
+    }
+    Heap_Free(mon);
+    Pokedex_Enable(pokedex);
+    Pokedex_SetNatDexFlag(pokedex);
+    Pokedex_EnableFormDetection(pokedex);
+    SetScriptFlag(Save_VarsFlags_Get(saveData), FLAG_GOT_POKEDEX);
+}
+#endif
+
 static void NewGame_InitSaveData(enum HeapID heapID, SaveData *saveData) {
 #pragma unused(heapID)
     Save_InitDynamicRegion(saveData);
@@ -258,4 +312,7 @@ static void NewGame_InitSaveData(enum HeapID heapID, SaveData *saveData) {
     Save_VarsFlags_SetFishingCompetitionLengthRecord(Save_VarsFlags_Get(saveData), 56150); // 3'6"
 
     SetFlag960(Save_VarsFlags_Get(saveData));
+#if DEBUG_COMPLETE_POKEDEX
+    DebugPokedex_Complete(saveData);
+#endif
 }

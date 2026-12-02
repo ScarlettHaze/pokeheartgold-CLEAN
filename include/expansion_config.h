@@ -83,6 +83,12 @@
 #error OAK_INTRO_VICTINI needs EXPANDED_SPECIES
 #endif
 
+// For testing: a new game starts with the Pokédex in hand, the National Pokédex, and every species seen and caught,
+// in both genders and every form the Pokédex records.
+#ifndef DEBUG_COMPLETE_POKEDEX
+#define DEBUG_COMPLETE_POKEDEX 0 // retail: 0
+#endif
+
 // No "The sandstorm rages." etc. at the end of every turn; the weather animation and its damage still happen.
 #ifndef NO_WEATHER_TURN_MESSAGE
 #define NO_WEATHER_TURN_MESSAGE 0 // retail: 0
@@ -266,6 +272,9 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if OAK_INTRO_VICTINI != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if DEBUG_COMPLETE_POKEDEX != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME
