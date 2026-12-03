@@ -3,6 +3,8 @@
 
 #include <nitro/fs/file.h>
 
+#include "expansion_config.h"
+
 typedef enum NarcId {
     NARC_a_0_0_0 = 0,
     NARC_a_0_0_1 = 1,
@@ -271,6 +273,9 @@ typedef enum NarcId {
     NARC_demo_opening_gs_opening = 264,
     NARC_a_2_6_3 = 265,
     NARC_application_voltorb_flip = 266,
+#if BW_ANIMATED_SPRITES
+    NARC_poketool_pokegra_bw_pokegra = 267,
+#endif
 } NarcId;
 
 #ifdef _IN_FILESYSTEM_C
@@ -543,6 +548,9 @@ char *sNarcFileList[] = {
     "a/2/6/2",
     "a/2/6/3",
     "a/2/6/4",
+#if BW_ANIMATED_SPRITES
+    "a/2/6/5",
+#endif
 };
 #else
 extern char *sNarcFileList[];

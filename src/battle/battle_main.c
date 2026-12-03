@@ -311,6 +311,9 @@ void Battle_BattleInit(OverlayManager *manager) {
     PokepicManager_SetPlttBaseAddrAndSize(battleSystem->pokepicManager, 0, 192);
     BattleSystem_HpBar_Init(battleSystem);
     Battle_ReserveTexAndPlttVram();
+#if BW_ANIMATED_SPRITES
+    PokepicManager_SetBwTexture(battleSystem->pokepicManager, 0x8000); // reserved after the pics' own
+#endif
     battleSystem->animSystem = BattleAnimSystem_New(HEAP_ID_BATTLE);
     BattleSystem_InitTerrainsAndBalls(battleSystem);
     GF_TouchpadResetSampling();
@@ -961,7 +964,11 @@ static void Battle_Delete3DVramMan(GF3DVramMan *vramMan) {
 }
 
 static void Battle_ReserveTexAndPlttVram(void) {
+#if BW_ANIMATED_SPRITES
+    u32 tex = NNS_GfdDefaultFuncAllocTexVram(0x8000 + 4 * 0x4000, FALSE, 0); // and Black/White sprites' bitmaps
+#else
     u32 tex = NNS_GfdDefaultFuncAllocTexVram(0x8000, FALSE, 0);
+#endif
     u32 pltt = NNS_GfdDefaultFuncAllocPlttVram(0xC0, FALSE, 0);
     GF_ASSERT(tex != 0);
     GF_ASSERT(pltt != 0);

@@ -1,0 +1,75 @@
+# Commands for tools/scripts/emu_play.py: a new HeartGold game from power-on to a battery save on Route 29, with
+# Chikorita, the Pokégear and Elm's phone number. Checked on the retail HeartGold build; lines starting with # are
+# ignored. Each line ends at a point where the game waits for the next input.
+# Title screen, "No info needed", Professor Oak's speech: boy, named AAAAAAA
+W900 S1 W300 A1 W200
+W200 T128,152 W120 A1 W120 A1 W120 A1 W120
+A4 W60 A4 W60 A4 W60 A4 W60 A4 W60
+A10 W30 A10 W30 A10 W30 A10 W30 A10 W30
+A30 W30 A30 W30 A30 W30
+A20 W30 A20 W30 A20 W30 A20 W30
+# The bedroom; downstairs to Mom, who unlocks the menu
+W60 HL3 HU3
+HL2 W90 A10 W30
+HD1 W60 A6 W30 A10 W30 A10 W30
+A30 W30 A30 W30 A30 W30 A30 W30
+# First save
+T123,73 W60 A1 W90 W400 A1 W60
+W300 W600 A1 W60
+W1500 W1500
+# Out of the house, Lyra's scene, to Elm's lab (door at 684,393)
+B1 W30 HD4 HR2 HD2 W90
+HL2 HD3 W120
+HD1 HL4 HL4
+A30 W30 A30 W30 A30 W30 A30 W30
+HL6 HL5 HU4 W120
+W120 A20 W30 A20 W30
+HU2 W60 HU3 W60
+A40 W30 A40 W30 A40 W30 A40 W30
+A80 W30 A80 W30 A80 W30
+# To (8,5) below the starter machine, facing north
+HR3 U1 W10 A1 W60 A1 W60
+HR1 U1 W10 A1 W60 A1 W60 A1 W60
+HL2 U1 W10 A1 W60 A3 W60 A3 W60
+U1 HU1 L1 W20 A1 W90 A1 W60
+R1 HR1 U1 W20 A1 W120 A1 W60
+HR1 W10
+U1 W20 A1 W120 A1 W90
+# Chikorita (the first choice), no nickname
+A1 W60 A1 W60 A1 W90
+W120 A3 W60 A3 W60 A3 W60
+W200 A1 W60
+T128,120 W60 A40 W30 A40 W30
+# Save
+T123,75 W90 A1 W1500
+A1 W2000 A1 W60
+W3000
+# Out of the lab past the aide and Lyra; the woman at the west exit sends you home for the Pokégear
+B1 W20 D1 HD7 W150
+A60 W60
+D1 HD3 W150
+D1 HD5 L1 HL8 W60
+L1 HL2 D1 HD4 L1 HL6 W60
+A60 W30 A60 W30 A60 W30
+L1 HL10 W60 A60 W30 A60 W30
+A30 W30 L1 HL8 W60
+A1 W40 U1 HU1 L1 HL8 W60
+A20 W30 A20 W30 A20 W30 A20 W30
+A1 W40 R1 HR13
+U1 HU1 R1 HR13
+# Mom gives the Pokégear
+U1 HU1 W150 A20 W30 A20 W30 A20 W30
+U1 HU3 R1 HR2 W20 A1 W60
+D1 HD1 R1 W20 A1 W60 A20 W30 A20 W30
+A40 W30 A40 W30 A40 W30 A40 W30
+A1 W40 A1 W40 A1 W40
+W60 B1 W60 B1 W60
+B20 W30 L1 HL2 D1 HD4 W150
+# West along z=398 to Route 29; Elm registers his number on the way
+D1 HD1 L1 HL12 HL10 W60
+U1 HU2 L1 HL14 W60
+B40 W30 B40 W30 B40 W30
+W200 L1 HL10 W90
+# Save on Route 29 at (666,397)
+T123,75 W150 A1 W150 A1 W3000
+A1 W3500 P

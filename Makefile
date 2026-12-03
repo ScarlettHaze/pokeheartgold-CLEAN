@@ -102,8 +102,9 @@ sub: ; @$(MAKE) -C sub
 
 ROMSPEC        := rom.rsf
 MAKEROM_FLAGS  := $(DEFINES)
-# The cartridge size: EXPANDED_SPECIES (files/species_expansion/species_expansion.mk) needs more than 1 Gbit.
-ROM_SIZE        = $(if $(EXPANDED_SPECIES_ON),2G,1G)
+# The cartridge size: EXPANDED_SPECIES (files/species_expansion/species_expansion.mk) and BW_ANIMATED_SPRITES need
+# more than 1 Gbit.
+ROM_SIZE        = $(if $(EXPANDED_SPECIES_ON),2G,$(if $(filter-out 0,$(call expansion_setting,BW_ANIMATED_SPRITES)),2G,1G))
 
 $(ALL_GAME_OBJS): files_for_compile
 $(ELF): files_for_compile dsprot libsyscall

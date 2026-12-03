@@ -64,15 +64,16 @@ def signed(v, bits):
     return v - (1 << bits) if v >= 1 << (bits - 1) else v
 
 
-def read_animations(data):
-    """NANR/NMAR: per sequence, per frame, (index, rotation, x scale, y scale, x offset, y offset)."""
+def read_animations(data, timed=False):
+    """NANR/NMAR: per sequence, per frame, (index, rotation, x scale, y scale, x offset, y offset), or with timed
+    (frames shown, that tuple)."""
     count, _frames, seq_off, frame_off, elem_off = struct.unpack_from('<HHIII', data, 0x18)
     seqs = []
     for s in range(count):
         n, _start, kind, _mode, first = struct.unpack_from('<HHIII', data, 0x18 + seq_off + 16 * s)
         frames = []
         for j in range(n):
-            pos, _time = struct.unpack_from('<IH', data, 0x18 + frame_off + first + 8 * j)
+            pos, time = struct.unpack_from('<IH', data, 0x18 + frame_off + first + 8 * j)
             p = 0x18 + elem_off + pos
             if kind & 0xFFFF == 0:
                 frames.append((struct.unpack_from('<H', data, p)[0], 0, 0x1000, 0x1000, 0, 0))
@@ -81,6 +82,8 @@ def read_animations(data):
             else:
                 idx, _pad, x, y = struct.unpack_from('<HHhh', data, p)
                 frames.append((idx, 0, 0x1000, 0x1000, x, y))
+            if timed:
+                frames[-1] = (time, frames[-1])
         seqs.append(frames)
     return seqs
 
@@ -104,6 +107,8 @@ class Sprite:
             self.cells.append([struct.unpack_from('<HHH', cells, oams + at + 6 * j) for j in range(n)])
         self.cell_anims = read_animations(decompress(members[first + CELL_ANIM]))
         self.multi_anims = read_animations(decompress(members[first + MULTI_CELL_ANIM]))
+        self.cell_anims_timed = read_animations(decompress(members[first + CELL_ANIM]), True)
+        self.multi_anims_timed = read_animations(decompress(members[first + MULTI_CELL_ANIM]), True)
         multi = decompress(members[first + MULTI_CELLS])
         count, _pad, cell_off, node_off = struct.unpack_from('<HHII', multi, 0x18)
         self.multi_cells = []
@@ -113,7 +118,10 @@ class Sprite:
                                      for k in range(n)])
 
     def pixel(self, x, y):
-        b = self.bitmap[(y * self.width + x) // 2]
+        i = (y * self.width + x) // 2
+        if x >= self.width or i >= len(self.bitmap):  # an object reaching past the bitmap
+            return 0
+        b = self.bitmap[i]
         return b >> 4 if x & 1 else b & 15
 
     def first_multi_cell(self):

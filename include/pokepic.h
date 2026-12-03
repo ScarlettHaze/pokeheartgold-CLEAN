@@ -3,6 +3,7 @@
 
 #include "global.h"
 
+#include "expansion_config.h"
 #include "filesystem_files_def.h"
 #include "heap.h"
 #include "pokemon_types_def.h"
@@ -176,13 +177,32 @@ typedef struct PokepicManager {
     u8 needLoadPltt;
     u8 needG3Identity;
     u32 flags;
-} PokepicManager; // size: 0x338
+#if BW_ANIMATED_SPRITES
+    // Black/White's animated sprites: per pic, the sprite (bw_pokegra.narc member, uncompressed) and its timer
+    struct {
+        void *data;
+        s16 member;
+        u16 time;
+        u32 pose;
+    } bw[4];
+    u8 *bwPoseRaw; // a pose drawn as this game's sprite pictures are, two 80x80 frames side by side
+    u8 bwLoadMask;    // pics whose pictures need uploading (needLoadImage 2)
+    u8 bwTexLoadMask; // pics whose sprite bitmaps need uploading
+    u8 bwTexReady;    // pics whose sprite bitmaps are in texture VRAM
+    u32 bwTexBase;    // texture VRAM for the sprites' bitmaps, 16 KB per pic, or 0 (PokepicManager_SetBwTexture)
+#endif
+} PokepicManager; // size: 0x338 (retail)
 
 // Allocates PokepicManager and auxiliary buffers
 PokepicManager *PokepicManager_Create(enum HeapID heapID);
 
 // Frame update pics
 void PokepicManager_DrawAll(PokepicManager *pokepicManager);
+
+#if BW_ANIMATED_SPRITES
+// Gives the pics 16 KB each of texture VRAM at addr, after their own, to draw Black/White sprites part by part.
+void PokepicManager_SetBwTexture(PokepicManager *pokepicManager, u32 addr);
+#endif
 
 // Releases buffers and the Manager itself to the heap
 void PokepicManager_Delete(PokepicManager *pokepicManager);

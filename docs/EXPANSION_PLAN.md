@@ -29,6 +29,7 @@ value, so the default build is still the retail game.
 | `SLOT_MACHINES` | 0 | The Japanese Game Corner slot machines next to Voltorb Flip: 1 the odd-numbered machines, 2 all | `asm/slot_machine.s` (overlay OVY_77), `files/slot_machine/` |
 | `EXPANDED_SPECIES` | 0 | 156 species after Arceus: Gen 5, Victini to Genesect | see below |
 | `OAK_INTRO_VICTINI` | 0 | Professor Oak's intro shows Victini (sprite and cry) instead of Marill; needs `EXPANDED_SPECIES` | `src/oaks_speech.c`, `files/demo/intro/intro.mk`, `files/species_expansion/oak_intro/` (`tools/scripts/make_oak_intro_sprite.py`) |
+| `BW_ANIMATED_SPRITES` | 0 | Black/White's animated sprites for species 1–649, drawn as that game draws them: each part a quad moved, turned and scaled by its animations, fronts at their size and backs at twice it. In battle (which reserves 64 KB more texture VRAM for them); other screens with a 3D sprite (summary, evolution, hatching…) draw the pose into the 80×80 picture instead. Feet placed where this game's sprite has them, so heights and shadows fit. 2 Gbit ROM | `src/bw_sprite.inc` (in `src/pokepic.c`), `files/species_expansion/bw_pokegra.bin` (`tools/scripts/make_bw_pokegra.py`) |
 
 `REUSABLE_TMS` and `INFINITE_TMS` overlap: turn on only one. The same goes for `SHINY_ODDS` and `SHINY_CHANCE_ODDS`.
 Text the patches change is in `files/expansion_overrides.json`: those rows are replaced or added only when their
