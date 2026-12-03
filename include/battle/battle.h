@@ -642,6 +642,9 @@ struct BattleSystem {
     u8 chatotVoiceParam[4];
     Pokemon *bugContestCaughtMon;
     u8 followMonSlot[4];
+#if BW_BATTLE_BACKGROUNDS
+    struct BwBattleBg *bwBattleBg; // src/battle/bw_battle_bg.inc
+#endif
 };
 
 struct GetterWork {

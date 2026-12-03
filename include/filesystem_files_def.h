@@ -276,6 +276,9 @@ typedef enum NarcId {
 #if BW_ANIMATED_SPRITES
     NARC_poketool_pokegra_bw_pokegra = 267,
 #endif
+#if BW_BATTLE_BACKGROUNDS
+    NARC_battle_graphic_bw_battle_bg = 267 + (BW_ANIMATED_SPRITES != 0),
+#endif
 } NarcId;
 
 #ifdef _IN_FILESYSTEM_C
@@ -550,6 +553,9 @@ char *sNarcFileList[] = {
     "a/2/6/4",
 #if BW_ANIMATED_SPRITES
     "a/2/6/5",
+#endif
+#if BW_BATTLE_BACKGROUNDS
+    "a/2/6/6",
 #endif
 };
 #else

@@ -26,6 +26,10 @@ extern const u8 gDoublesBattlerTypes[4];
 
 void BattleSystem_InitTerrainsAndBalls(BattleSystem *battleSystem);
 void Battle_VBlankCallback(void *data);
+#if BW_BATTLE_BACKGROUNDS
+// Stands the battler's pic where Black/White's battle camera puts it (src/battle/bw_battle_bg.inc)
+void BattleSystem_SetBwBattlerFeet(BattleSystem *battleSystem, Pokepic *pokepic, int battlerType, int height);
+#endif
 
 // Defined in other modules that have no header declaring them yet.
 void BattleController_ProcessQueue(BattleSystem *battleSystem, enum BattleControllerPacketKind direction);

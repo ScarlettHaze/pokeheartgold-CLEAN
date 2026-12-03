@@ -184,6 +184,11 @@ typedef struct PokepicManager {
         s16 member;
         u16 time;
         u32 pose;
+#if BW_BATTLE_BACKGROUNDS
+        s16 feetX, feetY; // where Black/White's battle camera puts the feet, from the pic's centre (feet set)
+        s16 feetHeight; // the sprite height this game's centre includes
+        u8 feet;
+#endif
     } bw[4];
     u8 *bwPoseRaw; // a pose drawn as this game's sprite pictures are, two 80x80 frames side by side
     u8 bwLoadMask;    // pics whose pictures need uploading (needLoadImage 2)
@@ -202,6 +207,11 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager);
 #if BW_ANIMATED_SPRITES
 // Gives the pics 16 KB each of texture VRAM at addr, after their own, to draw Black/White sprites part by part.
 void PokepicManager_SetBwTexture(PokepicManager *pokepicManager, u32 addr);
+#endif
+#if BW_BATTLE_BACKGROUNDS
+// Puts the pic's feet (x, y) from its place in this game's battle (its centre before the sprite height), where Black/White's
+// battle camera puts them. A Black/White sprite stands on them; another picture's bottom goes there. Drops its shadow.
+void PokepicManager_SetBwFeet(PokepicManager *pokepicManager, Pokepic *pokepic, int x, int y, int height);
 #endif
 
 // Releases buffers and the Manager itself to the heap

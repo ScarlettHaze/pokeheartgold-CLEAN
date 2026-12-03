@@ -74,6 +74,11 @@
 #include "ui_util.h"
 #include "vram_transfer_manager.h"
 #include "wireless_status_icon.h"
+#if BW_BATTLE_BACKGROUNDS
+#include "battle/battle_anim_ball.h"
+#include "gf_3d_render.h"
+#include "bw_battle_bg.inc"
+#endif
 
 static BOOL Battle_IsLeagueTrainerClass(int trainerClass);
 static GF3DVramMan *Battle_Create3DVramMan(void);
@@ -314,6 +319,9 @@ void Battle_BattleInit(OverlayManager *manager) {
 #if BW_ANIMATED_SPRITES
     PokepicManager_SetBwTexture(battleSystem->pokepicManager, 0x8000); // reserved after the pics' own
 #endif
+#if BW_BATTLE_BACKGROUNDS
+    battleSystem->bwBattleBg = BwBattleBg_New(battleSystem);
+#endif
     battleSystem->animSystem = BattleAnimSystem_New(HEAP_ID_BATTLE);
     BattleSystem_InitTerrainsAndBalls(battleSystem);
     GF_TouchpadResetSampling();
@@ -470,6 +478,10 @@ void Battle_BattleExit(OverlayManager *man) {
     SysTask_Destroy((SysTask *)battleSystem->drawGraphicsTask);
     SysTask_Destroy((SysTask *)battleSystem->criticalHpMusicTask);
     GF_TouchpadStopSampling();
+#if BW_BATTLE_BACKGROUNDS
+    BwBattleBg_Delete(battleSystem->bwBattleBg);
+    battleSystem->bwBattleBg = NULL;
+#endif
     Battle_Delete3DVramMan(battleSystem->gf3dVramMan);
     SetLCRNGSeed(battleSystem->lcrngSeedBackup);
     if (BattleSystem_GetCriticalHpMusicFlag(battleSystem)) {
@@ -1017,6 +1029,9 @@ static void Task_DrawBattleGraphics(SysTask *task, void *data) {
 
     CommState_FrameDummy(HEAP_ID_BATTLE, battleSystem->bgConfig);
     if (battleSystem->graphicsMode == 0 || battleSystem->graphicsMode == 3) {
+#if BW_BATTLE_BACKGROUNDS
+        BwBattleBg_Draw(battleSystem->bwBattleBg);
+#endif
         if (battleSystem->graphicsMode == 0) {
             BattleParticleSystem_DrawAll();
         }

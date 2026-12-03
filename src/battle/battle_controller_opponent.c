@@ -6512,6 +6512,9 @@ static Pokepic *BattleControllerOpponent_CreatePokepic(BattleSystem *battleSyste
         Pokepic_SetAttr(pokepic, POKEPIC_SHADOW_YOFFSET, 36 - height);
         Pokepic_SetAttr(pokepic, POKEPIC_SHADOW_H, shadowHeight);
     }
+#if BW_BATTLE_BACKGROUNDS
+    BattleSystem_SetBwBattlerFeet(battleSystem, pokepic, BattleSystem_GetBattlerType(battleSystem, battlerId), height);
+#endif
     return pokepic;
 }
 

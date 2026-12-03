@@ -335,9 +335,19 @@ static void BwSprite_DrawParts(PokepicManager *pokepicManager, int i) {
     G3_TexImageParam(GX_TEXFMT_PLTT16, GX_TEXGEN_TEXCOORD, GX_TEXSIZE_S256, GX_TEXSIZE_T128, GX_TEXREPEAT_NONE, GX_TEXFLIP_NONE, GX_TEXPLTTCOLOR0_TRNS, pokepicManager->bwTexBase + BW_TEXTURE_PER_PIC * i);
 
     // The picture's centre; the pic's scale and flips around it; the origin (feet) in the picture; the sprite's size.
-    G3_Translate((pic->drawParam.xCenter + pic->drawParam.xOffset) << FX32_SHIFT, (pic->drawParam.yCenter + pic->drawParam.yOffset - pic->shadow.height) << FX32_SHIFT, (pic->drawParam.zCenter + pic->drawParam.zOffset) << FX32_SHIFT);
-    BwSprite_G3Scale(pic->drawParam.hflip ? -scaleX : scaleX, pic->drawParam.vflip ? -scaleY : scaleY);
-    G3_Translate((header->originX - BW_PIC_SIZE / 2) << FX32_SHIFT, (header->originY - BW_PIC_SIZE / 2) << FX32_SHIFT, 0);
+#if BW_BATTLE_BACKGROUNDS
+    if (pokepicManager->bw[i].feet) {
+        // The origin 40 below the centre, which PokepicManager_DrawAll has moved onto Black/White's feet; the sprite's
+        // own data says how high it stands
+        G3_Translate((pic->drawParam.xCenter + pic->drawParam.xOffset) << FX32_SHIFT, (pic->drawParam.yCenter + pic->drawParam.yOffset + BW_PIC_SIZE / 2) << FX32_SHIFT, (pic->drawParam.zCenter + pic->drawParam.zOffset) << FX32_SHIFT);
+        BwSprite_G3Scale(pic->drawParam.hflip ? -scaleX : scaleX, pic->drawParam.vflip ? -scaleY : scaleY);
+    } else
+#endif
+    {
+        G3_Translate((pic->drawParam.xCenter + pic->drawParam.xOffset) << FX32_SHIFT, (pic->drawParam.yCenter + pic->drawParam.yOffset - pic->shadow.height) << FX32_SHIFT, (pic->drawParam.zCenter + pic->drawParam.zOffset) << FX32_SHIFT);
+        BwSprite_G3Scale(pic->drawParam.hflip ? -scaleX : scaleX, pic->drawParam.vflip ? -scaleY : scaleY);
+        G3_Translate((header->originX - BW_PIC_SIZE / 2) << FX32_SHIFT, (header->originY - BW_PIC_SIZE / 2) << FX32_SHIFT, 0);
+    }
     BwSprite_G3Scale(header->scale16 << (FX32_SHIFT - 4), header->scale16 << (FX32_SHIFT - 4));
 
     multiCell = BwSprite_GetMultiCell(data, pokepicManager->bw[i].time, &localTime);

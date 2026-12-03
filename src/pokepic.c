@@ -377,6 +377,13 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
             }
             Pokepic_RunAnim(&pokepicManager->pics[i]);
             G3_TexPlttBase(pokepicManager->plttBaseAddr + 0x20 * i, pokepicManager->imageProxy.attr.fmt);
+#if BW_BATTLE_BACKGROUNDS
+            if (pokepicManager->bw[i].feet) {
+                // Black/White's feet: a sprite drawn part by part stands on them (BwSprite_DrawParts puts its origin 40
+                // below the pic's centre, without this game's sprite height); another picture's bottom goes there.
+                G3_Translate(pokepicManager->bw[i].feetX << FX32_SHIFT, (pokepicManager->bw[i].feetY - 40 - (BwSprite_DrawsParts(pokepicManager, i) ? pokepicManager->bw[i].feetHeight : 0)) << FX32_SHIFT, 0);
+            }
+#endif
             G3_Translate((pokepicManager->pics[i].drawParam.xCenter + pokepicManager->pics[i].drawParam.xPivot) << FX32_SHIFT, (pokepicManager->pics[i].drawParam.yCenter + pokepicManager->pics[i].drawParam.yPivot) << FX32_SHIFT, (pokepicManager->pics[i].drawParam.zCenter) << FX32_SHIFT);
             G3_RotX(FX_SinIdx(pokepicManager->pics[i].drawParam.rotX), FX_CosIdx(pokepicManager->pics[i].drawParam.rotX));
             G3_RotY(FX_SinIdx(pokepicManager->pics[i].drawParam.rotY), FX_CosIdx(pokepicManager->pics[i].drawParam.rotY));
@@ -446,7 +453,11 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
                     v1);
 #endif
             }
-            if (pokepicManager->pics[i].shadow.palSlot != 0 && pokepicManager->pics[i].shadow.size != 0 && !pokepicManager->pics[i].drawParam.visible && !(pokepicManager->flags & 1)) {
+            if (pokepicManager->pics[i].shadow.palSlot != 0 && pokepicManager->pics[i].shadow.size != 0 && !pokepicManager->pics[i].drawParam.visible && !(pokepicManager->flags & 1)
+#if BW_BATTLE_BACKGROUNDS
+                && !pokepicManager->bw[i].feet
+#endif
+            ) {
                 if (pokepicManager->needG3Identity != TRUE) {
                     G3_Identity();
                 }
@@ -563,8 +574,21 @@ Pokepic *PokepicManager_CreatePokepicAt(PokepicManager *pokepicManager, PokepicT
     if (animScript != NULL) {
         MI_CpuCopy8(animScript, pokepicManager->pics[picIndex].animScript, 10 * sizeof(PokepicAnimScript));
     }
+#if BW_BATTLE_BACKGROUNDS
+    pokepicManager->bw[picIndex].feet = FALSE;
+#endif
     return &pokepicManager->pics[picIndex];
 }
+
+#if BW_BATTLE_BACKGROUNDS
+void PokepicManager_SetBwFeet(PokepicManager *pokepicManager, Pokepic *pokepic, int x, int y, int height) {
+    int i = pokepic - pokepicManager->pics;
+    pokepicManager->bw[i].feetX = x;
+    pokepicManager->bw[i].feetY = y;
+    pokepicManager->bw[i].feetHeight = height;
+    pokepicManager->bw[i].feet = TRUE;
+}
+#endif
 
 void Pokepic_Delete(Pokepic *pokepic) {
     pokepic->active = FALSE;
