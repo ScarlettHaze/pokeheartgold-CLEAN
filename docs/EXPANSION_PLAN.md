@@ -82,11 +82,9 @@ How it fits in:
   learnsets (cut to 20 moves), evolutions, egg and tutor moves, sprite heights, Johto Dex, Pokéathlon stats,
   Pokédex data and search lists, the text banks and the sprite animations.
 - Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`, footprints in `footprints/`.
-  The front sprites and palettes are Black/White's (`tools/scripts/import_bw_sprites.py`, run on Black/White's
-  `pokegra_wb.narc` after `import_species_graphics.py`): their parts are put together in the pose that game shows
-  first and last in its animation (or as near the end as fits), since this game draws one 80x80 picture in two
-  frames. The 14 species whose pose is bigger than 80x80 keep hg-engine's sprites, and every species keeps hg-engine's back
-  sprite (Black/White's are shown at twice their size), recoloured to the Black/White palettes. Footprints are
+  The sprites are hg-engine's, recoloured to Black/White's normal and shiny palettes
+  (`tools/scripts/recolor_bw_sprites.py`, run on Black/White's `pokegra_wb.narc` after
+  `import_species_graphics.py`); the few colours with no close Black/White colour keep hg-engine's. Footprints are
   Black/White's, from `tools/scripts/import_bw_footprints.py`; they follow Arceus's in
   `files/poketool/pokefoot/pokefoot.narc`.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
