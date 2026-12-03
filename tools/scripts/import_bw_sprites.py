@@ -9,9 +9,9 @@ species (National Dex number * 20): the front then the back as male and female c
 Black/White draws a Pokémon as parts that its animations move; HeartGold draws one 80x80 picture in two frames.
 
 For each new species in SPECIES_JSON (files/species_expansion/species.json) this puts the parts together the way
-Black/White shows them at the start of the Pokémon's animation (frame 1) and as near halfway through its first
-part as fits (frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where the
-current sprite (hg-engine's) stands: same feet line and centre, so sprite heights and shadows still fit. The
+Black/White shows them at the start of the Pokémon's animation (frame 1) and at its end, or as near the end as
+fits (frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where
+the current sprite (hg-engine's) stands: same feet line and centre, so sprite heights and shadows still fit. The
 species' palettes become Black/White's (front.png holds the normal one and back.png the shiny one). Black/White's
 back sprites are drawn at the front sprites' size and shown at twice that in battle, which is too big for 80x80,
 so the back sprites stay hg-engine's, recoloured to the new palettes.
@@ -239,12 +239,12 @@ def main():
             front = Sprite(members, first + FRONT, female)
             mc = front.first_multi_cell()
             first_pose = front.render(mc, 0)
-            # Frame 2: the pose nearest the middle of the animation that fits in the frame with frame 1, else frame 1
-            # again.
+            # Frame 2: the last pose of the animation (the last frame of its last multi-cell), or the latest one
+            # before it that fits in the frame with frame 1, else frame 1 again.
             second = first_pose
-            middle = front.length(mc) // 2
-            for frame in sorted(range(1, front.length(mc)), key=lambda n: abs(n - middle)):
-                pose = front.render(mc, frame)
+            candidates = [(c, f) for c in [e[0] for e in front.multi_anims[0]] for f in range(front.length(c))]
+            for cell, frame in reversed(candidates):
+                pose = front.render(cell, frame)
                 if fits(list(first_pose) + list(pose)):
                     second = pose
                     break
