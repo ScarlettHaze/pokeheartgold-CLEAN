@@ -9,7 +9,7 @@
    "hgName": "SPECIES_VICTINI",
    "name": "VICTINI",
    "category": "Victory Pokémon",
-   "pokedexEntry": "When it shares the infinite energy\\\\nit creates, that being’s entire body\\\\nwill be overflowing with power.",
+   "pokedexEntry": "When it shares the infinite energy\\\\nit creates, that being’s entire\\\\nbody will be overflowing with power.",
    "heightText": "1’04”",
    "weightText": "8.8 lbs.",
    "personal": {
@@ -345,7 +345,7 @@
    "hgName": "SPECIES_SNIVY",
    "name": "SNIVY",
    "category": "Grass Snake Pokémon",
-   "pokedexEntry": "Being exposed to sunlight\\\\nmakes its movements swifter.\\\\nIt uses vines more adeptly than its hands.",
+   "pokedexEntry": "Being exposed to sunlight makes\\\\nits movements swifter. It uses\\\\nvines more adeptly than its hands.",
    "heightText": "2’00”",
    "weightText": "17.9 lbs.",
    "personal": {
@@ -1017,7 +1017,7 @@
    "hgName": "SPECIES_SERPERIOR",
    "name": "SERPERIOR",
    "category": "Regal Pokémon",
-   "pokedexEntry": "It only gives its all against\\\\nstrong opponents who are not fazed\\\\nby the glare from Serperior’s noble eyes.",
+   "pokedexEntry": "It only gives its all against strong\\\\nopponents who are not fazed by the\\\\nglare from Serperior’s noble eyes.",
    "heightText": "10’10”",
    "weightText": "138.9 lbs.",
    "personal": {
@@ -2031,7 +2031,7 @@
    "hgName": "SPECIES_EMBOAR",
    "name": "EMBOAR",
    "category": "Mega Fire Pig Pokémon",
-   "pokedexEntry": "A flaring beard of fire is\\\\nproof that it is fired up.\\\\nIt is adept at using many different moves.",
+   "pokedexEntry": "A flaring beard of fire is proof\\\\nthat it is fired up. It is adept at\\\\nusing many different moves.",
    "heightText": "5’03”",
    "weightText": "330.7 lbs.",
    "personal": {
@@ -3729,7 +3729,7 @@
    "hgName": "SPECIES_WATCHOG",
    "name": "WATCHOG",
    "category": "Lookout Pokémon",
-   "pokedexEntry": "Using luminescent matter,\\\\nit makes its eyes and body glow\\\\nand stuns attacking opponents.",
+   "pokedexEntry": "Using luminescent matter, it\\\\nmakes its eyes and body glow\\\\nand stuns attacking opponents.",
    "heightText": "3’07”",
    "weightText": "59.5 lbs.",
    "personal": {
@@ -4105,7 +4105,7 @@
    "hgName": "SPECIES_LILLIPUP",
    "name": "LILLIPUP",
    "category": "Puppy Pokémon",
-   "pokedexEntry": "Though it is a very brave Pokémon,\\\\nit’s also smart enough to check\\\\nits foe’s strength and avoid battle.",
+   "pokedexEntry": "Though it is a very brave Pokémon,\\\\nit’s also smart enough to check its\\\\nfoe’s strength and avoid battle.",
    "heightText": "1’04”",
    "weightText": "9.0 lbs.",
    "personal": {
@@ -4423,7 +4423,7 @@
    "hgName": "SPECIES_HERDIER",
    "name": "HERDIER",
    "category": "Loyal Dog Pokémon",
-   "pokedexEntry": "This very loyal Pokémon helps Trainers,\\\\nand it also takes care of other Pokémon.",
+   "pokedexEntry": "This very loyal Pokémon\\\\nhelps Trainers, and it also\\\\ntakes care of other Pokémon.",
    "heightText": "2’11”",
    "weightText": "32.4 lbs.",
    "personal": {
@@ -5724,7 +5724,7 @@
    "hgName": "SPECIES_PANSAGE",
    "name": "PANSAGE",
    "category": "Grass Monkey Pokémon",
-   "pokedexEntry": "It’s good at finding berries\\\\nand gathers them from all over.\\\\nIt’s kind enough to share them with friends.",
+   "pokedexEntry": "It’s good at finding berries and gathers\\\\nthem from all over. It’s kind enough\\\\nto share them with friends.",
    "heightText": "2’00”",
    "weightText": "23.1 lbs.",
    "personal": {
@@ -6071,7 +6071,7 @@
    "hgName": "SPECIES_SIMISAGE",
    "name": "SIMISAGE",
    "category": "Thorn Monkey Pokémon",
-   "pokedexEntry": "It strikes its enemies\\\\nwith a thorn-covered tail.\\\\nThe leaf on its head is bitter.",
+   "pokedexEntry": "It strikes its enemies with\\\\na thorn-covered tail.\\\\nThe leaf on its head is bitter.",
    "heightText": "3’07”",
    "weightText": "67.2 lbs.",
    "personal": {
@@ -7672,7 +7672,7 @@
    "hgName": "SPECIES_MUNNA",
    "name": "MUNNA",
    "category": "Dream Eater Pokémon",
-   "pokedexEntry": "This Pokémon appears before people and\\\\nPokémon who are having nightmares and\\\\neats those dreams.",
+   "pokedexEntry": "This Pokémon appears before people\\\\nand Pokémon who are having nightmares\\\\nand eats those dreams.",
    "heightText": "2’00”",
    "weightText": "51.4 lbs.",
    "personal": {
@@ -8662,7 +8662,7 @@
    "hgName": "SPECIES_TRANQUILL",
    "name": "TRANQUILL",
    "category": "Wild Pigeon Pokémon",
-   "pokedexEntry": "No matter where in the world it goes,\\\\nit knows where its nest is, so it never\\\\ngets separated from its Trainer.",
+   "pokedexEntry": "No matter where in the world it goes,\\\\nit knows where its nest is, so it\\\\nnever gets separated from its Trainer.",
    "heightText": "2’00”",
    "weightText": "33.1 lbs.",
    "personal": {
@@ -10909,7 +10909,7 @@
    "hgName": "SPECIES_WOOBAT",
    "name": "WOOBAT",
    "category": "Bat Pokémon",
-   "pokedexEntry": "The heart-shaped mark left on a body\\\\nafter a Woobat has been attached\\\\nto it is said to bring good fortune.",
+   "pokedexEntry": "The heart-shaped mark left on a body\\\\nafter a Woobat has been attached to it\\\\nis said to bring good fortune.",
    "heightText": "1’04”",
    "weightText": "4.6 lbs.",
    "personal": {
@@ -12940,7 +12940,7 @@
    "hgName": "SPECIES_GURDURR",
    "name": "GURDURR",
    "category": "Muscular Pokémon",
-   "pokedexEntry": "With strengthened bodies,\\\\nthey skillfully wield steel\\\\nbeams to take down buildings.",
+   "pokedexEntry": "With strengthened bodies,\\\\nthey skillfully wield steel beams\\\\nto take down buildings.",
    "heightText": "3’11”",
    "weightText": "88.2 lbs.",
    "personal": {
@@ -14258,7 +14258,7 @@
    "hgName": "SPECIES_SEISMITOAD",
    "name": "SEISMITOAD",
    "category": "Vibration Pokémon",
-   "pokedexEntry": "By putting power into its bumps,\\\\nit creates vibrations and\\\\nincreases the power of its punches.",
+   "pokedexEntry": "By putting power into its bumps,\\\\nit creates vibrations and increases\\\\nthe power of its punches.",
    "heightText": "4’11”",
    "weightText": "136.7 lbs.",
    "personal": {
@@ -14602,7 +14602,7 @@
    "hgName": "SPECIES_THROH",
    "name": "THROH",
    "category": "Judo Pokémon",
-   "pokedexEntry": "When it encounters a foe bigger\\\\nthan itself, it wants to throw it.\\\\nIt changes belts as it gets stronger.",
+   "pokedexEntry": "When it encounters a foe bigger than\\\\nitself, it wants to throw it.\\\\nIt changes belts as it gets stronger.",
    "heightText": "4’03”",
    "weightText": "122.4 lbs.",
    "personal": {
@@ -14920,7 +14920,7 @@
    "hgName": "SPECIES_SAWK",
    "name": "SAWK",
    "category": "Karate Pokémon",
-   "pokedexEntry": "Desiring the strongest karate chop,\\\\nthey seclude themselves in mountains\\\\nand train without sleeping.",
+   "pokedexEntry": "Desiring the strongest karate chop,\\\\nthey seclude themselves in\\\\nmountains and train without sleeping.",
    "heightText": "4’07”",
    "weightText": "112.4 lbs.",
    "personal": {
@@ -15238,7 +15238,7 @@
    "hgName": "SPECIES_SEWADDLE",
    "name": "SEWADDLE",
    "category": "Sewing Pokémon",
-   "pokedexEntry": "Since this Pokémon makes its own clothes\\\\nout of leaves, it is a popular mascot for\\\\nfashion designers.",
+   "pokedexEntry": "Since this Pokémon makes its own\\\\nclothes out of leaves, it is a popular\\\\nmascot for fashion designers.",
    "heightText": "1’00”",
    "weightText": "5.5 lbs.",
    "personal": {
@@ -15860,7 +15860,7 @@
    "hgName": "SPECIES_LEAVANNY",
    "name": "LEAVANNY",
    "category": "Nurturing Pokémon",
-   "pokedexEntry": "Upon finding a small Pokémon, it weaves\\\\nclothing for it from leaves by using\\\\nthe sticky silk secreted from its mouth.",
+   "pokedexEntry": "Upon finding a small Pokémon, it weaves\\\\nclothing for it from leaves by using the\\\\nsticky silk secreted from its mouth.",
    "heightText": "3’11”",
    "weightText": "45.2 lbs.",
    "personal": {
@@ -16504,7 +16504,7 @@
    "hgName": "SPECIES_WHIRLIPEDE",
    "name": "WHIRLIPEDE",
    "category": "Curlipede Pokémon",
-   "pokedexEntry": "Storing energy for evolution, it sits.\\\\nBut, when predators approach, it moves\\\\nto stab them with poison spikes.",
+   "pokedexEntry": "Storing energy for evolution, it sits.\\\\nBut, when predators approach, it\\\\nmoves to stab them with poison spikes.",
    "heightText": "3’11”",
    "weightText": "129.0 lbs.",
    "personal": {
@@ -17157,7 +17157,7 @@
    "hgName": "SPECIES_COTTONEE",
    "name": "COTTONEE",
    "category": "Cotton Puff Pokémon",
-   "pokedexEntry": "Perhaps because they feel more at ease\\\\nin a group, they stick to others they find.\\\\nThey end up looking like a cloud.",
+   "pokedexEntry": "Perhaps because they feel more at ease\\\\nin a group, they stick to others they\\\\nfind. They end up looking like a cloud.",
    "heightText": "1’00”",
    "weightText": "1.3 lbs.",
    "personal": {
@@ -17496,7 +17496,7 @@
    "hgName": "SPECIES_WHIMSICOTT",
    "name": "WHIMSICOTT",
    "category": "Windveiled Pokémon",
-   "pokedexEntry": "They appear along with whirlwinds.\\\\nThey pull pranks, such as moving furniture\\\\nand leaving balls of cotton in homes.",
+   "pokedexEntry": "They appear along with whirlwinds. They\\\\npull pranks, such as moving furniture\\\\nand leaving balls of cotton in homes.",
    "heightText": "2’04”",
    "weightText": "14.6 lbs.",
    "personal": {
@@ -17852,7 +17852,7 @@
    "hgName": "SPECIES_PETILIL",
    "name": "PETILIL",
    "category": "Bulb Pokémon",
-   "pokedexEntry": "The leaves on its head grow right back\\\\neven if they fall out. These bitter leaves\\\\nrefresh those who eat them.",
+   "pokedexEntry": "The leaves on its head grow right back\\\\neven if they fall out. These bitter\\\\nleaves refresh those who eat them.",
    "heightText": "1’08”",
    "weightText": "14.6 lbs.",
    "personal": {
@@ -18184,7 +18184,7 @@
    "hgName": "SPECIES_LILLIGANT",
    "name": "LILLIGANT",
    "category": "Flowering Pokémon",
-   "pokedexEntry": "The fragrance of the garland\\\\non its head has a relaxing effect,\\\\nbut taking care of it is very difficult.",
+   "pokedexEntry": "The fragrance of the garland on its head\\\\nhas a relaxing effect, but taking\\\\ncare of it is very difficult.",
    "heightText": "3’07”",
    "weightText": "35.9 lbs.",
    "personal": {
@@ -18851,7 +18851,7 @@
    "hgName": "SPECIES_SANDILE",
    "name": "SANDILE",
    "category": "Desert Croc Pokémon",
-   "pokedexEntry": "They live hidden under hot desert sands\\\\nin order to keep their body temperature\\\\nfrom dropping.",
+   "pokedexEntry": "They live hidden under hot desert\\\\nsands in order to keep their body\\\\ntemperature from dropping.",
    "heightText": "2’04”",
    "weightText": "33.5 lbs.",
    "personal": {
@@ -19186,7 +19186,7 @@
    "hgName": "SPECIES_KROKOROK",
    "name": "KROKOROK",
    "category": "Desert Croc Pokémon",
-   "pokedexEntry": "Protected by thin membranes, their\\\\neyes can see even in the dead of night.\\\\nThey live in groups of a few individuals.",
+   "pokedexEntry": "Protected by thin membranes, their eyes\\\\ncan see even in the dead of night.\\\\nThey live in groups of a few individuals.",
    "heightText": "3’03”",
    "weightText": "73.6 lbs.",
    "personal": {
@@ -19876,7 +19876,7 @@
    "hgName": "SPECIES_DARUMAKA",
    "name": "DARUMAKA",
    "category": "Zen Charm Pokémon",
-   "pokedexEntry": "When it sleeps, it pulls its limbs\\\\ninto its body and its internal fire\\\\ngoes down to 1,100 degrees Fahrenheit.",
+   "pokedexEntry": "When it sleeps, it pulls its limbs\\\\ninto its body and its internal fire\\\\ngoes down to 1,100° F.",
    "heightText": "2’00”",
    "weightText": "82.7 lbs.",
    "personal": {
@@ -20211,7 +20211,7 @@
    "hgName": "SPECIES_DARMANITAN",
    "name": "DARMANITAN",
    "category": "Blazing Pokémon",
-   "pokedexEntry": "Its internal fire burns at 2,500 degrees\\\\nFahrenheit, making enough power that it\\\\ncan destroy a dump truck with one punch.",
+   "pokedexEntry": "When one is injured in a fierce battle,\\\\nit hardens into a stone-like form.\\\\nThen it meditates and sharpens its mind.",
    "heightText": "4’03”",
    "weightText": "204.8 lbs.",
    "personal": {
@@ -20558,7 +20558,7 @@
    "hgName": "SPECIES_MARACTUS",
    "name": "MARACTUS",
    "category": "Cactus Pokémon",
-   "pokedexEntry": "When it moves rhythmically, it\\\\nmakes a sound similar to maracas,\\\\nmaking the surprised Pokémon flee.",
+   "pokedexEntry": "When it moves rhythmically,\\\\nit makes a sound similar to maracas,\\\\nmaking the surprised Pokémon flee.",
    "heightText": "3’03”",
    "weightText": "61.7 lbs.",
    "personal": {
@@ -20894,7 +20894,7 @@
    "hgName": "SPECIES_DWEBBLE",
    "name": "DWEBBLE",
    "category": "Rock Inn Pokémon",
-   "pokedexEntry": "When it finds a stone of a suitable size,\\\\nit secretes a liquid from its mouth\\\\nto open up a hole to crawl into.",
+   "pokedexEntry": "When it finds a stone of a suitable\\\\nsize, it secretes a liquid from its\\\\nmouth to open up a hole to crawl into.",
    "heightText": "1’00”",
    "weightText": "32.0 lbs.",
    "personal": {
@@ -21224,7 +21224,7 @@
    "hgName": "SPECIES_CRUSTLE",
    "name": "CRUSTLE",
    "category": "Stone Home Pokémon",
-   "pokedexEntry": "When its boulder is broken in\\\\nbattles for territory, it feels\\\\nunsure and begins to weaken.",
+   "pokedexEntry": "When its boulder is broken\\\\nin battles for territory, it feels\\\\nunsure and begins to weaken.",
    "heightText": "4’07”",
    "weightText": "440.9 lbs.",
    "personal": {
@@ -21550,7 +21550,7 @@
    "hgName": "SPECIES_SCRAGGY",
    "name": "SCRAGGY",
    "category": "Shedding Pokémon",
-   "pokedexEntry": "Proud of its sturdy skull, it\\\\nsuddenly headbutts everything,\\\\nbut its weight makes it unstable, too.",
+   "pokedexEntry": "Proud of its sturdy skull,\\\\nit suddenly headbutts everything,\\\\nbut its weight makes it unstable, too.",
    "heightText": "2’00”",
    "weightText": "26.0 lbs.",
    "personal": {
@@ -21901,7 +21901,7 @@
    "hgName": "SPECIES_SCRAFTY",
    "name": "SCRAFTY",
    "category": "Hoodlum Pokémon",
-   "pokedexEntry": "It pulls up its shed skin to protect\\\\nitself while it kicks. The bigger\\\\nthe crest, the more respected it is.",
+   "pokedexEntry": "It pulls up its shed skin to protect\\\\nitself while it kicks. The bigger the\\\\ncrest, the more respected it is.",
    "heightText": "3’07”",
    "weightText": "66.1 lbs.",
    "personal": {
@@ -22250,7 +22250,7 @@
    "hgName": "SPECIES_SIGILYPH",
    "name": "SIGILYPH",
    "category": "Avianoid Pokémon",
-   "pokedexEntry": "The guardians of an ancient city,\\\\nthey always fly the same route\\\\nwhile keeping watch for invaders.",
+   "pokedexEntry": "The guardians of an ancient city, they\\\\nalways fly the same route while\\\\nkeeping watch for invaders.",
    "heightText": "4’07”",
    "weightText": "30.9 lbs.",
    "personal": {
@@ -22598,7 +22598,7 @@
    "hgName": "SPECIES_YAMASK",
    "name": "YAMASK",
    "category": "Spirit Pokémon",
-   "pokedexEntry": "These Pokémon arose from the\\\\nspirits of people interred in graves.\\\\nEach retains memories of its former life.",
+   "pokedexEntry": "These Pokémon arose from the spirits of\\\\npeople interred in graves. Each retains\\\\nmemories of its former life.",
    "heightText": "1’08”",
    "weightText": "3.3 lbs.",
    "personal": {
@@ -23960,7 +23960,7 @@
    "hgName": "SPECIES_ARCHEN",
    "name": "ARCHEN",
    "category": "First Bird Pokémon",
-   "pokedexEntry": "It was revived from an ancient fossil.\\\\nNot able to fly, it lived in treetops\\\\nand hopped from one branch to another.",
+   "pokedexEntry": "It was revived from an ancient fossil.\\\\nNot able to fly, it lived in treetops and\\\\nhopped from one branch to another.",
    "heightText": "1’08”",
    "weightText": "20.9 lbs.",
    "personal": {
@@ -25345,7 +25345,7 @@
    "hgName": "SPECIES_ZORUA",
    "name": "ZORUA",
    "category": "Tricky Fox Pokémon",
-   "pokedexEntry": "It changes so it looks just like its foe,\\\\ntricks it, and then uses that opportunity\\\\nto flee.",
+   "pokedexEntry": "It changes so it looks just\\\\nlike its foe, tricks it, and then\\\\nuses that opportunity to flee.",
    "heightText": "2’04”",
    "weightText": "27.6 lbs.",
    "personal": {
@@ -25679,7 +25679,7 @@
    "hgName": "SPECIES_ZOROARK",
    "name": "ZOROARK",
    "category": "Illusion Fox Pokémon",
-   "pokedexEntry": "Stories say those who tried to catch\\\\nZoroark were trapped in an illusion\\\\nand punished.",
+   "pokedexEntry": "Stories say those who tried\\\\nto catch Zoroark were trapped\\\\nin an illusion and punished.",
    "heightText": "5’03”",
    "weightText": "178.8 lbs.",
    "personal": {
@@ -26340,7 +26340,7 @@
    "hgName": "SPECIES_CINCCINO",
    "name": "CINCCINO",
    "category": "Scarf Pokémon",
-   "pokedexEntry": "Cinccino’s body is coated in a\\\\nspecial oil that helps it deflect\\\\nattacks, such as punches.",
+   "pokedexEntry": "Cinccino’s body is coated\\\\nin a special oil that helps it\\\\ndeflect attacks, such as punches.",
    "heightText": "1’08”",
    "weightText": "16.5 lbs.",
    "personal": {
@@ -26641,7 +26641,7 @@
    "hgName": "SPECIES_GOTHITA",
    "name": "GOTHITA",
    "category": "Fixation Pokémon",
-   "pokedexEntry": "It stares intently at everything.\\\\nIt can become so obsessed with watching\\\\nthat it doesn’t notice attacks.",
+   "pokedexEntry": "It stares intently at everything.\\\\nIt can become so obsessed with\\\\nwatching that it doesn’t notice attacks.",
    "heightText": "1’04”",
    "weightText": "12.8 lbs.",
    "personal": {
@@ -26981,7 +26981,7 @@
    "hgName": "SPECIES_GOTHORITA",
    "name": "GOTHORITA",
    "category": "Manipulate Pokémon",
-   "pokedexEntry": "According to many old tales, it creates\\\\nfriends for itself by controlling sleeping\\\\nchildren on starry nights.",
+   "pokedexEntry": "According to many old tales, it creates\\\\nfriends for itself by controlling\\\\nsleeping children on starry nights.",
    "heightText": "2’04”",
    "weightText": "39.7 lbs.",
    "personal": {
@@ -27317,7 +27317,7 @@
    "hgName": "SPECIES_GOTHITELLE",
    "name": "GOTHITELLE",
    "category": "Astral Body Pokémon",
-   "pokedexEntry": "It can see the future from the movement\\\\nof the stars. When it learns its Trainer’s\\\\nlife span, it cries in sadness.",
+   "pokedexEntry": "It can see the future from the movement\\\\nof the stars. When it learns its\\\\nTrainer’s life span, it cries in sadness.",
    "heightText": "4’11”",
    "weightText": "97.0 lbs.",
    "personal": {
@@ -27655,7 +27655,7 @@
    "hgName": "SPECIES_SOLOSIS",
    "name": "SOLOSIS",
    "category": "Cell Pokémon",
-   "pokedexEntry": "Because their bodies are enveloped in\\\\na special liquid, they are fine in any\\\\nenvironment, no matter how severe.",
+   "pokedexEntry": "Because their bodies are enveloped\\\\nin a special liquid, they are fine in any\\\\nenvironment, no matter how severe.",
    "heightText": "1’00”",
    "weightText": "2.2 lbs.",
    "personal": {
@@ -27995,7 +27995,7 @@
    "hgName": "SPECIES_DUOSION",
    "name": "DUOSION",
    "category": "Mitosis Pokémon",
-   "pokedexEntry": "When their two divided brains think the\\\\nsame thoughts, their psychic power is\\\\nmaximized.",
+   "pokedexEntry": "When their two divided brains\\\\nthink the same thoughts,\\\\ntheir psychic power is maximized.",
    "heightText": "2’00”",
    "weightText": "17.6 lbs.",
    "personal": {
@@ -29343,7 +29343,7 @@
    "hgName": "SPECIES_VANILLITE",
    "name": "VANILLITE",
    "category": "Fresh Snow Pokémon",
-   "pokedexEntry": "Theoretically, this Pokémon formed from\\\\nicicles bathed in energy from the morning\\\\nsun. Their breath is -58 degrees Farenheit.",
+   "pokedexEntry": "Theoretically, this Pokémon formed from\\\\nicicles bathed in energy from the morning\\\\nsun. Their breath is -58° F.",
    "heightText": "1’04”",
    "weightText": "12.6 lbs.",
    "personal": {
@@ -30324,7 +30324,7 @@
    "hgName": "SPECIES_DEERLING",
    "name": "DEERLING",
    "category": "Season Pokémon",
-   "pokedexEntry": "Their coloring changes according to the\\\\nseasons and can be slightly affected\\\\nby the temperature and humidity as well.",
+   "pokedexEntry": "Their coloring changes according to the\\\\nseasons and can be slightly affected by\\\\nthe temperature and humidity as well.",
    "heightText": "2’00”",
    "weightText": "43.0 lbs.",
    "personal": {
@@ -30651,7 +30651,7 @@
    "hgName": "SPECIES_SAWSBUCK",
    "name": "SAWSBUCK",
    "category": "Season Pokémon",
-   "pokedexEntry": "They migrate according to the seasons,\\\\nso some people call Sawsbuck the\\\\nharbingers of spring.",
+   "pokedexEntry": "They migrate according to the seasons,\\\\nso some people call Sawsbuck\\\\nthe harbingers of spring.",
    "heightText": "6’03”",
    "weightText": "203.9 lbs.",
    "personal": {
@@ -31301,7 +31301,7 @@
    "hgName": "SPECIES_KARRABLAST",
    "name": "KARRABLAST",
    "category": "Clamping Pokémon",
-   "pokedexEntry": "For some reason they evolve when they\\\\nreceive electrical energy while they\\\\nare attacking Shelmet.",
+   "pokedexEntry": "For some reason they evolve when\\\\nthey receive electrical energy while\\\\nthey are attacking Shelmet.",
    "heightText": "1’08”",
    "weightText": "13.0 lbs.",
    "personal": {
@@ -33290,7 +33290,7 @@
    "hgName": "SPECIES_ALOMOMOLA",
    "name": "ALOMOMOLA",
    "category": "Caring Pokémon",
-   "pokedexEntry": "It gently holds injured\\\\nand weak Pokémon in its fins.\\\\nIts special membrane heals their wounds.",
+   "pokedexEntry": "It gently holds injured and weak\\\\nPokémon in its fins. Its special\\\\nmembrane heals their wounds.",
    "heightText": "3’11”",
    "weightText": "69.7 lbs.",
    "personal": {
@@ -33619,7 +33619,7 @@
    "hgName": "SPECIES_JOLTIK",
    "name": "JOLTIK",
    "category": "Attaching Pokémon",
-   "pokedexEntry": "Since it can’t generate its own electricity,\\\\nit sticks onto large-bodied Pokémon and\\\\nabsorbs static electricity.",
+   "pokedexEntry": "Since it can’t generate its own\\\\nelectricity, it sticks onto large-bodied\\\\nPokémon and absorbs static electricity.",
    "heightText": "0’04”",
    "weightText": "1.3 lbs.",
    "personal": {
@@ -33944,7 +33944,7 @@
    "hgName": "SPECIES_GALVANTULA",
    "name": "GALVANTULA",
    "category": "EleSpider Pokémon",
-   "pokedexEntry": "It creates barriers from\\\\nelectrified silk that stun foes.\\\\nThis works as a weapon as well as a defense.",
+   "pokedexEntry": "It creates barriers from electrified silk\\\\nthat stun foes. This works as a weapon\\\\nas well as a defense.",
    "heightText": "2’07”",
    "weightText": "31.5 lbs.",
    "personal": {
@@ -34266,7 +34266,7 @@
    "hgName": "SPECIES_FERROSEED",
    "name": "FERROSEED",
    "category": "Thorn Seed Pokémon",
-   "pokedexEntry": "It absorbs the iron it finds in\\\\nthe rock while clinging to the ceiling.\\\\nIt shoots spikes when in danger.",
+   "pokedexEntry": "It absorbs the iron it finds in the\\\\nrock while clinging to the ceiling.\\\\nIt shoots spikes when in danger.",
    "heightText": "2’00”",
    "weightText": "41.4 lbs.",
    "personal": {
@@ -34941,7 +34941,7 @@
    "hgName": "SPECIES_KLINK",
    "name": "KLINK",
    "category": "Gear Pokémon",
-   "pokedexEntry": "Two bodies comprise a fixed pair.\\\\nThey spin around each\\\\nother to generate energy.",
+   "pokedexEntry": "Two bodies comprise a fixed pair.\\\\nThey spin around each other\\\\nto generate energy.",
    "heightText": "1’00”",
    "weightText": "46.3 lbs.",
    "personal": {
@@ -35254,7 +35254,7 @@
    "hgName": "SPECIES_KLANG",
    "name": "KLANG",
    "category": "Gear Pokémon",
-   "pokedexEntry": "A minigear and big gear comprise its body.\\\\nIf the minigear it launches at\\\\na foe doesn’t return, it will die.",
+   "pokedexEntry": "A minigear and big gear comprise its\\\\nbody. If the minigear it launches at\\\\na foe doesn’t return, it will die.",
    "heightText": "2’00”",
    "weightText": "112.4 lbs.",
    "personal": {
@@ -35567,7 +35567,7 @@
    "hgName": "SPECIES_KLINKLANG",
    "name": "KLINKLANG",
    "category": "Gear Pokémon",
-   "pokedexEntry": "The minigear spins at high speed.\\\\nThen the energy from the red core charges\\\\nthe minigear to make it ready to fire.",
+   "pokedexEntry": "The minigear spins at high speed. Then\\\\nthe energy from the red core charges\\\\nthe minigear to make it ready to fire.",
    "heightText": "2’00”",
    "weightText": "178.6 lbs.",
    "personal": {
@@ -36455,7 +36455,7 @@
    "hgName": "SPECIES_EELEKTROSS",
    "name": "EELEKTROSS",
    "category": "EleFish Pokémon",
-   "pokedexEntry": "It latches on to prey with its sucker mouth,\\\\nsinking in its fangs and shocking the prey\\\\nwith powerful electricity.",
+   "pokedexEntry": "It latches on to prey with its sucker\\\\nmouth, sinking in its fangs and shocking\\\\nthe prey with powerful electricity.",
    "heightText": "6’11”",
    "weightText": "177.5 lbs.",
    "personal": {
@@ -36774,7 +36774,7 @@
    "hgName": "SPECIES_ELGYEM",
    "name": "ELGYEM",
    "category": "Cerebral Pokémon",
-   "pokedexEntry": "Rumors of its origin are\\\\nlinked to a UFO crash site\\\\nin the desert 50 years ago.",
+   "pokedexEntry": "Rumors of its origin are linked to a UFO\\\\ncrash site in the desert 50 years ago.",
    "heightText": "1’08”",
    "weightText": "19.8 lbs.",
    "personal": {
@@ -37105,7 +37105,7 @@
    "hgName": "SPECIES_BEHEEYEM",
    "name": "BEHEEYEM",
    "category": "Cerebral Pokémon",
-   "pokedexEntry": "Apparently, it communicates by\\\\nflashing its three fingers, but\\\\nthose patterns haven’t been decoded.",
+   "pokedexEntry": "Apparently, it communicates by flashing\\\\nits three fingers, but those patterns\\\\nhaven’t been decoded.",
    "heightText": "3’03”",
    "weightText": "76.1 lbs.",
    "personal": {
@@ -37434,7 +37434,7 @@
    "hgName": "SPECIES_LITWICK",
    "name": "LITWICK",
    "category": "Candle Pokémon",
-   "pokedexEntry": "Its flame is usually out, but it\\\\nstarts shining when Litwick absorbs\\\\nlife-force from people or Pokémon.",
+   "pokedexEntry": "Its flame is usually out, but it starts\\\\nshining when it absorbs life force\\\\nfrom people or Pokémon.",
    "heightText": "1’00”",
    "weightText": "6.8 lbs.",
    "personal": {
@@ -37771,7 +37771,7 @@
    "hgName": "SPECIES_LAMPENT",
    "name": "LAMPENT",
    "category": "Lamp Pokémon",
-   "pokedexEntry": "The spirits it absorbs fuel its baleful fire.\\\\nIt hangs around hospitals\\\\nwaiting for people to pass on.",
+   "pokedexEntry": "The spirits it absorbs fuel its baleful\\\\nfire. It hangs around hospitals waiting\\\\nfor people to pass on.",
    "heightText": "2’00”",
    "weightText": "28.7 lbs.",
    "personal": {
@@ -38441,7 +38441,7 @@
    "hgName": "SPECIES_AXEW",
    "name": "AXEW",
    "category": "Tusk Pokémon",
-   "pokedexEntry": "Its large tusks have a tendency to break,\\\\nbut each time they grow back, they grow\\\\nin harder and sturdier.",
+   "pokedexEntry": "Its large tusks have a tendency to\\\\nbreak, but each time they grow back,\\\\nthey grow in harder and sturdier.",
    "heightText": "2’00”",
    "weightText": "39.7 lbs.",
    "personal": {
@@ -38796,7 +38796,7 @@
    "hgName": "SPECIES_FRAXURE",
    "name": "FRAXURE",
    "category": "Axe Jaw Pokémon",
-   "pokedexEntry": "A broken tusk will not grow back,\\\\nso it diligently sharpens its tusks on\\\\nriver rocks after the end of a battle.",
+   "pokedexEntry": "A broken tusk will not grow back, so\\\\nit diligently sharpens its tusks on\\\\nriver rocks after the end of a battle.",
    "heightText": "3’03”",
    "weightText": "79.4 lbs.",
    "personal": {
@@ -39846,7 +39846,7 @@
    "hgName": "SPECIES_BEARTIC",
    "name": "BEARTIC",
    "category": "Freezing Pokémon",
-   "pokedexEntry": "They love the cold seas of the north.\\\\nThey create pathways across the\\\\nocean waters by freezing their own breath.",
+   "pokedexEntry": "They love the cold seas of the north.\\\\nThey create pathways across the ocean\\\\nwaters by freezing their own breath.",
    "heightText": "8’06”",
    "weightText": "573.2 lbs.",
    "personal": {
@@ -40201,7 +40201,7 @@
    "hgName": "SPECIES_CRYOGONAL",
    "name": "CRYOGONAL",
    "category": "Crystallizing Pokémon",
-   "pokedexEntry": "They are composed of ice crystals.\\\\nThey capture prey with chains of ice,\\\\nfreezing the prey at -148 degrees Fahrenheit.",
+   "pokedexEntry": "They are composed of ice crystals.\\\\nThey capture prey with chains of ice,\\\\nfreezing the prey at -148° F.",
    "heightText": "3’07”",
    "weightText": "326.3 lbs.",
    "personal": {
@@ -40541,7 +40541,7 @@
    "hgName": "SPECIES_SHELMET",
    "name": "SHELMET",
    "category": "Snail Pokémon",
-   "pokedexEntry": "When it and Karrablast are together, and\\\\nboth receive electrical stimulation,\\\\nthey both evolve.",
+   "pokedexEntry": "When it and Karrablast are together,\\\\nand both receive electrical stimulation,\\\\nthey both evolve.",
    "heightText": "1’04”",
    "weightText": "17.0 lbs.",
    "personal": {
@@ -42530,7 +42530,7 @@
    "hgName": "SPECIES_GOLETT",
    "name": "GOLETT",
    "category": "Automaton Pokémon",
-   "pokedexEntry": "Ancient science fashioned\\\\nthis Pokémon from clay.\\\\nIt’s been active for thousands of years.",
+   "pokedexEntry": "Ancient science fashioned this\\\\nPokémon from clay. It’s been\\\\nactive for thousands of years.",
    "heightText": "3’03”",
    "weightText": "202.8 lbs.",
    "personal": {
@@ -43223,7 +43223,7 @@
    "hgName": "SPECIES_PAWNIARD",
    "name": "PAWNIARD",
    "category": "Sharp Blade Pokémon",
-   "pokedexEntry": "Ignoring their injuries, groups attack\\\\nby sinking the blades that cover\\\\ntheir bodies into their prey.",
+   "pokedexEntry": "Ignoring their injuries, groups attack\\\\nby sinking the blades that cover their\\\\nbodies into their prey.",
    "heightText": "1’08”",
    "weightText": "22.5 lbs.",
    "personal": {
@@ -43921,7 +43921,7 @@
    "hgName": "SPECIES_BOUFFALANT",
    "name": "BOUFFALANT",
    "category": "Bash Buffalo Pokémon",
-   "pokedexEntry": "They are known to charge so wildly that\\\\nif a train were to enter their territory,\\\\nthey would send it flying.",
+   "pokedexEntry": "They are known to charge so wildly\\\\nthat if a train were to enter their\\\\nterritory, they would send it flying.",
    "heightText": "5’03”",
    "weightText": "208.6 lbs.",
    "personal": {
@@ -44571,7 +44571,7 @@
    "hgName": "SPECIES_BRAVIARY",
    "name": "BRAVIARY",
    "category": "Valiant Pokémon",
-   "pokedexEntry": "For the sake of its friends, this\\\\nbrave warrior of the sky will not\\\\nstop battling, even if injured.",
+   "pokedexEntry": "For the sake of its friends, this brave\\\\nwarrior of the sky will not stop battling,\\\\neven if injured.",
    "heightText": "4’11”",
    "weightText": "90.4 lbs.",
    "personal": {
@@ -44901,7 +44901,7 @@
    "hgName": "SPECIES_VULLABY",
    "name": "VULLABY",
    "category": "Diapered Pokémon",
-   "pokedexEntry": "Their wings are too tiny to allow them to fly.\\\\nThey guard their posteriors with bones that\\\\nwere gathered by Mandibuzz.",
+   "pokedexEntry": "Their wings are too tiny to allow them to\\\\nfly. They guard their posteriors with\\\\nbones that were gathered by Mandibuzz.",
    "heightText": "1’08”",
    "weightText": "19.8 lbs.",
    "personal": {
@@ -45589,7 +45589,7 @@
    "hgName": "SPECIES_HEATMOR",
    "name": "HEATMOR",
    "category": "Anteater Pokémon",
-   "pokedexEntry": "It draws in air through its tail, transforms\\\\nit into fire, and uses it like a tongue.\\\\nIt melts Durant and eats them.",
+   "pokedexEntry": "It draws in air through its tail,\\\\ntransforms it into fire, and uses it like\\\\na tongue. It melts Durant and eats them.",
    "heightText": "4’07”",
    "weightText": "127.9 lbs.",
    "personal": {
@@ -46253,7 +46253,7 @@
    "hgName": "SPECIES_DEINO",
    "name": "DEINO",
    "category": "Irate Pokémon",
-   "pokedexEntry": "Lacking sight, it’s unaware of its\\\\nsurroundings, so it bumps into\\\\nthings and eats anything that moves.",
+   "pokedexEntry": "Lacking sight, it’s unaware of its\\\\nsurroundings, so it bumps into things\\\\nand eats anything that moves.",
    "heightText": "2’07”",
    "weightText": "38.1 lbs.",
    "personal": {
@@ -48301,7 +48301,7 @@
    "hgName": "SPECIES_TERRAKION",
    "name": "TERRAKION",
    "category": "Cavern Pokémon",
-   "pokedexEntry": "Spoken of in legend, this Pokémon\\\\nused its phenomenal power to destroy a\\\\ncastle in its effort to protect Pokémon.",
+   "pokedexEntry": "Spoken of in legend, this Pokémon used\\\\nits phenomenal power to destroy a castle\\\\nin its effort to protect Pokémon.",
    "heightText": "6’03”",
    "weightText": "573.2 lbs.",
    "personal": {
@@ -48620,7 +48620,7 @@
    "hgName": "SPECIES_VIRIZION",
    "name": "VIRIZION",
    "category": "Grassland Pokémon",
-   "pokedexEntry": "Legends say this Pokémon\\\\nconfounded opponents\\\\nwith its swift movements.",
+   "pokedexEntry": "Legends say this Pokémon\\\\nconfounded opponents with\\\\nits swift movements.",
    "heightText": "6’07”",
    "weightText": "440.9 lbs.",
    "personal": {
@@ -49963,7 +49963,7 @@
    "hgName": "SPECIES_ZEKROM",
    "name": "ZEKROM",
    "category": "Deep Black Pokémon",
-   "pokedexEntry": "This legendary Pokémon can scorch\\\\nthe world with lightning. It assists those\\\\nwho want to build an ideal world.",
+   "pokedexEntry": "This legendary Pokémon can scorch\\\\nthe world with lightning. It assists\\\\nthose who want to build an ideal world.",
    "heightText": "9’06”",
    "weightText": "760.6 lbs.",
    "personal": {
@@ -50302,7 +50302,7 @@
    "hgName": "SPECIES_LANDORUS",
    "name": "LANDORUS",
    "category": "Abundance Pokémon",
-   "pokedexEntry": "From the forces of lightning and wind,\\\\nit creates energy to give nutrients\\\\nto the soil and make the land abundant.",
+   "pokedexEntry": "From the forces of lightning and wind,\\\\nit creates energy to give nutrients to\\\\nthe soil and make the land abundant.",
    "heightText": "4’11”",
    "weightText": "149.9 lbs.",
    "personal": {
@@ -51304,7 +51304,7 @@
    "hgName": "SPECIES_MELOETTA",
    "name": "MELOETTA",
    "category": "Melody Pokémon",
-   "pokedexEntry": "The melodies sung by Meloetta\\\\nhave the power to make Pokémon\\\\nthat hear them happy or sad.",
+   "pokedexEntry": "The melodies sung by Meloetta have\\\\nthe power to make Pokémon that\\\\nhear them happy or sad.",
    "heightText": "2’00”",
    "weightText": "14.3 lbs.",
    "personal": {
@@ -51646,7 +51646,7 @@
    "hgName": "SPECIES_GENESECT",
    "name": "GENESECT",
    "category": "Paleozoic Pokémon",
-   "pokedexEntry": "This Pokémon existed 300 million years ago.\\\\nTeam Plasma altered it and attached\\\\na cannon to its back.",
+   "pokedexEntry": "This Pokémon existed 300 million years\\\\nago. Team Plasma altered it and\\\\nattached a cannon to its back.",
    "heightText": "4’11”",
    "weightText": "181.9 lbs.",
    "personal": {

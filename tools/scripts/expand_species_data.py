@@ -304,8 +304,52 @@ def padded_height(text):
     return THIN_SPACE * max(0, 2 - len(m.group(1))) + text
 
 
+# The Pokédex entry window (sListWindowTemplates[11], src/application/pokedex/pokedex_windows.c) is 28 tiles wide;
+# the longest retail English line is 222 pixels. The entries keep their own line breaks (Black 2's, from
+# import_b2w2_dex_entries.py) where every line fits; otherwise they are wrapped again here by the widths in font 0
+# (files/graphic/font/font_00000000.bin, one byte per glyph after the header) and the character codes in charmap.txt.
+DEX_LINE_WIDTH = 222
+DEX_LINES = 3
+_glyph_widths = None
+
+
+def glyph_widths():
+    global _glyph_widths
+    if _glyph_widths is None:
+        codes = {}
+        with open('charmap.txt', encoding='utf-8') as f:
+            for line in f:
+                m = re.match(r'\s*([0-9A-Fa-f]{4})=(.)$', line.split('//')[0].rstrip('\n'))
+                if m:
+                    codes.setdefault(m.group(2), int(m.group(1), 16))
+        with open('files/graphic/font/font_00000000.bin', 'rb') as f:
+            font = f.read()
+        start, count = struct.unpack_from('<II', font, 4)
+        widths = font[start:start + count]
+        _glyph_widths = {c: widths[code - 1] for c, code in codes.items() if 0 < code <= count}
+    return _glyph_widths
+
+
+def text_width(text):
+    widths = glyph_widths()
+    return sum(widths[c] for c in text)
+
+
 def dex_entry(sp):
-    return sp['pokedexEntry'].replace('\\\\', '\\')
+    lines = sp['pokedexEntry'].split('\\\\n')
+    if len(lines) <= DEX_LINES and all(text_width(line) <= DEX_LINE_WIDTH for line in lines):
+        return '\\n'.join(lines)
+    words = ' '.join(lines).split()
+    lines = ['']
+    for word in words:
+        line = lines[-1] + ' ' + word if lines[-1] else word
+        if text_width(line) <= DEX_LINE_WIDTH:
+            lines[-1] = line
+        else:
+            lines.append(word)
+    if len(lines) > DEX_LINES:
+        sys.exit('%s: Pokédex entry needs %d lines: %r' % (sp['constant'], len(lines), lines))
+    return '\\n'.join(lines)
 
 
 # What each per-species bank holds for a species, and whether it has rows for the eggs after the species.

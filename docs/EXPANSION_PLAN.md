@@ -93,6 +93,10 @@ How it fits in:
   WAV (`<id>.wav`, like hg-engine's) for a species with no `.swar`. Their sample rates vary, so a reversed cry of a
   new species plays at its own rate (`Sound_PlayReversedWaveArc`).
   The sound heap is 64 KB larger (`SND_HEAP_SIZE`).
+- Pokédex entries: Black 2's English text with its own line breaks, from a poke-corpus checkout
+  (`tools/scripts/import_b2w2_dex_entries.py corpus/Black2White2/en_common.txt`, run after `import_species.py`).
+  `expand_species_data.py` wraps an entry again if a line is wider than the entry window (222 pixels in font 0) and
+  stops if it needs more than 3 lines.
 - Easy Chat: the new species' names are words after the retail ones (`gen_easy_chat_species.py`).
 - Save: the save format changes (the egg and form IDs move), so a save from another build doesn't load. The Battle
   Frontier records and the Pokéathlon medals cover only the retail species.
