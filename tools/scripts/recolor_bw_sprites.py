@@ -10,8 +10,8 @@ The sprites in files/species_expansion/pokegra/<id>/ come from hg-engine (import
 own colours: front.png holds the normal palette and back.png the shiny one, and both pictures use the same colour
 numbers. Each of hg-engine's colours is paired with a different Black/White colour, closest normal colours first
 (the shiny colours settle ties), and takes that colour's normal and shiny values. A colour with no Black/White
-colour close to it keeps hg-engine's values. The pictures themselves are not changed. Run it once, on the sprites
-as import_species_graphics.py writes them.
+colour close to it keeps hg-engine's values. The background colour is Black/White's. The pictures themselves are
+not changed. Run it once, on the sprites as import_species_graphics.py writes them.
 """
 import json
 import os
@@ -93,8 +93,9 @@ def main():
             hg_normal, hg_shiny = png_palette(front), png_palette(back)
             used = (set(front.tobytes()) | set(back.tobytes())) - {0}  # colour 0 is the background
             matched = match(hg_normal, hg_shiny, normal, shiny, used)
-            new_normal = [normal[matched[i]] if i in matched else hg_normal[i] for i in range(16)]
-            new_shiny = [shiny[matched[i]] if i in matched else hg_shiny[i] for i in range(16)]
+            # Colour 0, the background (transparent in the game), is Black/White's too.
+            new_normal = [normal[0]] + [normal[matched[i]] if i in matched else hg_normal[i] for i in range(1, 16)]
+            new_shiny = [shiny[0]] + [shiny[matched[i]] if i in matched else hg_shiny[i] for i in range(1, 16)]
             front.putpalette([v for colour in new_normal for v in colour])
             back.putpalette([v for colour in new_shiny for v in colour])
             front.save(front_path, bits=4)
