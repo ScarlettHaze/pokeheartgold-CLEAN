@@ -81,9 +81,14 @@ How it fits in:
   (`tools/scripts/expand_species_data.py`, rules in `files/species_expansion/species_expansion.mk`): base stats,
   learnsets (cut to 20 moves), evolutions, egg and tutor moves, sprite heights, Johto Dex, Pokéathlon stats,
   Pokédex data and search lists, the text banks and the sprite animations.
-- Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`, footprints in `footprints/`
-  (Black/White's, from `tools/scripts/import_bw_footprints.py`; they follow Arceus's in
-  `files/poketool/pokefoot/pokefoot.narc`).
+- Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`, footprints in `footprints/`.
+  The front sprites and palettes are Black/White's (`tools/scripts/import_bw_sprites.py`, run on Black/White's
+  `pokegra_wb.narc` after `import_species_graphics.py`): their parts are put together in the pose that game shows
+  first and halfway through its animation, since this game draws one 80x80 picture in two frames. The 20 species
+  whose pose is bigger than 80x80 keep hg-engine's sprites, and every species keeps hg-engine's back sprite (Black/
+  White's are shown at twice their size), recoloured to the Black/White palettes. Footprints are
+  Black/White's, from `tools/scripts/import_bw_footprints.py`; they follow Arceus's in
+  `files/poketool/pokefoot/pokefoot.narc`.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the
