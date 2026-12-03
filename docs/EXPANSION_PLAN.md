@@ -81,8 +81,9 @@ How it fits in:
   (`tools/scripts/expand_species_data.py`, rules in `files/species_expansion/species_expansion.mk`): base stats,
   learnsets (cut to 20 moves), evolutions, egg and tutor moves, sprite heights, Johto Dex, Pokéathlon stats,
   Pokédex data and search lists, the text banks and the sprite animations.
-- Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`. The new species have no
-  footprints (a blank one is added).
+- Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`, footprints in `footprints/`
+  (Black/White's, from `tools/scripts/import_bw_footprints.py`; they follow Arceus's in
+  `files/poketool/pokefoot/pokefoot.narc`).
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the
