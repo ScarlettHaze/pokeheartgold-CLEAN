@@ -9,8 +9,8 @@ species (National Dex number * 20): the front then the back as male and female c
 Black/White draws a Pokémon as parts that its animations move; HeartGold draws one 80x80 picture in two frames.
 
 For each new species in SPECIES_JSON (files/species_expansion/species.json) this puts the parts together the way
-Black/White shows them at the start of the Pokémon's animation (frame 1) and halfway through its first part
-(frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where the
+Black/White shows them at the start of the Pokémon's animation (frame 1) and as near halfway through its first
+part as fits (frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where the
 current sprite (hg-engine's) stands: same feet line and centre, so sprite heights and shadows still fit. The
 species' palettes become Black/White's (front.png holds the normal one and back.png the shiny one). Black/White's
 back sprites are drawn at the front sprites' size and shown at twice that in battle, which is too big for 80x80,
@@ -203,6 +203,12 @@ def opaque_box(img, x0):
     return box
 
 
+def fits(points):
+    xs = [x for x, _y in points]
+    ys = [y for _x, y in points]
+    return max(xs) - min(xs) < FRAME and max(ys) - min(ys) < FRAME
+
+
 def save(img, path):
     img.save(path, bits=4)
 
@@ -232,7 +238,17 @@ def main():
             female = gender == 'female' and len(members[first + FRONT + F_CHAR_BITMAP]) > 0
             front = Sprite(members, first + FRONT, female)
             mc = front.first_multi_cell()
-            poses[gender] = [front.render(mc, 0), front.render(mc, front.length(mc) // 2)]
+            first_pose = front.render(mc, 0)
+            # Frame 2: the pose nearest the middle of the animation that fits in the frame with frame 1, else frame 1
+            # again.
+            second = first_pose
+            middle = front.length(mc) // 2
+            for frame in sorted(range(1, front.length(mc)), key=lambda n: abs(n - middle)):
+                pose = front.render(mc, frame)
+                if fits(list(first_pose) + list(pose)):
+                    second = pose
+                    break
+            poses[gender] = [first_pose, second]
         everything = [p for frames in poses.values() for f in frames for p in f]
         left = min(x for x, _y in everything)
         right = max(x for x, _y in everything) + 1
