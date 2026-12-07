@@ -83,23 +83,6 @@
 #error OAK_INTRO_VICTINI needs EXPANDED_SPECIES
 #endif
 
-// Black/White's animated battle sprites, made of parts that move as in that game, for species 1-649
-// (files/species_expansion/bw_pokegra.bin, a NARC made by tools/scripts/make_bw_pokegra.py). Front sprites at their size, back
-// sprites larger, both placed where this game's own sprite stands. Spinda, the forms and the eggs keep this game's.
-#ifndef BW_ANIMATED_SPRITES
-#define BW_ANIMATED_SPRITES 0 // retail: 0
-#endif
-
-// Black/White's 3D battle backgrounds and platforms, seen through that game's battle camera, in place of this game's
-// (files/species_expansion/bw_battle_bg.bin, a NARC made by tools/scripts/make_bw_battle_bg.py). The Pokémon stand where
-// Black/White puts them. Their seasons follow the month, as in that game.
-#ifndef BW_BATTLE_BACKGROUNDS
-#define BW_BATTLE_BACKGROUNDS 0 // retail: 0
-#endif
-#if BW_BATTLE_BACKGROUNDS && !BW_ANIMATED_SPRITES
-#error BW_BATTLE_BACKGROUNDS needs BW_ANIMATED_SPRITES
-#endif
-
 // For testing: a new game starts with the Bag and the Pokédex in hand, the National Pokédex, and every species seen and caught,
 // in both genders and every form the Pokédex records.
 #ifndef DEBUG_COMPLETE_POKEDEX
@@ -292,12 +275,6 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if DEBUG_COMPLETE_POKEDEX != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if BW_ANIMATED_SPRITES != 0
-#define EXPANSION_CHANGES_GAME 1
-#endif
-#if BW_BATTLE_BACKGROUNDS != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

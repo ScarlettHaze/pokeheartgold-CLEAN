@@ -9,12 +9,6 @@
 #include "filesystem.h"
 #include "palette.h"
 
-#if BW_ANIMATED_SPRITES
-#include <nnsys/g2d_internal.h>
-
-#include "bw_sprite.inc"
-#endif
-
 static void Pokepic_RunAnimInternal(Pokepic *pokepic);
 static void Pokepic_RunAnim(Pokepic *pokepic);
 static void PokepicManager_BufferCharData(PokepicManager *pokepicManager);
@@ -343,12 +337,6 @@ PokepicManager *PokepicManager_Create(enum HeapID heapID) {
     Heap_Free(pNcgrFile);
     ret->needLoadImage = 1;
     ret->needLoadPltt = 1;
-#if BW_ANIMATED_SPRITES
-    for (int i = 0; i < 4; ++i) {
-        ret->bw[i].member = -1;
-    }
-    ret->bwPoseRaw = Heap_Alloc(heapID, 80 * 80);
-#endif
     return ret;
 }
 
@@ -377,13 +365,6 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
             }
             Pokepic_RunAnim(&pokepicManager->pics[i]);
             G3_TexPlttBase(pokepicManager->plttBaseAddr + 0x20 * i, pokepicManager->imageProxy.attr.fmt);
-#if BW_BATTLE_BACKGROUNDS
-            if (pokepicManager->bw[i].feet) {
-                // Black/White's feet: a sprite drawn part by part stands on them (BwSprite_DrawParts puts its origin 40
-                // below the pic's centre, without this game's sprite height); another picture's bottom goes there.
-                G3_Translate(pokepicManager->bw[i].feetX << FX32_SHIFT, (pokepicManager->bw[i].feetY - 40 - (BwSprite_DrawsParts(pokepicManager, i) ? pokepicManager->bw[i].feetHeight : 0)) << FX32_SHIFT, 0);
-            }
-#endif
             G3_Translate((pokepicManager->pics[i].drawParam.xCenter + pokepicManager->pics[i].drawParam.xPivot) << FX32_SHIFT, (pokepicManager->pics[i].drawParam.yCenter + pokepicManager->pics[i].drawParam.yPivot) << FX32_SHIFT, (pokepicManager->pics[i].drawParam.zCenter) << FX32_SHIFT);
             G3_RotX(FX_SinIdx(pokepicManager->pics[i].drawParam.rotX), FX_CosIdx(pokepicManager->pics[i].drawParam.rotX));
             G3_RotY(FX_SinIdx(pokepicManager->pics[i].drawParam.rotY), FX_CosIdx(pokepicManager->pics[i].drawParam.rotY));
@@ -392,31 +373,17 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
             G3_MaterialColorDiffAmb(GX_RGB(pokepicManager->pics[i].drawParam.diffuseR, pokepicManager->pics[i].drawParam.diffuseG, pokepicManager->pics[i].drawParam.diffuseB), GX_RGB(pokepicManager->pics[i].drawParam.ambientR, pokepicManager->pics[i].drawParam.ambientG, pokepicManager->pics[i].drawParam.ambientB), TRUE);
             G3_MaterialColorSpecEmi(GX_RGB(16, 16, 16), RGB_BLACK, FALSE);
             G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, pokepicManager->pics[i].polygonId, pokepicManager->pics[i].drawParam.alpha, 0);
-#if BW_ANIMATED_SPRITES
-            if (BwSprite_DrawsParts(pokepicManager, i)) {
-                BwSprite_DrawParts(pokepicManager, i);
-            } else
-#endif
             if (pokepicManager->pics[i].drawParam.visible) {
                 u0 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][0] + pokepicManager->pics[i].drawParam.xOffset2;
                 u1 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][0] + pokepicManager->pics[i].drawParam.xOffset2 + pokepicManager->pics[i].drawParam.width;
                 v0 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][1] + pokepicManager->pics[i].drawParam.yOffset2;
                 v1 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][1] + pokepicManager->pics[i].drawParam.yOffset2 + pokepicManager->pics[i].drawParam.height;
-#if BW_ANIMATED_SPRITES
-                NNS_G2dDrawSpriteFast(
-                    pokepicManager->pics[i].drawParam.xCenter - 40 + BwSprite_Place(pokepicManager, i, pokepicManager->pics[i].drawParam.xOffset2, FALSE) + pokepicManager->pics[i].drawParam.xOffset,
-                    pokepicManager->pics[i].drawParam.yCenter - 40 + BwSprite_Place(pokepicManager, i, pokepicManager->pics[i].drawParam.yOffset2, TRUE) + pokepicManager->pics[i].drawParam.yOffset - pokepicManager->pics[i].shadow.height,
-                    pokepicManager->pics[i].drawParam.zCenter + pokepicManager->pics[i].drawParam.zOffset,
-                    pokepicManager->pics[i].drawParam.width * BwSprite_GetScale(pokepicManager, i) / 16,
-                    pokepicManager->pics[i].drawParam.height * BwSprite_GetScale(pokepicManager, i) / 16,
-#else
                 NNS_G2dDrawSpriteFast(
                     pokepicManager->pics[i].drawParam.xCenter - 40 + pokepicManager->pics[i].drawParam.xOffset2 + pokepicManager->pics[i].drawParam.xOffset,
                     pokepicManager->pics[i].drawParam.yCenter - 40 + pokepicManager->pics[i].drawParam.yOffset2 + pokepicManager->pics[i].drawParam.yOffset - pokepicManager->pics[i].shadow.height,
                     pokepicManager->pics[i].drawParam.zCenter + pokepicManager->pics[i].drawParam.zOffset,
                     pokepicManager->pics[i].drawParam.width,
                     pokepicManager->pics[i].drawParam.height,
-#endif
                     u0,
                     v0,
                     u1,
@@ -428,19 +395,6 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
                 u1 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][2];
                 v0 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][1];
                 v1 = sPokepicUVParams[i][pokepicManager->pics[i].whichAnimStep][3];
-#if BW_ANIMATED_SPRITES
-                // The picture's edges where BwSprite_Place puts them, then the pic's own scale around its centre.
-                NNS_G2dDrawSpriteFast(
-                    pokepicManager->pics[i].drawParam.xCenter + (((BwSprite_Place(pokepicManager, i, 0, FALSE) - 40) * pokepicManager->pics[i].drawParam.affineWidth) >> 8) + pokepicManager->pics[i].drawParam.xOffset,
-                    pokepicManager->pics[i].drawParam.yCenter + (((BwSprite_Place(pokepicManager, i, 0, TRUE) - 40) * pokepicManager->pics[i].drawParam.affineHeight) >> 8) + pokepicManager->pics[i].drawParam.yOffset - pokepicManager->pics[i].shadow.height,
-                    pokepicManager->pics[i].drawParam.zCenter + pokepicManager->pics[i].drawParam.zOffset,
-                    width * BwSprite_GetScale(pokepicManager, i) / 16,
-                    height * BwSprite_GetScale(pokepicManager, i) / 16,
-                    u0,
-                    v0,
-                    u1,
-                    v1);
-#else
                 NNS_G2dDrawSpriteFast(
                     pokepicManager->pics[i].drawParam.xCenter - width / 2 + pokepicManager->pics[i].drawParam.xOffset,
                     pokepicManager->pics[i].drawParam.yCenter - height / 2 + pokepicManager->pics[i].drawParam.yOffset - pokepicManager->pics[i].shadow.height,
@@ -451,13 +405,8 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
                     v0,
                     u1,
                     v1);
-#endif
             }
-            if (pokepicManager->pics[i].shadow.palSlot != 0 && pokepicManager->pics[i].shadow.size != 0 && !pokepicManager->pics[i].drawParam.visible && !(pokepicManager->flags & 1)
-#if BW_BATTLE_BACKGROUNDS
-                && !pokepicManager->bw[i].feet
-#endif
-            ) {
+            if (pokepicManager->pics[i].shadow.palSlot != 0 && pokepicManager->pics[i].shadow.size != 0 && !pokepicManager->pics[i].drawParam.visible && !(pokepicManager->flags & 1)) {
                 if (pokepicManager->needG3Identity != TRUE) {
                     G3_Identity();
                 }
@@ -496,14 +445,6 @@ void PokepicManager_DrawAll(PokepicManager *pokepicManager) {
 }
 
 void PokepicManager_Delete(PokepicManager *pokepicManager) {
-#if BW_ANIMATED_SPRITES
-    for (int i = 0; i < 4; ++i) {
-        if (pokepicManager->bw[i].data != NULL) {
-            Heap_Free(pokepicManager->bw[i].data);
-        }
-    }
-    Heap_Free(pokepicManager->bwPoseRaw);
-#endif
     Heap_Free(pokepicManager->charRawData);
     Heap_Free(pokepicManager->plttRawData);
     Heap_Free(pokepicManager->plttRawDataUnfaded);
@@ -574,21 +515,8 @@ Pokepic *PokepicManager_CreatePokepicAt(PokepicManager *pokepicManager, PokepicT
     if (animScript != NULL) {
         MI_CpuCopy8(animScript, pokepicManager->pics[picIndex].animScript, 10 * sizeof(PokepicAnimScript));
     }
-#if BW_BATTLE_BACKGROUNDS
-    pokepicManager->bw[picIndex].feet = FALSE;
-#endif
     return &pokepicManager->pics[picIndex];
 }
-
-#if BW_BATTLE_BACKGROUNDS
-void PokepicManager_SetBwFeet(PokepicManager *pokepicManager, Pokepic *pokepic, int x, int y, int height) {
-    int i = pokepic - pokepicManager->pics;
-    pokepicManager->bw[i].feetX = x;
-    pokepicManager->bw[i].feetY = y;
-    pokepicManager->bw[i].feetHeight = height;
-    pokepicManager->bw[i].feet = TRUE;
-}
-#endif
 
 void Pokepic_Delete(Pokepic *pokepic) {
     pokepic->active = FALSE;
@@ -1150,12 +1078,6 @@ PokepicTemplate *Pokepic_GetTemplate(Pokepic *pokepic) {
 }
 
 void PokepicManager_HandleLoadImgAndOrPltt(PokepicManager *pokepicManager) {
-#if BW_ANIMATED_SPRITES
-    if (pokepicManager->needLoadImage == 2) {
-        // Only Black/White sprites' pictures changed: BwSprite_Upload uploads just those.
-        pokepicManager->needLoadImage = FALSE;
-    }
-#endif
     if (pokepicManager->needLoadImage) {
         pokepicManager->needLoadImage = FALSE;
         NNS_G2dInitImageProxy(&pokepicManager->imageProxy);
@@ -1164,13 +1086,7 @@ void PokepicManager_HandleLoadImgAndOrPltt(PokepicManager *pokepicManager) {
         pokepicManager->charData.szByte = pokepicManager->charSize;
         pokepicManager->charData.pRawData = pokepicManager->charRawData;
         NNS_G2dLoadImage2DMapping(&pokepicManager->charData, pokepicManager->charBaseAddr, NNS_G2D_VRAM_TYPE_3DMAIN, &pokepicManager->imageProxy);
-#if BW_ANIMATED_SPRITES
-        pokepicManager->bwLoadMask = 0;
-#endif
     }
-#if BW_ANIMATED_SPRITES
-    BwSprite_Upload(pokepicManager);
-#endif
     if (pokepicManager->needLoadPltt) {
         pokepicManager->needLoadPltt = FALSE;
         NNS_G2dInitImagePaletteProxy(&pokepicManager->paletteProxy);
@@ -1205,29 +1121,10 @@ static void PokepicManager_BufferCharData(PokepicManager *pokepicManager) {
     u8 *pRawCharData;
     void *ncgrFile;
     u8 needCharUpdate = FALSE;
-#if BW_ANIMATED_SPRITES
-    u8 bwPoseChanged = BwSprite_Update(pokepicManager); // pics whose Black/White pose changed
-    u8 bwDrawn = 0;
-#endif
     for (i = 0; i < 4; ++i) {
-#if BW_ANIMATED_SPRITES
-        if (pokepicManager->pics[i].active && !pokepicManager->pics[i].needReloadChar && (bwPoseChanged & (1 << i))) {
-            bwDrawn |= 1 << i;
-            ncgrFile = NULL;
-            pRawCharData = pokepicManager->bwPoseRaw;
-            BwSprite_DrawPicture(pokepicManager->bw[i].data, pokepicManager->bw[i].time, pRawCharData);
-        } else
-#endif
         if (pokepicManager->pics[i].active && pokepicManager->pics[i].needReloadChar) {
             pokepicManager->pics[i].needReloadChar = FALSE;
             needCharUpdate = TRUE;
-#if BW_ANIMATED_SPRITES
-            if (pokepicManager->bw[i].data != NULL) {
-                ncgrFile = NULL;
-                pRawCharData = pokepicManager->bwPoseRaw;
-                BwSprite_DrawPicture(pokepicManager->bw[i].data, pokepicManager->bw[i].time, pRawCharData);
-            } else {
-#endif
             ncgrFile = AllocAndReadWholeNarcMemberByIdPair((NarcId)pokepicManager->pics[i].template.narcID, pokepicManager->pics[i].template.charDataID, pokepicManager->heapID);
             NNS_G2dGetUnpackedCharacterData(ncgrFile, &pCharData);
             pokepicManager->charData.pixelFmt = pCharData->pixelFmt;
@@ -1236,13 +1133,6 @@ static void PokepicManager_BufferCharData(PokepicManager *pokepicManager) {
             pRawCharData = pCharData->pRawData;
             UnscanPokepic(pRawCharData, (NarcId)pokepicManager->pics[i].template.narcID);
             Pokepic_MaybeAddSpindaSpots(&pokepicManager->pics[i], pRawCharData);
-#if BW_ANIMATED_SPRITES
-            }
-        } else {
-            continue;
-        }
-        {
-#endif
 
             // This loop is crazy. Admittedly, I cheated and used retsam to guide this.
             // Please don't tell reddo, she'll have my balls chopped off too.
@@ -1319,25 +1209,10 @@ static void PokepicManager_BufferCharData(PokepicManager *pokepicManager) {
                     }
                 }
             }
-#if BW_ANIMATED_SPRITES
-            if (ncgrFile != NULL)
-#endif
             Heap_Free(ncgrFile);
         }
     }
-#if BW_ANIMATED_SPRITES
-    // Keep a load the vblank hasn't done yet; a full load covers a partial one.
-    if (needCharUpdate) {
-        pokepicManager->needLoadImage = 1;
-    } else if (bwDrawn) {
-        pokepicManager->bwLoadMask |= bwDrawn;
-        if (pokepicManager->needLoadImage != 1) {
-            pokepicManager->needLoadImage = 2;
-        }
-    }
-#else
     pokepicManager->needLoadImage = needCharUpdate;
-#endif
 }
 
 static void PokepicManager_BufferPlttData(PokepicManager *pokepicManager) {
@@ -1352,11 +1227,6 @@ static void PokepicManager_BufferPlttData(PokepicManager *pokepicManager) {
         if (pokepicManager->pics[i].active && pokepicManager->pics[i].needReloadPltt) {
             pokepicManager->pics[i].needReloadPltt = FALSE;
             needPlttUpdate = TRUE;
-#if BW_ANIMATED_SPRITES
-            if (pokepicManager->bw[i].data != NULL) {
-                nclrFile = BwSprite_LoadMember(pokepicManager->pics[i].template.palDataID, pokepicManager->heapID);
-            } else
-#endif
             nclrFile = AllocAndReadWholeNarcMemberByIdPair((NarcId)pokepicManager->pics[i].template.narcID, pokepicManager->pics[i].template.palDataID, pokepicManager->heapID);
             NNS_G2dGetUnpackedPaletteData(nclrFile, &plttData);
             pokepicManager->plttData.fmt = plttData->fmt;

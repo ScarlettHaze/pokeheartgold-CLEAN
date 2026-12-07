@@ -384,15 +384,6 @@ NITROFS_FILES := \
 	files/pbr/zukan.narc \
 	files/dwc/utility.bin
 
-# BW_ANIMATED_SPRITES: Black/White's animated sprites, after the retail archives.
-ifneq ($(call expansion_setting,BW_ANIMATED_SPRITES),0)
-NITROFS_FILES += files/a/2/6/5
-endif
-# BW_BATTLE_BACKGROUNDS: Black/White's 3D battle backgrounds.
-ifneq ($(call expansion_setting,BW_BATTLE_BACKGROUNDS),0)
-NITROFS_FILES += files/a/2/6/6
-endif
-
 FILES_NEEDED_FOR_COMPILE = $(NITROFS_FILES)
 # TODO: file rules
 # Some filenames are stripped and replaced with a serial number
@@ -469,8 +460,6 @@ $(eval $(call arc_strip_name,files/arc/safari_enc.narc,files/a/2/3/0))
 $(eval $(call arc_strip_name,files/arc/headbutt.$(buildname).narc,files/a/2/5/2))
 $(eval $(call arc_strip_name,files/demo/opening/gs_opening.narc,files/a/2/6/2))
 $(eval $(call arc_strip_name,files/application/voltorb_flip.narc,files/a/2/6/4))
-$(eval $(call arc_strip_name,files/species_expansion/bw_pokegra.bin,files/a/2/6/5))
-$(eval $(call arc_strip_name,files/species_expansion/bw_battle_bg.bin,files/a/2/6/6))
 $(eval $(call arc_strip_name,files/poketool/icongra/poke_icon/poke_icon.narc,files/a/0/2/0))
 $(eval $(call arc_strip_name,files/data/photo_data.narc,files/a/2/5/4))
 $(eval $(call arc_strip_name,files/application/guinness.narc,files/a/2/6/0))

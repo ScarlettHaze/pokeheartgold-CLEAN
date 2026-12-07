@@ -102,9 +102,8 @@ sub: ; @$(MAKE) -C sub
 
 ROMSPEC        := rom.rsf
 MAKEROM_FLAGS  := $(DEFINES)
-# The cartridge size: EXPANDED_SPECIES (files/species_expansion/species_expansion.mk), BW_ANIMATED_SPRITES and
-# BW_BATTLE_BACKGROUNDS need more than 1 Gbit.
-ROM_SIZE        = $(if $(EXPANDED_SPECIES_ON)$(filter-out 0,$(call expansion_setting,BW_ANIMATED_SPRITES))$(filter-out 0,$(call expansion_setting,BW_BATTLE_BACKGROUNDS)),2G,1G)
+# The cartridge size: EXPANDED_SPECIES (files/species_expansion/species_expansion.mk) needs more than 1 Gbit.
+ROM_SIZE        = $(if $(EXPANDED_SPECIES_ON),2G,1G)
 
 $(ALL_GAME_OBJS): files_for_compile
 $(ELF): files_for_compile dsprot libsyscall
