@@ -3580,11 +3580,16 @@ int Party_GetDnaSplicersForm(Party *party, Pokemon *kyurem, Pokemon *stored) {
     return -1;
 }
 
-// Deerling and Sawsbuck in the party take the form of the season, which changes every month as in Black and White:
-// spring (0) in January, May and September, then summer (1), autumn (2) and winter (3).
+// Deerling and Sawsbuck take the form of the season of the month, as UK seasons go: spring (0) from March to May,
+// summer (1) from June to August, autumn (2) from September to November and winter (3) from December to February.
+static int GetSeasonForm(int month) {
+    return (month + 9) / 3 % 4;
+}
+
+// Those in the party, as minutes pass in the field.
 void Party_UpdateSeasonForms(Party *party, int month) {
     int i, species;
-    int form = (month - 1) % 4;
+    int form = GetSeasonForm(month);
     Pokemon *mon;
     for (i = 0; i < Party_GetCount(party); i++) {
         mon = Party_GetMonByIndex(party, i);
@@ -3593,6 +3598,18 @@ void Party_UpdateSeasonForms(Party *party, int month) {
             Mon_SetFormAndUpdate(mon, form);
         }
     }
+}
+
+// The same for a Pokémon in the PC (PCBox_Init), which keeps no stats: TRUE if its form changed.
+BOOL BoxMon_UpdateSeasonForm(BoxPokemon *boxMon, int month) {
+    int form = GetSeasonForm(month);
+    int species = GetBoxMonData(boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
+    if ((species == SPECIES_DEERLING || species == SPECIES_SAWSBUCK) && GetBoxMonData(boxMon, MON_DATA_FORM, NULL) != form) {
+        SetBoxMonData(boxMon, MON_DATA_FORM, &form);
+        UpdateBoxMonAbility(boxMon);
+        return TRUE;
+    }
+    return FALSE;
 }
 
 // After the Kyurem has taken its new form: the Reshiram or Zekrom leaves the party for the save, or comes back.

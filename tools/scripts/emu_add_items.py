@@ -60,7 +60,7 @@ def find_bags(ram):
             offset += 4 * size
         else:
             found.append(at)
-    # A sparse Bag also passes shifted by a slot or more: the real one starts each run of passing offsets.
+    # A sparse Bag also passes shifted by a slot or more: keep the first offset of each Bag.
     bags = []
     for at in found:
         if not bags or at >= bags[-1] + total:

@@ -729,13 +729,26 @@ static void ItemMenuUseFunc_Gracidea(struct ItemMenuUseData *data, const struct 
     StartMenu_SetExitTaskFunc(env, Task_StartMenu_HandleReturn_Pokemon);
 }
 
+#if EXPANDED_SPECIES
+// The item registered to Y that opens the party menu: the Gracidea, the Reveal Glass or the DNA Splicers. The app
+// constructor only gets the FieldSystem.
+static u16 sRegisteredFormChangeItem;
+#endif
+
 static BOOL ItemFieldUseFunc_Gracidea(struct ItemFieldUseData *data) {
+#if EXPANDED_SPECIES
+    sRegisteredFormChangeItem = data->itemId;
+#endif
     RegisteredItem_CreateGoToAppTask(data, (FieldApplicationWorkCtor)_CreateGracideaWork, FALSE);
     return TRUE;
 }
 
 static PartyMenuArgs *_CreateGracideaWork(FieldSystem *fieldSystem) {
+#if EXPANDED_SPECIES
+    return PartyMenu_LaunchApp_Gracidea(fieldSystem, HEAP_ID_FIELD2, sRegisteredFormChangeItem);
+#else
     return PartyMenu_LaunchApp_Gracidea(fieldSystem, HEAP_ID_FIELD2, ITEM_GRACIDEA);
+#endif
 }
 
 #if HM_HELPERS

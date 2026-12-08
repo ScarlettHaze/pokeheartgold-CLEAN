@@ -111,8 +111,10 @@ How it fits in:
   through `files/expansion_overrides.json`, icons from hg-engine): Genesect takes the form of the Douse, Shock, Burn
   or Chill Drive it holds; the Reveal Glass switches Tornadus, Thundurus and Landorus between Incarnate and Therian
   Forme, and the DNA Splicers fuse Kyurem with the first Reshiram or Zekrom in the party (kept in a new save field
-  until they are separated), both from the Bag through the Gracidea's party menu scene. Deerling and Sawsbuck in the
-  party take the month's season, as in Black and White.
+  until they are separated), both from the Bag or registered to Y, through the Gracidea's party menu scene. Deerling
+  and Sawsbuck take the season of the month as UK seasons go (spring March–May, summer June–August, autumn
+  September–November, winter December–February; Black and White change it every month instead): those in the party
+  as minutes pass in the field (`Party_UpdateSeasonForms`), those in the PC when it opens.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the

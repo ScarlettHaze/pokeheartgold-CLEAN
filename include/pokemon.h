@@ -160,6 +160,7 @@ void Mon_SetFormAndUpdate(Pokemon *mon, int form);
 int Party_GetDnaSplicersForm(Party *party, Pokemon *kyurem, Pokemon *stored);
 void Party_MoveDnaSplicersPartner(Party *party, int kyuremForm, Pokemon *stored);
 void Party_UpdateSeasonForms(Party *party, int month);
+BOOL BoxMon_UpdateSeasonForm(BoxPokemon *boxMon, int month);
 #endif
 s32 Mon_UpdateGiratinaForm(Pokemon *mon);
 s32 BoxMon_UpdateGiratinaForm(BoxPokemon *boxMon);

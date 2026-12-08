@@ -13,6 +13,7 @@
 #include "font.h"
 #include "gf_gfx_loader.h"
 #include "gf_gfx_planes.h"
+#include "gf_rtc.h"
 #include "grid_input_handler.h"
 #include "heap.h"
 #include "item.h"
@@ -73,6 +74,21 @@ BOOL PCBox_Init(OverlayManager *manager, int *state) {
     work->selectedSlot = PC_BOX_SLOT_NONE;
     work->returnCursorPos = 0;
     work->nextState = PC_BOX_STATE_START;
+#if EXPANDED_SPECIES
+    {
+        // Deerling and Sawsbuck in the boxes take the season's form when they are seen (the party's: as minutes pass).
+        RTCDate date;
+        u32 box, slot;
+        GF_RTC_CopyDate(&date);
+        for (box = 0; box < NUM_BOXES; box++) {
+            for (slot = 0; slot < MONS_PER_BOX; slot++) {
+                if (BoxMon_UpdateSeasonForm(PCStorage_GetMonByIndexPair(work->storage, box, slot), date.month)) {
+                    PCStorage_SetBoxModified(work->storage, box);
+                }
+            }
+        }
+    }
+#endif
     return TRUE;
 }
 
