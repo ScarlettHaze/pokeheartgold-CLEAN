@@ -89,15 +89,18 @@ def signed(v, bits):
     return v - (1 << bits) if v >= 1 << (bits - 1) else v
 
 
-def read_animations(data):
-    """NANR/NMAR: per sequence, per frame, (index, rotation, x scale, y scale, x offset, y offset)."""
+def read_animations(data, times=None):
+    """NANR/NMAR: per sequence, per frame, (index, rotation, x scale, y scale, x offset, y offset). With times (a
+    list), appends to it each sequence's frame durations (in frames of the game)."""
     count, _frames, seq_off, frame_off, elem_off = struct.unpack_from('<HHIII', data, 0x18)
     seqs = []
     for s in range(count):
         n, _start, kind, _mode, first = struct.unpack_from('<HHIII', data, 0x18 + seq_off + 16 * s)
         frames = []
+        durations = []
         for j in range(n):
-            pos, _time = struct.unpack_from('<IH', data, 0x18 + frame_off + first + 8 * j)
+            pos, time = struct.unpack_from('<IH', data, 0x18 + frame_off + first + 8 * j)
+            durations.append(max(time, 1))
             p = 0x18 + elem_off + pos
             if kind & 0xFFFF == 0:
                 frames.append((struct.unpack_from('<H', data, p)[0], 0, 0x1000, 0x1000, 0, 0))
@@ -107,6 +110,8 @@ def read_animations(data):
                 idx, _pad, x, y = struct.unpack_from('<HHhh', data, p)
                 frames.append((idx, 0, 0x1000, 0x1000, x, y))
         seqs.append(frames)
+        if times is not None:
+            times.append(durations)
     return seqs
 
 
@@ -127,8 +132,10 @@ class Sprite:
         for i in range(count):
             n, _attr, at = struct.unpack_from('<HHI', cells, base + i * size)
             self.cells.append([struct.unpack_from('<HHH', cells, oams + at + 6 * j) for j in range(n)])
-        self.cell_anims = read_animations(decompress(members[first + CELL_ANIM]))
-        self.multi_anims = read_animations(decompress(members[first + MULTI_CELL_ANIM]))
+        self.cell_times = []
+        self.multi_times = []
+        self.cell_anims = read_animations(decompress(members[first + CELL_ANIM]), self.cell_times)
+        self.multi_anims = read_animations(decompress(members[first + MULTI_CELL_ANIM]), self.multi_times)
         multi = decompress(members[first + MULTI_CELLS])
         count, _pad, cell_off, node_off = struct.unpack_from('<HHII', multi, 0x18)
         self.multi_cells = []
@@ -147,35 +154,81 @@ class Sprite:
     def length(self, multi_cell):
         return max(len(self.cell_anims[node[0]]) for node in self.multi_cells[multi_cell])
 
-    def render(self, multi_cell, frame):
-        """{(x, y): colour} of the pose, around the multi-cell's origin. The first node and object are on top."""
-        out = {}
-        for anim, nx, ny, _flags in reversed(self.multi_cells[multi_cell]):
-            seq = self.cell_anims[anim]
-            cell, rot, sx, sy, tx, ty = seq[min(frame, len(seq) - 1)]
+    def duration(self):
+        """Frames of the game the animation (the multi-cell animation's first sequence) lasts."""
+        return sum(self.multi_times[0])
+
+    def pose_at(self, time):
+        """The pose time frames into the animation, as the game plays it: (multi-cell, frame of the multi-cell
+        animation, frame of each of the multi-cell's nodes' animations). The multi-cell animation moves, turns and
+        scales the whole Pokémon; each node's animation runs on its own timing all along."""
+        time %= self.duration()
+        k, t = 0, time
+        while k < len(self.multi_times[0]) - 1 and t >= self.multi_times[0][k]:
+            t -= self.multi_times[0][k]
+            k += 1
+        multi_cell = self.multi_anims[0][k][0]
+        frames = []
+        for anim, _x, _y, _flags in self.multi_cells[multi_cell]:
+            durations = self.cell_times[anim]
+            t = time % sum(durations)
+            j = 0
+            while j < len(durations) - 1 and t >= durations[j]:
+                t -= durations[j]
+                j += 1
+            frames.append(j)
+        return multi_cell, k, tuple(frames)
+
+    def render_at(self, time):
+        multi_cell, k, frames = self.pose_at(time)
+        return self.render(multi_cell, frames, self.multi_anims[0][k][1:])
+
+    def render(self, multi_cell, frame, whole=(0, 0x1000, 0x1000, 0, 0)):
+        """{(x, y): colour} of the pose, around the multi-cell's origin. The first node and object are on top.
+        frame is the frame of every node's animation, or a tuple of one frame per node; whole is the rotation,
+        scales and offsets of the whole Pokémon (the multi-cell animation's)."""
+        def affine(rot, sx, sy, tx, ty):
             angle = rot / 65536 * 2 * math.pi
             cos, sin = math.cos(angle), math.sin(angle)
             sx, sy = sx / 4096, sy / 4096
+            return (cos * sx, -sin * sy, sin * sx, cos * sy, tx, ty)
+
+        def concat(m, n):  # m after n
+            a, b, c, d, e, f = m
+            p, q, r, s_, t, u = n
+            return (a * p + b * r, a * q + b * s_, c * p + d * r, c * q + d * s_, a * t + b * u + e, c * t + d * u + f)
+
+        outer = affine(*whole)
+        out = {}
+        nodes = self.multi_cells[multi_cell]
+        for n in reversed(range(len(nodes))):
+            anim, nx, ny, _flags = nodes[n]
+            seq = self.cell_anims[anim]
+            f = frame[n] if isinstance(frame, tuple) else frame
+            cell, rot, sx, sy, tx, ty = seq[min(f, len(seq) - 1)]
+            m = concat(outer, affine(rot, sx, sy, nx + tx, ny + ty))
+            det = m[0] * m[3] - m[1] * m[2]
+            if abs(det) < 1e-9:  # a part shrunk away
+                continue
+            inv = (m[3] / det, -m[1] / det, -m[2] / det, m[0] / det)
             for a0, a1, a2 in reversed(self.cells[cell]):
                 w, h = SHAPES[(a0 >> 14, a1 >> 14)]
                 y, x = signed(a0 & 0xFF, 8), signed(a1 & 0x1FF, 9)
-                affine = a0 & 0x100
-                if affine and a0 & 0x200:  # double size: the position is that of the doubled area
+                aff = a0 & 0x100
+                if aff and a0 & 0x200:  # double size: the position is that of the doubled area
                     x, y = x + w // 2, y + h // 2
-                hflip = not affine and a1 & 0x1000
-                vflip = not affine and a1 & 0x2000
+                hflip = not aff and a1 & 0x1000
+                vflip = not aff and a1 & 0x2000
                 tile = a2 & 0x3FF
                 col, row = tile % 32 * 8, tile // 32 * 8  # 2D mapping in the 256x128 bitmap
                 # Where the object lands: transform its corners, then sample each pixel of that box back.
-                corners = []
-                for cx, cy in ((x, y), (x + w, y), (x, y + h), (x + w, y + h)):
-                    u, v = cx * sx, cy * sy
-                    corners.append((cos * u - sin * v + nx + tx, sin * u + cos * v + ny + ty))
+                corners = [(m[0] * cx + m[1] * cy + m[4], m[2] * cx + m[3] * cy + m[5])
+                           for cx, cy in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))]
                 for py in range(math.floor(min(c[1] for c in corners)), math.ceil(max(c[1] for c in corners))):
                     for px in range(math.floor(min(c[0] for c in corners)), math.ceil(max(c[0] for c in corners))):
-                        gx, gy = px + 0.5 - nx - tx, py + 0.5 - ny - ty
-                        u = (cos * gx + sin * gy) / sx
-                        v = (-sin * gx + cos * gy) / sy
+                        gx, gy = px + 0.5 - m[4], py + 0.5 - m[5]
+                        u = inv[0] * gx + inv[1] * gy
+                        v = inv[2] * gx + inv[3] * gy
                         i, j = math.floor(u - x), math.floor(v - y)
                         if not (0 <= i < w and 0 <= j < h):
                             continue
@@ -243,30 +296,46 @@ def main():
 
         # Where frame 1 stands: the current sprite's feet line and centre
         ref_first = load(ref_gender)
-        ref_first = ref_first.render(ref_first.first_multi_cell(), 0)
+        ref_first = ref_first.render_at(0)
         place_x = round(centre - (min(x for x, _y in ref_first) + max(x for x, _y in ref_first) + 1) / 2)
         place_y = feet - max(y for _x, y in ref_first) - 1
 
         def inside(pose):
             return all(0 <= x + place_x < FRAME and 0 <= y + place_y < FRAME for x, y in pose)
 
+        def shift_needed(points):
+            # How far frame 1 must move (in x plus in y) to bring these points inside the frame
+            xs = [x + place_x for x, _y in points]
+            ys = [y + place_y for _x, y in points]
+            return max(0, -min(xs), max(xs) - FRAME + 1) + max(0, -min(ys), max(ys) - FRAME + 1)
+
         poses = {}
         for gender in ('male', 'female'):
             if not present[gender]:
                 continue
             front = load(gender)
-            mc = front.first_multi_cell()
-            first_pose = front.render(mc, 0)
+            first_pose = front.render_at(0)
             # Frame 2: the pose of the animation that differs most from frame 1 (most pixels changed) and fits in
             # the frame with it, without moving frame 1 from where it stands, else frame 1 again. (The animations
-            # loop, so their last pose is often the first.)
-            second, best = first_pose, 0
-            candidates = [(c, f) for c in [e[0] for e in front.multi_anims[0]] for f in range(front.length(c))]
-            for cell, frame in candidates:
-                pose = front.render(cell, frame)
+            # loop, so their last pose is often the first.) Poses are taken at each frame of the game, each part's
+            # animation on its own timing, as the game plays them.
+            # If no pose fits around frame 1 where it stands, frame 1 may move as little as it can for one.
+            second, best, best_moved = first_pose, 0, 0
+            times = {}
+            for t in range(front.duration()):
+                times.setdefault(front.pose_at(t), t)
+            for t in sorted(times.values()):
+                pose = front.render_at(t)
                 changed = sum(1 for k in set(first_pose) | set(pose) if first_pose.get(k) != pose.get(k))
-                if changed > best and fits(list(first_pose) + list(pose)) and (not inside(first_pose) or inside(pose)):
-                    second, best = pose, changed
+                if not fits(list(first_pose) + list(pose)):
+                    continue
+                stays = not inside(first_pose) or inside(pose)
+                if stays and (best_moved or changed > best):
+                    second, best, best_moved = pose, changed, 0
+                elif not stays and (best_moved or not best):
+                    moved = shift_needed(list(first_pose) + list(pose))
+                    if not best or moved < best_moved or (moved == best_moved and changed > best):
+                        second, best, best_moved = pose, changed, moved
             poses[gender] = [first_pose, second]
         everything = [p for frames in poses.values() for f in frames for p in f]
         left = min(x for x, _y in everything)
