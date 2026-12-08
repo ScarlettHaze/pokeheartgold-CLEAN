@@ -179,15 +179,32 @@ class Sprite:
             frames.append(j)
         return multi_cell, k, tuple(frames)
 
-    def render_at(self, time):
+    def render_at(self, time, rigid=False):
         multi_cell, k, frames = self.pose_at(time)
-        return self.render(multi_cell, frames, self.multi_anims[0][k][1:])
+        return self.render(multi_cell, frames, self.multi_anims[0][k][1:], rigid)
 
-    def render(self, multi_cell, frame, whole=(0, 0x1000, 0x1000, 0, 0)):
+    def turn_at(self, time):
+        """How far the pose time frames in turns or stretches any part (0 when every part only moves): the largest
+        angle in turns, or change of scale."""
+        multi_cell, k, frames = self.pose_at(time)
+        transforms = [self.multi_anims[0][k][1:4]]
+        for n, (anim, _x, _y, _flags) in enumerate(self.multi_cells[multi_cell]):
+            seq = self.cell_anims[anim]
+            transforms.append(seq[min(frames[n], len(seq) - 1)][1:4])
+        worst = 0
+        for rot, sx, sy in transforms:
+            turn = (rot & 0xFFFF) / 65536
+            worst = max(worst, min(turn, 1 - turn), abs(abs(sx) / 4096 - 1), abs(abs(sy) / 4096 - 1))
+        return worst
+
+    def render(self, multi_cell, frame, whole=(0, 0x1000, 0x1000, 0, 0), rigid=False):
         """{(x, y): colour} of the pose, around the multi-cell's origin. The first node and object are on top.
         frame is the frame of every node's animation, or a tuple of one frame per node; whole is the rotation,
-        scales and offsets of the whole Pokémon (the multi-cell animation's)."""
+        scales and offsets of the whole Pokémon (the multi-cell animation's). rigid leaves out every turn and
+        stretch (keeping flips and moves), so the pixels are drawn as they are."""
         def affine(rot, sx, sy, tx, ty):
+            if rigid:
+                return (-1 if sx < 0 else 1, 0, 0, -1 if sy < 0 else 1, round(tx), round(ty))
             angle = rot / 65536 * 2 * math.pi
             cos, sin = math.cos(angle), math.sin(angle)
             sx, sy = sx / 4096, sy / 4096
@@ -259,6 +276,23 @@ def opaque_box(img, x0):
     return box
 
 
+def pieces(pose):
+    """How many separate pieces (of 8 or more pixels, touching corners counting) the pose is in."""
+    left, count = set(pose), 0
+    while left:
+        stack, size = [left.pop()], 0
+        while stack:
+            x, y = stack.pop()
+            size += 1
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if (x + dx, y + dy) in left:
+                        left.remove((x + dx, y + dy))
+                        stack.append((x + dx, y + dy))
+        count += size >= 8
+    return count
+
+
 def fits(points):
     xs = [x for x, _y in points]
     ys = [y for _x, y in points]
@@ -320,12 +354,22 @@ def main():
             # loop, so their last pose is often the first.) Poses are taken at each frame of the game, each part's
             # animation on its own timing, as the game plays them.
             # If no pose fits around frame 1 where it stands, frame 1 may move as little as it can for one.
+            # Turning or stretching 80x80 pixel art breaks its outlines, so only poses where the parts just move
+            # are used (drawn pixel for pixel), unless none differs from frame 1: then the poses' turns and
+            # stretches are left out.
             second, best, best_moved = first_pose, 0, 0
             times = {}
             for t in range(front.duration()):
                 times.setdefault(front.pose_at(t), t)
-            for t in sorted(times.values()):
-                pose = front.render_at(t)
+            clean = [t for t in sorted(times.values()) if front.turn_at(t) < 0.01]
+            if not any(front.render_at(t, True) != first_pose for t in clean):
+                clean = sorted(times.values())
+            # Nor poses where a part comes off the Pokémon (more separate pieces than frame 1), if others differ.
+            whole = [t for t in clean if pieces(front.render_at(t, True)) <= pieces(first_pose)]
+            if any(front.render_at(t, True) != first_pose for t in whole):
+                clean = whole
+            for t in clean:
+                pose = front.render_at(t, True)
                 changed = sum(1 for k in set(first_pose) | set(pose) if first_pose.get(k) != pose.get(k))
                 if not fits(list(first_pose) + list(pose)):
                     continue
