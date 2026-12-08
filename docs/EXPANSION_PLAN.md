@@ -84,8 +84,8 @@ How it fits in:
 - Graphics: battle sprites in `files/species_expansion/pokegra/`, icons in `icons/`, footprints in `footprints/`.
   The front sprites and palettes are Black 2/White 2's (`tools/scripts/import_bw_sprites.py`, run on that game's
   `pokegra_wb.narc` after `import_species_graphics.py`): their parts are put together in the pose that game shows
-  first and last in its animation (or as near the end as fits), since this game draws one 80x80 picture in two
-  frames; every species keeps hg-engine's back sprite (Black 2/White 2's are shown at twice their size), recoloured
+  first (frame 1) and in the pose of its animation most different from that one that fits around it in 80x80
+  (frame 2), since this game draws one 80x80 picture in two frames; every species keeps hg-engine's back sprite (Black 2/White 2's are shown at twice their size), recoloured
   to those palettes. The 14 species whose pose is bigger than 80x80 (Swoobat, Conkeldurr, Scolipede, Sigilyph,
   Cofagrigus, Archeops, Garbodor, Reuniclus, Haxorus, Druddigon, Braviary, Reshiram, Zekrom, Kyurem) keep
   hg-engine's sprites, recoloured to the Black 2/White 2 palettes and background colour

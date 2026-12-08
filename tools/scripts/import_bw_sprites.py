@@ -9,14 +9,17 @@ species (National Dex number * 20): the front then the back as male and female c
 Black/White draws a Pokémon as parts that its animations move; HeartGold draws one 80x80 picture in two frames.
 
 For each new species in SPECIES_JSON (files/species_expansion/species.json) this puts the parts together the way
-Black/White shows them at the start of the Pokémon's animation (frame 1) and at its end, or as near the end as
-fits (frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where
+Black/White shows them at the start of the Pokémon's animation (frame 1) and in the pose of that animation that
+differs most from it while fitting in 80x80 with it (frame 2), and writes them as files/species_expansion/pokegra/<id>/{male,female}/front.png, standing where
 the current sprite (hg-engine's) stands: same feet line and centre, so sprite heights and shadows still fit. The
 species' palettes become Black/White's (front.png holds the normal one and back.png the shiny one). Black/White's
 back sprites are drawn at the front sprites' size and shown at twice that in battle, which is too big for 80x80,
 so the back sprites stay hg-engine's, recoloured to the new palettes.
 
 A species whose pose doesn't fit in 80x80 keeps all of hg-engine's sprites; the script lists them.
+
+With --fronts-only, run again on sprites it has already made, it only makes the front sprites again (standing where
+they stand now) and leaves the back sprites as they are.
 """
 import json
 import math
@@ -214,6 +217,9 @@ def save(img, path):
 
 
 def main():
+    fronts_only = '--fronts-only' in sys.argv
+    if fronts_only:
+        sys.argv.remove('--fronts-only')
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     members = narc_members(open(sys.argv[1], 'rb').read())
@@ -231,23 +237,36 @@ def main():
         ref = opaque_box(current, 0)
         feet, centre = ref[3], (ref[0] + ref[2]) / 2
 
+        def load(gender):
+            female = gender == 'female' and len(members[first + FRONT + F_CHAR_BITMAP]) > 0
+            return Sprite(members, first + FRONT, female)
+
+        # Where frame 1 stands: the current sprite's feet line and centre
+        ref_first = load(ref_gender)
+        ref_first = ref_first.render(ref_first.first_multi_cell(), 0)
+        place_x = round(centre - (min(x for x, _y in ref_first) + max(x for x, _y in ref_first) + 1) / 2)
+        place_y = feet - max(y for _x, y in ref_first) - 1
+
+        def inside(pose):
+            return all(0 <= x + place_x < FRAME and 0 <= y + place_y < FRAME for x, y in pose)
+
         poses = {}
         for gender in ('male', 'female'):
             if not present[gender]:
                 continue
-            female = gender == 'female' and len(members[first + FRONT + F_CHAR_BITMAP]) > 0
-            front = Sprite(members, first + FRONT, female)
+            front = load(gender)
             mc = front.first_multi_cell()
             first_pose = front.render(mc, 0)
-            # Frame 2: the last pose of the animation (the last frame of its last multi-cell), or the latest one
-            # before it that fits in the frame with frame 1, else frame 1 again.
-            second = first_pose
+            # Frame 2: the pose of the animation that differs most from frame 1 (most pixels changed) and fits in
+            # the frame with it, without moving frame 1 from where it stands, else frame 1 again. (The animations
+            # loop, so their last pose is often the first.)
+            second, best = first_pose, 0
             candidates = [(c, f) for c in [e[0] for e in front.multi_anims[0]] for f in range(front.length(c))]
-            for cell, frame in reversed(candidates):
+            for cell, frame in candidates:
                 pose = front.render(cell, frame)
-                if fits(list(first_pose) + list(pose)):
-                    second = pose
-                    break
+                changed = sum(1 for k in set(first_pose) | set(pose) if first_pose.get(k) != pose.get(k))
+                if changed > best and fits(list(first_pose) + list(pose)) and (not inside(first_pose) or inside(pose)):
+                    second, best = pose, changed
             poses[gender] = [first_pose, second]
         everything = [p for frames in poses.values() for f in frames for p in f]
         left = min(x for x, _y in everything)
@@ -274,6 +293,8 @@ def main():
                     img.putpixel((n * FRAME + x + dx, y + dy), c)
             save(img, paths[gender]['front'])
 
+        if fronts_only:
+            continue
         # hg-engine's back sprites, with each of its colours replaced by the closest pair of Black/White colours.
         def rgb(pal, i):
             return pal[3 * i:3 * i + 3]
