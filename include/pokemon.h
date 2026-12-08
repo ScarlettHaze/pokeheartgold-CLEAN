@@ -38,6 +38,9 @@ typedef u16 LevelUpLearnsetEntry;
 int GetNewFormIndex(int species, int form);
 u8 GetNewFormIconPalette(int index);
 int GetNewFormFollower(int index); // -1 if the form follows as the normal form
+int GetNewFormFirstIndex(int species);
+int GetNewFormSpecies(int index);
+int GetNewFormNumber(int index);
 int GetPokepicAnimSpecies(int species, int form);
 #endif
 

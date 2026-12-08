@@ -1779,6 +1779,9 @@ void PokedexApp_CollectSeenForms(PokedexAppData *pokedexApp) {
     case SPECIES_ROTOM:
     case SPECIES_GIRATINA:
     case SPECIES_SHAYMIN:
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+#endif
         pokedexApp->numSeenForms = Pokedex_GetSeenFormNum(pokedexApp->args->pokedex, pokedexApp->curSpecies);
         for (u32 i = 0; i < pokedexApp->numSeenForms; ++i) {
             pokedexApp->seenForms[i] = Pokedex_GetSeenFormByIdx(pokedexApp->args->pokedex, pokedexApp->curSpecies, i) | 0x80;

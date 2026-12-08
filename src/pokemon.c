@@ -4190,6 +4190,24 @@ int GetPokepicAnimSpecies(int species, int form) {
     return index >= 0 ? SPECIES_FIRST_NEW_FORM + index : species;
 }
 
+// The first new form of a species, in form ID order (all its forms follow it), or -1 if it has none.
+int GetNewFormFirstIndex(int species) {
+    for (int i = 0; i < NUM_NEW_FORMS; i++) {
+        if (sNewForms[i].species == species) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int GetNewFormSpecies(int index) {
+    return sNewForms[index].species;
+}
+
+int GetNewFormNumber(int index) {
+    return sNewForms[index].form;
+}
+
 int GetNewFormFollower(int index) {
     return sNewForms[index].follower == NO_FORM_FOLLOWER ? -1 : sNewForms[index].follower;
 }

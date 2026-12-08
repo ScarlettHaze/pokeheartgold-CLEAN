@@ -24,6 +24,7 @@
 #include "filesystem.h"
 #include "item.h"
 #include "party.h"
+#include "pokedex.h"
 #include "pokemon.h"
 #include "comm_state.h"
 #include "ui_util.h"
@@ -150,6 +151,10 @@ void BattleSystem_GetBattleMon(BattleSystem *battleSystem, BattleContext *ctx, i
     }
 }
 
+#if EXPANDED_SPECIES
+static void Battler_ChangeForm(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int form);
+#endif
+
 void BattleSystem_ReloadMonData(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int monIndex) {
     Pokemon *mon = BattleSystem_GetPartyMon(battleSystem, battlerId, monIndex);
     int i;
@@ -174,6 +179,15 @@ void BattleSystem_ReloadMonData(BattleSystem *battleSystem, BattleContext *ctx, 
         }
         ctx->battleMons[battlerId].exp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
     }
+#if EXPANDED_SPECIES
+    // The stats just read are those of the party Pokémon's form: a Zen Mode Darmanitan or Pirouette Meloetta that
+    // levels up keeps its form's.
+    if ((ctx->battleMons[battlerId].species == SPECIES_DARMANITAN || ctx->battleMons[battlerId].species == SPECIES_MELOETTA)
+        && !(ctx->battleMons[battlerId].status2 & STATUS2_TRANSFORM)
+        && ctx->battleMons[battlerId].form != GetMonData(mon, MON_DATA_FORM, NULL)) {
+        Battler_ChangeForm(battleSystem, ctx, battlerId, ctx->battleMons[battlerId].form);
+    }
+#endif
 }
 
 void ReadBattleScriptFromNarc(BattleContext *ctx, NarcId narcId, int fileId) {
@@ -5284,7 +5298,8 @@ BOOL BattleSystem_IsPlayerOT(BattleSystem *battleSystem, Pokemon *mon) {
 
 #if EXPANDED_SPECIES
 // Zen Mode and Relic Song change a battler's form, with the stats and types of its form, for as long as it stays in.
-// The Pokémon in the party keeps its form, so it's back to normal after a switch or the battle.
+// The Pokémon in the party keeps its form, so it's back to normal after a switch or the battle. Also used to keep the
+// form's stats when a level-up reloads them (BattleSystem_ReloadMonData).
 static void Battler_ChangeForm(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int form) {
     BattleMon *battleMon = &ctx->battleMons[battlerId];
     Pokemon *mon = AllocMonZeroed(HEAP_ID_BATTLE);
@@ -5300,6 +5315,9 @@ static void Battler_ChangeForm(BattleSystem *battleSystem, BattleContext *ctx, i
     battleMon->type1 = GetMonBaseStat_HandleAlternateForm(battleMon->species, form, BASE_TYPE1);
     battleMon->type2 = GetMonBaseStat_HandleAlternateForm(battleMon->species, form, BASE_TYPE2);
     battleMon->form = form;
+    if (!(BattleSystem_GetBattleType(battleSystem) & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER))) {
+        Pokedex_SetMonSeenFlag(BattleSystem_GetPokedex(battleSystem), mon); // the Pokédex records the form as seen
+    }
     Heap_Free(mon);
 }
 

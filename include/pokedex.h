@@ -40,6 +40,12 @@ typedef struct Pokedex {
     u8 giratinaFormOrder;
     u8 pichuFormOrder;
     u8 dummy;
+#if EXPANDED_SPECIES
+    // The new forms seen (src/data/species_forms.h), by form index, and the normal form of each species that has new
+    // forms, at the index of its first one (Pokedex_SetSeenNewForm).
+    u8 newFormsSeen[CEILDIV(NUM_NEW_FORMS, 8)];
+    u8 newFormsNormalSeen[CEILDIV(NUM_NEW_FORMS, 8)];
+#endif
 } Pokedex; // size=0x340
 
 u32 Save_Pokedex_sizeof(void);

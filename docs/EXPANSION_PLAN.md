@@ -106,7 +106,8 @@ How it fits in:
   switches forms after a Relic Song that hits. Relic Song is a new move in the placeholder record 468: Normal,
   special, 75 power, both foes, 10% sleep, sound-based; its animation is Hyper Voice's (`a/0/1/0` is built from
   `species_expansion/a010_retail.dat`), and Meloetta learns it at 50. These forms last while the Pokémon stays in;
-  the party Pokémon keeps its form.
+  the party Pokémon keeps its form, and a level-up in battle keeps the form's stats. The Pokédex records each form
+  seen, in battle or caught, and shows them like Burmy's or Rotom's.
   Six items change forms, in the first unused item IDs (113–118, `include/constants/items.h`; data rows and text
   through `files/expansion_overrides.json`, icons from hg-engine): Genesect takes the form of the Douse, Shock, Burn
   or Chill Drive it holds; the Reveal Glass switches Tornadus, Thundurus and Landorus between Incarnate and Therian

@@ -384,6 +384,33 @@ static void Pokedex_SetSeenRotomForm(Pokedex *pokedex, u32 species, u32 form) {
     }
 }
 
+#if EXPANDED_SPECIES
+static void Pokedex_SetSeenNewForm(Pokedex *pokedex, u16 species, u32 form) {
+    int index = form == 0 ? GetNewFormFirstIndex(species) : GetNewFormIndex(species, form);
+    if (index >= 0) {
+        (form == 0 ? pokedex->newFormsNormalSeen : pokedex->newFormsSeen)[index >> 3] |= 1 << (index & 7);
+    }
+}
+
+// The forms of a species with new forms that have been seen: the normal one first, then by form number.
+static int Pokedex_GetSeenNewForms(Pokedex *pokedex, u16 species, u8 *forms) {
+    int first = GetNewFormFirstIndex(species);
+    int num = 0;
+    if (pokedex->newFormsNormalSeen[first >> 3] & (1 << (first & 7))) {
+        forms[num++] = 0;
+    }
+    for (int i = first; i < NUM_NEW_FORMS && GetNewFormSpecies(i) == species; i++) {
+        if (pokedex->newFormsSeen[i >> 3] & (1 << (i & 7))) {
+            forms[num++] = GetNewFormNumber(i);
+        }
+    }
+    if (num == 0) {
+        forms[num++] = 0;
+    }
+    return num;
+}
+#endif
+
 static void Pokedex_TryAppendSeenForm(Pokedex *pokedex, u16 species, Pokemon *mon) {
     u32 form;
 
@@ -422,6 +449,11 @@ static void Pokedex_TryAppendSeenForm(Pokedex *pokedex, u16 species, Pokemon *mo
     case SPECIES_ROTOM:
         Pokedex_SetSeenRotomForm(pokedex, species, form);
         break;
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS
+        Pokedex_SetSeenNewForm(pokedex, species, SanitizeMonForm(species, form));
+        break;
+#endif
     }
 }
 
@@ -938,6 +970,15 @@ int Pokedex_GetSeenFormByIdx(Pokedex *pokedex, int species, int idx) {
             return Pokedex_GetSeenFormByIdx_Rotom(pokedex, SPECIES_ROTOM, idx);
         }
         break;
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS {
+        u8 forms[8];
+        if (idx < Pokedex_GetSeenNewForms(pokedex, species, forms)) {
+            return forms[idx];
+        }
+        break;
+    }
+#endif
     }
     return 0;
 }
@@ -965,6 +1006,12 @@ int Pokedex_GetSeenFormNum(Pokedex *pokedex, int species) {
         return Pokedex_GetSeenFormNum_2max(pokedex, SPECIES_GIRATINA);
     case SPECIES_ROTOM:
         return Pokedex_GetSeenFormNum_Rotom(pokedex, SPECIES_ROTOM);
+#if EXPANDED_SPECIES
+    CASE_SPECIES_WITH_NEW_FORMS {
+        u8 forms[8];
+        return Pokedex_GetSeenNewForms(pokedex, species, forms);
+    }
+#endif
     }
     return 1;
 }
