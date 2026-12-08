@@ -3533,7 +3533,85 @@ void BoxMon_UpdateArceusForm(BoxPokemon *boxMon) {
         form = GetArceusTypeByHeldItemEffect((u16)GetItemAttr((u16)heldItem, 1, HEAP_ID_DEFAULT));
         SetBoxMonData(boxMon, MON_DATA_FORM, &form);
     }
+#if EXPANDED_SPECIES
+    // Genesect takes the form of the Drive it holds: Douse (1), Shock (2), Burn (3), Chill (4).
+    if (species == SPECIES_GENESECT) {
+        form = (heldItem >= ITEM_DOUSE_DRIVE && heldItem <= ITEM_CHILL_DRIVE) ? heldItem - ITEM_DOUSE_DRIVE + 1 : 0;
+        SetBoxMonData(boxMon, MON_DATA_FORM, &form);
+    }
+#endif
 }
+
+#if EXPANDED_SPECIES
+// The Reveal Glass switches Tornadus, Thundurus and Landorus between their Incarnate (0) and Therian (1) Formes.
+BOOL Mon_CanUseRevealGlass(Pokemon *mon) {
+    int species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
+    return species == SPECIES_TORNADUS || species == SPECIES_THUNDURUS || species == SPECIES_LANDORUS;
+}
+
+void Mon_SetFormAndUpdate(Pokemon *mon, int form) {
+    SetMonData(mon, MON_DATA_FORM, &form);
+    UpdateBoxMonAbility(&mon->box);
+    CalcMonLevelAndStats(mon);
+}
+
+// The DNA Splicers fuse a Kyurem with the first Reshiram (White Kyurem, 1) or Zekrom (Black Kyurem, 2) in the party,
+// which is kept in the save until they are separated again. The new form of the Kyurem, or -1 if they can't be used.
+int Party_GetDnaSplicersForm(Party *party, Pokemon *kyurem, Pokemon *stored) {
+    int i, species;
+    if (GetMonData(kyurem, MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_KYUREM) {
+        return -1;
+    }
+    if (GetMonData(kyurem, MON_DATA_FORM, NULL) != 0) {
+        return GetMonData(stored, MON_DATA_SPECIES, NULL) != SPECIES_NONE && Party_GetCount(party) < PARTY_SIZE ? 0 : -1;
+    }
+    if (GetMonData(stored, MON_DATA_SPECIES, NULL) != SPECIES_NONE) {
+        return -1;
+    }
+    for (i = 0; i < Party_GetCount(party); i++) {
+        species = GetMonData(Party_GetMonByIndex(party, i), MON_DATA_SPECIES_OR_EGG, NULL);
+        if (species == SPECIES_RESHIRAM) {
+            return 1;
+        }
+        if (species == SPECIES_ZEKROM) {
+            return 2;
+        }
+    }
+    return -1;
+}
+
+// Deerling and Sawsbuck in the party take the form of the season, which changes every month as in Black and White:
+// spring (0) in January, May and September, then summer (1), autumn (2) and winter (3).
+void Party_UpdateSeasonForms(Party *party, int month) {
+    int i, species;
+    int form = (month - 1) % 4;
+    Pokemon *mon;
+    for (i = 0; i < Party_GetCount(party); i++) {
+        mon = Party_GetMonByIndex(party, i);
+        species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
+        if ((species == SPECIES_DEERLING || species == SPECIES_SAWSBUCK) && GetMonData(mon, MON_DATA_FORM, NULL) != form) {
+            Mon_SetFormAndUpdate(mon, form);
+        }
+    }
+}
+
+// After the Kyurem has taken its new form: the Reshiram or Zekrom leaves the party for the save, or comes back.
+void Party_MoveDnaSplicersPartner(Party *party, int kyuremForm, Pokemon *stored) {
+    int i;
+    if (kyuremForm == 0) {
+        Party_AddMon(party, stored);
+        ZeroMonData(stored);
+        return;
+    }
+    for (i = 0; i < Party_GetCount(party); i++) {
+        if (GetMonData(Party_GetMonByIndex(party, i), MON_DATA_SPECIES_OR_EGG, NULL) == (kyuremForm == 1 ? SPECIES_RESHIRAM : SPECIES_ZEKROM)) {
+            CopyPokemonToPokemon(Party_GetMonByIndex(party, i), stored);
+            Party_RemoveMon(party, i);
+            return;
+        }
+    }
+}
+#endif
 
 u32 GetArceusTypeByHeldItemEffect(u16 heldEffect) {
     switch (heldEffect) {

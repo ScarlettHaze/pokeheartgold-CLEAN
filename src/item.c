@@ -252,12 +252,22 @@ static const u16 sItemNarcIds[ITEMS_COUNT][4] = {
     [ITEM_OVAL_STONE] = { NARC_item_data_0110_bin, NARC_item_icon_item_icon_486_NCGR, NARC_item_icon_item_icon_487_NCLR, AGB_ITEM_NONE                   },
     [ITEM_ODD_KEYSTONE] = { NARC_item_data_0111_bin, NARC_item_icon_item_icon_488_NCGR, NARC_item_icon_item_icon_489_NCLR, AGB_ITEM_NONE                   },
     [ITEM_GRISEOUS_ORB] = { NARC_item_data_0112_bin, NARC_item_icon_item_icon_699_NCGR, NARC_item_icon_item_icon_700_NCLR, AGB_ITEM_NONE                   },
+#if EXPANDED_SPECIES
+    // The items EXPANDED_SPECIES adds: data members 514 on (files/expansion_overrides.json), icons 797 on (item_data.mk).
+    [ITEM_DOUSE_DRIVE] = { 514, 797, 798, AGB_ITEM_NONE },
+    [ITEM_SHOCK_DRIVE] = { 515, 799, 800, AGB_ITEM_NONE },
+    [ITEM_BURN_DRIVE] = { 516, 801, 802, AGB_ITEM_NONE },
+    [ITEM_CHILL_DRIVE] = { 517, 803, 804, AGB_ITEM_NONE },
+    [ITEM_REVEAL_GLASS] = { 518, 805, 806, AGB_ITEM_NONE },
+    [ITEM_DNA_SPLICERS] = { 519, 807, 808, AGB_ITEM_NONE },
+#else
     [ITEM_UNUSED_113] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_114] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_115] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_116] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_117] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_118] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
+#endif
     [ITEM_UNUSED_119] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_120] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },
     [ITEM_UNUSED_121] = { NARC_item_data_0000_bin, NARC_item_icon_item_icon_793_NCGR, NARC_item_icon_item_icon_794_NCLR, AGB_ITEM_NONE                   },

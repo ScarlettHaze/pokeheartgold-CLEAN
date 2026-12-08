@@ -11,7 +11,22 @@ $(ITEMDATA_NARC): %.narc: %.csv $(MANIFEST) $$(csvdep) files/expansion_overrides
 	python3 tools/scripts/expansion_overrides.py csv $(EXPANSION_CPP) include $< files/expansion_overrides.json $(ITEMDATA_EXPANDED_CSV)
 	$(CSV2BIN) compile $(ITEMDATA_EXPANDED_CSV) $@ $(MANIFEST) $(CSV2BINFLAGS)
 
-$(ITEMICON_NARC): $(wildcard files/itemtool/itemdata/item_icon/*.{NANR,NCLR,NCGR,NCER})
+# EXPANDED_SPECIES: the icons of the items it adds (src/item.c), made from files/species_expansion/item_icons/, follow
+# the retail members from 797: a character and a palette member for each.
+ITEMICON_DIR       := files/itemtool/itemdata/item_icon
+ITEMICON_NEW_NAMES := douse_drive shock_drive burn_drive chill_drive reveal_glass dna_splicers
+ITEMICON_NEW_NCGR  := $(foreach k,$(shell seq 0 5),$(ITEMICON_DIR)/item_icon_$(shell printf %03d $$((797 + 2 * $(k)))).NCGR)
+ITEMICON_NEW_NCLR  := $(foreach k,$(shell seq 0 5),$(ITEMICON_DIR)/item_icon_$(shell printf %03d $$((798 + 2 * $(k)))).NCLR)
+ITEMICON_RETAIL    := $(filter-out $(ITEMICON_NEW_NCGR) $(ITEMICON_NEW_NCLR),$(wildcard $(ITEMICON_DIR)/*.NANR $(ITEMICON_DIR)/*.NCLR $(ITEMICON_DIR)/*.NCGR $(ITEMICON_DIR)/*.NCER))
+$(foreach k,$(shell seq 1 6),$(eval $(word $(k),$(ITEMICON_NEW_NCGR)) $(word $(k),$(ITEMICON_NEW_NCLR)): files/species_expansion/item_icons/$(word $(k),$(ITEMICON_NEW_NAMES)).png))
+$(ITEMICON_NEW_NCGR):
+	$(GFX) $< $@ -clobbersize -version101 -bitdepth 4
+$(ITEMICON_NEW_NCLR):
+	$(GFX) $< $@ -ir -bitdepth 4
+
+$(ITEMICON_NARC): $(ITEMICON_RETAIL) $(if $(EXPANDED_SPECIES_ON),$(ITEMICON_NEW_NCGR) $(ITEMICON_NEW_NCLR)) include/expansion_config.h
+	$(if $(EXPANDED_SPECIES_ON),,$(RM) $(ITEMICON_NEW_NCGR) $(ITEMICON_NEW_NCLR))
+	$(NARC) -cf $@ --index-namespace $(ITEMICON_DIR)
 
 clean-itemdata:
 	$(RM) $(ITEMDATA_NARC) $(ITEMICON_NARC) $(ITEMDATA_EXPANDED_CSV)

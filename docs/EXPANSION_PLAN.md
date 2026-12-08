@@ -107,6 +107,12 @@ How it fits in:
   special, 75 power, both foes, 10% sleep, sound-based; its animation is Hyper Voice's (`a/0/1/0` is built from
   `species_expansion/a010_retail.dat`), and Meloetta learns it at 50. These forms last while the Pokémon stays in;
   the party Pokémon keeps its form.
+  Six items change forms, in the first unused item IDs (113–118, `include/constants/items.h`; data rows and text
+  through `files/expansion_overrides.json`, icons from hg-engine): Genesect takes the form of the Douse, Shock, Burn
+  or Chill Drive it holds; the Reveal Glass switches Tornadus, Thundurus and Landorus between Incarnate and Therian
+  Forme, and the DNA Splicers fuse Kyurem with the first Reshiram or Zekrom in the party (kept in a new save field
+  until they are separated), both from the Bag through the Gracidea's party menu scene. Deerling and Sawsbuck in the
+  party take the month's season, as in Black and White.
 - Following Pokémon: hg-engine's overworld frames and palettes are in `files/species_expansion/overworlds/`;
   `tools/scripts/make_follower_model.py` makes each model from the retail Bulbasaur (32×32) or Lugia (64×64) model.
   Their sprites follow the last retail sprite (1050 on, `asm/include/species_follow_sprites.inc`, included at the

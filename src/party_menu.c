@@ -31,6 +31,7 @@
 #include "frontier_field_support.h"
 #include "ui_util.h"
 #include "pokemon_summary.h"
+#include "save_misc_data.h"
 #include "use_item_on_mon.h"
 #include "vram_transfer_manager.h"
 
@@ -636,6 +637,13 @@ static BOOL PartyMenuApp_Exit(OverlayManager *manager, int *pState) {
         Sound_ClearSecondaryScene();
     }
     FontID_Release(4);
+#if EXPANDED_SPECIES
+    // The party changes only now: the menu shows the Pokémon it opened with until it is gone.
+    if (partyMenu->dnaSplicersUsed) {
+        Pokemon *kyurem = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+        Party_MoveDnaSplicersPartner(partyMenu->args->party, GetMonData(kyurem, MON_DATA_FORM, NULL), Save_Misc_GetDnaSplicersMon(partyMenu->args->fieldSystem->saveData));
+    }
+#endif
     OverlayManager_FreeData(manager);
     Heap_Destroy(HEAP_ID_PARTY_MENU);
     WirelessStatusIcon_CreateIfConnected();
@@ -2446,6 +2454,18 @@ static int PartyMenu_HandleUseItemOnMon(PartyMenu *partyMenu) {
         PartyMenu_FormChangeScene_Begin(partyMenu);
         return PARTY_MENU_STATE_FORM_CHANGE_ANIM;
     }
+#if EXPANDED_SPECIES
+    // The Reveal Glass and the DNA Splicers change the form like the Gracidea (PartyMenu_AnimateIconFormChange).
+    {
+        Pokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+        if ((partyMenu->args->itemId == ITEM_REVEAL_GLASS && Mon_CanUseRevealGlass(mon))
+            || (partyMenu->args->itemId == ITEM_DNA_SPLICERS && Party_GetDnaSplicersForm(partyMenu->args->party, mon, Save_Misc_GetDnaSplicersMon(partyMenu->args->fieldSystem->saveData)) >= 0)) {
+            Heap_Free(itemData);
+            PartyMenu_FormChangeScene_Begin(partyMenu);
+            return PARTY_MENU_STATE_FORM_CHANGE_ANIM;
+        }
+    }
+#endif
 
     if (GetItemAttr_PreloadedItemData(itemData, ITEMATTR_PP_UP) || GetItemAttr_PreloadedItemData(itemData, ITEMATTR_PP_MAX)) {
         Heap_Free(itemData);

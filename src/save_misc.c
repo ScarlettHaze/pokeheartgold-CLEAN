@@ -44,7 +44,16 @@ void Save_Misc_Init(SAVE_MISC_DATA *saveMiscData) {
         saveMiscData->extraChunkKeys[0][i] = -1;
         saveMiscData->extraChunkKeys[1][i] = -1;
     }
+#if EXPANDED_SPECIES
+    ZeroMonData(&saveMiscData->dnaSplicersMon);
+#endif
 }
+
+#if EXPANDED_SPECIES
+Pokemon *Save_Misc_GetDnaSplicersMon(SaveData *saveData) {
+    return &Save_Misc_Get(saveData)->dnaSplicersMon;
+}
+#endif
 
 SAVE_MISC_DATA *Save_Misc_Get(SaveData *saveData) {
     return SaveArray_Get(saveData, SAVE_MISC);

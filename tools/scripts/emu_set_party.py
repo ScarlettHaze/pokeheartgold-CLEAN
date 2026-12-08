@@ -4,7 +4,7 @@
     SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python3 tools/scripts/emu_set_party.py ROM STATE_IN STATE_OUT \
         SLOT=SPECIES[:FORM][@EXP][!ABILITY][%HP][^MOVE] ...
 
-SLOT is the party slot (0-5) and must hold a Pokemon; SPECIES is a SPECIES_* name (include/constants/species*.h) or
+SLOT is the party slot (0-5) and must hold a Pokemon, or be the first empty one, which gets a copy of slot 0; SPECIES is a SPECIES_* name (include/constants/species*.h) or
 a number, FORM a number, and EXP sets the experience points. ABILITY (an ABILITY_* name or a number) sets the
 ability, HP the current HP, as in a battle where the ability works at low HP, and MOVE (a MOVE_* name or a number)
 the first move, with 10 PP. Only these change: the level, stats, moves and nickname
@@ -105,8 +105,14 @@ def set_party(emu, ram, at, count, ids):
         what, _, exp = what.partition('@')
         species, _, form = what.partition(':')
         species = ids[species] if species in ids else int(species)
-        assert slot < count, 'slot %d is empty' % slot
+        assert slot <= count, 'slot %d is empty' % slot
         base = at + 8 + slot * MON_SIZE
+        if slot == count:
+            first = bytes(ram[at + 8:at + 8 + MON_SIZE])
+            emu.memory.unsigned[MAIN_RAM[0] + base:MAIN_RAM[0] + base + MON_SIZE:1] = first
+            count += 1
+            emu.memory.unsigned[MAIN_RAM[0] + at + 4:MAIN_RAM[0] + at + 8:1] = struct.pack('<I', count)
+            ram = ram[:base] + first + ram[base + MON_SIZE:]
         mon = bytearray(ram[base:base + 136])
         pid, flags, chk = struct.unpack_from('<IHH', mon)
         blocks = bytearray(crypt(bytes(mon[8:136]), chk))

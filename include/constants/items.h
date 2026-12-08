@@ -416,6 +416,17 @@
 #define ITEM_UNUSED_133 133
 #define ITEM_UNUSED_134 134
 
+// EXPANDED_SPECIES: the items that change the new forms take the first unused IDs (their data, names and icons in
+// src/item.c, files/expansion_overrides.json and item_data.mk). Genesect takes the form of the Drive it holds
+// (BoxMon_UpdateArceusForm); the Reveal Glass switches Tornadus, Thundurus and Landorus between their Formes and the
+// DNA Splicers fuse Kyurem with Reshiram or Zekrom (the party menu, PartyMenu_AnimateIconFormChange).
+#define ITEM_DOUSE_DRIVE  113
+#define ITEM_SHOCK_DRIVE  114
+#define ITEM_BURN_DRIVE   115
+#define ITEM_CHILL_DRIVE  116
+#define ITEM_REVEAL_GLASS 117
+#define ITEM_DNA_SPLICERS 118
+
 #define ITEM_ADAMANT_ORB  135
 #define ITEM_LUSTROUS_ORB 136
 

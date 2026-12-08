@@ -519,6 +519,14 @@ BOOL PCBox_UpdateArceusGiratinaForm(BoxPokemon *boxmon) {
         if (form != (u16)GetBoxMonData(boxmon, MON_DATA_FORM, NULL)) {
             return TRUE;
         }
+#if EXPANDED_SPECIES
+    } else if (species == SPECIES_GENESECT) { // its Drive
+        form = GetBoxMonData(boxmon, MON_DATA_FORM, NULL);
+        BoxMon_UpdateArceusForm(boxmon);
+        if (form != (u16)GetBoxMonData(boxmon, MON_DATA_FORM, NULL)) {
+            return 1;
+        }
+#endif
     }
     return FALSE;
 }

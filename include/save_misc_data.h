@@ -7,6 +7,11 @@
 #include "pm_string.h"
 #include "save.h"
 
+#include "expansion_config.h"
+#if EXPANDED_SPECIES
+#include "pokemon_types_def.h"
+#endif
+
 typedef struct APRICORN_TREE {
     u8 hasApricorn;
     u8 unk_1;
@@ -58,6 +63,9 @@ typedef struct SAVE_MISC_DATA {
     u32 togepiEggPersonality;
     u8 togepiEggGender;
     u8 dummy_02DD[3];
+#if EXPANDED_SPECIES
+    Pokemon dnaSplicersMon; // the Reshiram or Zekrom fused into a Kyurem (DNA Splicers); species 0 if none
+#endif
 } SAVE_MISC_DATA;
 
 void Save_BerryPots_Init(BerryPot *berryPot);
@@ -66,6 +74,9 @@ u32 Save_Misc_sizeof(void);
 void Save_Misc_Init(SAVE_MISC_DATA *saveMiscData);
 SAVE_MISC_DATA *Save_Misc_Get(SaveData *saveData);
 const SAVE_MISC_DATA *Save_Misc_Const_Get(const SaveData *saveData);
+#if EXPANDED_SPECIES
+Pokemon *Save_Misc_GetDnaSplicersMon(SaveData *saveData);
+#endif
 APRICORN_TREE *Save_FieldApricornTrees_Get(SaveData *saveData);
 BerryPot *Save_BerryPots_Get(SaveData *saveData);
 struct GF_RTC_DateTime *Save_BerryPotRTC_Get(SaveData *saveData);

@@ -98,6 +98,9 @@ void FieldSystem_HandleMinutesPassed(FieldSystem *fieldSystem, u32 minutes, RTCT
     GearPhoneRingManager_AddMinutes(FieldSystem_GetGearPhoneRingManager(fieldSystem), minutes, 0);
     FieldSystem_IncrementBugContestTimer(fieldSystem, minutes);
     Party_TryResetShaymin(SaveArray_Party_Get(fieldSystem->saveData), minutes, time);
+#if EXPANDED_SPECIES
+    Party_UpdateSeasonForms(SaveArray_Party_Get(fieldSystem->saveData), Field_GetMonth(fieldSystem));
+#endif
 }
 
 TIMEOFDAY Field_GetTimeOfDay(FieldSystem *fieldSystem) {

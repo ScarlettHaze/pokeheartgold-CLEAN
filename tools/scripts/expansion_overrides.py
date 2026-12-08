@@ -10,7 +10,8 @@ and OUT is IN unchanged.
 
 gmm entries have "id" and "text": the row's English text is replaced and the row marked used. A row that doesn't
 exist yet is added, if it's the next one.
-csv entries have "row" (the first column) and "set": a map from column names to new values.
+csv entries have "row" (the first column) and "set": a map from column names to new values, or "add": the cells of a
+row to add at the end.
 """
 import csv
 import io
@@ -55,6 +56,13 @@ def apply_gmm(gmm, entry, path):
 
 def apply_csv(text, entry, path):
     lines = text.splitlines(keepends=True)
+    if 'add' in entry:
+        eol = lines[0][len(lines[0].rstrip('\r\n')):]
+        if not text.endswith(eol):
+            text += eol
+        out = io.StringIO()
+        csv.writer(out, lineterminator=eol).writerow(entry['add'])
+        return text + out.getvalue()
     header = next(csv.reader([lines[0]]))
     for i, line in enumerate(lines):
         cells = next(csv.reader([line]))

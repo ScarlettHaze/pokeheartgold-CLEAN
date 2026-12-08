@@ -3,6 +3,8 @@
 
 #include "constants/field_move_response.h"
 
+#include "expansion_config.h"
+
 #include "bag_types_def.h"
 #include "battle_regulation.h"
 #include "field_move.h"
@@ -426,6 +428,9 @@ struct PartyMenu {
     u8 filler_C8C[4];
     PartyMenuContextButtonAnimData contextMenuButtonAnim;
     u8 filler_CA0[0x8];
+#if EXPANDED_SPECIES
+    BOOL dnaSplicersUsed; // the Reshiram or Zekrom moves when the menu closes (PartyMenuApp_Exit)
+#endif
 }; // CA8
 
 extern const OverlayManagerTemplate gOverlayTemplate_PartyMenu;

@@ -154,6 +154,13 @@ BOOL Pokemon_IsImmuneToPokerus(Pokemon *mon);
 BOOL BoxMon_IsImmuneToPokerus(BoxPokemon *boxMon);
 void Pokemon_UpdateArceusForm(Pokemon *mon);
 void BoxMon_UpdateArceusForm(BoxPokemon *boxMon);
+#if EXPANDED_SPECIES
+BOOL Mon_CanUseRevealGlass(Pokemon *mon);
+void Mon_SetFormAndUpdate(Pokemon *mon, int form);
+int Party_GetDnaSplicersForm(Party *party, Pokemon *kyurem, Pokemon *stored);
+void Party_MoveDnaSplicersPartner(Party *party, int kyuremForm, Pokemon *stored);
+void Party_UpdateSeasonForms(Party *party, int month);
+#endif
 s32 Mon_UpdateGiratinaForm(Pokemon *mon);
 s32 BoxMon_UpdateGiratinaForm(BoxPokemon *boxMon);
 void Mon_UpdateShayminForm(Pokemon *mon, int form);

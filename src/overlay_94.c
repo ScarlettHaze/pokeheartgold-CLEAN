@@ -18,6 +18,7 @@
 #include "party_menu_sprites.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "save_misc_data.h"
 #include "scrcmd.h"
 #include "text.h"
 #include "sound_playback.h"
@@ -66,6 +67,20 @@ BOOL PartyMenu_AnimateIconFormChange(PartyMenu *partyMenu) {
             work->duration = 35;
             work->fileId = NARC_particle_shaymin;
             break;
+#if EXPANDED_SPECIES
+        case SPECIES_TORNADUS:
+        case SPECIES_THUNDURUS:
+        case SPECIES_LANDORUS:
+            Mon_SetFormAndUpdate(mon, GetMonData(mon, MON_DATA_FORM, NULL) ^ 1); // Reveal Glass
+            work->duration = 35;
+            work->fileId = NARC_particle_shaymin;
+            break;
+        case SPECIES_KYUREM: // DNA Splicers; the Reshiram or Zekrom moves when the party menu closes
+            Mon_SetFormAndUpdate(mon, Party_GetDnaSplicersForm(partyMenu->args->party, mon, Save_Misc_GetDnaSplicersMon(partyMenu->args->fieldSystem->saveData)));
+            work->duration = 65;
+            work->fileId = NARC_particle_giratina;
+            break;
+#endif
         case SPECIES_ROTOM:
         default:
             GF_ASSERT(FALSE);
@@ -123,6 +138,11 @@ BOOL PartyMenu_AnimateIconFormChange(PartyMenu *partyMenu) {
     }
     case 10:
         if (TextPrinterCheckActive(partyMenu->textPrinterId) == 0) {
+#if EXPANDED_SPECIES
+            if (work->species == SPECIES_KYUREM) {
+                partyMenu->dnaSplicersUsed = TRUE;
+            }
+#endif
             _DestroyLocalWork(partyMenu);
             partyMenu->args->selectedAction = 0;
             return TRUE;
@@ -163,12 +183,20 @@ static void _EmitParticles(IconFormChangeData *partyMenu) {
 
     switch (partyMenu->species) {
     case SPECIES_GIRATINA:
+#if EXPANDED_SPECIES
+    case SPECIES_KYUREM:
+#endif
         ParticleSystem_CreateEmitterWithParam(partyMenu->particleSystem, 0, particleEmitCallback, partyMenu);
         ParticleSystem_CreateEmitterWithParam(partyMenu->particleSystem, 1, particleEmitCallback, partyMenu);
         ParticleSystem_CreateEmitterWithParam(partyMenu->particleSystem, 2, particleEmitCallback, partyMenu);
         PlaySE(SEQ_SE_PL_W467109);
         break;
     case SPECIES_SHAYMIN:
+#if EXPANDED_SPECIES
+    case SPECIES_TORNADUS:
+    case SPECIES_THUNDURUS:
+    case SPECIES_LANDORUS:
+#endif
         ParticleSystem_CreateEmitterWithParam(partyMenu->particleSystem, 0, particleEmitCallback, partyMenu);
         ParticleSystem_CreateEmitterWithParam(partyMenu->particleSystem, 1, particleEmitCallback, partyMenu);
         PlaySE(SEQ_SE_PL_W363);
