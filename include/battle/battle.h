@@ -434,6 +434,9 @@ typedef struct BattleContext {
     int battlersOnField;
     u32 battleContinueFlag : 1;
     u32 unused : 31;
+#if GEN5_BATTLE_ITEMS
+    u8 gemBattlers; // a bit for each battler whose Gem strengthened its move, to be used up after the move
+#endif
 } BattleContext;
 
 typedef struct BattleSystem BattleSystem;

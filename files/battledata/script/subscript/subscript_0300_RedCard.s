@@ -1,0 +1,53 @@
+    .include "macros/btlcmd.inc"
+
+    .data
+
+// GEN5_BATTLE_ITEMS: the defender holds up its Red Card, which is used up, and the attacker is dragged out as if
+// by Roar (subscript 0091). The attacker and the defender swap places in the script variables meanwhile, and back.
+_000:
+    PlayBattleAnimation BATTLER_CATEGORY_DEFENDER, BATTLE_ANIMATION_HELD_ITEM
+    Wait 
+    // {0} held up its {2} against {1}! (rows that files/expansion_overrides.json adds)
+    PrintMessage 1282, TAG_NICKNAME_NICKNAME_ITEM, BATTLER_CATEGORY_DEFENDER, BATTLER_CATEGORY_ATTACKER, BATTLER_CATEGORY_DEFENDER
+    Wait 
+    WaitButtonABTime 30
+    RemoveItem BATTLER_CATEGORY_DEFENDER
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_CALC_TEMP, BSCRIPT_VAR_BATTLER_ATTACKER
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_BATTLER_ATTACKER, BSCRIPT_VAR_BATTLER_TARGET
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_BATTLER_TARGET, BSCRIPT_VAR_CALC_TEMP
+    CheckIgnorableAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_DEFENDER, ABILITY_SUCTION_CUPS, _DONE
+    CompareMonDataToValue OPCODE_EQU, BATTLER_CATEGORY_DEFENDER, BMON_DATA_MOVE_EFFECT, MOVE_EFFECT_FLAG_INGRAIN, _DONE
+    TryWhirlwind _DONE
+    TryRestoreStatusOnSwitch BATTLER_CATEGORY_DEFENDER, _SWITCH
+    UpdateMonData OPCODE_SET, BATTLER_CATEGORY_DEFENDER, BMON_DATA_STATUS, STATUS_NONE
+
+_SWITCH:
+    DeletePokemon BATTLER_CATEGORY_DEFENDER
+    Wait 
+    CompareVarToValue OPCODE_FLAG_NOT, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_TRAINER, _FLEE
+    HealthbarSlideOut BATTLER_CATEGORY_DEFENDER
+    Wait 
+    SwitchAndUpdateMon BATTLER_CATEGORY_FORCED_OUT
+    Wait 
+    PokemonSendOut BATTLER_CATEGORY_DEFENDER
+    WaitTime 72
+    HealthbarSlideIn BATTLER_CATEGORY_DEFENDER
+    Wait 
+    // {0} was dragged out!
+    PrintMessage msg_0197_00603, TAG_NICKNAME, BATTLER_CATEGORY_DEFENDER
+    Wait 
+    WaitButtonABTime 30
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_BATTLER_SWITCH, BSCRIPT_VAR_BATTLER_TARGET
+    Call BATTLE_SUBSCRIPT_HAZARDS_CHECK
+
+_DONE:
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_CALC_TEMP, BSCRIPT_VAR_BATTLER_ATTACKER
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_BATTLER_ATTACKER, BSCRIPT_VAR_BATTLER_TARGET
+    UpdateVarFromVar OPCODE_SET, BSCRIPT_VAR_BATTLER_TARGET, BSCRIPT_VAR_CALC_TEMP
+    End 
+
+_FLEE:
+    FadeOutBattle 
+    Wait 
+    UpdateVar OPCODE_FLAG_ON, BSCRIPT_VAR_BATTLE_OUTCOME, BATTLE_RESULT_PLAYER_FLED
+    GoTo _DONE

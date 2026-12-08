@@ -1,6 +1,8 @@
 #ifndef POKEHEARTGOLD_CONSTANTS_ITEMS_H
 #define POKEHEARTGOLD_CONSTANTS_ITEMS_H
 
+#include "expansion_config.h"
+
 #define POCKET_ITEMS        0
 #define POCKET_MEDICINE     1
 #define POCKET_BALLS        2
@@ -263,6 +265,24 @@
 #define HOLD_EFFECT_EVOLVE_MAGMAR         144
 #define HOLD_EFFECT_EVOLVE_PORYGON2       145
 #define HOLD_EFFECT_EVOLVE_DUSCLOPS       146
+// GEN5_BATTLE_ITEMS. EVIOLITE: Def and Sp. Def x1.5 if the holder can still evolve. HALVE_WEIGHT: Float Stone.
+// DAMAGE_ON_CONTACT: Rocky Helmet, an attacker that makes contact loses 1/param of its HP. AIR_BALLOON: not grounded,
+// bursts when the holder is hit. RED_CARD: an attacker that hits the holder is dragged out. RING_TARGET: no type makes
+// the holder immune. BINDING_BAND: binding moves do 1/8 of the HP a turn. ABSORB_BULB, CELL_BATTERY: Sp. Atk or Attack
+// +1 when hit by a Water or Electric move, once. EJECT_BUTTON: the holder switches out when hit. GEM: a move of type
+// param x1.5, once. EVOLVE_FEEBAS: Prism Scale.
+#define HOLD_EFFECT_EVIOLITE              147
+#define HOLD_EFFECT_HALVE_WEIGHT          148
+#define HOLD_EFFECT_DAMAGE_ON_CONTACT     149
+#define HOLD_EFFECT_AIR_BALLOON           150
+#define HOLD_EFFECT_RED_CARD              151
+#define HOLD_EFFECT_RING_TARGET           152
+#define HOLD_EFFECT_BINDING_BAND          153
+#define HOLD_EFFECT_ABSORB_BULB           154
+#define HOLD_EFFECT_CELL_BATTERY          155
+#define HOLD_EFFECT_EJECT_BUTTON          156
+#define HOLD_EFFECT_GEM                   157
+#define HOLD_EFFECT_EVOLVE_FEEBAS         158
 
 #define ITEM_NONE 0
 
@@ -966,7 +986,42 @@
 #define ITEM_RED_ORB      534
 #define ITEM_BLUE_ORB     535
 #define ITEM_ENIGMA_STONE 536
-#define ITEMS_COUNT       537
+
+// GEN5_BATTLE_ITEMS: Black 2/White 2's held items, with their IDs there (src/item.c, files/expansion_overrides.json).
+#define ITEM_PRISM_SCALE  537
+#define ITEM_EVIOLITE     538
+#define ITEM_FLOAT_STONE  539
+#define ITEM_ROCKY_HELMET 540
+#define ITEM_AIR_BALLOON  541
+#define ITEM_RED_CARD     542
+#define ITEM_RING_TARGET  543
+#define ITEM_BINDING_BAND 544
+#define ITEM_ABSORB_BULB  545
+#define ITEM_CELL_BATTERY 546
+#define ITEM_EJECT_BUTTON 547
+#define ITEM_FIRE_GEM     548
+#define ITEM_WATER_GEM    549
+#define ITEM_ELECTRIC_GEM 550
+#define ITEM_GRASS_GEM    551
+#define ITEM_ICE_GEM      552
+#define ITEM_FIGHTING_GEM 553
+#define ITEM_POISON_GEM   554
+#define ITEM_GROUND_GEM   555
+#define ITEM_FLYING_GEM   556
+#define ITEM_PSYCHIC_GEM  557
+#define ITEM_BUG_GEM      558
+#define ITEM_ROCK_GEM     559
+#define ITEM_GHOST_GEM    560
+#define ITEM_DRAGON_GEM   561
+#define ITEM_DARK_GEM     562
+#define ITEM_STEEL_GEM    563
+#define ITEM_NORMAL_GEM   564
+
+#if GEN5_BATTLE_ITEMS
+#define ITEMS_COUNT 565
+#else
+#define ITEMS_COUNT 537
+#endif
 
 #define ITEM_MIN 1
 #define ITEM_MAX ITEMS_COUNT - 1

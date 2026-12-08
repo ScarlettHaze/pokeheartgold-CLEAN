@@ -1324,6 +1324,12 @@ static void BattleControllerPlayer_UpdateMonCondition(BattleSystem *battleSystem
                 ctx->battleMons[battlerId].status2 -= 1 << STATUS2_BINDING_SHIFT;
                 if (ctx->battleMons[battlerId].status2 & STATUS2_BIND) {
                     ctx->hpCalc = DamageDivide(ctx->battleMons[battlerId].maxHp * -1, 16);
+#if GEN5_BATTLE_ITEMS
+                    // Binding Band: 1/8 of the HP when the binder holds one.
+                    if (GetBattlerHeldItemEffect(ctx, ctx->battleMons[battlerId].moveEffectData.battlerIdBinding) == HOLD_EFFECT_BINDING_BAND) {
+                        ctx->hpCalc = DamageDivide(ctx->battleMons[battlerId].maxHp * -1, 8);
+                    }
+#endif
                     ReadBattleScriptFromNarc(ctx, NARC_a_0_0_1, BATTLE_SUBSCRIPT_BIND_EFFECT);
                 } else {
                     ReadBattleScriptFromNarc(ctx, NARC_a_0_0_1, BATTLE_SUBSCRIPT_BIND_END);
@@ -3086,6 +3092,17 @@ void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSystem, BattleC
         // fallthrough
     case 5: {
         int script;
+#if GEN5_BATTLE_ITEMS
+        // Before the target's item: the state stays, and the Gem's flag is cleared.
+        if (CheckGemUsed(battleSystem, ctx, &script) == TRUE) {
+            ctx->battlerIdTemp = ctx->battlerIdAttacker;
+            ctx->itemTemp = ctx->battleMons[ctx->battlerIdAttacker].item;
+            ReadBattleScriptFromNarc(ctx, NARC_a_0_0_1, script);
+            ctx->commandNext = ctx->command;
+            ctx->command = CONTROLLER_COMMAND_RUN_SCRIPT;
+            return;
+        }
+#endif
         ctx->afterMoveEffectState++;
         if (CheckItemEffectOnHit(battleSystem, ctx, &script) == TRUE) {
             ReadBattleScriptFromNarc(ctx, NARC_a_0_0_1, script);

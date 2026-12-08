@@ -2236,6 +2236,13 @@ BOOL BattleSystem_IsTypeMatchupActive(BattleContext *ctx, int battlerIdAttacker,
         }
     }
 
+#if GEN5_BATTLE_ITEMS
+    // Ring Target: no type makes the holder immune.
+    if (item == HOLD_EFFECT_RING_TARGET && sTypeEffectiveness[index][2] == TYPE_MUL_NO_EFFECT) {
+        ret = FALSE;
+    }
+#endif
+
     return ret;
 }
 
@@ -2279,6 +2286,12 @@ int BattleSystem_ApplyTypeEffectiveness(BattleSystem *battleSystem, BattleContex
         }
     }
 
+#if GEN5_BATTLE_ITEMS
+    // Air Balloon: Ground moves don't affect the holder, unless Gravity grounds it.
+    if (itemTarget == HOLD_EFFECT_AIR_BALLOON && moveType == TYPE_GROUND && !(ctx->fieldCondition & FIELD_CONDITION_GRAVITY)) {
+        *moveStatusFlag |= MOVE_STATUS_NO_EFFECT;
+    } else
+#endif
     if (CheckBattlerAbilityIfNotIgnored(ctx, battlerIdAttacker, battlerIdTarget, ABILITY_LEVITATE) == TRUE && moveType == TYPE_GROUND && itemTarget != HOLD_EFFECT_SPEED_DOWN_GROUNDED) {
         *moveStatusFlag |= MOVE_STATUS_LEVITATE_IMMUNE;
     } else if (ctx->battleMons[battlerIdTarget].moveEffectData.magnetRiseTurns && !(ctx->battleMons[battlerIdTarget].moveEffectFlags & MOVE_EFFECT_FLAG_INGRAIN) && moveType == TYPE_GROUND && itemTarget != HOLD_EFFECT_SPEED_DOWN_GROUNDED) {
@@ -2358,6 +2371,11 @@ void CalcTypeEffectivenessFlags(BattleContext *ctx, int moveNo, int moveTypeDefa
         moveType = ctx->trainerAIData.moveData[moveNo].type;
     }
 
+#if GEN5_BATTLE_ITEMS
+    if (item == HOLD_EFFECT_AIR_BALLOON && moveType == TYPE_GROUND && !(ctx->fieldCondition & FIELD_CONDITION_GRAVITY)) {
+        *moveStatusFlag |= MOVE_STATUS_NO_EFFECT;
+    } else
+#endif
     if (abilityAttacker != ABILITY_MOLD_BREAKER && abilityTarget == ABILITY_LEVITATE && moveType == TYPE_GROUND && !(ctx->fieldCondition & FIELD_CONDITION_GRAVITY) && item != HOLD_EFFECT_SPEED_DOWN_GROUNDED) {
         *moveStatusFlag |= MOVE_STATUS_NO_EFFECT;
     } else {
@@ -2399,6 +2417,12 @@ static BOOL CheckFlyingImmunity(BattleContext *ctx, int item, int index) {
     if (ctx->fieldCondition & FIELD_CONDITION_GRAVITY && sTypeEffectiveness[index][1] == TYPE_FLYING && sTypeEffectiveness[index][2] == TYPE_MUL_NO_EFFECT) {
         ret = FALSE;
     }
+
+#if GEN5_BATTLE_ITEMS
+    if (item == HOLD_EFFECT_RING_TARGET && sTypeEffectiveness[index][2] == TYPE_MUL_NO_EFFECT) {
+        ret = FALSE;
+    }
+#endif
 
     return ret;
 }
@@ -2759,7 +2783,11 @@ BOOL CantEscape(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, B
     battlerIdAbility = CheckAbilityActive(battleSystem, ctx, CHECK_ABILITY_OPPOSING_SIDE_HP, battlerId, ABILITY_ARENA_TRAP);
     if (battlerIdAbility) {
         if (!(ctx->fieldCondition & FIELD_CONDITION_GRAVITY) && item != HOLD_EFFECT_SPEED_DOWN_GROUNDED) {
-            if (GetBattlerAbility(ctx, battlerId) != ABILITY_LEVITATE && !ctx->battleMons[battlerId].moveEffectData.magnetRiseTurns && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_1, NULL) != TYPE_FLYING && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_2, NULL) != TYPE_FLYING) {
+            if (GetBattlerAbility(ctx, battlerId) != ABILITY_LEVITATE && !ctx->battleMons[battlerId].moveEffectData.magnetRiseTurns && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_1, NULL) != TYPE_FLYING && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_2, NULL) != TYPE_FLYING
+#if GEN5_BATTLE_ITEMS
+                && item != HOLD_EFFECT_AIR_BALLOON
+#endif
+            ) {
                 if (msg == NULL) {
                     return TRUE;
                 }
@@ -4533,6 +4561,40 @@ BOOL BattleContext_IsActionDone(BattleContext *ctx, int battlerId) {
     return ctx->playerActions[battlerId].command == CONTROLLER_COMMAND_40;
 }
 
+#if GEN5_BATTLE_ITEMS
+// Whether the move just used hit the target and did damage to it.
+static BOOL HitByCurrentMove(BattleContext *ctx) {
+    return !(ctx->moveStatusFlag & MOVE_STATUS_DID_NOT_HIT)
+        && ctx->trainerAIData.moveData[ctx->moveNoCur].power
+        && (ctx->selfTurnData[ctx->battlerIdTarget].physicalDamage || ctx->selfTurnData[ctx->battlerIdTarget].specialDamage);
+}
+
+static int CurrentMoveType(BattleContext *ctx) {
+    if (GetBattlerAbility(ctx, ctx->battlerIdAttacker) == ABILITY_NORMALIZE) {
+        return TYPE_NORMAL;
+    } else if (ctx->moveType != 0) {
+        return ctx->moveType;
+    } else {
+        return ctx->trainerAIData.moveData[ctx->moveNoCur].type;
+    }
+}
+
+// After a move: the attacker's Gem, if it strengthened the move (DamageCalcDefault), is used up if the move hit.
+BOOL CheckGemUsed(BattleSystem *battleSystem, BattleContext *ctx, int *script) {
+    int mask = MaskOfFlagNo(ctx->battlerIdAttacker);
+
+    if (!(ctx->gemBattlers & mask)) {
+        return FALSE;
+    }
+    ctx->gemBattlers &= ~mask;
+    if (ctx->battleMons[ctx->battlerIdAttacker].hp == 0 || (ctx->moveStatusFlag & MOVE_STATUS_DID_NOT_HIT) || GetBattlerHeldItemEffect(ctx, ctx->battlerIdAttacker) != HOLD_EFFECT_GEM) {
+        return FALSE;
+    }
+    *script = BATTLE_SUBSCRIPT_GEM;
+    return TRUE;
+}
+#endif
+
 BOOL CheckItemEffectOnHit(BattleSystem *battleSystem, BattleContext *ctx, int *script) {
     BOOL ret = FALSE;
     int item;
@@ -4581,6 +4643,46 @@ BOOL CheckItemEffectOnHit(BattleSystem *battleSystem, BattleContext *ctx, int *s
             ret = TRUE;
         }
         break;
+#if GEN5_BATTLE_ITEMS
+    case HOLD_EFFECT_DAMAGE_ON_CONTACT: // rocky helmet
+        if (ctx->battleMons[ctx->battlerIdAttacker].hp && GetBattlerAbility(ctx, ctx->battlerIdAttacker) != ABILITY_MAGIC_GUARD && !(ctx->battleStatus2 & BATTLE_STATUS2_UTURN) && HitByCurrentMove(ctx) && (ctx->trainerAIData.moveData[ctx->moveNoCur].flags & MOVE_FLAG_MAKES_CONTACT)) {
+            ctx->hpCalc = DamageDivide(ctx->battleMons[ctx->battlerIdAttacker].maxHp * -1, boost);
+            *script = BATTLE_SUBSCRIPT_ROCKY_HELMET;
+            ret = TRUE;
+        }
+        break;
+    case HOLD_EFFECT_AIR_BALLOON:
+        if (HitByCurrentMove(ctx)) {
+            *script = BATTLE_SUBSCRIPT_AIR_BALLOON_POPPED;
+            ret = TRUE;
+        }
+        break;
+    case HOLD_EFFECT_ABSORB_BULB:
+    case HOLD_EFFECT_CELL_BATTERY: {
+        int stat = item == HOLD_EFFECT_ABSORB_BULB ? 4 : 1; // Sp. Atk, Attack
+        int type = item == HOLD_EFFECT_ABSORB_BULB ? TYPE_WATER : TYPE_ELECTRIC;
+        if (ctx->battleMons[ctx->battlerIdTarget].hp && HitByCurrentMove(ctx) && CurrentMoveType(ctx) == type && ctx->battleMons[ctx->battlerIdTarget].statChanges[stat] < 12) {
+            ctx->msgTemp = stat;
+            *script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
+            ctx->battlerIdTemp = ctx->battlerIdTarget;
+            ctx->itemTemp = ctx->battleMons[ctx->battlerIdTarget].item;
+            ret = TRUE;
+        }
+        break;
+    }
+    case HOLD_EFFECT_RED_CARD:
+        if (ctx->battleMons[ctx->battlerIdTarget].hp && ctx->battleMons[ctx->battlerIdAttacker].hp && !(ctx->battleStatus2 & BATTLE_STATUS2_UTURN) && HitByCurrentMove(ctx)) {
+            *script = BATTLE_SUBSCRIPT_RED_CARD;
+            ret = TRUE;
+        }
+        break;
+    case HOLD_EFFECT_EJECT_BUTTON:
+        if (ctx->battleMons[ctx->battlerIdTarget].hp && !(ctx->battleStatus2 & BATTLE_STATUS2_UTURN) && HitByCurrentMove(ctx)) {
+            *script = BATTLE_SUBSCRIPT_EJECT_BUTTON;
+            ret = TRUE;
+        }
+        break;
+#endif
     default:
         break;
     }
@@ -4658,7 +4760,11 @@ BOOL BattlerCanSwitch(BattleSystem *battleSystem, BattleContext *ctx, int battle
         ret = TRUE;
     }
 
-    if (((GetBattlerAbility(ctx, battlerId) != ABILITY_LEVITATE && ctx->battleMons[battlerId].moveEffectData.magnetRiseTurns == 0 && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_1, NULL) != TYPE_FLYING && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_2, NULL) != TYPE_FLYING) || GetBattlerHeldItemEffect(ctx, battlerId) == HOLD_EFFECT_SPEED_DOWN_GROUNDED || (ctx->fieldCondition & FIELD_CONDITION_GRAVITY)) && CheckAbilityActive(battleSystem, ctx, CHECK_ABILITY_OPPOSING_SIDE_HP, battlerId, ABILITY_ARENA_TRAP)) {
+    if (((GetBattlerAbility(ctx, battlerId) != ABILITY_LEVITATE && ctx->battleMons[battlerId].moveEffectData.magnetRiseTurns == 0 && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_1, NULL) != TYPE_FLYING && GetBattlerVar(ctx, battlerId, BMON_DATA_TYPE_2, NULL) != TYPE_FLYING
+#if GEN5_BATTLE_ITEMS
+             && GetBattlerHeldItemEffect(ctx, battlerId) != HOLD_EFFECT_AIR_BALLOON
+#endif
+             ) || GetBattlerHeldItemEffect(ctx, battlerId) == HOLD_EFFECT_SPEED_DOWN_GROUNDED || (ctx->fieldCondition & FIELD_CONDITION_GRAVITY)) && CheckAbilityActive(battleSystem, ctx, CHECK_ABILITY_OPPOSING_SIDE_HP, battlerId, ABILITY_ARENA_TRAP)) {
         ret = TRUE;
     }
 
@@ -5608,6 +5714,16 @@ static const u16 sPunchingMoves[] = {
     MOVE_SKY_UPPERCUT
 };
 
+#if GEN5_BATTLE_ITEMS
+// For Eviolite: whether the species evolves into anything.
+static BOOL SpeciesCanEvolve(u16 species) {
+    struct Evolution evos[MAX_EVOS_PER_POKE + 1]; // room for the member's padding
+
+    LoadMonEvolutionTable(species, evos);
+    return evos[0].method != EVO_NONE;
+}
+#endif
+
 int CalcMoveDamage(BattleSystem *battleSystem, BattleContext *ctx, u32 moveNo, u32 sideCondition, u32 fieldCondition, u16 power, u8 type, u8 battlerIdAttacker, u8 battlerIdTarget, u8 crit) {
     int i;
     s32 dmg = 0;
@@ -5740,6 +5856,12 @@ int CalcMoveDamage(BattleSystem *battleSystem, BattleContext *ctx, u32 moveNo, u
         movePower *= 2;
     }
 
+#if GEN5_BATTLE_ITEMS
+    if (calcTarget.item == HOLD_EFFECT_EVIOLITE && SpeciesCanEvolve(calcTarget.species)) {
+        monDef = monDef * 150 / 100;
+        monSpDef = monSpDef * 150 / 100;
+    }
+#endif
     if (calcTarget.item == HOLD_EFFECT_DITTO_DEF_UP && calcTarget.species == SPECIES_DITTO) {
         monDef *= 2;
     }

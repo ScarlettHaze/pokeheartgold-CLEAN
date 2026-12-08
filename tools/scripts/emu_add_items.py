@@ -24,7 +24,7 @@ MAIN_RAM = (0x02000000, 0x02400000)
 # The pockets in Bag order, with their sizes (include/constants/items.h).
 POCKETS = [('items', 165), ('key', 50), ('tms', 101), ('mail', 12), ('medicine', 40), ('berries', 64),
            ('balls', 24), ('battle', 30)]
-ITEM_MAX = 536
+ITEM_MAX = 564  # with GEN5_BATTLE_ITEMS
 
 
 def item_ids():

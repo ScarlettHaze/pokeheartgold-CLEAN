@@ -2,12 +2,12 @@
 """Change the species (and form) of party Pokemon in a DeSmuME savestate, for testing new species and forms.
 
     SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python3 tools/scripts/emu_set_party.py ROM STATE_IN STATE_OUT \
-        SLOT=SPECIES[:FORM][@EXP][!ABILITY][%HP][^MOVE] ...
+        SLOT=SPECIES[:FORM][@EXP][!ABILITY][%HP][^MOVE][&ITEM] ...
 
 SLOT is the party slot (0-5) and must hold a Pokemon, or be the first empty one, which gets a copy of slot 0; SPECIES is a SPECIES_* name (include/constants/species*.h) or
 a number, FORM a number, and EXP sets the experience points. ABILITY (an ABILITY_* name or a number) sets the
 ability, HP the current HP, as in a battle where the ability works at low HP, and MOVE (a MOVE_* name or a number)
-the first move, with 10 PP. Only these change: the level, stats, moves and nickname
+the first move, with 10 PP, and ITEM (an ITEM_* name or a number) the held item. Only these change: the level, stats, moves and nickname
 stay, so the summary shows the new species' sprite, types and abilities with the old Pokemon's numbers. With EXP above
 the current level's, the next battle won levels the Pokemon up to the level EXP gives (and evolves it). Use it from the field,
 where the party in RAM is the one that counts; the change is saved with the game's own save.
@@ -55,10 +55,10 @@ def block_offset(pid, which):
 def species_ids():
     ids = {}
     for name in ('include/constants/species.h', 'include/constants/species_expanded.h', 'include/constants/abilities.h',
-                 'include/constants/moves.h'):
+                 'include/constants/moves.h', 'include/constants/items.h'):
         path = os.path.join(ROOT, name)
         if os.path.exists(path):
-            for m in re.finditer(r'#define ((?:SPECIES|ABILITY|MOVE)_\w+)\s+(\d+)', open(path).read()):
+            for m in re.finditer(r'#define ((?:SPECIES|ABILITY|MOVE|ITEM)_\w+)\s+(\d+)', open(path).read()):
                 ids.setdefault(m.group(1), int(m.group(2)))
     return ids
 
@@ -99,6 +99,7 @@ def set_party(emu, ram, at, count, ids):
     for arg in sys.argv[4:]:
         slot, _, what = arg.partition('=')
         slot = int(slot)
+        what, _, item = what.partition('&')
         what, _, move = what.partition('^')
         what, _, hp = what.partition('%')
         what, _, ability = what.partition('!')
@@ -121,6 +122,8 @@ def set_party(emu, ram, at, count, ids):
         struct.pack_into('<H', blocks, a, species)
         if exp:
             struct.pack_into('<I', blocks, a + 8, int(exp))
+        if item:
+            struct.pack_into('<H', blocks, a + 2, ids[item] if item in ids else int(item))
         if ability:
             blocks[a + 13] = ids[ability] if ability in ids else int(ability)
         if move:
@@ -142,7 +145,7 @@ def set_party(emu, ram, at, count, ids):
         print('slot %d: species %d -> %d%s%s%s%s' % (slot, old, species, ', form %s' % form if form else '',
                                                     ', exp %s' % exp if exp else '',
                                                     ', ability %s' % ability if ability else '',
-                                                    ', HP %s' % hp if hp else ''))
+                                                    ', HP %s' % hp if hp else '') + (', item %s' % item if item else ''))
 
 
 if __name__ == '__main__':

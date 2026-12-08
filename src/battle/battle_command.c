@@ -758,6 +758,14 @@ static void DamageCalcDefault(BattleSystem *battleSystem, BattleContext *ctx) {
 
     ctx->damage = CalcMoveDamage(battleSystem, ctx, ctx->moveNoCur, ctx->fieldSideConditionFlags[BattleSystem_GetFieldSide(battleSystem, ctx->battlerIdTarget)], ctx->fieldCondition, ctx->movePower, type, ctx->battlerIdAttacker, ctx->battlerIdTarget, ctx->criticalMultiplier);
 
+#if GEN5_BATTLE_ITEMS
+    // A Gem of the move's type strengthens it once (the first hit); it's used up after the move (CheckGemUsed).
+    if (GetBattlerHeldItemEffect(ctx, ctx->battlerIdAttacker) == HOLD_EFFECT_GEM && GetHeldItemModifier(ctx, ctx->battlerIdAttacker, 0) == type && ctx->damage && !(ctx->gemBattlers & MaskOfFlagNo(ctx->battlerIdAttacker))) {
+        ctx->damage = ctx->damage * 15 / 10;
+        ctx->gemBattlers |= MaskOfFlagNo(ctx->battlerIdAttacker);
+    }
+#endif
+
     ctx->damage *= ctx->criticalMultiplier;
 
     if (GetBattlerHeldItemEffect(ctx, ctx->battlerIdAttacker) == HOLD_EFFECT_HP_DRAIN_ON_ATK) {
@@ -4211,6 +4219,11 @@ BOOL BtlCmd_CalcWeightBasedPower(BattleSystem *battleSystem, BattleContext *ctx)
 
     int cnt = 0;
     int weight = ctx->battleMons[ctx->battlerIdTarget].weight;
+#if GEN5_BATTLE_ITEMS
+    if (GetBattlerHeldItemEffect(ctx, ctx->battlerIdTarget) == HOLD_EFFECT_HALVE_WEIGHT) { // float stone
+        weight = weight / 2 > 0 ? weight / 2 : 1;
+    }
+#endif
 
     do {
         if (sLowKickDamageTable[cnt][0] >= weight) {

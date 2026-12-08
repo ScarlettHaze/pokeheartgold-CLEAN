@@ -3057,6 +3057,13 @@ u16 GetMonEvolution(Party *party, Pokemon *mon, u8 context, u16 usedItem, int *m
                 break;
             }
         }
+#if GEN5_BATTLE_ITEMS
+        // Feebas evolves into Milotic when traded holding a Prism Scale, which is used up.
+        if (target == SPECIES_NONE && species == SPECIES_FEEBAS && heldItem == ITEM_PRISM_SCALE) {
+            target = SPECIES_MILOTIC;
+            *method_ret = EVO_TRADE_ITEM;
+        }
+#endif
         break;
     case EVOCTX_ITEM_CHECK:
     case EVOCTX_ITEM_USE:

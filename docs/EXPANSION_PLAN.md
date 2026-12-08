@@ -29,6 +29,7 @@ value, so the default build is still the retail game.
 | `SLOT_MACHINES` | 0 | The Japanese Game Corner slot machines next to Voltorb Flip: 1 the odd-numbered machines, 2 all | `asm/slot_machine.s` (overlay OVY_77), `files/slot_machine/` |
 | `EXPANDED_SPECIES` | 0 | 156 species after Arceus: Gen 5, Victini to Genesect | see below |
 | `OAK_INTRO_VICTINI` | 0 | Professor Oak's intro shows Victini (sprite and cry) instead of Marill; needs `EXPANDED_SPECIES` | `src/oaks_speech.c`, `files/demo/intro/intro.mk`, `files/species_expansion/oak_intro/` (`tools/scripts/make_oak_intro_sprite.py`) |
+| `GEN5_BATTLE_ITEMS` | 0 | Black 2/White 2's 28 held battle items (IDs 537–564), sold on Goldenrod Dept. Store 3F | see below |
 
 `REUSABLE_TMS` and `INFINITE_TMS` overlap: turn on only one. The same goes for `SHINY_ODDS` and `SHINY_CHANCE_ODDS`.
 Text the patches change is in `files/expansion_overrides.json`: those rows are replaced or added only when their
@@ -136,6 +137,31 @@ How it fits in:
 
 Not done yet: the new species can't be found in the game (no wild encounters, trainers or gifts), the Pokédex has no
 area data for them, and the Pokéwalker can't pick them.
+
+## Gen 5 held items (`GEN5_BATTLE_ITEMS`)
+
+Black 2/White 2's held items for battle, with the item IDs they have there (537–564), after the last retail item.
+Their names, descriptions and battle messages are Black 2's English text (`files/expansion_overrides.json`), their
+icons come from hg-engine (`files/species_expansion/item_icons/`), and their item data rows follow the retail ones
+(and `EXPANDED_SPECIES`'s six, when that's on too). Goldenrod Dept. Store 3F sells them all (`src/scrcmd_mart.c`).
+
+| Item | Effect | Where |
+|---|---|---|
+| Eviolite | Def and Sp. Def ×1.5 if the holder's species can evolve | `CalcMoveDamage` |
+| Float Stone | Halves the holder's weight for Low Kick and Grass Knot | `BtlCmd_CalcWeightBasedPower` |
+| Rocky Helmet | An attacker that makes contact loses 1/6 of its max HP; the helmet stays | `CheckItemEffectOnHit`, subscript 297 |
+| Air Balloon | Ground moves, Spikes, Toxic Spikes and Arena Trap don't affect the holder until it's hit, which pops the balloon | type effectiveness, subscripts 99 and 298 |
+| Red Card | An attacker that hits the holder is dragged out as by Roar (in a wild battle, the battle ends) | subscript 300 |
+| Ring Target | No type makes the holder immune | `BattleSystem_IsTypeMatchupActive` |
+| Binding Band | Bind, Wrap and the like do 1/8 of the target's HP a turn instead of 1/16 | `UMC_STATE_BINDING` |
+| Absorb Bulb, Cell Battery | Sp. Atk or Attack +1 when hit by a Water or Electric move; used up | `CheckItemEffectOnHit` |
+| Eject Button | The holder switches out when hit, for a party member its trainer picks; used up | subscript 301 |
+| Gems (17) | The first hit of a move of the Gem's type ×1.5; used up after the move, with a message | `DamageCalcDefault`, `CheckGemUsed`, subscript 299 |
+| Prism Scale | Feebas evolves into Milotic when traded holding it | `GetMonEvolution` |
+
+Differences from Black 2/White 2: the Gem's message comes after the move's damage rather than before, and the Air
+Balloon has no message when its holder comes into battle. Items above 536 can't go to a build without the setting,
+and the Wi-Fi Club still turns away held items above the Enigma Stone.
 
 ## Testing a changed ROM headless
 

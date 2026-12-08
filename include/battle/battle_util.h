@@ -84,6 +84,9 @@ BOOL TryHeldItemNegativeEffect(BattleSystem *battleSystem, BattleContext *ctx, i
 u16 GetBattlerHeldItem(BattleContext *ctx, int battlerId);
 BOOL BattleContext_IsActionDone(BattleContext *ctx, int battlerId);
 BOOL CheckItemEffectOnHit(BattleSystem *battleSystem, BattleContext *ctx, int *script);
+#if GEN5_BATTLE_ITEMS
+BOOL CheckGemUsed(BattleSystem *battleSystem, BattleContext *ctx, int *script);
+#endif
 int GetBattlerHeldItemEffect(BattleContext *ctx, int battlerId);
 int GetHeldItemModifier(BattleContext *ctx, int battlerId, int flag);
 int GetNaturalGiftPower(BattleContext *ctx, int battlerId);

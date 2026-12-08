@@ -218,6 +218,15 @@
 #error SLOT_MACHINES must be 0, 1 or 2
 #endif
 
+// Black 2/White 2's 28 held items for battle, with their B2W2 item IDs (537-564) after the last retail one, their
+// text, icons (files/species_expansion/item_icons/) and effects: Eviolite, Float Stone, Rocky Helmet, Air Balloon,
+// Red Card, Ring Target, Binding Band, Absorb Bulb, Cell Battery, Eject Button, the 17 Gems and the Prism Scale
+// (Feebas evolves into Milotic when traded holding it). Goldenrod Dept. Store 3F sells them (docs/EXPANSION_PLAN.md).
+// A save with them can't go back to a build without the setting.
+#ifndef GEN5_BATTLE_ITEMS
+#define GEN5_BATTLE_ITEMS 0 // retail: 0
+#endif
+
 // ---- Whether the game differs from retail ----
 
 // One check per setting: the assembler's preprocessor can't take a long joined condition.
@@ -282,6 +291,9 @@
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #if DEBUG_COMPLETE_POKEDEX != 0
+#define EXPANSION_CHANGES_GAME 1
+#endif
+#if GEN5_BATTLE_ITEMS != 0
 #define EXPANSION_CHANGES_GAME 1
 #endif
 #ifndef EXPANSION_CHANGES_GAME

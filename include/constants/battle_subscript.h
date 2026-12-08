@@ -299,6 +299,12 @@
 #define BATTLE_SUBSCRIPT_OVERWORLD_SUN                    294
 #define BATTLE_SUBSCRIPT_OVERWORLD_TRICK_ROOM             295
 #define BATTLE_SUBSCRIPT_GIRATINA_FORM_CHANGE             296
+// GEN5_BATTLE_ITEMS (files/battledata/script/subscript.mk leaves them out of the archive without it)
+#define BATTLE_SUBSCRIPT_ROCKY_HELMET                     297
+#define BATTLE_SUBSCRIPT_AIR_BALLOON_POPPED               298
+#define BATTLE_SUBSCRIPT_GEM                              299
+#define BATTLE_SUBSCRIPT_RED_CARD                         300
+#define BATTLE_SUBSCRIPT_EJECT_BUTTON                     301
 
 #define MOVE_SUBSCRIPT_PTR_NONE                             0
 #define MOVE_SUBSCRIPT_PTR_SLEEP                            1

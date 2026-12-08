@@ -1,3 +1,3 @@
-# Made for EXPANDED_SPECIES (item_data.mk): members 797 and up
+# Made for the items that settings add (item_data.mk): members 797 and up
 item_icon_79[7-9].*
-item_icon_80?.*
+item_icon_8[0-9][0-9].*
