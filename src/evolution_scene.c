@@ -1287,14 +1287,10 @@ static void EvolutionScene_FreeBgs(BgConfig *bgConfig) {
 
 #if EXPANDED_SPECIES
 // As in the retail game an evolving Pokémon keeps its form number (forms.txt numbers the forms of a family alike,
-// so Alolan Vulpix becomes Alolan Ninetales); one the new species doesn't have becomes 0 (Galarian Meowth into
-// Perrserker). Basculegion's form is its gender instead.
+// so Summer Deerling becomes Summer Sawsbuck); one the new species doesn't have becomes 0.
 static void EvolutionScene_SetNewForm(Pokemon *mon) {
     u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     u32 form = SanitizeMonForm(species, GetMonData(mon, MON_DATA_FORM, NULL));
-    if (species == SPECIES_BASCULEGION) {
-        form = GetMonData(mon, MON_DATA_GENDER, NULL) == MON_FEMALE ? 1 : 0;
-    }
     SetMonData(mon, MON_DATA_FORM, &form);
 }
 #endif
