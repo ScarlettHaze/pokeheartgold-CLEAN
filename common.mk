@@ -272,6 +272,10 @@ $(LCF): $(LSF) $(LCF_TEMPLATE)
 	$(WINE) $(MAKELCF) $(MAKELCF_FLAGS) $(LSF) $(LCF_TEMPLATE) $@
 ifeq ($(PROC),arm946e)
 	$(SED) -i '1i KEEP_SECTION\n{\n\t.exceptix\n}' $@
+# NitroSDK data that nothing references by its own section's symbols: the sound code reads the decibel tables
+# through the zero-size alias _0210D750, so without these the linker drops them, as NitroSDK 4.2's template lets it.
+# One section per block: mwldarm rejects several in one.
+	$(SED) -i '1i KEEP_SECTION\n{\n\t.rodata.unified_00\n}\nKEEP_SECTION\n{\n\t.rodata.snd_decibel\n}\nKEEP_SECTION\n{\n\t.rodata.unified_01\n}\nKEEP_SECTION\n{\n\t.bss.unified_04\n}' $@
 	python3 tools/nitro-section-renames/patch_nitro_lcf.py $@
 	python3 tools/nitro-section-renames/patch_os_thread_lcf.py $@
 	python3 tools/nitro-section-renames/patch_os_reset_lcf.py $@

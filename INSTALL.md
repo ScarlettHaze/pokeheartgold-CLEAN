@@ -41,6 +41,11 @@ In the future, a GCC option will be available so MWCC is not required to build, 
 
 As with the compiler, the Nitro SDK is proprietary and cannot be distributed here. Supply your own legally obtained compatible Nitro SDK archive. Extract and copy the folder `tools/bin` from the Nitro SDK into the folder `tools` in your pokeheartgold clone. At the end of this operation, you should have i.e. the file `tools/bin/makelcf.exe` inside your pokeheartgold clone. Finally, copy include/nitro/specfiles/ARM7-TS.lcf.template into the subdirectory `sub`, and include/nitro/specfiles/ARM9-TS.lcf.template and include/nitro/specfiles/mwldarm.response.template into the project root.
 
+NitroSDK 4.2 (`NitroSDK-4_2-071210`, the SDK the retail game was built with) also builds a matching ROM. Its Japanese
+release has Shift-JIS comments in the two `.lcf.template` files, which the build's Python steps can't read: convert
+them to UTF-8 once, after copying them (`iconv -f cp932 -t utf-8 ARM9-TS.lcf.template > tmp && mv tmp ARM9-TS.lcf.template`,
+and the same for `sub/ARM7-TS.lcf.template`). Only comments change.
+
 ### 3. Dependencies
 
 #### Linux
@@ -58,6 +63,10 @@ Building the ROM requires the following packages. If you cannot find one or more
 * pugixml (libpugixml-dev on Ubuntu)
 
 NOTE: If you are using Arch/Manjaro or Void you will only need base-devel instead of build-essentials or make or git. You will still need wine.
+
+NOTE: Ubuntu 24.04's own `wine` package (9.0) can crash on startup in some virtual machines (`free(): invalid pointer`).
+WineHQ's packages (`winehq-devel`, from https://dl.winehq.org/wine-builds/) work there. Don't substitute wibo or another
+Win32 loader for Wine: the compiler lowers some `switch` statements differently under them, and the ROM won't match.
 
 Currently WSL2 has an issue with mwldarm not being able to locate it's executable. Please use WSL1 or another build environment to mitigate this issue until a solution is found.
 
