@@ -3,7 +3,8 @@
 
 Usage: python3 vendor.py <pokebw2 checkout> [--check]
 
-Reads tools/bw2_port/vendor_files.txt: one pokebw2 source path per line (src/...). Each is copied to
+Reads tools/bw2_port/vendor_files.txt: one pokebw2 source path per line (src/...), or a header (include/...) that
+only the shims include. Each is copied to
 src/battle_gen5/bw2/<path under src/>, and every header it includes, directly or not, to
 include/battle_gen5/bw2/<path under include/>. A constants header that pokebw2 generates from a list in generated/
 is generated the same way. Headers that HeartGold's own libraries provide (NitroSDK, NitroSystem, the C library) and
@@ -42,6 +43,9 @@ def main():
     wanted = {}  # destination -> text
     todo = []
     for s in sources:
+        if s.startswith("include/"):
+            todo.append(f'#include "{Path(s).relative_to("include").as_posix()}"')
+            continue
         text = (repo / s).read_text()
         wanted[SRC_OUT / Path(s).relative_to("src")] = text
         todo.append(text)

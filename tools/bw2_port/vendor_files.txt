@@ -10,3 +10,6 @@ src/system/game/game_vm.c
 # PML on Black 2's data
 src/pml/pml_move_tool.c
 src/pml/pml_pokemon_personal.c
+
+# Headers only the shims include
+include/constants/types.h
