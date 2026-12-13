@@ -35,9 +35,9 @@ typedef struct {
 // A side: the player's (0) or the opponent's (1)
 typedef struct {
     u8 count;
-    u8 aiControlled; // the player's side only: the trainer AI chooses for it too
-    u16 trainerClass; // the opponent's: HeartGold's trainer class, 0 for a wild battle
-    u32 aiFlags; // BW2's trainer AI flags (constants/tr_ai.h)
+    u8 trainer; // the opponent's: a trainer (with trainerClass and aiFlags) rather than a wild Pokémon
+    u16 trainerClass; // Black 2's (constants/trainer_classes.h): the rules use Black 2's classes until stage 4
+    u32 aiFlags; // Black 2's trainer AI flags (constants/tr_ai.h)
     Gen5HeadlessMon mons[6];
 } Gen5HeadlessSide;
 
@@ -104,7 +104,9 @@ void Gen5Headless_Log1(u32 kind, u32 id, u32 arg);
 void Gen5Headless_Log2(u32 kind, u32 id, u32 arg0, u32 arg1);
 // The player's next scripted choice, 0 when there are no more
 u32 Gen5Headless_NextChoice(void);
-// Runs the test: called once at boot, never returns
-void Gen5Headless_Main(void);
+// Starts the scenario's battle, once the driver has written it
+void Gen5Headless_Begin(void);
+// Runs the battle for a frame: TRUE once it has ended (status GEN5_HEADLESS_DONE)
+BOOL Gen5Headless_Step(void);
 
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_GEN5_HEADLESS_H

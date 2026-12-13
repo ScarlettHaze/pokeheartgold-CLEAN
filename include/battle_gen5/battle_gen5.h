@@ -32,6 +32,10 @@ void BattleGen5_ProbeHeap(void);
 // Stage 0 placeholder: finishes at once. Nothing launches it yet.
 extern const OverlayManagerTemplate gOverlayTemplate_BattleGen5;
 
+// The headless battle test (include/battle_gen5/compat/gen5_headless.h), which main.c starts at boot instead of the
+// game in the GEN5_HEADLESS_TEST build
+extern const OverlayManagerTemplate gOverlayTemplate_Gen5HeadlessTest;
+
 #endif // GEN5_BATTLE
 
 #endif // POKEHEARTGOLD_BATTLE_GEN5_BATTLE_GEN5_H

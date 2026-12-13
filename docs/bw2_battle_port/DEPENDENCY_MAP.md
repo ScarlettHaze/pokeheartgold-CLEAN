@@ -296,9 +296,42 @@ These need an answer before the stages they gate:
      - Prize money (trainer `MONEY`) and the Hidden Ability flag come with stage 4 and decision 2.
      - `StringBuf` holds HeartGold's characters, so the adapter in stage 4 fills `PlayerInfo.name` with them too.
      - Rules code that compares against BW2's trainer classes (e.g. the champion) is adapted in stage 2.
-2. **The rules, headless.** Port the server, handlers, AI and records (~200 KiB). Drive them from a test harness
-   that runs a battle with scripted choices and no graphics, and compare results with BW2 in an emulator. HeartGold
-   keeps its own battle screen in the game for now.
+2. **The rules, headless. Built; not yet run in an emulator, nor compared with BW2.**
+   - Vendored: the server, handlers, AI, records, `BattleMain`, battle record, action/field/event/condition code,
+     the position and Pokémon selectors, and the client with its adapter. They link with no undefined symbol.
+     `OVY_GEN5_BATTLE` is about 268 KiB of code and data, plus 39 KiB of BSS.
+   - BW2 objects are Thumb (`-thumb -requireprotos`) and skip HeartGold's `-W` flags (`MWC_WARNFLAGS`).
+   - `vendor.py` prefixes `bw2_` to any file whose name repeats a HeartGold object's (`bw2_battle_main.c`,
+     `bw2_battle_record.c`), and generates the `text/<archive>/<bank>.h` message ID headers from pokebw2's
+     `res/text`.
+   - `include/battle_gen5/compat` adds `stdarg.h` and fills gaps in `nitro/hw.h`, `nitro/gx.h`, `nitro/fx.h` and
+     `nnsys/g2d.h`.
+   - The rest of what the rules and the client call is shimmed in `src/battle_gen5/shim/`:
+     - Link battles assert (stage 5).
+     - Sound, records, Pass Power prize money, Chatot and Easy Chat are no-ops.
+     - The bag and Pokédex go to HeartGold's, through the bridge.
+     - Party creation, level-up moves and friendship go through the bridge too.
+     - BW2's learnsets and trainer AI scripts come from `baserom_b2_us.nds` like the other tables.
+   - **Null view** (`src/battle_gen5/headless/null_view.c`): every view call finishes at once. Messages, damage,
+     faints, switches and stat changes are logged to `gGen5Headless.log`. The player's commands, moves, switches,
+     yes/no answers and move-forget choices come from the scenario's script. Stage 3 replaces it with BW2's view.
+   - **Harness**:
+     - `make GEN5_BATTLE=1 GEN5_HEADLESS_TEST=1 heartgold` builds a ROM that boots into
+       `gOverlayTemplate_Gen5HeadlessTest` (`src/battle_gen5/hg/headless_hg.c`) instead of the title screen.
+       `src/main.o` is remade whenever the setting changes.
+     - The ROM waits for a scenario (`include/battle_gen5/compat/gen5_headless.h`): parties, style, weather,
+       trainer class and AI flags, seed, scripted choices. It builds BW2's `BattleSetup`, runs `BattleMain`'s proc
+       to the end, then logs the result.
+     - `tools/bw2_port/headless_test.py` drives it in DeSmuME (py-desmume): it writes each scenario, runs it and
+       checks the log. Scenarios: a wild single battle, and a trainer battle with the AI.
+     - Asserts in BW2 code are logged with their file and line before HeartGold's assert runs.
+   - Left to do:
+     - Run the harness. Installing py-desmume here was refused, so it has not run yet.
+     - Compare logs with the same battles in BW2.
+     - The player's side is scripted only; an AI-controlled player isn't supported.
+     - Scenarios give BW2 trainer classes; mapping HeartGold's comes with stage 4.
+     - The null view's `BattleViewEffect_GetAbility` returns 0.
+     - HeartGold's NitroSystem predates BW2's: its OAM manager lacks `spriteZoffsetStep` (stage 3).
 3. **The look.** Bring cell actors, G3D, particles, MCSS, the print system and the UI kit. Port the view, move
    effects and touch menus, then the client between server and view. Sound through the ID table. Data from BW2.
 4. **Switch HeartGold over.** The `BattleSetup` adapter and `gOverlayTemplate_BattleGen5`. Wild, trainer, double,

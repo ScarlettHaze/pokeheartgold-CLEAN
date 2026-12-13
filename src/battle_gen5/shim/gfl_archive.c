@@ -14,9 +14,11 @@
 static const char *const sArcPaths[] = {
     [ARCID_PERSONAL] = "b2/a/0/1/6",
     [ARCID_GROWTBL] = "b2/a/0/1/7",
+    [ARCID_LEARNSETS] = "b2/a/0/1/8",
     [ARCID_EVOLUTIONS] = "b2/a/0/1/9",
     [ARCID_MOVE_INFO] = "b2/a/0/2/1",
     [ARCID_ITEMINFO] = "b2/a/0/2/4",
+    [ARCID_TRAI_SCRIPT] = "b2/a/1/6/9",
 };
 
 void Gen5Shim_ArcInit(void) {

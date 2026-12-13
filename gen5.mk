@@ -9,9 +9,11 @@ B2_BASEROM_SHA1 := e51e6dfb8678a3d19dcd2a10691b96a569ca0abb
 B2_ARCHIVES := \
 	a/0/1/6 \
 	a/0/1/7 \
+	a/0/1/8 \
 	a/0/1/9 \
 	a/0/2/1 \
-	a/0/2/4
+	a/0/2/4 \
+	a/1/6/9
 
 B2_FILES := $(addprefix files/b2/,$(B2_ARCHIVES))
 NITROFS_FILES += $(B2_FILES)

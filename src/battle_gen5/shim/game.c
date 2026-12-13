@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include "battle/battle_main.h"
+#include "battle/battle_overlay.h"
 #include "nitro/mi.h"
 #include "communication/irc/irc_infrared_check.h"
 #include "gen5_shim.h"
@@ -57,26 +58,28 @@ s32 TextSpeed_GetWait(u32 speed) {
     return sTextSpeedWaits[speed];
 }
 
-// The bag is HeartGold's Bag
+// The bag is HeartGold's Bag, and the Pokédex HeartGold's Pokedex. A battle with none (the headless test) changes
+// nothing and has caught nothing
 BOOL BagSave_AddItem(BagSave *bag, u16 item, u16 count, u32 heapId) {
-    return HGBridge_BagAddItem(bag, item, count, Gen5Shim_MapHeap(heapId));
+    return bag != NULL && HGBridge_BagAddItem(bag, item, count, Gen5Shim_MapHeap(heapId));
 }
 
 BOOL BagSave_SubItem(BagSave *bag, u16 item, u16 count, HeapID heapId) {
-    return HGBridge_BagTakeItem(bag, item, count, Gen5Shim_MapHeap(heapId));
+    return bag != NULL && HGBridge_BagTakeItem(bag, item, count, Gen5Shim_MapHeap(heapId));
 }
 
-// The Pokédex is HeartGold's Pokedex
 BOOL PokemonDex_IsCaught(PokemonDexSave *pokedex, u16 species) {
-    return HGBridge_DexIsCaught(pokedex, species);
+    return pokedex != NULL && HGBridge_DexIsCaught(pokedex, species);
 }
 
 void PokemonDex_RegistPkm(PokemonDexSave *pokedex, PartyPkm *pkm) {
-    HGBridge_DexSetCaught(pokedex, pkm);
+    if (pokedex != NULL) {
+        HGBridge_DexSetCaught(pokedex, pkm);
+    }
 }
 
 u16 PokemonDex_GetCaughtNoNational(PokemonDexSave *pokedex) {
-    return HGBridge_DexCountNationalOwned(pokedex);
+    return pokedex != NULL ? HGBridge_DexCountNationalOwned(pokedex) : 0;
 }
 
 // Black 2's game records: HeartGold's game stats are numbered differently (stage 4)

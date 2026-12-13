@@ -21,6 +21,12 @@
 #include "comm_state.h"
 #include "wfc_user_info_warning.h"
 
+#if GEN5_HEADLESS_TEST
+#include "battle_gen5/battle_gen5.h"
+
+FS_EXTERN_OVERLAY(OVY_GEN5_BATTLE);
+#endif
+
 FS_EXTERN_OVERLAY(intro_title);
 FS_EXTERN_OVERLAY(OVY_36);
 
@@ -66,7 +72,13 @@ void NitroMain(void) {
     if (Comm_LoadAndInitDwc(HEAP_ID_3) == 3) {
         ShowWFCUserInfoWarning(HEAP_ID_3, 0);
     }
+#if GEN5_HEADLESS_TEST
+    // The headless battle test, instead of the game (include/battle_gen5/compat/gen5_headless.h)
+    RegisterMainOverlay(FS_OVERLAY_ID(OVY_GEN5_BATTLE), &gOverlayTemplate_Gen5HeadlessTest);
+    if (FALSE) {
+#else
     if (!Save_FlashChipIsDetected(gMainOverlayState.args.saveData)) {
+#endif
         ShowSaveDataReadError(HEAP_ID_DEFAULT);
     } else {
         switch (OS_GetResetParameter()) {

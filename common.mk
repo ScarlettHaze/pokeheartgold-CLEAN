@@ -159,6 +159,17 @@ $(GEN5_BW2_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1 -DBLACK2
 $(GEN5_BW2_OBJS): MWC_INCLUDES = -i ./include/battle_gen5/compat -i ./include/battle_gen5/bw2 $(MWC_LIB_INCLUDES)
 # BW2's code is Thumb, and pokebw2 compiles it without HeartGold's warnings: only calls to undeclared functions fail
 $(GEN5_BW2_OBJS): MWC_WARNFLAGS = -thumb -requireprotos
+# GEN5_HEADLESS_TEST=1: the ROM runs the headless battle test at boot (include/battle_gen5/compat/gen5_headless.h).
+# Only main.c reads it. The stamp holds the value and is rewritten, remaking main.o, only when it changes. (It can't be
+# a file named by the value: under .SECONDARY a missing prerequisite remakes nothing.)
+GEN5_HEADLESS_TEST ?= 0
+GEN5_HEADLESS_STAMP := $(BUILD_DIR)/gen5_headless_test.stamp
+$(BUILD_DIR)/src/main.o: GEN5_DEFINES += -DGEN5_HEADLESS_TEST=$(GEN5_HEADLESS_TEST)
+$(BUILD_DIR)/src/main.o: $(GEN5_HEADLESS_STAMP)
+.PHONY: gen5_headless_check
+$(GEN5_HEADLESS_STAMP): gen5_headless_check
+	@mkdir -p $(@D)
+	@echo $(GEN5_HEADLESS_TEST) | cmp -s - $@ || echo $(GEN5_HEADLESS_TEST) > $@
 # main.lsf, plus the heap probe in the battle overlay, plus OVY_GEN5_BATTLE with the rest of src/battle_gen5. Written
 # only when it changes, and remade every run so that it follows the file list.
 GEN5_LSF          := $(BUILD_DIR)/$(LSF)
