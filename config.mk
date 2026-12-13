@@ -29,7 +29,18 @@ else
 $(error Unsupported game language: $(GAME_LANGUAGE))
 endif
 
+# GEN5_BATTLE=1 builds the port of Black 2's battle engine (docs/bw2_battle_port). Its ROM differs
+# from retail, so it goes to its own build directory and is not compared.
+GEN5_BATTLE       ?= 0
+ifeq ($(GEN5_BATTLE),1)
+BUILD_DIR         := build/$(buildname).gen5
+COMPARE           ?= 0
+else
+ifneq ($(GEN5_BATTLE),0)
+$(error GEN5_BATTLE must be 0 or 1)
+endif
 BUILD_DIR         := build/$(buildname)
+endif
 ELFNAME           := main
 
 GF_DEFINES  := -D$(GAME_VERSION) -DGAME_REMASTER=$(GAME_REMASTER) -D$(GAME_LANGUAGE)
@@ -39,7 +50,9 @@ endif
 GLB_DEFINES := -DSDK_ARM9 -DSDK_CODE_ARM -DSDK_FINALROM
 
 # CLI_DEFINES="-DMY_DEFINE=1 -DMY_OTHER_DEFINE=2 ..."
-DEFINES = $(GF_DEFINES) $(GLB_DEFINES) $(CLI_DEFINES)
+# GEN5_DEFINES is set on the game's C objects only (common.mk). The partition tools under tools/
+# check the exact command line of the C++ and NitroDWC objects they build, so it stays off those.
+DEFINES = $(GF_DEFINES) $(GLB_DEFINES) $(CLI_DEFINES) $(GEN5_DEFINES)
 
 # Secure CRC
 ifeq ($(buildname),heartgold.us)

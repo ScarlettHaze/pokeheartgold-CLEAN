@@ -17,6 +17,10 @@
 #include "evolution_scene.h"
 #include "vram_transfer_manager.h"
 
+#if GEN5_BATTLE
+#include "battle_gen5/battle_gen5.h"
+#endif
+
 FS_EXTERN_OVERLAY(OVY_5);
 FS_EXTERN_OVERLAY(OVY_6);
 FS_EXTERN_OVERLAY(OVY_7);
@@ -47,6 +51,9 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
 
     switch (*state) {
     case BSTATE_INIT:
+#if GEN5_BATTLE
+        BattleGen5_ProbeHeap();
+#endif
         Heap_Create(HEAP_ID_3, HEAP_ID_BATTLE, 0xB0000);
         if ((setup->battleType & BATTLE_TYPE_LINK) && !(setup->battleSpecial & BATTLE_SPECIAL_RECORDING)) {
             *state = BSTATE_LINK_INIT;

@@ -170,17 +170,72 @@ the Gen V tables too (BW2 has all of them).
 
 ## Memory and hardware
 
-- **Code:** about 390 KiB of BW2 overlays resident at once, plus whatever GFL and UI files get brought. HeartGold's
-  own battle overlays (OVY_6, 7, 8, 10, 12) are unloaded while BW2's run. First job of phase 1: measure HeartGold's
-  free overlay space and heap during a battle (the battle's `HeapID`s in `heap.c`).
-- **VRAM code:** BW2 loads ov169 into VRAM bank H, mapped to LCDC (`0x06898020`; bank H is 32 KiB, ov169 26 KiB),
-  and runs it from there.
-  HeartGold's battle setup has to leave that bank free, or link ov169 into main RAM if there's room.
-- **Heaps:** BW2's main BSS is 728 KiB. Its view (MCSS, 3D stage, particles) sizes its heaps for BW2's memory
-  layout, so expect to tune heap sizes against HeartGold's (`heap.c`'s templates).
-- **Compiler:** BW2 was built with MWCC `dsi/1.1p1`, HeartGold with MWCC `2.0/sp2p2`. Ported C isn't held to matching, so
-  any version that compiles it is fine. The ported files are built non-matching; HeartGold's own files stay matching.
-- **Build:** this container has no `mwccarm` or Wine, so builds need the toolchain set up first (`INSTALL.md`).
+Measured from the US HeartGold build (`main.elf.xMAP`, the overlay table, `src/system.c`) and pokebw2's sources.
+One number still needs a running game: the heap free at battle start (see "Heap" below).
+
+**Overlay space.** Main's static code, data and BSS end at `0x021E5900`, and every overlay loads above that. The highest
+overlay end is OVY_12's at `0x0226EC40`, so outside a Wi-Fi battle the window `0x021E5900`–`0x0226EC40` (549 KiB)
+holds HeartGold's whole battle (OVY_6 to OVY_12, `0x0221BA00`–`0x0226EC40`, 333 KiB). The field's OVY_1 is unloaded
+during a battle. BW2's battle overlays make one block of about 390 KiB when all are loaded at once
+(`0x021998C0`–`~0x021FB880` in BW2). That leaves about 159 KiB of the window for the GFL, UI, MCSS, G3D and particle
+code that has to come too. The window can grow: the heap arena starts where the highest overlay ends, and about
+140 KiB of arena goes unused (next point). Anything past that comes out of the heaps.
+
+During a Wi-Fi battle, OVY_0 (DWC, 211 KiB + 4 KiB BSS) stays at the bottom of the window, and HeartGold's battle
+overlays load after it. That leaves 333 KiB, less than BW2's block, so link battles (stage 5) need BW2's overlays
+split or loaded in turns.
+
+**Heap.** The arena runs from `0x0226EC40` to the end of main RAM at `0x023E0000` (1,477 KiB).
+`sDefaultHeapSpec` in `src/system.c` takes 1,334 KiB of it:
+
+| Heap | Size |
+| --- | --- |
+| `HEAP_ID_DEFAULT` | `0xD200` |
+| `HEAP_ID_1` | `0x23600` |
+| `HEAP_ID_2` | `0x10` |
+| `HEAP_ID_3`, the app heap | `0x11D000` (1,140 KiB) |
+
+During a battle, `HEAP_ID_3` holds:
+
+- The field's `HEAP_ID_FIELD2` (`0x1C000`) and `HEAP_ID_FIELD3` (`0x4000`), together 128 KiB.
+  `FieldSystem_LaunchApplication` frees the map but not these.
+- HeartGold's battle heap: `Heap_Create(HEAP_ID_3, HEAP_ID_BATTLE, 0xB0000)`, 704 KiB, in `Battle_Run`.
+
+BW2 makes three battle heaps in `battle_main.c`: `0x20000` + `0x8000` + `0xAC500` = `0xD4500`, 849 KiB. That is
+145 KiB more than HeartGold's. On paper, `HEAP_ID_3` then holds 977 KiB of 1,140, which leaves 163 KiB for anything
+else allocated there.
+
+`GEN5_BATTLE=1` builds a probe to check this in a running game. Just before `Battle_Run` makes its heap,
+`BattleGen5_ProbeHeap` stores `HEAP_ID_3`'s free bytes in `gBattleGen5HeapProbe` (in OVY_12's BSS; the address is in
+`build/heartgold.us.gen5/main.elf.xMAP`, currently `0x0226EC60`). To read it:
+
+1. Start any battle.
+2. In an emulator's memory viewer, read 12 bytes at that address. They hold:
+   - `magic`: `48 45 50 35` (`HEP5`) once written.
+   - `freeBytes`.
+   - `spareBytes`, which is `freeBytes - 0xD4500`. If it's below 0, BW2's heaps don't fit as they are.
+
+Try it after a fresh boot and after a long session, to catch fragmentation.
+
+**VRAM.** Each battle engine sets its own banks when it starts, and the field sets its own again afterwards, so
+they don't have to agree:
+
+| Use | HeartGold (`sBattleGraphicsBanks`, `battle_main.c`) | BW2 (`view_core.c`) |
+| --- | --- | --- |
+| Main BG | A | D (128 KiB) |
+| Sub BG | H (32 KiB) | C (128 KiB) |
+| Main OBJ | E | E (64 KiB) |
+| Sub OBJ | I | I (16 KiB) |
+| Textures | B, C | A, B |
+| Texture palettes | F, G | F, G |
+
+BW2's own layout leaves bank H out, which is where ov169 runs from: it loads into H mapped as LCDC
+(`0x06898020`; ov169 is 26 KiB of the 32 KiB bank). So the BW2 engine can keep its bank setup unchanged on
+HeartGold. If the code window runs short, ov169 can also move into main RAM.
+
+**Compiler.** BW2 was built with MWCC `dsi/1.1p1`, HeartGold with MWCC `2.0/sp2p2`. Ported C isn't held to matching,
+so any version that compiles it is fine. The ported files are built non-matching, and HeartGold's own files stay
+matching.
 
 ## Decisions
 
@@ -200,9 +255,17 @@ These need an answer before the stages they gate:
 
 ## Stages
 
-0. **Groundwork.** Get this repository building (toolchain), add the BW2 ROM as a second base ROM, add a
-   `GEN5_BATTLE` build option that compiles the ported code non-matching, and a place for it (`src/battle_gen5/`,
-   `include/battle_gen5/`). Measure memory during a battle.
+0. **Groundwork. Done.**
+   - The build matches retail with NitroSDK 4.2 and WineHQ (`INSTALL.md`).
+   - `make GEN5_BATTLE=1 heartgold` (or `soulsilver`) builds the port into `build/<game>.us.gen5/`, with no
+     comparison against retail. The C sources under `src/battle_gen5/` are compiled only there, with `-DGEN5_BATTLE=1`.
+   - The build links `main.lsf` plus `main_gen5.lsf`, a new overlay `OVY_GEN5_BATTLE` placed after main. For now it
+     holds only a placeholder `gOverlayTemplate_BattleGen5` that nothing launches.
+   - It also adds the heap probe to OVY_12 (above).
+   - The memory figures are above.
+   - `GEN5_DEFINES` stays off the C++ and NitroDWC objects. The build scripts under `tools/msl-*-partition/` and
+     `tools/dwc-iterator-advance/` check those objects' exact command line. They now also accept the `.gen5` build
+     directory.
 1. **Shims for the rules.** GFL heap, task, archive, `StringBuf`, input, random numbers. Bring the VM. PML on top
    of HeartGold's Pokémon, party, moves, items, trainers and base stats. Gen V tables extracted from BW2.
 2. **The rules, headless.** Port the server, handlers, AI and records (~200 KiB). Drive them from a test harness

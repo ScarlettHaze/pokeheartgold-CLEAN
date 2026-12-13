@@ -1,0 +1,8 @@
+
+# GEN5_BATTLE=1 only: appended to main.lsf (common.mk). Placed after main, as the Black 2 engine
+# needs the whole overlay window that HGSS's battle overlays (6, 7, 8, 10, 12) share.
+Overlay OVY_GEN5_BATTLE
+{
+    After main
+    Object src/battle_gen5/battle_gen5.o
+}

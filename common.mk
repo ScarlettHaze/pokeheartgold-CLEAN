@@ -95,6 +95,9 @@ LIB_SRC_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_SRC_SUBDIR))
 LIB_ASM_BUILDDIR          := $(addprefix $(BUILD_DIR)/,$(LIB_ASM_SUBDIR))
 
 C_SRCS                    := $(call rwildcard,src,*.c)
+ifneq ($(GEN5_BATTLE),1)
+C_SRCS                    := $(filter-out src/battle_gen5/%,$(C_SRCS))
+endif
 CXX_SRCS                  := $(call rwildcard,src,*.cpp)
 ASM_SRCS                  := $(foreach dname,$(ASM_SUBDIR),$(wildcard $(dname)/*.s))
 GLOBAL_ASM_SRCS           != grep -rl 'GLOBAL_ASM(' $(C_SRCS)
@@ -143,6 +146,17 @@ export MWCIncludes := lib/include
 LSF               := $(addsuffix .lsf,$(ELFNAME))
 ifneq ($(LSF),)
 OVERLAYS          := $(shell $(GREP) -o "^Overlay \w+" $(LSF) | cut -d' ' -f2)
+ifeq ($(GEN5_BATTLE)$(ELFNAME),1main)
+$(C_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1
+# main.lsf, plus the heap probe in the battle overlay and the overlay in main_gen5.lsf.
+GEN5_LSF          := $(BUILD_DIR)/$(LSF)
+OVERLAYS          += $(shell $(GREP) -o "^Overlay \w+" main_gen5.lsf | cut -d' ' -f2)
+$(GEN5_LSF): $(LSF) main_gen5.lsf
+	$(SED) '/^    Object src\/battle\/battle_022378C0\.o$$/a\    Object src/battle_gen5/heap_probe.o' $< > $@
+	$(GREP) -q 'battle_gen5/heap_probe' $@
+	cat $(word 2,$^) >> $@
+LSF               := $(GEN5_LSF)
+endif
 else
 OVERLAYS          :=
 endif
