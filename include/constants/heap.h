@@ -163,6 +163,12 @@ enum HeapID {
     HEAP_ID_RANKINGS_APP,
     HEAP_ID_159,
     HEAP_ID_VOLTORB_FLIP,
+#if GEN5_BATTLE
+    // Black 2's battle heaps (docs/bw2_battle_port). Its main battle heap is HEAP_ID_BATTLE.
+    HEAP_ID_GEN5_BATTLE_VIEW,
+    HEAP_ID_GEN5_BATTLE_SUB,
+    HEAP_ID_GEN5_BATTLE_PROC,
+#endif
     HEAP_ID_MAX
 };
 

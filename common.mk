@@ -132,7 +132,9 @@ XMAP              := $(ELF).xMAP
 
 EXCCFLAGS         := -Cpp_exceptions off
 
-MWCFLAGS           = $(DEFINES) $(OPTFLAGS) -sym on -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc -i ./src -i ./include -i ./include/library -i $(WORK_DIR)/files -I$(WORK_DIR)/lib/include -i $(WORK_DIR)/lib/NitroSDK/include -i $(WORK_DIR)/lib/NitroSDK/include-mw -i $(WORK_DIR)/lib/NitroSDK/include-pokediamond -ipa file -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
+MWC_LIB_INCLUDES   = -I$(WORK_DIR)/lib/include -i $(WORK_DIR)/lib/NitroSDK/include -i $(WORK_DIR)/lib/NitroSDK/include-mw -i $(WORK_DIR)/lib/NitroSDK/include-pokediamond
+MWC_INCLUDES       = -i ./src -i ./include -i ./include/library -i $(WORK_DIR)/files $(MWC_LIB_INCLUDES)
+MWCFLAGS           = $(DEFINES) $(OPTFLAGS) -sym on -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc $(MWC_INCLUDES) -ipa file -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
 
 MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -g -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/NitroDWC/asm/include -i $(WORK_DIR)/lib/MSL_C/asm/include -i $(WORK_DIR)/lib/NitroSDK/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -i $(WORK_DIR)/asm -i $(WORK_DIR)/files/msgdata -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -sym on -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
@@ -148,13 +150,26 @@ ifneq ($(LSF),)
 OVERLAYS          := $(shell $(GREP) -o "^Overlay \w+" $(LSF) | cut -d' ' -f2)
 ifeq ($(GEN5_BATTLE)$(ELFNAME),1main)
 $(C_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1
-# main.lsf, plus the heap probe in the battle overlay and the overlay in main_gen5.lsf.
+# The code from pokebw2, and the shims that give it Black 2's API, see only Black 2's headers (in pokebw2's layout)
+# and HeartGold's libraries: never HeartGold's own headers, whose names overlap. include/battle_gen5/compat stands in
+# for the few of pokebw2's that the libraries replace.
+GEN5_BW2_OBJS := $(filter $(BUILD_DIR)/src/battle_gen5/bw2/% $(BUILD_DIR)/src/battle_gen5/shim/%,$(C_OBJS))
+$(GEN5_BW2_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1 -DBLACK2
+$(GEN5_BW2_OBJS): MWC_INCLUDES = -i ./include/battle_gen5/compat -i ./include/battle_gen5/bw2 $(MWC_LIB_INCLUDES)
+# main.lsf, plus the heap probe in the battle overlay, plus OVY_GEN5_BATTLE with the rest of src/battle_gen5. Written
+# only when it changes, and remade every run so that it follows the file list.
 GEN5_LSF          := $(BUILD_DIR)/$(LSF)
-OVERLAYS          += $(shell $(GREP) -o "^Overlay \w+" main_gen5.lsf | cut -d' ' -f2)
-$(GEN5_LSF): $(LSF) main_gen5.lsf
-	$(SED) '/^    Object src\/battle\/battle_022378C0\.o$$/a\    Object src/battle_gen5/heap_probe.o' $< > $@
-	$(GREP) -q 'battle_gen5/heap_probe' $@
-	cat $(word 2,$^) >> $@
+GEN5_PROBE_OBJ    := src/battle_gen5/heap_probe.o
+GEN5_OVERLAY_OBJS := $(filter-out $(GEN5_PROBE_OBJ),$(patsubst %.c,%.o,$(filter src/battle_gen5/%,$(C_SRCS))))
+OVERLAYS          += OVY_GEN5_BATTLE
+.PHONY: gen5_lsf_check
+$(GEN5_LSF): $(LSF) gen5_lsf_check
+	{ $(SED) '/^    Object src\/battle\/battle_022378C0\.o$$/a\    Object $(GEN5_PROBE_OBJ)' $<; \
+	  printf '\nOverlay OVY_GEN5_BATTLE\n{\n    After main\n'; \
+	  for o in $(GEN5_OVERLAY_OBJS); do printf '    Object %s\n' $$o; done; \
+	  printf '}\n'; } > $@.tmp
+	$(GREP) -q '$(GEN5_PROBE_OBJ)' $@.tmp
+	if cmp -s $@.tmp $@; then rm $@.tmp; else mv $@.tmp $@; fi
 LSF               := $(GEN5_LSF)
 endif
 else
@@ -283,6 +298,9 @@ $(LCF): tools/nitro-section-renames/patch_os_reset_lcf.py lib/NitroSDK/src/os/os
 endif
 
 $(LCF): $(LSF) $(LCF_TEMPLATE)
+ifeq ($(GEN5_BATTLE)$(ELFNAME),1main)
+$(LCF): $(addprefix $(BUILD_DIR)/,$(GEN5_OVERLAY_OBJS))
+endif
 	$(WINE) $(MAKELCF) $(MAKELCF_FLAGS) $(LSF) $(LCF_TEMPLATE) $@
 ifeq ($(PROC),arm946e)
 	$(SED) -i '1i KEEP_SECTION\n{\n\t.exceptix\n}' $@
@@ -293,6 +311,14 @@ ifeq ($(PROC),arm946e)
 	python3 tools/nitro-section-renames/patch_nitro_lcf.py $@
 	python3 tools/nitro-section-renames/patch_os_thread_lcf.py $@
 	python3 tools/nitro-section-renames/patch_os_reset_lcf.py $@
+ifeq ($(GEN5_BATTLE),1)
+# Keep every global symbol of OVY_GEN5_BATTLE, though nothing calls most of it yet: the link then fails on anything
+# the ported code needs that no shim provides, instead of dropping the code that needs it.
+# One symbol per block, as with KEEP_SECTION.
+	{ $(PREFIX)nm -g --defined-only $(addprefix $(BUILD_DIR)/,$(GEN5_OVERLAY_OBJS)) \
+	  | awk 'NF == 3 && $$2 ~ /^[TDBR]$$/ { print $$3 }' | sort -u | awk '{ print "FORCE_ACTIVE\n{\n\t" $$0 "\n}" }'; \
+	  cat $@; } > $@.tmp && mv $@.tmp $@
+endif
 else
 	$(SED) -i '/\} > check\.WORKRAM/a SDK_SUBPRIV_ARENA_LO = SDK_SUBPRIV_ARENA_LO + SDK_AUTOLOAD.EXT_WRAM.SIZE + SDK_AUTOLOAD.EXT_WRAM.BSS_SIZE;' $@
 endif
