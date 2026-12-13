@@ -61,6 +61,10 @@ BANNER_SPEC     := $(buildname)/banner.bsf
 ICON_PNG        := $(buildname)/icon.png
 HEADER_TEMPLATE := $(buildname)/rom_header_template.sbin
 
+ifeq ($(GEN5_BATTLE),1)
+include gen5.mk
+endif
+
 .PHONY: main sub dsprot libsyscall sdk sdk9 sdk7
 .PRECIOUS: $(ROM)
 

@@ -108,3 +108,6 @@ __pycache__
 .local-tools/
 .venv/
 *.pyc
+
+# Black 2 data, extracted from baserom_b2_us.nds by GEN5_BATTLE=1 builds
+files/b2/
