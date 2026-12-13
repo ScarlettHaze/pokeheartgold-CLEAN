@@ -5,7 +5,10 @@
 #include "error_handling.h"
 #include "constants/trainer_class.h"
 
+#include "bag.h"
 #include "heap.h"
+#include "math_util.h"
+#include "pokedex.h"
 #include "pm_string.h"
 #include "system.h"
 #include "trainer_data.h"
@@ -59,6 +62,12 @@ HGB_CHECK(HGBMon33, HGB_MON_SANITY_IS_EGG == MON_DATA_SANITY_IS_EGG);
 HGB_CHECK(HGBMon34, HGB_MON_SPECIES_OR_EGG == MON_DATA_SPECIES_OR_EGG);
 HGB_CHECK(HGBMon35, HGB_MON_COMBINED_IVS == MON_DATA_COMBINED_IVS);
 HGB_CHECK(HGBMon36, HGB_MON_NO_PRINT_GENDER == MON_DATA_NO_PRINT_GENDER);
+HGB_CHECK(HGBMoveAppendFull, HGB_MOVE_APPEND_FULL == MOVE_APPEND_FULL);
+HGB_CHECK(HGBMoveAppendKnown, HGB_MOVE_APPEND_KNOWN == MOVE_APPEND_KNOWN);
+HGB_CHECK(HGBFriendshipGrowLevel, HGB_FRIENDSHIP_EVENT_GROW_LEVEL == FRIENDSHIP_EVENT_GROW_LEVEL);
+HGB_CHECK(HGBFriendshipBattleItem, HGB_FRIENDSHIP_EVENT_BATTLE_ITEM == FRIENDSHIP_EVENT_BATTLE_ITEM);
+HGB_CHECK(HGBFriendshipFaintSmall, HGB_FRIENDSHIP_EVENT_FAINT_SMALL == FRIENDSHIP_EVENT_FAINT_SMALL);
+HGB_CHECK(HGBFriendshipFaintLarge, HGB_FRIENDSHIP_EVENT_FAINT_LARGE == FRIENDSHIP_EVENT_FAINT_LARGE);
 
 void *HGBridge_HeapAlloc(u32 heapId, u32 size, BOOL atEnd) {
     if (atEnd) {
@@ -187,4 +196,80 @@ u32 HGBridge_TrainerClassBossKind(u32 trainerClass) {
         return 2;
     }
     return 15;
+}
+
+u32 HGBridge_PartySizeof(void) {
+    return SaveArray_Party_sizeof();
+}
+
+void *HGBridge_PartyNew(u32 heapId) {
+    return SaveArray_Party_Alloc((enum HeapID)heapId);
+}
+
+void HGBridge_PartyInit(void *party) {
+    SaveArray_Party_Init(party);
+}
+
+void HGBridge_PartyCopy(const void *src, void *dest) {
+    Party_Copy(src, dest);
+}
+
+BOOL HGBridge_PartyAddMon(void *party, const void *mon) {
+    return Party_AddMon(party, mon);
+}
+
+void *HGBridge_MonNew(u32 heapId) {
+    return AllocMonZeroed((enum HeapID)heapId);
+}
+
+void HGBridge_MonCreate(void *mon, u16 species, u8 level, u8 fixedIV, BOOL hasPersonality, u32 personality, u32 otId) {
+    CreateMon(mon, species, level, fixedIV, hasPersonality, (int)personality, OT_ID_PRESET, (int)otId);
+}
+
+u32 HGBridge_MonLearnLevelUpMove(void *mon, int *index, u16 *move) {
+    return MonTryLearnMoveOnLevelUp(mon, index, move);
+}
+
+void HGBridge_MonFriendship(void *mon, u32 event, u16 location) {
+    MonApplyFriendshipMod(mon, (u8)event, location);
+}
+
+BOOL HGBridge_BagAddItem(void *bag, u16 item, u16 count, u32 heapId) {
+    return Bag_AddItem(bag, item, count, (enum HeapID)heapId);
+}
+
+BOOL HGBridge_BagTakeItem(void *bag, u16 item, u16 count, u32 heapId) {
+    return Bag_TakeItem(bag, item, count, (enum HeapID)heapId);
+}
+
+BOOL HGBridge_DexIsCaught(void *pokedex, u16 species) {
+    return Pokedex_CheckMonCaughtFlag(pokedex, species);
+}
+
+void HGBridge_DexSetCaught(void *pokedex, void *mon) {
+    Pokedex_SetMonCaughtFlag(pokedex, mon);
+}
+
+u16 HGBridge_DexCountNationalOwned(void *pokedex) {
+    return Pokedex_CountNationalDexOwned(pokedex);
+}
+
+void *HGBridge_StringDup(const void *string, u32 heapId) {
+    return String_Dup(string, (enum HeapID)heapId);
+}
+
+u16 *HGBridge_StringChars(const void *string) {
+    return String_cstr((String *)string);
+}
+
+u32 HGBridge_StringLength(const void *string) {
+    return String_GetLength((String *)string);
+}
+
+void HGBridge_StringSetChars(void *string, const u16 *chars, u32 n) {
+    CopyU16ArrayToStringN(string, chars, n);
+}
+
+u32 HGBridge_Random32(void) {
+    return MTRandom();
 }

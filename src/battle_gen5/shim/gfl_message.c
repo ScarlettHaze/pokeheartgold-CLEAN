@@ -16,3 +16,8 @@ void GFL_MessageDataFree(MessageData *messageData) {
 void GFL_MessageDataLoadStringBuffer(MessageData *messageData, u32 messageId, StringBuf *stringBuffer) {
     GFL_DebugAssertFail("gfl_message.c", __LINE__, "messages are stage 3");
 }
+
+StringBuf *GFL_MessageDataLoadStringBufferNew(MessageData *messageData, u32 messageId) {
+    GFL_DebugAssertFail("gfl_message.c", __LINE__, "messages are stage 3");
+    return NULL;
+}

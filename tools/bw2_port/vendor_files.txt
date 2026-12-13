@@ -1,16 +1,48 @@
+src/gfl/archive/archive_arc_tool.c
+src/system/game/game_vm.c
+src/pml/pml_move_tool.c
+src/pml/pml_pokemon_personal.c
+src/pml/pml_item.c
+# stage 2: the battle rules
+src/battle/ai/ai_trainer_ai.c
+src/battle/handler/handler_ability_handlers.c
+src/battle/handler/handler_common.c
+src/battle/handler/handler_condition_effects.c
+src/battle/handler/handler_field_handlers.c
+src/battle/handler/handler_item_handlers.c
+src/battle/handler/handler_move_handlers.c
+src/battle/handler/handler_pokemon_type_pair.c
+src/battle/handler/handler_position_handlers.c
+src/battle/handler/handler_side_handlers.c
+src/battle/record/record_battle_pokemon_set.c
+src/battle/record/record_faint_record.c
+src/battle/record/record_move_record.c
+src/battle/server/server.c
+src/battle/server/server_calculation.c
+src/battle/server/server_command.c
+src/battle/server/server_flow.c
+src/battle/server/server_flow_sub.c
+src/battle/server/server_handler_work.c
+src/battle/battle_action.c
+src/battle/battle_condition.c
+src/battle/battle_event.c
+src/battle/battle_field.c
+src/battle/battle_pokemon_param.c
+src/battle/battle_tables.c
+src/battle/battle_main.c
+src/battle/battle_record.c
+src/battle/select/select_position_pokemon.c
+src/battle/select/select_pokemon_select.c
+src/battle/client/client_adapter.c
+src/battle/client/client.c
 # pokebw2 sources the GEN5_BATTLE build brings, for tools/bw2_port/vendor.py. Paths in pokebw2 at the commit in
 # NOTICE.md.
 
 # GFL
-src/gfl/archive/archive_arc_tool.c
 
 # The script VM, which runs the AI's scripts
-src/system/game/game_vm.c
 
 # PML on Black 2's data
-src/pml/pml_move_tool.c
-src/pml/pml_pokemon_personal.c
-src/pml/pml_item.c
 
 # Headers only the shims include
 include/constants/types.h

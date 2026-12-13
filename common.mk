@@ -134,7 +134,8 @@ EXCCFLAGS         := -Cpp_exceptions off
 
 MWC_LIB_INCLUDES   = -I$(WORK_DIR)/lib/include -i $(WORK_DIR)/lib/NitroSDK/include -i $(WORK_DIR)/lib/NitroSDK/include-mw -i $(WORK_DIR)/lib/NitroSDK/include-pokediamond
 MWC_INCLUDES       = -i ./src -i ./include -i ./include/library -i $(WORK_DIR)/files $(MWC_LIB_INCLUDES)
-MWCFLAGS           = $(DEFINES) $(OPTFLAGS) -sym on -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc $(MWC_INCLUDES) -ipa file -interworking -inline on,noauto -char signed -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
+MWC_WARNFLAGS      = -W all -W pedantic -W noimpl_signedunsigned -W noimplicitconv -W nounusedarg -W nomissingreturn -W error
+MWCFLAGS           = $(DEFINES) $(OPTFLAGS) -sym on -enum int -lang c99 $(EXCCFLAGS) -gccext,on -proc $(PROC) -msgstyle gcc -gccinc $(MWC_INCLUDES) -ipa file -interworking -inline on,noauto -char signed $(MWC_WARNFLAGS)
 
 MWASFLAGS          = $(DEFINES) -proc $(PROC_S) -g -gccinc -i . -i ./include -i $(WORK_DIR)/asm/include -i $(WORK_DIR)/files -i $(WORK_DIR)/lib/asm/include -i $(WORK_DIR)/lib/NitroDWC/asm/include -i $(WORK_DIR)/lib/MSL_C/asm/include -i $(WORK_DIR)/lib/NitroSDK/asm/include -i $(WORK_DIR)/lib/syscall/asm/include -i $(WORK_DIR)/asm -i $(WORK_DIR)/files/msgdata -I$(WORK_DIR)/lib/include -DSDK_ASM
 MWLDFLAGS         := -proc $(PROC) -sym on -nopic -nopid -interworking -map closure,unused -symtab sort -m _start -msgstyle gcc
@@ -153,9 +154,11 @@ $(C_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1
 # The code from pokebw2, and the shims that give it Black 2's API, see only Black 2's headers (in pokebw2's layout)
 # and HeartGold's libraries: never HeartGold's own headers, whose names overlap. include/battle_gen5/compat stands in
 # for the few of pokebw2's that the libraries replace.
-GEN5_BW2_OBJS := $(filter $(BUILD_DIR)/src/battle_gen5/bw2/% $(BUILD_DIR)/src/battle_gen5/shim/%,$(C_OBJS))
+GEN5_BW2_OBJS := $(filter $(BUILD_DIR)/src/battle_gen5/bw2/% $(BUILD_DIR)/src/battle_gen5/shim/% $(BUILD_DIR)/src/battle_gen5/headless/%,$(C_OBJS))
 $(GEN5_BW2_OBJS): GEN5_DEFINES := -DGEN5_BATTLE=1 -DBLACK2
 $(GEN5_BW2_OBJS): MWC_INCLUDES = -i ./include/battle_gen5/compat -i ./include/battle_gen5/bw2 $(MWC_LIB_INCLUDES)
+# BW2's code is Thumb, and pokebw2 compiles it without HeartGold's warnings: only calls to undeclared functions fail
+$(GEN5_BW2_OBJS): MWC_WARNFLAGS = -thumb -requireprotos
 # main.lsf, plus the heap probe in the battle overlay, plus OVY_GEN5_BATTLE with the rest of src/battle_gen5. Written
 # only when it changes, and remade every run so that it follows the file list.
 GEN5_LSF          := $(BUILD_DIR)/$(LSF)

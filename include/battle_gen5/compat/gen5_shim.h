@@ -11,4 +11,14 @@ void Gen5Shim_ArcInit(void);
 // HeartGold's heap for one of Black 2's heap IDs (the tail bit ignored)
 u32 Gen5Shim_MapHeap(u32 heapId);
 
+// The work of one of Black 2's procs (GameProc is opaque in pokebw2's headers): HeartGold's overlay manager runs the
+// battle's proc functions in stage 4, and the headless test runs them itself
+struct GameProc {
+    void *work;
+};
+
+// Seeds Black 2's random numbers: GFL_RandomMT, GFL_RandomLC and the battle's own seed (buildSeed). Until this is
+// called, they are seeded from HeartGold's random numbers.
+void Gen5Shim_SeedRandom(u32 seed);
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_GEN5_SHIM_H

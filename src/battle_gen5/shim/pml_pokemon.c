@@ -7,9 +7,11 @@
 #include "constants/pokemon.h"
 #include "constants/types.h"
 #include "gfl/archive/archive_arc_tool.h"
+#include "gen5_shim.h"
 #include "gfl/gfl_gf_standard.h"
 #include "hg_bridge.h"
 #include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_personal.h"
 
 #define NATURE_COUNT 25
@@ -284,4 +286,77 @@ static u32 sGrowTable[GROWTH_TABLE_SIZE];
 u32 PML_UtilGetPkmLvExp(u16 species, u16 form, u16 level) {
     GFL_ArcSystemRead(sGrowTable, ARCID_GROWTBL, PML_PersonalGetParamSingle(species, form, PERSONAL_GROWTH_RATE));
     return sGrowTable[level];
+}
+
+// Parties: HeartGold's Party
+PokemonParty *PokemonParty_Create(HeapID heapId) {
+    return HGBridge_PartyNew(Gen5Shim_MapHeap(heapId));
+}
+
+void PokemonParty_Init(PokemonParty *party) {
+    HGBridge_PartyInit(party);
+}
+
+void PokemonParty_Copy(const PokemonParty *src, PokemonParty *dest) {
+    HGBridge_PartyCopy(src, dest);
+}
+
+BOOL PokemonParty_AddPkm(PokemonParty *party, PartyPkm *pkm) {
+    return HGBridge_PartyAddMon(party, pkm);
+}
+
+u32 PokemonParty_GetSaveDataSize(void) {
+    return HGBridge_PartySizeof();
+}
+
+// A Pokémon with random IVs and personality
+PartyPkm *PokemonParty_NewTempPkm(u16 species, u16 level, u64 trainerId, HeapID heapId) {
+    PartyPkm *pkm = HGBridge_MonNew(Gen5Shim_MapHeap(heapId));
+
+    HGBridge_MonCreate(pkm, species, level, 32, FALSE, 0, (u32)trainerId);
+    return pkm;
+}
+
+// The next move the Pokémon learns at its level, from *index: the move, LEARN_MOVE_NO_SLOT with it when the Pokémon
+// knows four, or 0 when none is left. HeartGold's learnsets until Gen V's (docs/bw2_battle_port, Decisions)
+u16 PokemonParty_LearnNextLevelMove(PartyPkm *pkm, u32 *index, HeapID heapId) {
+    int i = *index;
+    u16 move;
+    u32 result;
+
+    do {
+        result = HGBridge_MonLearnLevelUpMove(pkm, &i, &move);
+    } while (result == HGB_MOVE_APPEND_KNOWN);
+    *index = i;
+    if (result == HGB_MOVE_APPEND_FULL) {
+        return move | LEARN_MOVE_NO_SLOT;
+    }
+    return result;
+}
+
+// Friendship: Black 2's reasons, as HeartGold's events. HeartGold changes friendship for items used in battle when it
+// uses them, so the battle does not
+void FriendshipManagerCalculation(PartyPkm *pkm, u32 reason, u16 zoneId, u16 heapId) {
+    switch (reason) {
+    case FRIENDSHIP_REASON_LEVEL_UP:
+        HGBridge_MonFriendship(pkm, HGB_FRIENDSHIP_EVENT_GROW_LEVEL, zoneId);
+        break;
+    case FRIENDSHIP_REASON_FAINT:
+        HGBridge_MonFriendship(pkm, HGB_FRIENDSHIP_EVENT_FAINT_SMALL, zoneId);
+        break;
+    case FRIENDSHIP_REASON_FAINT_LEVEL_GAP:
+        HGBridge_MonFriendship(pkm, HGB_FRIENDSHIP_EVENT_FAINT_LARGE, zoneId);
+        break;
+    }
+}
+
+void FriendshipManagerCalculationItem(PartyPkm *pkm, u16 item, u16 zoneId, HeapID heapId) {
+}
+
+void FriendshipManagerCalculationParty(PokemonParty *party, u16 zoneId, HeapID heapId) {
+}
+
+// Pokéstar Studios: Black 2's only
+int PML_GetPokestarFameLevel(u8 fame) {
+    return 0;
 }

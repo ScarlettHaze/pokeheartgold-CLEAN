@@ -7,6 +7,7 @@
 #include "gfl/gfl_random.h"
 #include "gfl/input/input_key.h"
 #include "gfl/input/input_touch_panel.h"
+#include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "hg_bridge.h"
 #include "system/game/game_rtc.h"
@@ -130,4 +131,86 @@ static const u8 sDayPart[4][24] = {
 
 u16 GetDayPeriod(int season, u32 hour) {
     return sDayPart[season][hour];
+}
+
+StringBuf *GFL_StringBufClone(const StringBuf *stringBuffer, HeapID heapId) {
+    return HGBridge_StringDup(stringBuffer, Gen5Shim_MapHeap(heapId));
+}
+
+const u16 *GFL_StringBufGetStringPtr(const StringBuf *stringBuffer) {
+    return HGBridge_StringChars(stringBuffer);
+}
+
+u16 GFL_StringBufGetTerminator(void) {
+    return 0xffff;
+}
+
+u32 GFL_StringBufGetCharCount(const StringBuf *stringBuffer) {
+    return HGBridge_StringLength(stringBuffer);
+}
+
+void GFL_StringBufCopyString(StringBuf *dest, const u16 *str, u32 length) {
+    HGBridge_StringSetChars(dest, str, length);
+}
+
+StringBuf *copyTrainerNameToNewStringBuffer(const u16 *name, u32 heapId) {
+    // A trainer's name, up to seven characters and the terminator
+    StringBuf *stringBuffer = GFL_StringBufCreate(8, heapId);
+
+    GFL_StringBufCopyString(stringBuffer, name, 8);
+    return stringBuffer;
+}
+
+// GFL_RandomLC's generator, and the seed buildSeed gives the battle
+static MATHRandContext32 sLCRandom;
+static BOOL sRandomSeeded;
+static u32 sBattleSeed;
+
+void Gen5Shim_SeedRandom(u32 seed) {
+    GFL_RandomUpdateMT(seed);
+    MATH_InitRand32(&sLCRandom, seed);
+    sBattleSeed = seed;
+    sRandomSeeded = TRUE;
+}
+
+static void EnsureRandomSeeded(void) {
+    if (!sRandomSeeded) {
+        u32 seed = HGBridge_Random32();
+
+        GFL_RandomUpdateMT(seed);
+        MATH_InitRand32(&sLCRandom, seed);
+        sRandomSeeded = TRUE;
+    }
+}
+
+u32 GFL_RandomLC(u32 max) {
+    EnsureRandomSeeded();
+    return MATH_Rand32(&sLCRandom, max);
+}
+
+// Black 2 hashes the system's entropy into the battle's seed. Here it is the seed given to Gen5Shim_SeedRandom, which
+// a battle uses once, or else one of HeartGold's random numbers
+void buildSeed(MATHRandContext32 *context) {
+    u32 seed;
+
+    if (sBattleSeed != 0) {
+        seed = sBattleSeed;
+        sBattleSeed = 0;
+    } else {
+        seed = HGBridge_Random32();
+    }
+    MATH_InitRand32(context, seed);
+}
+
+// pokebw2's gfl/task/task_proc_system.c
+void *GFL_ProcInitSubsystem(GameProc *proc, u32 size, HeapID heapId) {
+    void *work = GFL_HeapAllocate(heapId, size, FALSE, __FILE__, __LINE__);
+
+    proc->work = work;
+    return work;
+}
+
+void GFL_ProcReleaseSubsystem(GameProc *proc) {
+    GFL_HeapFree(proc->work);
+    proc->work = NULL;
 }

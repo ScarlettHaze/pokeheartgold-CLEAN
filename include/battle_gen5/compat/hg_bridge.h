@@ -71,10 +71,44 @@ void HGBridge_MonSetMove(void *mon, u16 move, u8 slot);
 u8 HGBridge_MonGetGender(void *mon);
 void *HGBridge_PartyGetMon(void *party, u32 index);
 u32 HGBridge_PartyGetCount(void *party);
+u32 HGBridge_PartySizeof(void);
+void *HGBridge_PartyNew(u32 heapId);
+void HGBridge_PartyInit(void *party);
+void HGBridge_PartyCopy(const void *src, void *dest);
+BOOL HGBridge_PartyAddMon(void *party, const void *mon);
+void *HGBridge_MonNew(u32 heapId);
+// CreateMon: IVs all fixedIV (32 for random ones), the personality given when hasPersonality, the trainer ID given
+void HGBridge_MonCreate(void *mon, u16 species, u8 level, u8 fixedIV, BOOL hasPersonality, u32 personality, u32 otId);
+// MonTryLearnMoveOnLevelUp: the next move of the level-up learnset at the Pokémon's level, from *index; the move,
+// 0 when none is left, or HGB_MOVE_APPEND_FULL (then *move) or HGB_MOVE_APPEND_KNOWN
+#define HGB_MOVE_APPEND_FULL 0xffff
+#define HGB_MOVE_APPEND_KNOWN 0xfffe
+u32 HGBridge_MonLearnLevelUpMove(void *mon, int *index, u16 *move);
+// MonApplyFriendshipMod, with HeartGold's FRIENDSHIP_EVENT_*
+#define HGB_FRIENDSHIP_EVENT_GROW_LEVEL 0
+#define HGB_FRIENDSHIP_EVENT_BATTLE_ITEM 2
+#define HGB_FRIENDSHIP_EVENT_FAINT_SMALL 6
+#define HGB_FRIENDSHIP_EVENT_FAINT_LARGE 8
+void HGBridge_MonFriendship(void *mon, u32 event, u16 location);
+
+// HeartGold's bag (bag.h) and Pokédex (pokedex.h)
+BOOL HGBridge_BagAddItem(void *bag, u16 item, u16 count, u32 heapId);
+BOOL HGBridge_BagTakeItem(void *bag, u16 item, u16 count, u32 heapId);
+BOOL HGBridge_DexIsCaught(void *pokedex, u16 species);
+void HGBridge_DexSetCaught(void *pokedex, void *mon);
+u16 HGBridge_DexCountNationalOwned(void *pokedex);
 
 // HeartGold's strings (pm_string.h): Black 2's StringBuf is HeartGold's String
 void *HGBridge_StringNew(u32 size, u32 heapId);
 void HGBridge_StringFree(void *string);
+void *HGBridge_StringDup(const void *string, u32 heapId);
+u16 *HGBridge_StringChars(const void *string);
+u32 HGBridge_StringLength(const void *string);
+// Copies n characters (to the terminator, 0xffff, if sooner)
+void HGBridge_StringSetChars(void *string, const u16 *chars, u32 n);
+
+// A 32-bit random number from HeartGold's generator, for seeds
+u32 HGBridge_Random32(void);
 
 // The buttons pressed this frame (PAD_BUTTON_*, the same bits as Black 2's), and whether the touch screen was
 u32 HGBridge_GetNewKeys(void);
