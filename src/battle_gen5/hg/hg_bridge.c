@@ -3,7 +3,12 @@
 #include "battle_gen5/compat/hg_bridge.h"
 
 #include "error_handling.h"
+#include "constants/trainer_class.h"
+
 #include "heap.h"
+#include "pm_string.h"
+#include "system.h"
+#include "trainer_data.h"
 #include "party.h"
 #include "pokemon.h"
 
@@ -116,4 +121,70 @@ void *HGBridge_PartyGetMon(void *party, u32 index) {
 
 u32 HGBridge_PartyGetCount(void *party) {
     return (u32)Party_GetCount(party);
+}
+
+void *HGBridge_StringNew(u32 size, u32 heapId) {
+    return String_New(size, (enum HeapID)heapId);
+}
+
+void HGBridge_StringFree(void *string) {
+    String_Delete(string);
+}
+
+u32 HGBridge_GetNewKeys(void) {
+    return (u32)gSystem.newKeys;
+}
+
+BOOL HGBridge_IsTouchNew(void) {
+    return gSystem.touchNew != 0;
+}
+
+u32 HGBridge_TrainerGetParam(u32 trainerId, u32 param) {
+    switch (param) {
+    case HGB_TRAINER_CLASS:
+        return TrainerData_GetAttr(trainerId, TRATTR_CLASS);
+    case HGB_TRAINER_POKEMON_COUNT:
+        return TrainerData_GetAttr(trainerId, TRATTR_NPOKE);
+    case HGB_TRAINER_ITEM_1:
+    case HGB_TRAINER_ITEM_1 + 1:
+    case HGB_TRAINER_ITEM_1 + 2:
+    case HGB_TRAINER_ITEM_1 + 3:
+        return TrainerData_GetAttr(trainerId, (TrainerAttr)(TRATTR_ITEM1 + (param - HGB_TRAINER_ITEM_1)));
+    case HGB_TRAINER_AI_FLAGS:
+        return TrainerData_GetAttr(trainerId, TRATTR_AIFLAGS);
+    case HGB_TRAINER_DOUBLES:
+        return TrainerData_GetAttr(trainerId, TRATTR_DOUBLEBTL);
+    }
+    GF_AssertFail();
+    return 0;
+}
+
+u32 HGBridge_TrainerClassBossKind(u32 trainerClass) {
+    switch (trainerClass) {
+    case TRAINERCLASS_LEADER_FALKNER:
+    case TRAINERCLASS_LEADER_BUGSY:
+    case TRAINERCLASS_LEADER_WHITNEY:
+    case TRAINERCLASS_LEADER_MORTY:
+    case TRAINERCLASS_LEADER_PRYCE:
+    case TRAINERCLASS_LEADER_JASMINE:
+    case TRAINERCLASS_LEADER_CHUCK:
+    case TRAINERCLASS_LEADER_CLAIR:
+    case TRAINERCLASS_LEADER_BROCK:
+    case TRAINERCLASS_LEADER_MISTY:
+    case TRAINERCLASS_LEADER_LT_SURGE:
+    case TRAINERCLASS_LEADER_ERIKA:
+    case TRAINERCLASS_LEADER_JANINE:
+    case TRAINERCLASS_LEADER_SABRINA:
+    case TRAINERCLASS_LEADER_BLAINE:
+    case TRAINERCLASS_LEADER_BLUE:
+        return 0;
+    case TRAINERCLASS_ELITE_FOUR_WILL:
+    case TRAINERCLASS_ELITE_FOUR_KAREN:
+    case TRAINERCLASS_ELITE_FOUR_KOGA:
+    case TRAINERCLASS_ELITE_FOUR_BRUNO:
+        return 1;
+    case TRAINERCLASS_CHAMPION:
+        return 2;
+    }
+    return 15;
 }

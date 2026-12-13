@@ -1,0 +1,133 @@
+// Black 2's strings, random numbers, standard functions, input and clock, for the battle's rules. The random numbers,
+// the memory compare and the day periods are Black 2's own code and data (pokebw2's gfl/gfl_gf_standard.c and
+// system/game/game_rtc.c).
+#include "types.h"
+#include "gen5_shim.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_random.h"
+#include "gfl/input/input_key.h"
+#include "gfl/input/input_touch_panel.h"
+#include "gfl/text/text_string_buffer.h"
+#include "hg_bridge.h"
+#include "system/game/game_rtc.h"
+
+// A StringBuf is HeartGold's String: nicknames come from HeartGold's Pokémon as one (pml_pokemon.c). Its characters
+// are HeartGold's until the text is ported (stage 3).
+StringBuf *GFL_StringBufCreate(u32 size, HeapID heapId) {
+    return HGBridge_StringNew(size, Gen5Shim_MapHeap(heapId));
+}
+
+void GFL_StringBufFree(StringBuf *stringBuffer) {
+    HGBridge_StringFree(stringBuffer);
+}
+
+s32 GFL_STD_MemCmp(const void *a, const void *b, u32 size) {
+    const u8 *pa = a;
+    const u8 *pb = b;
+    u32 n = size;
+
+    while (n-- != 0) {
+        if (*pa != *pb) {
+            return *pa - *pb;
+        }
+        pa++;
+        pb++;
+    }
+    return 0;
+}
+
+// The Mersenne Twister of GFL_RandomMT
+#define MT_N 624
+#define MT_M 397
+#define MT_UPPER_MASK 0x80000000
+#define MT_LOWER_MASK 0x7fffffff
+#define MT_DEFAULT_SEED 5489
+
+static u32 sMT[MT_N];
+static u32 sMTIndex = MT_N + 1;
+static const u32 sMTMag01[2] = { 0, 0x9908b0df };
+
+void GFL_RandomUpdateMT(u32 seed) {
+    sMT[0] = seed;
+    for (sMTIndex = 1; sMTIndex < MT_N; sMTIndex++) {
+        sMT[sMTIndex] = 1812433253 * (sMT[sMTIndex - 1] ^ (sMT[sMTIndex - 1] >> 30)) + sMTIndex;
+    }
+}
+
+u32 GFL_RandomMT(void) {
+    u32 y;
+
+    if (sMTIndex >= MT_N) {
+        int kk;
+
+        if (sMTIndex == MT_N + 1) {
+            GFL_RandomUpdateMT(MT_DEFAULT_SEED);
+        }
+        for (kk = 0; kk < MT_N - MT_M; kk++) {
+            y = (sMT[kk] & MT_UPPER_MASK) | (sMT[kk + 1] & MT_LOWER_MASK);
+            sMT[kk] = sMT[kk + MT_M] ^ (y >> 1) ^ sMTMag01[y & 1];
+        }
+        for (; kk < MT_N - 1; kk++) {
+            y = (sMT[kk] & MT_UPPER_MASK) | (sMT[kk + 1] & MT_LOWER_MASK);
+            sMT[kk] = sMT[kk + (MT_M - MT_N)] ^ (y >> 1) ^ sMTMag01[y & 1];
+        }
+        y = (sMT[MT_N - 1] & MT_UPPER_MASK) | (sMT[0] & MT_LOWER_MASK);
+        sMT[MT_N - 1] = sMT[MT_M - 1] ^ (y >> 1) ^ sMTMag01[y & 1];
+        sMTIndex = 0;
+    }
+    y = sMT[sMTIndex++];
+    y ^= y >> 11;
+    y ^= (y << 7) & 0x9d2c5680;
+    y ^= (y << 15) & 0xefc60000;
+    y ^= y >> 18;
+    return y;
+}
+
+// The buttons pressed this frame
+u32 GCTX_HIDGetPressedKeys(void) {
+    return HGBridge_GetNewKeys();
+}
+
+BOOL GFL_HIDIsTouchPressed(void) {
+    return HGBridge_IsTouchNew();
+}
+
+// The part of the day by season and hour. HeartGold has no seasons: the battle's setup gives season 0 (stage 4)
+static const u8 sDayPart[4][24] = {
+    {
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT,
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING,
+        DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_EVENING, DAY_PERIOD_EVENING, DAY_PERIOD_EVENING,
+        DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT,
+    },
+    {
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT,
+        DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING,
+        DAY_PERIOD_MORNING, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_EVENING,
+        DAY_PERIOD_EVENING, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT,
+    },
+    {
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT,
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING,
+        DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_EVENING, DAY_PERIOD_EVENING, DAY_PERIOD_EVENING,
+        DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT,
+    },
+    {
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT,
+        DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MORNING,
+        DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY, DAY_PERIOD_DAY,
+        DAY_PERIOD_DAY, DAY_PERIOD_EVENING, DAY_PERIOD_EVENING, DAY_PERIOD_NIGHT,
+        DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT, DAY_PERIOD_NIGHT,
+    },
+};
+
+u16 GetDayPeriod(int season, u32 hour) {
+    return sDayPart[season][hour];
+}

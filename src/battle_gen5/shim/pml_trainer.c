@@ -1,0 +1,31 @@
+// Black 2's trainers (pml/pml_trainer_tool.h) on HeartGold's: the battle's trainer IDs and classes are HeartGold's,
+// which the setup adapter passes (stage 4).
+#include "types.h"
+#include "gfl/gfl_gf_standard.h"
+#include "hg_bridge.h"
+#include "pml/pml_trainer_tool.h"
+
+u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
+    switch (param) {
+    case TRAINER_PARAM_CLASS:
+        return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_CLASS);
+    case TRAINER_PARAM_POKEMON_COUNT:
+        return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_POKEMON_COUNT);
+    case TRAINER_PARAM_ITEM_1:
+    case TRAINER_PARAM_ITEM_2:
+    case TRAINER_PARAM_ITEM_3:
+    case TRAINER_PARAM_ITEM_4:
+        return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_ITEM_1 + (param - TRAINER_PARAM_ITEM_1));
+    case TRAINER_PARAM_AI_FLAGS:
+        return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_AI_FLAGS);
+    }
+    // GEN5 PORT: the prize money is HeartGold's table in its battle overlay, and the rest has no HeartGold
+    // equivalent: stage 4 decides them
+    GFL_DebugAssertFail("pml_trainer.c", __LINE__, "trainer data from stage 4");
+    return 0;
+}
+
+// 0 for a Gym Leader and 1 for the Elite Four, as BattleCalculation_IsGymLeaderClass and _IsEliteFourClass read it
+u32 GetTrainerClassBGMGroupId(u32 trainerClass) {
+    return HGBridge_TrainerClassBossKind(trainerClass);
+}

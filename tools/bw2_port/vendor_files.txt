@@ -10,6 +10,20 @@ src/system/game/game_vm.c
 # PML on Black 2's data
 src/pml/pml_move_tool.c
 src/pml/pml_pokemon_personal.c
+src/pml/pml_item.c
 
 # Headers only the shims include
 include/constants/types.h
+include/gfl/gfl_random.h
+include/gfl/input/input_key.h
+include/gfl/input/input_touch_panel.h
+include/system/sound/sound_system.h
+include/system/game/game_rtc.h
+include/system/player/player_my_status.h
+include/system/player/player_pass_power.h
+include/system/net/net_game_beacon.h
+include/system/net/net_comm_player_support.h
+include/system/join_avenue/join_avenue_data.h
+include/pml/pml_evolution.h
+include/pml/pml_trainer_tool.h
+include/system/save_data/save_data_high_link.h

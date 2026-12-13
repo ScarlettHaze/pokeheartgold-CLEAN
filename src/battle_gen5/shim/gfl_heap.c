@@ -1,6 +1,7 @@
 // Black 2's heaps (gfl/heap/heap.h) on HeartGold's (heap.c): each of Black 2's heap IDs that the ported code uses
 // stands for one of HeartGold's.
 #include "types.h"
+#include "gen5_shim.h"
 #include "gfl/heap/heap.h"
 #include "hg_bridge.h"
 #include "nitro/mi.h"
@@ -20,7 +21,7 @@ static const struct {
     { HEAPID_BATTLE_PROC, HGB_HEAP_GEN5_BATTLE_PROC },
 };
 
-static u32 MapHeap(HeapID heapId) {
+u32 Gen5Shim_MapHeap(u32 heapId) {
     u32 i;
 
     heapId &= HEAPID_TAIL_BIT - 1;
@@ -34,15 +35,15 @@ static u32 MapHeap(HeapID heapId) {
 }
 
 void GFL_HeapCreateChild(HeapID parentHeapId, HeapID heapId, u32 size) {
-    HGBridge_HeapCreate(MapHeap(parentHeapId), MapHeap(heapId), size);
+    HGBridge_HeapCreate(Gen5Shim_MapHeap(parentHeapId), Gen5Shim_MapHeap(heapId), size);
 }
 
 void GFL_HeapDelete(HeapID heapId) {
-    HGBridge_HeapDestroy(MapHeap(heapId));
+    HGBridge_HeapDestroy(Gen5Shim_MapHeap(heapId));
 }
 
 void *GFL_HeapAllocate(HeapID heapId, u32 size, BOOL clear, const char *file, u16 line) {
-    u32 hg = MapHeap(heapId);
+    u32 hg = Gen5Shim_MapHeap(heapId);
     void *ptr;
 
     if (hg == NO_HEAP) {
@@ -60,5 +61,5 @@ void GFL_HeapFree(void *ptr) {
 }
 
 u32 GFL_HeapGetFreeSize(HeapID heapId) {
-    return HGBridge_HeapGetFreeSize(MapHeap(heapId));
+    return HGBridge_HeapGetFreeSize(Gen5Shim_MapHeap(heapId));
 }

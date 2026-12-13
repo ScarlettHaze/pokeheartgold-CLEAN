@@ -245,11 +245,10 @@ These need an answer before the stages they gate:
    Gen V's move, ability and item data. That means HeartGold's own tables grow to Gen V's (559 moves, 164 abilities),
    and so do everything that reads them: learnsets, TMs, the summary, Pokédex, move tutors. Without that, only Gen IV
    moves exist, and their numbers have to match Gen V's (they do: Gen V kept Gen IV's IDs and added on top).
-   **Recommendation:** Gen V's tables, with HeartGold's learnsets kept at first. Gen V moves come later.
+   **Decided:** Gen V's tables, with HeartGold's learnsets kept at first. Gen V moves come later.
 2. **Save compatibility** (before stage 2). Hidden Abilities need a flag in the Pokémon's data, so HeartGold's
    Pokémon struct needs a spare bit for it (to find). Existing saves won't have it set.
-3. **Licence** (before any BW2 code is committed). pokebw2 is **GPL-3.0**. Its code in this repository makes the
-   combined work GPL-3.0 when distributed. This repository has no licence file of its own; that's the owner's call.
+3. **Licence. Decided: GPL-3.0.** pokebw2 is GPL-3.0, so this repository now is too (`LICENSE`, `NOTICE.md`).
 4. **Music** (stage 3). BW2's battle music or HeartGold's. HeartGold's needs only an ID table; BW2's needs its
    sequences imported.
 
@@ -259,15 +258,44 @@ These need an answer before the stages they gate:
    - The build matches retail with NitroSDK 4.2 and WineHQ (`INSTALL.md`).
    - `make GEN5_BATTLE=1 heartgold` (or `soulsilver`) builds the port into `build/<game>.us.gen5/`, with no
      comparison against retail. The C sources under `src/battle_gen5/` are compiled only there, with `-DGEN5_BATTLE=1`.
-   - The build links `main.lsf` plus `main_gen5.lsf`, a new overlay `OVY_GEN5_BATTLE` placed after main. For now it
-     holds only a placeholder `gOverlayTemplate_BattleGen5` that nothing launches.
+   - The build generates its `main.lsf` from the retail one, adding a new overlay `OVY_GEN5_BATTLE` placed after
+     main. It holds the port's code; nothing launches it yet (`gOverlayTemplate_BattleGen5` is a placeholder).
    - It also adds the heap probe to OVY_12 (above).
    - The memory figures are above.
    - `GEN5_DEFINES` stays off the C++ and NitroDWC objects. The build scripts under `tools/msl-*-partition/` and
      `tools/dwc-iterator-advance/` check those objects' exact command line. They now also accept the `.gen5` build
      directory.
-1. **Shims for the rules.** GFL heap, task, archive, `StringBuf`, input, random numbers. Bring the VM. PML on top
-   of HeartGold's Pokémon, party, moves, items, trainers and base stats. Gen V tables extracted from BW2.
+1. **Shims for the rules. Done, except GFL tasks** (only the client needs them; they come with stage 3).
+   - The repository is GPL-3.0 (`LICENSE`, `NOTICE.md`). Code from pokebw2 (commit `0d9be105`) lives under
+     `src/battle_gen5/bw2/` and `include/battle_gen5/bw2/`, copied by `tools/bw2_port/vendor.py` from the list in
+     `tools/bw2_port/vendor_files.txt`. Changes made for the port are marked `GEN5 PORT`, and the script never
+     overwrites a file that has the mark.
+   - Gen V data: the GEN5 build extracts personal data, growth tables, evolutions, moves and items from
+     `baserom_b2_us.nds` (checked by SHA-1) into `files/b2/`. That folder is ignored by git, and its contents go into
+     the ROM's file system under `b2/`. No Black 2 data is committed.
+   - Two worlds of C code:
+     - BW2 code (`bw2/`, `shim/`) is compiled with BW2's headers and `-DBLACK2`.
+     - HeartGold-facing code (`hg/`) is compiled with HeartGold's headers.
+     - They meet only through `include/battle_gen5/compat/hg_bridge.h`: plain types and `HGB_*` constants. Static
+       asserts in `hg/hg_bridge.c` check each constant against HeartGold's.
+   - Every global symbol in the overlay is listed as `FORCE_ACTIVE` in the GEN5 LCF, so a missing function fails the
+     link instead of the linker quietly stripping the overlay. Object file names must not repeat HeartGold's (the
+     linker places sections by file name).
+   - Brought unchanged or nearly: the archive tool (its one asm function rewritten in C), the script VM, the move,
+     item and personal data readers.
+   - Shimmed in `src/battle_gen5/shim/`:
+     - GFL heap: BW2's heaps map onto HeartGold's, plus three new heap IDs under `GEN5_BATTLE`.
+     - Archive paths, LZ reading, asserts, `StringBuf`, `GFL_STD_MemCmp`, the Mersenne Twister, keys and touch.
+     - `PokemonParty_*` on HeartGold's `Pokemon`/`Party`: fields map to `MON_DATA_*`, except the nature (taken
+       from the PID) and the Hidden Ability flag (always off for now).
+     - Evolutions, trainer data, the boss class (for music), whether a Pokémon is the player's own, day period.
+     - BW2-only systems are no-ops: Pass Powers, Join Avenue, beacons, Entralink, shooter items.
+   - All 100 functions the rules call outside the battle overlays now link in the GEN5 build.
+   - Left for later stages:
+     - Messages and BGM IDs are stubs until stage 3.
+     - Prize money (trainer `MONEY`) and the Hidden Ability flag come with stage 4 and decision 2.
+     - `StringBuf` holds HeartGold's characters, so the adapter in stage 4 fills `PlayerInfo.name` with them too.
+     - Rules code that compares against BW2's trainer classes (e.g. the champion) is adapted in stage 2.
 2. **The rules, headless.** Port the server, handlers, AI and records (~200 KiB). Drive them from a test harness
    that runs a battle with scripted choices and no graphics, and compare results with BW2 in an emulator. HeartGold
    keeps its own battle screen in the game for now.

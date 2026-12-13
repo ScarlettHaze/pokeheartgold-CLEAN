@@ -72,6 +72,27 @@ u8 HGBridge_MonGetGender(void *mon);
 void *HGBridge_PartyGetMon(void *party, u32 index);
 u32 HGBridge_PartyGetCount(void *party);
 
+// HeartGold's strings (pm_string.h): Black 2's StringBuf is HeartGold's String
+void *HGBridge_StringNew(u32 size, u32 heapId);
+void HGBridge_StringFree(void *string);
+
+// The buttons pressed this frame (PAD_BUTTON_*, the same bits as Black 2's), and whether the touch screen was
+u32 HGBridge_GetNewKeys(void);
+BOOL HGBridge_IsTouchNew(void);
+
+// HeartGold's trainer data (trainer_data.h), by HeartGold's trainer ID
+enum {
+    HGB_TRAINER_CLASS,
+    HGB_TRAINER_POKEMON_COUNT,
+    HGB_TRAINER_ITEM_1, // to 4
+    HGB_TRAINER_AI_FLAGS = HGB_TRAINER_ITEM_1 + 4,
+    HGB_TRAINER_DOUBLES,
+};
+u32 HGBridge_TrainerGetParam(u32 trainerId, u32 param);
+// A HeartGold trainer class's kind of boss: 0 a Gym Leader, 1 the Elite Four, 2 the Champion, 15 none (Black 2's
+// numbers, GetTrainerClassBGMGroupId's)
+u32 HGBridge_TrainerClassBossKind(u32 trainerClass);
+
 // HeartGold's assertion failure: stops the game in builds that keep assertions
 void HGBridge_AssertFail(void);
 
