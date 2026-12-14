@@ -18,9 +18,12 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
         return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_ITEM_1 + (param - TRAINER_PARAM_ITEM_1));
     case TRAINER_PARAM_AI_FLAGS:
         return HGBridge_TrainerGetParam(trainerId, HGB_TRAINER_AI_FLAGS);
+    case TRAINER_PARAM_MONEY:
+        // GEN5 PORT: the server reckons the prize as the battle starts. HeartGold's table is in its own battle
+        // overlay, which isn't loaded: no prize money until stage 4 brings the table over
+        return 0;
     }
-    // GEN5 PORT: the prize money is HeartGold's table in its battle overlay, and the rest has no HeartGold
-    // equivalent: stage 4 decides them
+    // GEN5 PORT: the rest has no HeartGold equivalent: stage 4 decides them
     GFL_DebugAssertFail("pml_trainer.c", __LINE__, "trainer data from stage 4");
     return 0;
 }

@@ -296,7 +296,7 @@ These need an answer before the stages they gate:
      - Prize money (trainer `MONEY`) and the Hidden Ability flag come with stage 4 and decision 2.
      - `StringBuf` holds HeartGold's characters, so the adapter in stage 4 fills `PlayerInfo.name` with them too.
      - Rules code that compares against BW2's trainer classes (e.g. the champion) is adapted in stage 2.
-2. **The rules, headless. Built; not yet run in an emulator, nor compared with BW2.**
+2. **The rules, headless. Runs: both test battles pass. Not yet compared with BW2.**
    - Vendored: the server, handlers, AI, records, `BattleMain`, battle record, action/field/event/condition code,
      the position and Pokémon selectors, and the client with its adapter. They link with no undefined symbol.
      `OVY_GEN5_BATTLE` is about 268 KiB of code and data, plus 39 KiB of BSS.
@@ -322,12 +322,18 @@ These need an answer before the stages they gate:
      - The ROM waits for a scenario (`include/battle_gen5/compat/gen5_headless.h`): parties, style, weather,
        trainer class and AI flags, seed, scripted choices. It builds BW2's `BattleSetup`, runs `BattleMain`'s proc
        to the end, then logs the result.
-     - `tools/bw2_port/headless_test.py` drives it in DeSmuME (py-desmume): it writes each scenario, runs it and
-       checks the log. Scenarios: a wild single battle, and a trainer battle with the AI.
+     - `tools/bw2_port/headless_test.py` drives it in DeSmuME (py-desmume, with SDL's dummy drivers), one process
+       per scenario: it writes the scenario, runs it and checks the log. Both scenarios pass:
+       - a wild single battle: Flamethrower knocks Bulbasaur out, then EXP and victory;
+       - a trainer battle with the AI (flags 0x7): the AI's Venusaur uses Sleep Powder, Razor Leaf, Growth and
+         Leech Seed, and beats both of the player's Pokémon.
+     - While the test runs, A counts as pressed every frame, for the battle's own waits for a button (leaving the
+       battle, the level-up windows).
      - Asserts in BW2 code are logged with their file and line before HeartGold's assert runs.
    - Left to do:
-     - Run the harness. Installing py-desmume here was refused, so it has not run yet.
      - Compare logs with the same battles in BW2.
+     - More scenarios: doubles, switching, items, catching, level-up and move learning.
+     - Prize money is 0: HeartGold's table is in its own battle overlay (stage 4).
      - The player's side is scripted only; an AI-controlled player isn't supported.
      - Scenarios give BW2 trainer classes; mapping HeartGold's comes with stage 4.
      - The null view's `BattleViewEffect_GetAbility` returns 0.

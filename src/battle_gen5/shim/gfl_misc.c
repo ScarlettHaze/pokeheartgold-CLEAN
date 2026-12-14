@@ -9,6 +9,7 @@
 #include "gfl/input/input_touch_panel.h"
 #include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
+#include "gen5_headless.h"
 #include "hg_bridge.h"
 #include "system/game/game_rtc.h"
 
@@ -84,8 +85,12 @@ u32 GFL_RandomMT(void) {
     return y;
 }
 
-// The buttons pressed this frame
+// The buttons pressed this frame. In the headless test A is pressed every frame: the null view shows nothing to wait
+// for, and the battle's own waits for a button (leaving the battle, the level-up windows) go on.
 u32 GCTX_HIDGetPressedKeys(void) {
+    if (gGen5Headless.status == GEN5_HEADLESS_RUNNING) {
+        return PAD_BUTTON_A;
+    }
     return HGBridge_GetNewKeys();
 }
 

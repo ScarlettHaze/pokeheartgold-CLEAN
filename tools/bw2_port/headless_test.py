@@ -95,6 +95,11 @@ def symbol_address(xmap, name):
 
 class Emulator:
     def __init__(self, rom):
+        import os
+
+        # No screen or sound card needed: SDL's dummy drivers let DeSmuME start without them
+        os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+        os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         from desmume.emulator import DeSmuME
 
         self.emu = DeSmuME()
@@ -188,9 +193,18 @@ def main():
     parser.add_argument("--map", type=Path, default=ROOT / "build/heartgold.us.gen5/main.elf.xMAP")
     parser.add_argument("--show", action="store_true", help="print each battle's log")
     args = parser.parse_args()
+    names = args.scenarios or list(SCENARIOS)
+    if len(names) > 1:
+        # DeSmuME starts once per process (a second start crashes): one process for each scenario
+        import subprocess
+
+        flags = ["--rom", str(args.rom), "--map", str(args.map)] + (["--show"] if args.show else [])
+        codes = [subprocess.run([sys.executable, __file__, name, *flags]).returncode
+                 for name in names]
+        sys.exit(1 if any(codes) else 0)
     base = symbol_address(args.map, "gGen5Headless")
     failed = 0
-    for name in args.scenarios or SCENARIOS:
+    for name in names:
         emulator = Emulator(args.rom)
         try:
             problems = run(emulator, base, name, SCENARIOS[name], args.show)

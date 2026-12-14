@@ -73,9 +73,10 @@ void NitroMain(void) {
         ShowWFCUserInfoWarning(HEAP_ID_3, 0);
     }
 #if GEN5_HEADLESS_TEST
-    // The headless battle test, instead of the game (include/battle_gen5/compat/gen5_headless.h)
-    RegisterMainOverlay(FS_OVERLAY_ID(OVY_GEN5_BATTLE), &gOverlayTemplate_Gen5HeadlessTest);
-    if (FALSE) {
+    if (TRUE) {
+        // The headless battle test, instead of the game (include/battle_gen5/compat/gen5_headless.h)
+        RegisterMainOverlay(FS_OVERLAY_ID(OVY_GEN5_BATTLE), &gOverlayTemplate_Gen5HeadlessTest);
+    } else if (!Save_FlashChipIsDetected(gMainOverlayState.args.saveData)) {
 #else
     if (!Save_FlashChipIsDetected(gMainOverlayState.args.saveData)) {
 #endif
