@@ -17,6 +17,11 @@ struct GameProc {
     void *work;
 };
 
+// Black 2's VBlank tasks (GFL_VBlankTCBAdd), run by one of HeartGold's VBlank tasks from Init to Exit. Exit must
+// come before the overlay that holds them is unloaded.
+void Gen5Shim_TCBInit(u32 heapId);
+void Gen5Shim_TCBExit(void);
+
 // Seeds Black 2's random numbers: GFL_RandomMT, GFL_RandomLC and the battle's own seed (buildSeed). Until this is
 // called, they are seeded from HeartGold's random numbers.
 void Gen5Shim_SeedRandom(u32 seed);

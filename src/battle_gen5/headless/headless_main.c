@@ -11,10 +11,12 @@
 #include "gen5_shim.h"
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_proc_system.h"
+#include "gfl/task/task_tcb.h"
 #include "gfl/text/text_string_buffer.h"
 #include "gfl/text/text_message_data.h"
 #include "pml/pml_species_names.h"
 #include "hg_bridge.h"
+#include "pml/pml_pokemon_icon.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/battle/battle_setup.h"
 #include "system/game/game_config.h"
@@ -38,6 +40,8 @@ static struct {
     GameProc proc;
     u32 phase;
     u32 state;
+    TCB *vblankTcb;
+    u32 vblankCount;
 } sTest;
 
 // The player's name, "TEST" (Black 2's text is Unicode)
@@ -117,6 +121,28 @@ static void CheckText(PokemonParty *party) {
     GFL_StringBufFree(name);
 }
 
+// What Black 2's sprite and icon code (MCSS, pml_pokemon_icon.c) reads of the lead: it goes through the boxed part
+static void CheckGraphics(PokemonParty *party) {
+    PartyPkm *mon = PokemonParty_GetPkm(party, 0);
+    BoxPkm *box = PokemonParty_ToBoxPkm(mon);
+    u32 words[6];
+    BOOL wasEncrypted = PML_PkmDecrypt(box);
+
+    words[0] = PML_PkmGetParam(box, PKM_PARAM_SPECIES, NULL);
+    words[1] = PML_PkmGetParam(box, PKM_PARAM_SEX, NULL);
+    words[2] = PML_PkmIsRare(box);
+    PML_PkmReEncrypt(box, wasEncrypted);
+    words[3] = PokemonParty_GetSex(mon);
+    words[4] = PokemonIcon_GetFileOfPkm(box);
+    words[5] = PokemonParty_GetIconIndex(PokemonParty_GetParam(mon, PKM_PARAM_SPECIES, NULL),
+                                         PokemonParty_GetParam(mon, PKM_PARAM_FORM, NULL), words[3], FALSE);
+    Gen5Headless_Log(GEN5_LOG_GRAPHICS, GEN5_GRAPHICS_LEAD, 6, words);
+}
+
+static void CountVBlank(TCB *tcb, void *data) {
+    sTest.vblankCount++;
+}
+
 void Gen5Headless_Begin(void) {
     const Gen5HeadlessScenario *scenario = &gGen5Headless.scenario;
     BattleSetup *setup = &sTest.setup;
@@ -125,6 +151,7 @@ void Gen5Headless_Begin(void) {
     Gen5Shim_ArcInit();
     PML_PersonalInit(HEAPID_USER);
     PML_SpeciesNamesResidentInit(HEAPID_USER);
+    Gen5Shim_TCBInit(HEAPID_USER);
     Gen5Shim_SeedRandom(scenario->seed);
 
     sTest.player.id = 0x12345678;
@@ -145,6 +172,9 @@ void Gen5Headless_Begin(void) {
     setup->party[0] = CreateParty(&scenario->sides[0]);
     setup->party[1] = CreateParty(&scenario->sides[1]);
     CheckText(setup->party[0]);
+    CheckGraphics(setup->party[0]);
+    sTest.vblankCount = 0;
+    sTest.vblankTcb = GFL_VBlankTCBAdd(CountVBlank, NULL, 0);
     setup->playerInfo[0] = &sTest.player;
     setup->config = &sTest.config;
     setup->badgeCount = 8;
@@ -180,6 +210,9 @@ BOOL Gen5Headless_Step(void) {
         case PHASE_EXIT:
             if (BattleMain_ProcExit(&sTest.proc, &sTest.state, &sTest.setup, sTest.proc.work)) {
                 sTest.phase = PHASE_DONE;
+                GFL_TCBRemove(sTest.vblankTcb);
+                Gen5Headless_Log1(GEN5_LOG_GRAPHICS, GEN5_GRAPHICS_VBLANK, sTest.vblankCount);
+                Gen5Shim_TCBExit();
                 gGen5Headless.result = sTest.setup.result;
                 Gen5Headless_Log0(GEN5_LOG_RESULT, sTest.setup.result);
             }

@@ -20,6 +20,9 @@ fx32 FX_MulFunc(fx32 v1, fx32 v2);
 fx32 MTX_Inverse43(const MtxFx43 *pSrc, MtxFx43 *pDst);
 void MTX_FrustumW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scaleW, MtxFx44 *mtx);
 u16 FX_Atan2Idx(fx32 y, fx32 x);
+void MTX_Copy33To44_(const MtxFx33 *src, MtxFx44 *dst);
+void MTX_Copy43To44_(const MtxFx43 *src, MtxFx44 *dst);
+void MTX_Concat44(const MtxFx44 *a, const MtxFx44 *b, MtxFx44 *ab);
 
 static inline void VEC_Set(VecFx32 *v, fx32 x, fx32 y, fx32 z) {
     v->x = x;

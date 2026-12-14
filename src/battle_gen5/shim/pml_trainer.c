@@ -32,3 +32,10 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
 u32 GetTrainerClassBGMGroupId(u32 trainerClass) {
     return HGBridge_TrainerClassBossKind(trainerClass);
 }
+
+// The sprite in Black 2's trainer graphics archive for a class. The classes here are HeartGold's, which have no
+// sprite in Black 2's archive: stage 3d maps them (and the player's back) onto the archive the view loads. Until
+// then every trainer shows Black 2's first sprite.
+u8 GetTrainerSpriteBaseDataID(u32 trainerClass, u32 flags) {
+    return 0;
+}

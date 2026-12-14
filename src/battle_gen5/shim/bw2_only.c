@@ -4,6 +4,7 @@
 #include "system/net/net_comm_player_support.h"
 #include "system/net/net_game_beacon.h"
 #include "system/player/player_shooter_item.h"
+#include "system/game/game_data.h"
 #include "system/save_data/save_data_high_link.h"
 #include "entralink/funfest_mission/funfest_mission_data.h"
 #include "gfl/gfl_gf_standard.h"
@@ -30,6 +31,20 @@ u32 PassPower_ApplyCapture(s32 rate) {
 }
 
 void JoinAvenue_RecordActivity(u32 id) {
+}
+
+// The C-Gear: off, so the info window looks for no beacons
+BOOL GameData_IsCGearOn(GameData *gameData) {
+    return FALSE;
+}
+
+WifiList *GameData_GetWifiList(GameData *gameData) {
+    return NULL;
+}
+
+// No new beacon (Black 2's "none" is 30)
+int GameBeaconSystem_GetNextNew(int *index) {
+    return 30;
 }
 
 void GameBeaconSystem_SendCapture(u16 species, BOOL effectEncounter, BOOL disguised) {

@@ -216,3 +216,54 @@ void NNS_G2dDrawCell(const NNSG2dCellData *cell) {
         DrawCellImpl_(cell);
     }
 }
+
+// Restarts a multi-cell animation, and each of its cell animations, from their first frames
+void NNS_G2dRestartMCAnimation(NNSG2dMultiCellAnimation *mcAnim) {
+    NNSG2dMultiCellInstance *instance = &mcAnim->multiCellInstance;
+    u16 i;
+
+    mcAnim->totalVideoFrame = 0;
+    NNS_G2dSetAnimSequenceToMCAnimation(mcAnim, mcAnim->animCtrl.pAnimSequence);
+    mcAnim->animCtrl.bActive = TRUE;
+    if (instance->mcType == NNS_G2D_MCTYPE_SHARE_CELLANIM) {
+        SharedCellAnim *cellAnims = instance->pCellAnimInstasnces;
+
+        for (i = 0; i < instance->pCurrentMultiCell->numCellAnim; i++) {
+            NNS_G2dRestartCellAnimation(&cellAnims[i].cellAnim);
+        }
+    } else {
+        NNSG2dNode *nodes = instance->pCellAnimInstasnces;
+
+        for (i = 0; i < instance->pCurrentMultiCell->numNodes; i++) {
+            NNS_G2dRestartCellAnimation(nodes[i].pContent);
+        }
+    }
+}
+
+// Calls callback for each node of the current multi-cell, with its cell animation, until it returns FALSE. A node's
+// shared cell animation is in the high byte of its attributes
+void NNS_G2dTraverseMCNodes(NNSG2dMultiCellInstance *instance, NNSG2dMCTraverseNodeCallBack callback, u32 param) {
+    u16 i;
+    const NNSG2dMultiCellData *mcData = instance->pCurrentMultiCell;
+    u16 numNodes = mcData->numNodes;
+
+    if (instance->mcType == NNS_G2D_MCTYPE_SHARE_CELLANIM) {
+        SharedCellAnim *cellAnims = instance->pCellAnimInstasnces;
+
+        for (i = 0; i < numNodes; i++) {
+            const NNSG2dMultiCellHierarchyData *node = &mcData->pHierDataArray[i];
+
+            if (!callback(param, node, &cellAnims[(node->nodeAttr & 0xff00) >> 8].cellAnim, i)) {
+                break;
+            }
+        }
+    } else {
+        NNSG2dNode *nodes = instance->pCellAnimInstasnces;
+
+        for (i = 0; i < numNodes; i++) {
+            if (!callback(param, &mcData->pHierDataArray[i], nodes[i].pContent, i)) {
+                break;
+            }
+        }
+    }
+}

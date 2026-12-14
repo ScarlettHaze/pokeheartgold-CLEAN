@@ -216,8 +216,3 @@ void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StringBuf *str) 
     GFL_DebugAssertFail(__FILE__, __LINE__, "box names come with stage 4");
 }
 
-u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer) {
-    GFL_DebugAssertFail(__FILE__, __LINE__, "boxed Pokémon come with stage 4");
-    return 0;
-}
-

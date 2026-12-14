@@ -73,6 +73,11 @@ BOOL HGBridge_MonUnlock(void *mon, BOOL wasLocked);
 void HGBridge_MonRecalcStats(void *mon);
 void HGBridge_MonSetMove(void *mon, u16 move, u8 slot);
 u8 HGBridge_MonGetGender(void *mon);
+void *HGBridge_MonToBoxMon(void *mon);
+u32 HGBridge_BoxMonGet(void *boxMon, u32 field, void *buffer);
+BOOL HGBridge_BoxMonLock(void *boxMon);
+BOOL HGBridge_BoxMonUnlock(void *boxMon, BOOL wasLocked);
+BOOL HGBridge_BoxMonIsShiny(void *boxMon);
 void *HGBridge_PartyGetMon(void *party, u32 index);
 u32 HGBridge_PartyGetCount(void *party);
 u32 HGBridge_PartySizeof(void);
@@ -109,6 +114,9 @@ void HGBridge_CharsFromUnicode(const u16 *src, u16 *dest, u32 n);
 
 // The player's text speed option: 0 slow, 1 mid, 2 fast
 u32 HGBridge_GetTextSpeed(void);
+
+// Runs func(data) every VBlank, from HeartGold's VBlank task queue, until it is set to NULL
+void HGBridge_SetVBlankHook(void (*func)(void *data), void *data);
 
 // A 32-bit random number from HeartGold's generator, for seeds
 u32 HGBridge_Random32(void);

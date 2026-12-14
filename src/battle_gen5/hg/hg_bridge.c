@@ -7,12 +7,14 @@
 #include "constants/trainer_class.h"
 
 #include "bag.h"
+#include "gf_rtc.h"
 #include "heap.h"
 #include "math_util.h"
 #include "options.h"
 #include "player_data.h"
 #include "pokedex.h"
 #include "pm_string.h"
+#include "sys_task_api.h"
 #include "system.h"
 #include "trainer_data.h"
 #include "party.h"
@@ -134,6 +136,26 @@ void HGBridge_MonSetMove(void *mon, u16 move, u8 slot) {
 
 u8 HGBridge_MonGetGender(void *mon) {
     return GetMonGender(mon);
+}
+
+void *HGBridge_MonToBoxMon(void *mon) {
+    return Mon_GetBoxMon(mon);
+}
+
+u32 HGBridge_BoxMonGet(void *boxMon, u32 field, void *buffer) {
+    return GetBoxMonData(boxMon, (int)field, buffer);
+}
+
+BOOL HGBridge_BoxMonLock(void *boxMon) {
+    return AcquireBoxMonLock(boxMon);
+}
+
+BOOL HGBridge_BoxMonUnlock(void *boxMon, BOOL wasLocked) {
+    return ReleaseBoxMonLock(boxMon, wasLocked);
+}
+
+BOOL HGBridge_BoxMonIsShiny(void *boxMon) {
+    return BoxMonIsShiny(boxMon) != 0;
 }
 
 void *HGBridge_PartyGetMon(void *party, u32 index) {
@@ -326,4 +348,40 @@ u32 HGBridge_GetTextSpeed(void) {
 
 u32 HGBridge_Random32(void) {
     return MTRandom();
+}
+
+// Black 2 reads the clock through gfl_rtc_cache.c; HeartGold keeps the same kind of cache in gf_rtc.c.
+// Their prototypes are in include/battle_gen5/compat/nitro/rtc.h, so the BW2 world calls them by Black 2's names.
+void RTC_GetCachedTime(RTCTime *time);
+void RTC_GetCachedDate(RTCDate *date);
+
+void RTC_GetCachedTime(RTCTime *time) {
+    GF_RTC_CopyTime(time);
+}
+
+void RTC_GetCachedDate(RTCDate *date) {
+    GF_RTC_CopyDate(date);
+}
+
+// The ported engine's VBlank tasks (src/battle_gen5/shim/gfl_tcb.c), run by one task of HeartGold's VBlank queue
+static struct {
+    SysTask *task;
+    void (*func)(void *data);
+    void *data;
+} sVBlankHook;
+
+static void RunVBlankHook(SysTask *task, void *data) {
+    sVBlankHook.func(sVBlankHook.data);
+}
+
+void HGBridge_SetVBlankHook(void (*func)(void *data), void *data) {
+    if (sVBlankHook.task != NULL) {
+        SysTask_Destroy(sVBlankHook.task);
+        sVBlankHook.task = NULL;
+    }
+    sVBlankHook.func = func;
+    sVBlankHook.data = data;
+    if (func != NULL) {
+        sVBlankHook.task = SysTask_CreateOnVBlankQueue(RunVBlankHook, NULL, 0);
+    }
 }

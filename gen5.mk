@@ -8,6 +8,7 @@ B2_BASEROM_SHA1 := e51e6dfb8678a3d19dcd2a10691b96a569ca0abb
 # system under b2/, where src/battle_gen5/bw2_arc_paths.c points the archive IDs.
 B2_ARCHIVES := \
 	a/0/0/2 \
+	a/0/0/7 \
 	a/0/1/6 \
 	a/0/1/7 \
 	a/0/1/8 \

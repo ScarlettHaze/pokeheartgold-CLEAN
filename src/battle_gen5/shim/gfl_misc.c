@@ -7,6 +7,7 @@
 #include "gfl/gfl_random.h"
 #include "gfl/input/input_key.h"
 #include "gfl/input/input_touch_panel.h"
+#include "gfl/input/input_ui.h"
 #include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
 #include "gen5_headless.h"
@@ -82,6 +83,16 @@ u32 GCTX_HIDGetPressedKeys(void) {
         return PAD_BUTTON_A;
     }
     return HGBridge_GetNewKeys();
+}
+
+// The battery level Black 2's info window shows: full, as Black 2 starts it (HeartGold shows no battery)
+int GCTX_HIDGetBatteryLevel(void) {
+    return 5;
+}
+
+// The frame rate Black 2's input runs at: HeartGold's battle runs every frame
+u8 GCTX_HIDGetUpdateRate(void) {
+    return 60;
 }
 
 BOOL GFL_HIDIsTouchPressed(void) {

@@ -292,9 +292,10 @@ These need an answer before the stages they gate:
      - BW2-only systems are no-ops: Pass Powers, Join Avenue, beacons, Entralink, shooter items.
    - All 100 functions the rules call outside the battle overlays now link in the GEN5 build.
    - Left for later stages:
-     - Messages and BGM IDs are stubs until stage 3.
+     - Messages are BW2's since stage 3b; BGM IDs are stubs until stage 3d.
      - Prize money (trainer `MONEY`) and the Hidden Ability flag come with stage 4 and decision 2.
-     - `StringBuf` holds HeartGold's characters, so the adapter in stage 4 fills `PlayerInfo.name` with them too.
+     - `StringBuf` holds BW2's Unicode text (stage 3b), so the adapter in stage 4 converts the player's and
+       trainers' names from HeartGold's characters with `HGBridge_CharsToUnicode`.
      - Rules code that compares against BW2's trainer classes (e.g. the champion) is adapted in stage 2.
 2. **The rules, headless. Runs: all nine test battles pass. Not yet compared with BW2.**
    - Vendored: the server, handlers, AI, records, `BattleMain`, battle record, action/field/event/condition code,
@@ -365,7 +366,8 @@ These need an answer before the stages they gate:
 
      About 281 KiB of code and 23 KiB of data, an overestimate (`src/battle/select` also holds other apps'
      menus). Sound is shimmed onto HeartGold's instead (BW2's is 19 KiB, plus its 630 KiB sound heap).
-   - **Memory.** `OVY_GEN5_BATTLE` now spans `0x021E5900`–`0x02233020` (310 KiB with BSS). With stage 3 it ends
+   - **Memory.** After 3b, `OVY_GEN5_BATTLE` spans `0x021E5900`–`0x0224B4A0` (406 KiB with BSS), still 142 KiB
+     below OVY_12's end. With all of stage 3 it ends
      near `0x0227F000`, 66 KiB past OVY_12's end (`0x0226EC80`). The heap arena starts after the highest overlay,
      so it shrinks by as much; HeartGold's fixed heaps leave about 143 KiB of it unused, so it fits with about
      77 KiB to spare. If it runs short: split the touch menus into an overlay of their own.
@@ -392,7 +394,34 @@ These need an answer before the stages they gate:
        object allocator and the geometry buffer, `FX_MulFunc`, `G3_MultTransMtx33` and `MTX_FrustumW`. HeartGold
        has no DTCM heap, so the geometry command buffer BW2 keeps in DTCM comes from the view's heap in main RAM.
      - 3b. Particles (the SPL shim), the rest of the missing NitroSystem functions, MCSS, the UI kit and print
-       system.
+       system. **Done.**
+       - Text: BW2's `StringBuf`, message data, print system, font, word sets, string tool and text speed, with
+         BW2's system messages (`a/0/0/2`) and fonts (`a/0/2/3`) in the ROM. Names from HeartGold are converted at
+         the bridge: `tools/bw2_port/gen_hg_charset.py` makes the table from `charmap.txt`, and HeartGold's
+         characters that BW2's font lacks (about 80, such as the zodiac signs and Hangul) become `?`. The text
+         speed is HeartGold's option.
+       - Graphics: `gfl/g3d/g3d_particle.c` on HeartGold's SPL (`include/battle_gen5/compat/spl/spl.h` maps
+         pokebw2's names), MCSS and its tool, Pokémon graphics and icons, the HP gauge, info window, palette
+         animation, app menu helpers and sine table. HeartGold's frame VRAM managers take their saved state as
+         `u32 *` where BW2's take structs; the compat header unwraps them. `MTX_Copy43To44_`, `MTX_Concat44` and
+         the SPL functions are HeartGold's own; `NNS_G2dRestartMCAnimation`, `NNS_G2dTraverseMCNodes`,
+         `G3_MultMtx44` and `MTX_Copy33To44_` were added to `src/battle_gen5/nnsys`.
+       - BW2's VBlank tasks run in a TCB manager of BW2's own (`shim/gfl_tcb.c`, 16 tasks like BW2), driven by
+         one task on HeartGold's VBlank queue. `Gen5Shim_TCBExit` must run before the overlay is unloaded.
+       - Boxed Pokémon: a `BoxPkm` is HeartGold's `BoxPokemon`, so MCSS and the icons read species, form, sex and
+         shininess through it.
+       - BW2's Pokémon icons (`a/0/0/7`) are in the ROM: the icon lookup reads it to see whether a female icon
+         exists. An archive the build didn't copy now asserts with its ID instead of opening a null path.
+       - HeartGold's `particle_system.c` has two functions with the names of BW2's
+         (`ParticleEmitter_GetAxis`, `ParticleEmitter_SetSpinAxis`); BW2's copies are renamed in the overlay.
+       - The clock reads (`RTC_GetCachedTime`/`Date`) use HeartGold's cache in `gf_rtc.c`.
+       - Stubs: the C-Gear and wireless parts of the info window, the battery (always full), and trainer sprites
+         (every class shows BW2's first sprite until 3d maps HeartGold's classes).
+       - The ROM no longer fits a 1 Gbit card with BW2's messages, so the GEN5 build uses a 2 Gbit card
+         (`ROM_SIZE := 2G` in `gen5.mk`; retail builds stay 1 Gbit).
+       - The headless test checks the text (the lead's species name and nickname, and a round trip) and the
+         graphics reads (the lead's species, sex and shininess through its boxed part, its icon file, and that a
+         VBlank task ran). `wild_single`'s Charizard is shiny so both cases of shininess are covered.
      - 3c. The view, move effects and touch menus, replacing the null view.
      - 3d. BW2's archives in the ROM, the sound ID table, and screenshots of a real battle from the headless
        scenarios.

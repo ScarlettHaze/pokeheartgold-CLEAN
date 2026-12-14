@@ -208,3 +208,21 @@ int GFL_NetGetNegotiatedCount(void) {
     return 0;
 }
 
+// Black 2's network library is never started here (links come with HeartGold's own, in stage 5)
+BOOL GFL_NetIsInitialized(void) {
+    return FALSE;
+}
+
+BOOL GFL_NetIsWifi(void) {
+    return FALSE;
+}
+
+GFLNetInitData *GFL_NetGetInitData(void) {
+    return NULL;
+}
+
+// The info window's signal bars: no access point scanned
+u32 WirelessScanDwc_GetStatus(WifiList *wifiList) {
+    return 0;
+}
+

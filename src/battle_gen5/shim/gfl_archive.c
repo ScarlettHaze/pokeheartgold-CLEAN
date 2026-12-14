@@ -13,6 +13,7 @@
 // The archives gen5.mk copies (B2_ARCHIVES); any other ID has no path, and opening it fails
 static const char *const sArcPaths[] = {
     [ARCID_SYSTEM_MESSAGE] = "b2/a/0/0/2",
+    [ARCID_POKEICON] = "b2/a/0/0/7",
     [ARCID_PERSONAL] = "b2/a/0/1/6",
     [ARCID_GROWTBL] = "b2/a/0/1/7",
     [ARCID_LEARNSETS] = "b2/a/0/1/8",

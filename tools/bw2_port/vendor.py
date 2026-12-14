@@ -23,7 +23,7 @@ SRC_OUT = ROOT / "src/battle_gen5/bw2"
 INC_OUT = ROOT / "include/battle_gen5/bw2"
 PORT_MARK = "GEN5 PORT"
 # Provided by HeartGold's libraries or by include/battle_gen5/compat
-NOT_COPIED = re.compile(r"^(nitro/|nnsys/|nitro\.h$|nnsys\.h$|types\.h$|std(arg|def|io|lib)\.h$|string\.h$|"
+NOT_COPIED = re.compile(r"^(nitro/|nnsys/|spl/|nitro\.h$|nnsys\.h$|types\.h$|std(arg|def|io|lib)\.h$|string\.h$|"
                         r"limits\.h$|math\.h$|ctype\.h$|wchar\.h$|errno\.h$|float\.h$|locale\.h$|time\.h$)")
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 

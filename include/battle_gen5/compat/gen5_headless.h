@@ -86,12 +86,20 @@ enum {
     GEN5_LOG_ASSERT, // id: line; arguments: the file's name, four characters a word
     GEN5_LOG_TRAINER_MESSAGE, // id: trainer; arguments: message
     GEN5_LOG_TEXT, // id: GEN5_TEXT_*; arguments: its characters, two a word, the first in the low half
+    GEN5_LOG_GRAPHICS, // id: GEN5_GRAPHICS_*; arguments: as each says
 };
 // The text checks at the start of each test, of the player's lead
 enum {
     GEN5_TEXT_SPECIES_NAME, // its species' name, from Black 2's messages
     GEN5_TEXT_NICKNAME, // its nickname, from HeartGold's characters
     GEN5_TEXT_NICKNAME_REWRITTEN, // its nickname, after writing it back
+};
+// The graphics checks: what Black 2's sprite and icon code reads of the player's lead (through its boxed part), and
+// Black 2's VBlank tasks
+enum {
+    GEN5_GRAPHICS_LEAD, // species, sex and shininess read from the box, sex read from the party Pokémon, its icon
+                        // file found from the box, the icon file found from the species, form, sex and egg flag
+    GEN5_GRAPHICS_VBLANK, // how many times a VBlank task ran during the battle
 };
 
 #define GEN5_HEADLESS_LOG_WORDS 6144

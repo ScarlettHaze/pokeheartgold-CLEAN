@@ -86,7 +86,9 @@ static void *GFL_ArcSystemReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, 
 static void GFL_ArcSystemInitArcHandle(FSFile *file, u32 arcId) {
     FS_InitFile(file);
     if (!sArcSystem.inMemory) {
-        FS_OpenFile(file, sArcSystem.table.paths[arcId]);
+        // GEN5 PORT: through the shim's path lookup, which asserts for an archive the build didn't copy from Black 2
+        // rather than opening a null path
+        FS_OpenFile(file, GFL_ArcSystemGetResourcePath(arcId));
     } else {
         u32 size = sArcSystem.table.ranges[arcId].end;
 

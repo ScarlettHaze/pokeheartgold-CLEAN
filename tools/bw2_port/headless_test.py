@@ -23,7 +23,8 @@ MAGIC = 0x4C483547
 STATUS = ["booting", "waiting", "running", "done", "failed"]
 LOG_KINDS = {1: "message", 2: "message_std", 3: "message_set", 4: "message_move", 5: "move_effect", 6: "damage",
              7: "hp", 8: "faint", 9: "switch_in", 10: "switch_out", 11: "ability", 12: "stat_up", 13: "stat_down",
-             14: "choice", 15: "result", 16: "assert", 17: "trainer_message", 18: "text"}
+             14: "choice", 15: "result", 16: "assert", 17: "trainer_message", 18: "text",
+             19: "graphics"}
 CHOICE = {"fight": 1, "switch": 2, "run": 3, "yes": 4, "no": 5, "forget_move": 6, "item": 7}
 CHOICE_MAX = 64
 LOG_WORDS = 6144
@@ -46,6 +47,16 @@ def mon(species, level, moves, item=0, ability=0, personality=0, ivs=(31,) * 6, 
                 personality=personality, ivs=ivs, evs=evs, form=form)
 
 
+# The test's trainer ID (headless_main.c), and a personality that makes a Pokémon shiny with it: the two halves of
+# each XORed together are equal. wild_single's Charizard is shiny; every other Pokémon is not
+TRAINER_ID = 0x12345678
+SHINY_PERSONALITY = ((TRAINER_ID >> 16) ^ (TRAINER_ID & 0xFFFF)) << 16
+
+
+def is_shiny(personality):
+    return ((TRAINER_ID >> 16) ^ (TRAINER_ID & 0xFFFF) ^ (personality >> 16) ^ (personality & 0xFFFF)) < 8
+
+
 def fight(slot, target=0):
     """A move from its slot (0-3), at a position (in doubles: 1 and 3 are the foe's, 0 and 2 the player's)"""
     return ("fight", slot | target << 4)
@@ -62,7 +73,7 @@ SCENARIOS = {
     # Charizard's Flamethrower knocks out a level 5 Bulbasaur on the first turn
     "wild_single": dict(
         seed=1,
-        player=[mon(6, 50, [53, 17, 163, 89])],
+        player=[mon(6, 50, [53, 17, 163, 89], personality=SHINY_PERSONALITY)],
         foe=[mon(1, 5, [33, 45])],
         choices=[("fight", 0)],
         expect=dict(result="victory", moves=[53], faints=[1]),
@@ -281,6 +292,7 @@ def run(emulator, base, name, scenario, show):
         if item not in items:
             problems.append(f"item {item} was not used (used: {items})")
     problems += check_text(log)
+    problems += check_graphics(log, scenario["player"][0])
     return problems
 
 
@@ -303,6 +315,27 @@ def check_text(log):
         problems.append(f"species name {name!r} and HeartGold nickname {nickname!r} differ")
     if rewritten != nickname:
         problems.append(f"nickname {nickname!r} became {rewritten!r} after a round trip")
+    return problems
+
+
+def check_graphics(log, lead):
+    """Every test checks what Black 2's sprite and icon code reads of the player's lead, through its boxed part, and
+    that Black 2's VBlank tasks ran"""
+    graphics = {e[1]: e[2] for e in log if e[0] == "graphics"}
+    if set(graphics) != {0, 1}:
+        return [f"graphics checks missing: {graphics}"]
+    species, box_sex, rare, party_sex, icon, expected_icon = graphics[0]
+    problems = []
+    if species != lead["species"]:
+        problems.append(f"the boxed lead is species {species}, not {lead['species']}")
+    if box_sex != party_sex:
+        problems.append(f"the boxed lead's sex {box_sex} is not the party Pokémon's {party_sex}")
+    if bool(rare) != is_shiny(lead["personality"]):
+        problems.append(f"the boxed lead's shininess is {rare}, not {is_shiny(lead['personality'])}")
+    if icon != expected_icon:
+        problems.append(f"the lead's icon is file {icon}, not {expected_icon}")
+    if graphics[1][0] == 0:
+        problems.append("no VBlank task ran")
     return problems
 
 

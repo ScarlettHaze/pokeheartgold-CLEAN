@@ -128,13 +128,16 @@ static BOOL IsRawName(u32 param) {
     return param == PKM_PARAM_NICKNAME_RAW || param == PKM_PARAM_OT_NAME_RAW;
 }
 
-static u32 GetName(void *mon, u32 param, void *buffer) {
+// Reads a field of HeartGold's Pokémon: the party one (HGBridge_MonGet) or its boxed part (HGBridge_BoxMonGet)
+typedef u32 (*MonGetter)(void *mon, u32 field, void *buffer);
+
+static u32 GetName(MonGetter get, void *mon, u32 param, void *buffer) {
     u16 hg[NAME_CHARS];
     u16 unicode[NAME_CHARS];
 
     MI_CpuFill16(hg, 0xFFFF, sizeof(hg));
     MI_CpuFill16(unicode, 0xFFFF, sizeof(unicode));
-    HGBridge_MonGet(mon, IsOTName(param) ? HGB_MON_OT_NAME : HGB_MON_NICKNAME, hg);
+    get(mon, IsOTName(param) ? HGB_MON_OT_NAME : HGB_MON_NICKNAME, hg);
     HGBridge_CharsToUnicode(hg, unicode, NAME_CHARS - 1);
     if (IsRawName(param)) {
         MI_CpuCopy16(unicode, buffer, sizeof(unicode));
@@ -143,7 +146,7 @@ static u32 GetName(void *mon, u32 param, void *buffer) {
         GFL_StringBufLoadString(buffer, unicode);
     }
     if (param == PKM_PARAM_NICKNAME_KEEP_FLAG) {
-        return HGBridge_MonGet(mon, HGB_MON_HAS_NICKNAME, NULL);
+        return get(mon, HGB_MON_HAS_NICKNAME, NULL);
     }
     return 0;
 }
@@ -193,13 +196,12 @@ u32 PML_PersonalGetParamSingle(u16 species, u16 form, u32 param) {
     return PML_PersonalGetParam(LoadPersonal(species, form), param);
 }
 
-u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
-    void *mon = (void *)pkm;
+static u32 GetParam(MonGetter get, void *mon, u32 param, void *buffer) {
     u32 field;
 
     switch (param) {
     case PKM_PARAM_NATURE:
-        return HGBridge_MonGet(mon, PKM_PARAM_PID, NULL) % NATURE_COUNT;
+        return get(mon, PKM_PARAM_PID, NULL) % NATURE_COUNT;
     case PKM_PARAM_HIDDEN_ABILITY: // GEN5 PORT: HeartGold's Pokémon have no flag for it yet
     case PKM_PARAM_N_POKEMON:
     case PKM_PARAM_POKESTAR_FAME:
@@ -210,21 +212,46 @@ u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
     case PKM_PARAM_TYPE1:
     case PKM_PARAM_TYPE2: {
         // Black 2's types, from its personal data
-        u16 species = HGBridge_MonGet(mon, PKM_PARAM_SPECIES, NULL);
-        u16 form = HGBridge_MonGet(mon, HGB_MON_FORM, NULL);
+        u16 species = get(mon, PKM_PARAM_SPECIES, NULL);
+        u16 form = get(mon, HGB_MON_FORM, NULL);
 
         return PML_PersonalGetParamSingle(species, form, param == PKM_PARAM_TYPE1 ? PERSONAL_TYPE_1 : PERSONAL_TYPE_2);
     }
     }
     if (IsNameField(param)) {
-        return GetName(mon, param, buffer);
+        return GetName(get, mon, param, buffer);
     }
     field = MapField(param);
     if (field == NO_FIELD) {
         GFL_DebugAssertFail("pml_pokemon.c", __LINE__, "no such field in HeartGold");
         return 0;
     }
-    return HGBridge_MonGet(mon, field, buffer);
+    return get(mon, field, buffer);
+}
+
+u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
+    return GetParam(HGBridge_MonGet, (void *)pkm, param, buffer);
+}
+
+// Boxed Pokémon: a BoxPkm here is HeartGold's BoxPokemon, the first part of its Pokemon as in Black 2
+u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer) {
+    return GetParam(HGBridge_BoxMonGet, pkm, param, buffer);
+}
+
+BoxPkm *PokemonParty_ToBoxPkm(PartyPkm *pkm) {
+    return HGBridge_MonToBoxMon(pkm);
+}
+
+BOOL PML_PkmDecrypt(BoxPkm *pkm) {
+    return HGBridge_BoxMonLock(pkm);
+}
+
+BOOL PML_PkmReEncrypt(BoxPkm *pkm, BOOL wasEncrypted) {
+    return HGBridge_BoxMonUnlock(pkm, wasEncrypted);
+}
+
+BOOL PML_PkmIsRare(BoxPkm *pkm) {
+    return HGBridge_BoxMonIsShiny(pkm);
 }
 
 void PokemonParty_SetParam(PartyPkm *pkm, PkmField param, u32 value) {

@@ -62,3 +62,29 @@ void MTX_FrustumW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scaleW, M
     mtx->m[2][2] = (fx32)((invDepth * (f + n) + 0x80000000LL) >> 32);
     mtx->m[3][2] = (fx32)((invDepth * FX_Mul(n2, f) + 0x80000000LL) >> 32);
 }
+
+void G3_MultMtx44(const MtxFx44 *mtx) {
+    int i;
+
+    reg_G3X_GXFIFO = G3OP_MTX_MULT_4x4;
+    for (i = 0; i < 16; i++) {
+        reg_G3X_GXFIFO = mtx->a[i];
+    }
+}
+
+// The 4x4 matrix of a 3x3 one: no translation, w 1 (in C here; the SDK's is assembly)
+void MTX_Copy33To44_(const MtxFx33 *src, MtxFx44 *dst) {
+    int row;
+    int col;
+
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            dst->m[row][col] = src->m[row][col];
+        }
+        dst->m[row][3] = 0;
+    }
+    dst->m[3][0] = 0;
+    dst->m[3][1] = 0;
+    dst->m[3][2] = 0;
+    dst->m[3][3] = FX32_ONE;
+}

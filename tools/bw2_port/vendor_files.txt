@@ -90,3 +90,14 @@ src/system/ui/ui_text_speed.c
 src/pml/pml_species_names.c
 src/gfl/task/task_tcb.c
 src/gfl/task/task_tcb_list.c
+# stage 3b: particles, MCSS and the UI kit's graphics
+src/gfl/g3d/g3d_particle.c
+src/pml/pml_multi_cell_sprite.c
+src/pml/pml_multi_cell_sprite_tool.c
+src/pml/pml_pokemon_graphic.c
+src/pml/pml_pokemon_icon.c
+src/system/ui/ui_app_menu_common.c
+src/system/ui/ui_hp_gauge.c
+src/system/ui/ui_info_window.c
+src/system/ui/ui_palette_anim.c
+src/system/system_sine_wave_table.c

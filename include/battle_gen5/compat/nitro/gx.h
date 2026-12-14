@@ -157,4 +157,15 @@ void G3_MultTransMtx33(const MtxFx33 *mtx, const VecFx32 *trans);
 u32 G3X_GetBoxTestResult(u32 *result);
 void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *target, BOOL isLoad, MtxFx43 *mtx);
 
+
+static inline void G3_StoreMtx(int num) {
+    reg_G3_MTX_STORE = (u32)num;
+}
+
+static inline void G3_RestoreMtx(int num) {
+    reg_G3_MTX_RESTORE = (u32)num;
+}
+
+void G3_MultMtx44(const MtxFx44 *mtx);
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_NITRO_GX_H

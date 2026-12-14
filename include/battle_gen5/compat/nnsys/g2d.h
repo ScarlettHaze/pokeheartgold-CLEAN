@@ -149,4 +149,42 @@ void NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(NNSG2dAnimController *animCtrl
 void NNS_G2dSetCellAnimationSpeed(NNSG2dCellAnimation *cellAnim, fx32 speed);
 void NNS_G2dSetMCAnimationSpeed(NNSG2dMultiCellAnimation *mcAnim, fx32 speed);
 
+
+// Animation frames' contents, by the sequence's animType: an index, or one with SRT or translation (from pokebw2's
+// lib/nnsys/include/nnsys/g2d.h; HeartGold's headers only have the index)
+enum {
+    NNS_G2D_ANIMELEMENT_INDEX,
+    NNS_G2D_ANIMELEMENT_INDEX_SRT,
+    NNS_G2D_ANIMELEMENT_INDEX_T,
+};
+
+typedef struct {
+    u16 index;
+    u16 rotZ;
+    fx32 sx;
+    fx32 sy;
+    s16 px;
+    s16 py;
+} NNSG2dAnimDataSRT;
+
+typedef struct {
+    u16 index;
+    u16 pad_;
+    s16 px;
+    s16 py;
+} NNSG2dAnimDataT;
+
+// A cell animation of a multi-cell that shares them: HeartGold's SharedCellAnim
+typedef struct {
+    NNSG2dCellAnimation cellAnim;
+    // Whether the current multi-cell has set it up yet
+    BOOL bInited;
+} NNSG2dMCCellAnimation;
+
+// Called for each node of a multi-cell instance with its cell animation; returning FALSE stops the traversal
+typedef BOOL (*NNSG2dMCTraverseNodeCallBack)(u32 param, const NNSG2dMultiCellHierarchyData *node,
+                                             NNSG2dCellAnimation *cellAnim, u16 nodeIdx);
+void NNS_G2dRestartMCAnimation(NNSG2dMultiCellAnimation *mcAnim);
+void NNS_G2dTraverseMCNodes(NNSG2dMultiCellInstance *instance, NNSG2dMCTraverseNodeCallBack callback, u32 param);
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_NNSYS_G2D_H
