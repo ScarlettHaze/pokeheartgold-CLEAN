@@ -12,6 +12,7 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_gf_overlay.h"
+#include "gfl/text/text_string_buffer.h"
 #include "hg_bridge.h"
 #include "pml/pml_chatot_voice.h"
 #include "pml/pml_trainer_tool.h"
@@ -23,6 +24,8 @@
 #include "system/net/net_comm_player_support.h"
 #include "system/player/player_my_status.h"
 #include "system/save_data/save_data_bag.h"
+#include "system/save_data/save_data_box.h"
+#include "pml/pml_pokemon_party.h"
 #include "system/save_data/save_data_high_link.h"
 #include "system/save_data/save_data_pokedex.h"
 #include "system/save_data/save_data_save_control.h"
@@ -45,17 +48,6 @@ BOOL Config_GetBattleScene(const Config *config) {
 
 BOOL Config_GetBattleStyle(const Config *config) {
     return config->battleStyle;
-}
-
-// pokebw2's system/ui/ui_text_speed.c
-#define TEXT_SPEED_MAX 5
-static const s8 sTextSpeedWaits[TEXT_SPEED_MAX] = { 3, 1, -2, -4, 6 };
-
-s32 TextSpeed_GetWait(u32 speed) {
-    if (speed >= TEXT_SPEED_MAX) {
-        speed = TEXT_SPEED_MAX - 1;
-    }
-    return sTextSpeedWaits[speed];
 }
 
 // The bag is HeartGold's Bag, and the Pokédex HeartGold's Pokedex. A battle with none (the headless test) changes
@@ -213,3 +205,19 @@ void BattleOverlay_UnloadDev(void) {
 // The ringtone system's DS lid callbacks: HeartGold has none to restore
 void RingtoneSystem_RestoreLidCallbacks(void) {
 }
+
+// pokebw2's system/player/player_my_status.c: a name in Black 2's characters, as the player's is
+void textCopy(const u16 *src, StringBuf *dest) {
+    GFL_StringBufLoadString(dest, src);
+}
+
+// The PC's boxes are HeartGold's: their names, and the Pokémon in them, come with the switch-over (stage 4)
+void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StringBuf *str) {
+    GFL_DebugAssertFail(__FILE__, __LINE__, "box names come with stage 4");
+}
+
+u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer) {
+    GFL_DebugAssertFail(__FILE__, __LINE__, "boxed Pokémon come with stage 4");
+    return 0;
+}
+

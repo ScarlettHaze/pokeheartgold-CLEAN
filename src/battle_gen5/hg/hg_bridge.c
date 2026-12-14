@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "battle_gen5/compat/hg_bridge.h"
+#include "battle_gen5/hg_charset.h"
 
 #include "error_handling.h"
 #include "constants/trainer_class.h"
@@ -8,6 +9,8 @@
 #include "bag.h"
 #include "heap.h"
 #include "math_util.h"
+#include "options.h"
+#include "player_data.h"
 #include "pokedex.h"
 #include "pm_string.h"
 #include "system.h"
@@ -32,6 +35,7 @@ HGB_CHECK(HGBMon3, HGB_MON_FATEFUL_ENCOUNTER == MON_DATA_FATEFUL_ENCOUNTER);
 HGB_CHECK(HGBMon4, HGB_MON_GENDER == MON_DATA_GENDER);
 HGB_CHECK(HGBMon5, HGB_MON_FORM == MON_DATA_FORM);
 HGB_CHECK(HGBMon6, HGB_MON_NICKNAME == MON_DATA_NICKNAME);
+HGB_CHECK(HGBMon6b, HGB_MON_NICKNAME_FLAT_COMPARE == MON_DATA_NICKNAME_FLAT_COMPARE);
 HGB_CHECK(HGBMon7, HGB_MON_NICKNAME_STRING == MON_DATA_NICKNAME_STRING);
 HGB_CHECK(HGBMon8, HGB_MON_NICKNAME_STRING_AND_FLAG == MON_DATA_NICKNAME_STRING_AND_FLAG);
 HGB_CHECK(HGBMon9, HGB_MON_MET_GAME == MON_DATA_MET_GAME);
@@ -140,13 +144,7 @@ u32 HGBridge_PartyGetCount(void *party) {
     return (u32)Party_GetCount(party);
 }
 
-void *HGBridge_StringNew(u32 size, u32 heapId) {
-    return String_New(size, (enum HeapID)heapId);
-}
 
-void HGBridge_StringFree(void *string) {
-    String_Delete(string);
-}
 
 u32 HGBridge_GetNewKeys(void) {
     return (u32)gSystem.newKeys;
@@ -262,20 +260,68 @@ u16 HGBridge_DexCountNationalOwned(void *pokedex) {
     return Pokedex_CountNationalDexOwned(pokedex);
 }
 
-void *HGBridge_StringDup(const void *string, u32 heapId) {
-    return String_Dup(string, (enum HeapID)heapId);
+
+
+
+
+#define UNICODE_QUESTION_MARK 0x003F
+#define HG_CHAR_QUESTION_MARK 0x01AC
+
+static u16 CharToUnicode(u16 c) {
+    if (c == EOS) {
+        return 0xFFFF;
+    }
+    if (c <= HG_CHARSET_LAST_CODE) {
+        return gHGCharsetToUnicode[c];
+    }
+    return UNICODE_QUESTION_MARK;
 }
 
-u16 *HGBridge_StringChars(const void *string) {
-    return String_cstr((String *)string);
+static u16 CharFromUnicode(u16 c) {
+    int low = 0;
+    int high = HG_CHARSET_NUM_UNICODE - 1;
+
+    if (c == 0xFFFF) {
+        return EOS;
+    }
+    while (low <= high) {
+        int mid = (low + high) / 2;
+
+        if (gHGCharsetFromUnicode[mid][0] < c) {
+            low = mid + 1;
+        } else if (gHGCharsetFromUnicode[mid][0] > c) {
+            high = mid - 1;
+        } else {
+            return gHGCharsetFromUnicode[mid][1];
+        }
+    }
+    return HG_CHAR_QUESTION_MARK;
 }
 
-u32 HGBridge_StringLength(const void *string) {
-    return String_GetLength((String *)string);
+void HGBridge_CharsToUnicode(const u16 *src, u16 *dest, u32 n) {
+    u32 i;
+
+    for (i = 0; i < n; i++) {
+        dest[i] = CharToUnicode(src[i]);
+        if (src[i] == EOS) {
+            break;
+        }
+    }
 }
 
-void HGBridge_StringSetChars(void *string, const u16 *chars, u32 n) {
-    CopyU16ArrayToStringN(string, chars, n);
+void HGBridge_CharsFromUnicode(const u16 *src, u16 *dest, u32 n) {
+    u32 i;
+
+    for (i = 0; i < n; i++) {
+        dest[i] = CharFromUnicode(src[i]);
+        if (src[i] == 0xFFFF) {
+            break;
+        }
+    }
+}
+
+u32 HGBridge_GetTextSpeed(void) {
+    return Options_GetTextSpeed(Save_PlayerData_GetOptionsAddr(SaveData_Get()));
 }
 
 u32 HGBridge_Random32(void) {

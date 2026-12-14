@@ -7,13 +7,19 @@ B2_BASEROM_SHA1 := e51e6dfb8678a3d19dcd2a10691b96a569ca0abb
 # Black 2's archives the ported code reads, by their path in Black 2's ROM. They go into HeartGold's file
 # system under b2/, where src/battle_gen5/bw2_arc_paths.c points the archive IDs.
 B2_ARCHIVES := \
+	a/0/0/2 \
 	a/0/1/6 \
 	a/0/1/7 \
 	a/0/1/8 \
 	a/0/1/9 \
 	a/0/2/1 \
+	a/0/2/3 \
 	a/0/2/4 \
 	a/1/6/9
+
+# Black 2's data doesn't fit in the 6.9 MB HeartGold's 1 Gbit card leaves free: a 2 Gbit card, which emulators and
+# flash carts take
+ROM_SIZE := 2G
 
 B2_FILES := $(addprefix files/b2/,$(B2_ARCHIVES))
 NITROFS_FILES += $(B2_FILES)

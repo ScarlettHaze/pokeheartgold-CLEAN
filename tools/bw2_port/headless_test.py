@@ -23,7 +23,7 @@ MAGIC = 0x4C483547
 STATUS = ["booting", "waiting", "running", "done", "failed"]
 LOG_KINDS = {1: "message", 2: "message_std", 3: "message_set", 4: "message_move", 5: "move_effect", 6: "damage",
              7: "hp", 8: "faint", 9: "switch_in", 10: "switch_out", 11: "ability", 12: "stat_up", 13: "stat_down",
-             14: "choice", 15: "result", 16: "assert", 17: "trainer_message"}
+             14: "choice", 15: "result", 16: "assert", 17: "trainer_message", 18: "text"}
 CHOICE = {"fight": 1, "switch": 2, "run": 3, "yes": 4, "no": 5, "forget_move": 6, "item": 7}
 CHOICE_MAX = 64
 LOG_WORDS = 6144
@@ -213,6 +213,8 @@ def describe(entry):
     if kind == "assert":
         name = b"".join(struct.pack("<I", w) for w in args).rstrip(b"\0").decode("ascii", "replace")
         return f"assert {name}:{ident}"
+    if kind == "text":
+        return f"text {ident} {decode_text(args)!r}"
     if kind == "result":
         return f"result {RESULTS[ident] if ident < len(RESULTS) else ident}"
     return f"{kind} {ident} {' '.join(str(a) for a in args)}".rstrip()
@@ -278,6 +280,29 @@ def run(emulator, base, name, scenario, show):
     for item in expect.get("items", []):
         if item not in items:
             problems.append(f"item {item} was not used (used: {items})")
+    problems += check_text(log)
+    return problems
+
+
+def decode_text(words):
+    chars = []
+    for word in words:
+        chars += [word & 0xFFFF, word >> 16]
+    return "".join(chr(c) for c in chars if c not in (0, 0xFFFF))
+
+
+def check_text(log):
+    """Every test checks the text of the player's lead: its species' name from Black 2's messages, and its nickname
+    from HeartGold, which is the species' name in capitals, before and after a round trip"""
+    texts = {e[1]: decode_text(e[2]) for e in log if e[0] == "text"}
+    if len(texts) != 3:
+        return [f"text checks missing: {texts}"]
+    name, nickname, rewritten = texts[0], texts[1], texts[2]
+    problems = []
+    if not name or name.upper() != nickname:
+        problems.append(f"species name {name!r} and HeartGold nickname {nickname!r} differ")
+    if rewritten != nickname:
+        problems.append(f"nickname {nickname!r} became {rewritten!r} after a round trip")
     return problems
 
 

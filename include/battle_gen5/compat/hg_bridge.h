@@ -33,6 +33,7 @@ void HGBridge_HeapResize(void *ptr, u32 size);
 #define HGB_MON_GENDER 111
 #define HGB_MON_FORM 112
 #define HGB_MON_NICKNAME 117
+#define HGB_MON_NICKNAME_FLAT_COMPARE 118
 #define HGB_MON_NICKNAME_STRING 119
 #define HGB_MON_NICKNAME_STRING_AND_FLAG 120
 #define HGB_MON_MET_GAME 122
@@ -101,14 +102,13 @@ BOOL HGBridge_DexIsCaught(void *pokedex, u16 species);
 void HGBridge_DexSetCaught(void *pokedex, void *mon);
 u16 HGBridge_DexCountNationalOwned(void *pokedex);
 
-// HeartGold's strings (pm_string.h): Black 2's StringBuf is HeartGold's String
-void *HGBridge_StringNew(u32 size, u32 heapId);
-void HGBridge_StringFree(void *string);
-void *HGBridge_StringDup(const void *string, u32 heapId);
-u16 *HGBridge_StringChars(const void *string);
-u32 HGBridge_StringLength(const void *string);
-// Copies n characters (to the terminator, 0xffff, if sooner)
-void HGBridge_StringSetChars(void *string, const u16 *chars, u32 n);
+// Text: Black 2's is Unicode, HeartGold's in its own character codes (charmap.txt). Both end with 0xffff. Each copies
+// to the terminator, which it copies too, or n characters if sooner; a character with no counterpart becomes '?'
+void HGBridge_CharsToUnicode(const u16 *src, u16 *dest, u32 n);
+void HGBridge_CharsFromUnicode(const u16 *src, u16 *dest, u32 n);
+
+// The player's text speed option: 0 slow, 1 mid, 2 fast
+u32 HGBridge_GetTextSpeed(void);
 
 // A 32-bit random number from HeartGold's generator, for seeds
 u32 HGBridge_Random32(void);

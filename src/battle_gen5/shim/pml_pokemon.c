@@ -9,7 +9,9 @@
 #include "gfl/archive/archive_arc_tool.h"
 #include "gen5_shim.h"
 #include "gfl/gfl_gf_standard.h"
+#include "gfl/text/text_string_buffer.h"
 #include "hg_bridge.h"
+#include "nitro/mi.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_personal.h"
@@ -109,6 +111,61 @@ static BOOL IsPointerField(u32 field) {
            field == PKM_PARAM_OT_NAME_RAW || field == PKM_PARAM_MAIL || field == PKM_PARAM_NICKNAME_KEEP_FLAG;
 }
 
+// Names: HeartGold keeps them in its own characters and Black 2's text is Unicode, so they are converted on their way
+// through. The fields without _RAW are a StringBuf, the others an array of NAME_CHARS characters
+#define NAME_CHARS 11 // A nickname's ten and the terminator; an OT name is shorter
+
+static BOOL IsNameField(u32 param) {
+    return param == PKM_PARAM_NICKNAME || param == PKM_PARAM_NICKNAME_RAW || param == PKM_PARAM_OT_NAME ||
+           param == PKM_PARAM_OT_NAME_RAW || param == PKM_PARAM_NICKNAME_KEEP_FLAG;
+}
+
+static BOOL IsOTName(u32 param) {
+    return param == PKM_PARAM_OT_NAME || param == PKM_PARAM_OT_NAME_RAW;
+}
+
+static BOOL IsRawName(u32 param) {
+    return param == PKM_PARAM_NICKNAME_RAW || param == PKM_PARAM_OT_NAME_RAW;
+}
+
+static u32 GetName(void *mon, u32 param, void *buffer) {
+    u16 hg[NAME_CHARS];
+    u16 unicode[NAME_CHARS];
+
+    MI_CpuFill16(hg, 0xFFFF, sizeof(hg));
+    MI_CpuFill16(unicode, 0xFFFF, sizeof(unicode));
+    HGBridge_MonGet(mon, IsOTName(param) ? HGB_MON_OT_NAME : HGB_MON_NICKNAME, hg);
+    HGBridge_CharsToUnicode(hg, unicode, NAME_CHARS - 1);
+    if (IsRawName(param)) {
+        MI_CpuCopy16(unicode, buffer, sizeof(unicode));
+    } else {
+        // To the terminator: a StringBuf keeps its length
+        GFL_StringBufLoadString(buffer, unicode);
+    }
+    if (param == PKM_PARAM_NICKNAME_KEEP_FLAG) {
+        return HGBridge_MonGet(mon, HGB_MON_HAS_NICKNAME, NULL);
+    }
+    return 0;
+}
+
+static void SetName(void *mon, u32 param, const void *value) {
+    u16 hg[NAME_CHARS];
+    const u16 *unicode = IsRawName(param) ? value : GFL_StringBufGetStringPtr(value);
+    u32 field;
+
+    MI_CpuFill16(hg, 0xFFFF, sizeof(hg));
+    HGBridge_CharsFromUnicode(unicode, hg, NAME_CHARS - 1);
+    if (IsOTName(param)) {
+        field = HGB_MON_OT_NAME;
+    } else if (param == PKM_PARAM_NICKNAME_KEEP_FLAG) {
+        // Sets whether it is nicknamed too, by comparing it with the species' name
+        field = HGB_MON_NICKNAME_FLAT_COMPARE;
+    } else {
+        field = HGB_MON_NICKNAME;
+    }
+    HGBridge_MonSet(mon, field, hg);
+}
+
 // Personal data: the species read last
 static struct {
     u16 species;
@@ -159,6 +216,9 @@ u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
         return PML_PersonalGetParamSingle(species, form, param == PKM_PARAM_TYPE1 ? PERSONAL_TYPE_1 : PERSONAL_TYPE_2);
     }
     }
+    if (IsNameField(param)) {
+        return GetName(mon, param, buffer);
+    }
     field = MapField(param);
     if (field == NO_FIELD) {
         GFL_DebugAssertFail("pml_pokemon.c", __LINE__, "no such field in HeartGold");
@@ -168,7 +228,13 @@ u32 PokemonParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
 }
 
 void PokemonParty_SetParam(PartyPkm *pkm, PkmField param, u32 value) {
-    u32 field = MapField(param);
+    u32 field;
+
+    if (IsNameField(param)) {
+        SetName(pkm, param, (const void *)value);
+        return;
+    }
+    field = MapField(param);
 
     if (field == NO_FIELD) {
         // Black 2's fields that HeartGold doesn't keep: the nature follows the PID, and the rest has no use here

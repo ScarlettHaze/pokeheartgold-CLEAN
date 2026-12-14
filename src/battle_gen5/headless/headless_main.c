@@ -12,6 +12,8 @@
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_proc_system.h"
 #include "gfl/text/text_string_buffer.h"
+#include "gfl/text/text_message_data.h"
+#include "pml/pml_species_names.h"
 #include "hg_bridge.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/battle/battle_setup.h"
@@ -38,8 +40,8 @@ static struct {
     u32 state;
 } sTest;
 
-// The player's name, "TEST" in HeartGold's characters
-static const u16 sPlayerName[8] = { 0x012E, 0x011F, 0x012D, 0x012E, 0xFFFF };
+// The player's name, "TEST" (Black 2's text is Unicode)
+static const u16 sPlayerName[8] = { 0x0054, 0x0045, 0x0053, 0x0054, 0xFFFF };
 
 static void SetMonParam(PartyPkm *mon, u32 field, u32 value) {
     PokemonParty_SetParam(mon, (PkmField)field, value);
@@ -76,6 +78,45 @@ static PokemonParty *CreateParty(const Gen5HeadlessSide *side) {
     return party;
 }
 
+#define TEXT_LOG_WORDS 8
+
+static void LogText(u32 id, const StringBuf *stringBuffer) {
+    const u16 *chars = GFL_StringBufGetStringPtr(stringBuffer);
+    u32 words[TEXT_LOG_WORDS];
+    u32 n = GFL_StringBufGetCharCount(stringBuffer);
+    u32 i;
+
+    if (n > TEXT_LOG_WORDS * 2) {
+        n = TEXT_LOG_WORDS * 2;
+    }
+    for (i = 0; i < TEXT_LOG_WORDS; i++) {
+        words[i] = 0;
+    }
+    for (i = 0; i < n; i++) {
+        words[i / 2] |= (u32)chars[i] << (16 * (i % 2));
+    }
+    Gen5Headless_Log(GEN5_LOG_TEXT, id, (n + 1) / 2, words);
+}
+
+// Black 2's text, and HeartGold's names converted to it: the lead's species name and nickname, and the nickname again
+// after a round trip back to HeartGold's characters
+static void CheckText(PokemonParty *party) {
+    PartyPkm *mon = PokemonParty_GetPkm(party, 0);
+    StringBuf *name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident,
+                                                         PokemonParty_GetParam(mon, PKM_PARAM_SPECIES, NULL));
+    StringBuf *nickname = GFL_StringBufCreate(16, HEAPID_USER);
+
+    LogText(GEN5_TEXT_SPECIES_NAME, name);
+    PokemonParty_GetParam(mon, PKM_PARAM_NICKNAME, nickname);
+    LogText(GEN5_TEXT_NICKNAME, nickname);
+    PokemonParty_SetParam(mon, PKM_PARAM_NICKNAME, (u32)nickname);
+    GFL_StringBufClear(nickname);
+    PokemonParty_GetParam(mon, PKM_PARAM_NICKNAME, nickname);
+    LogText(GEN5_TEXT_NICKNAME_REWRITTEN, nickname);
+    GFL_StringBufFree(nickname);
+    GFL_StringBufFree(name);
+}
+
 void Gen5Headless_Begin(void) {
     const Gen5HeadlessScenario *scenario = &gGen5Headless.scenario;
     BattleSetup *setup = &sTest.setup;
@@ -83,6 +124,7 @@ void Gen5Headless_Begin(void) {
 
     Gen5Shim_ArcInit();
     PML_PersonalInit(HEAPID_USER);
+    PML_SpeciesNamesResidentInit(HEAPID_USER);
     Gen5Shim_SeedRandom(scenario->seed);
 
     sTest.player.id = 0x12345678;
@@ -102,6 +144,7 @@ void Gen5Headless_Begin(void) {
     setup->netClientMask = 0xffff;
     setup->party[0] = CreateParty(&scenario->sides[0]);
     setup->party[1] = CreateParty(&scenario->sides[1]);
+    CheckText(setup->party[0]);
     setup->playerInfo[0] = &sTest.player;
     setup->config = &sTest.config;
     setup->badgeCount = 8;

@@ -13,16 +13,6 @@
 #include "hg_bridge.h"
 #include "system/game/game_rtc.h"
 
-// A StringBuf is HeartGold's String: nicknames come from HeartGold's Pokémon as one (pml_pokemon.c). Its characters
-// are HeartGold's until the text is ported (stage 3).
-StringBuf *GFL_StringBufCreate(u32 size, HeapID heapId) {
-    return HGBridge_StringNew(size, Gen5Shim_MapHeap(heapId));
-}
-
-void GFL_StringBufFree(StringBuf *stringBuffer) {
-    HGBridge_StringFree(stringBuffer);
-}
-
 s32 GFL_STD_MemCmp(const void *a, const void *b, u32 size) {
     const u8 *pa = a;
     const u8 *pb = b;
@@ -136,26 +126,6 @@ static const u8 sDayPart[4][24] = {
 
 u16 GetDayPeriod(int season, u32 hour) {
     return sDayPart[season][hour];
-}
-
-StringBuf *GFL_StringBufClone(const StringBuf *stringBuffer, HeapID heapId) {
-    return HGBridge_StringDup(stringBuffer, Gen5Shim_MapHeap(heapId));
-}
-
-const u16 *GFL_StringBufGetStringPtr(const StringBuf *stringBuffer) {
-    return HGBridge_StringChars(stringBuffer);
-}
-
-u16 GFL_StringBufGetTerminator(void) {
-    return 0xffff;
-}
-
-u32 GFL_StringBufGetCharCount(const StringBuf *stringBuffer) {
-    return HGBridge_StringLength(stringBuffer);
-}
-
-void GFL_StringBufCopyString(StringBuf *dest, const u16 *str, u32 length) {
-    HGBridge_StringSetChars(dest, str, length);
 }
 
 StringBuf *copyTrainerNameToNewStringBuffer(const u16 *name, u32 heapId) {

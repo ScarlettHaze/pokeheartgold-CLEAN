@@ -202,3 +202,9 @@ void BattleNet_StartTiming(u8 id) {
 void GFL_NetSetBG1Offset(int x, int y) {
 #pragma unused(x, y)
 }
+
+// How many machines are linked: none
+int GFL_NetGetNegotiatedCount(void) {
+    return 0;
+}
+
