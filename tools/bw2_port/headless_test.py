@@ -24,7 +24,7 @@ STATUS = ["booting", "waiting", "running", "done", "failed"]
 LOG_KINDS = {1: "message", 2: "message_std", 3: "message_set", 4: "message_move", 5: "move_effect", 6: "damage",
              7: "hp", 8: "faint", 9: "switch_in", 10: "switch_out", 11: "ability", 12: "stat_up", 13: "stat_down",
              14: "choice", 15: "result", 16: "assert", 17: "trainer_message"}
-CHOICE = {"fight": 1, "switch": 2, "run": 3, "yes": 4, "no": 5, "forget_move": 6}
+CHOICE = {"fight": 1, "switch": 2, "run": 3, "yes": 4, "no": 5, "forget_move": 6, "item": 7}
 CHOICE_MAX = 64
 LOG_WORDS = 6144
 MON_FORMAT = "<HBB4HHHI6B6B"  # Gen5HeadlessMon, 32 bytes
@@ -46,7 +46,18 @@ def mon(species, level, moves, item=0, ability=0, personality=0, ivs=(31,) * 6, 
                 personality=personality, ivs=ivs, evs=evs, form=form)
 
 
-# Species, moves and items are national numbers, the same in both games for these
+def fight(slot, target=0):
+    """A move from its slot (0-3), at a position (in doubles: 1 and 3 are the foe's, 0 and 2 the player's)"""
+    return ("fight", slot | target << 4)
+
+
+def use_item(item, party_slot=0):
+    """An item from the bag, on a Pokémon of the player's party (a ball needs none)"""
+    return ("item", item | party_slot << 12)
+
+
+# Species, moves and items are national numbers, the same in both games for these. Items: 1 Master Ball,
+# 4 Poké Ball, 57 X Attack, 155 Oran Berry
 SCENARIOS = {
     # Charizard's Flamethrower knocks out a level 5 Bulbasaur on the first turn
     "wild_single": dict(
@@ -65,6 +76,68 @@ SCENARIOS = {
         foe=[mon(3, 40, [22, 75, 79, 74]), mon(65, 40, [94, 60, 105, 50])],
         choices=[("fight", 0)] * 20,
         expect=dict(result_in=["victory", "defeat"]),
+    ),
+    # A double battle against a trainer: Charizard (faster) burns down Oddish on the right, then Blastoise's Surf,
+    # which hits both foes and its ally, knocks out Bulbasaur
+    "trainer_double": dict(
+        seed=3,
+        style=1,
+        trainer=dict(trainer_class=3, ai_flags=0x7),
+        player=[mon(9, 50, [57]), mon(6, 50, [53])],
+        foe=[mon(1, 10, [33]), mon(43, 10, [71])],
+        choices=[fight(0), fight(0, 3)] * 4,
+        expect=dict(result="victory", moves=[53, 57], faints=[1, 3]),
+    ),
+    # The player switches out on the first turn: Charizard (party slot 1) comes in for Pikachu and wins
+    "switch_out": dict(
+        seed=4,
+        player=[mon(25, 5, [84]), mon(6, 50, [53])],
+        foe=[mon(19, 3, [33])],
+        choices=[("switch", 1)] + [fight(0)] * 4,
+        expect=dict(result="victory", moves=[53], faints=[1], switch_ins=[1]),
+    ),
+    # Charizard (faster) knocks out Magikarp; the player then sends in party slot 2 (Blastoise) rather than the
+    # first one able (Pidgey), and Blastoise wins
+    "switch_after_faint": dict(
+        seed=5,
+        trainer=dict(trainer_class=3, ai_flags=0x7),
+        player=[mon(129, 5, [150]), mon(16, 5, [33]), mon(9, 60, [57])],
+        foe=[mon(6, 30, [53])],
+        choices=[fight(0), ("switch", 2)] + [fight(0)] * 4,
+        expect=dict(result="victory", moves=[53, 57], faints=[0, 1], switch_ins=[2]),
+    ),
+    # A held item: Pidgey (31 HP) holds an Oran Berry. Seismic Toss does 12: 31, 19, 7 and the berry heals 10 to 17,
+    # 5, then out. Without the berry it would take three throws, with it four
+    "held_oran_berry": dict(
+        seed=6,
+        player=[mon(6, 12, [69])],
+        foe=[mon(16, 10, [33], item=155)],
+        choices=[fight(0)] * 8,
+        expect=dict(result="victory", faints=[1], move_counts={69: 4}),
+    ),
+    # A bag item: an X Attack on Charizard (party slot 0) raises its Attack, then Charizard wins
+    "bag_x_attack": dict(
+        seed=7,
+        player=[mon(6, 50, [53])],
+        foe=[mon(19, 3, [33])],
+        choices=[use_item(57, 0)] + [fight(0)] * 4,
+        expect=dict(result="victory", items=[57], stat_up_messages=[0], moves=[53]),
+    ),
+    # Catching: a Master Ball always catches
+    "catch_master_ball": dict(
+        seed=8,
+        player=[mon(6, 50, [53])],
+        foe=[mon(10, 3, [33])],
+        choices=[use_item(1)],
+        expect=dict(result="capture"),
+    ),
+    # Catching with Poké Balls: Caterpie (catch rate 255) at full HP takes a few throws with this seed
+    "catch_poke_ball": dict(
+        seed=9,
+        player=[mon(6, 50, [53])],
+        foe=[mon(10, 2, [33])],
+        choices=[use_item(4)] * 20,
+        expect=dict(result="capture"),
     ),
 }
 
@@ -179,10 +252,32 @@ def run(emulator, base, name, scenario, show):
     for move in expect.get("moves", []):
         if move not in used:
             problems.append(f"move {move} was not used (used: {used})")
+    for move, count in expect.get("move_counts", {}).items():
+        if used.count(move) != count:
+            problems.append(f"move {move} was used {used.count(move)} times, expected {count}")
     fainted = [e[1] for e in log if e[0] == "faint"]
     for pos in expect.get("faints", []):
         if pos not in fainted:
             problems.append(f"position {pos} did not faint (fainted: {fainted})")
+    # The player's Pokémon IDs are their slots in the party as given
+    switched = [e[2][2] for e in log if e[0] == "switch_in" and e[1] in (0, 2) and len(e[2]) > 2]
+    for slot in expect.get("switch_ins", []):
+        if slot not in switched:
+            problems.append(f"party slot {slot} was not sent in (sent in: {switched})")
+    raised = [e[1] for e in log if e[0] == "stat_up"]
+    for pos in expect.get("stat_ups", []):
+        if pos not in raised:
+            problems.append(f"position {pos} had no stat raised (raised: {raised})")
+    # Set message 27: "<Pokémon>'s <stat> rose!", with the Pokémon's ID first; the stat-rise effect shows only for moves
+    raised_mons = [e[2][0] for e in log if e[0] == "message_set" and e[1] == 27 and e[2]]
+    for mon_id in expect.get("stat_up_messages", []):
+        if mon_id not in raised_mons:
+            problems.append(f"Pokémon {mon_id} had no stat raised (raised: {raised_mons})")
+    # Standard message 33: "<player> used <item>!", with the item second
+    items = [e[2][1] for e in log if e[0] == "message_std" and e[1] == 33 and len(e[2]) > 1]
+    for item in expect.get("items", []):
+        if item not in items:
+            problems.append(f"item {item} was not used (used: {items})")
     return problems
 
 

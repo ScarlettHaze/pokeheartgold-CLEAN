@@ -296,7 +296,7 @@ These need an answer before the stages they gate:
      - Prize money (trainer `MONEY`) and the Hidden Ability flag come with stage 4 and decision 2.
      - `StringBuf` holds HeartGold's characters, so the adapter in stage 4 fills `PlayerInfo.name` with them too.
      - Rules code that compares against BW2's trainer classes (e.g. the champion) is adapted in stage 2.
-2. **The rules, headless. Runs: both test battles pass. Not yet compared with BW2.**
+2. **The rules, headless. Runs: all nine test battles pass. Not yet compared with BW2.**
    - Vendored: the server, handlers, AI, records, `BattleMain`, battle record, action/field/event/condition code,
      the position and Pokémon selectors, and the client with its adapter. They link with no undefined symbol.
      `OVY_GEN5_BATTLE` is about 268 KiB of code and data, plus 39 KiB of BSS.
@@ -323,16 +323,25 @@ These need an answer before the stages they gate:
        trainer class and AI flags, seed, scripted choices. It builds BW2's `BattleSetup`, runs `BattleMain`'s proc
        to the end, then logs the result.
      - `tools/bw2_port/headless_test.py` drives it in DeSmuME (py-desmume, with SDL's dummy drivers), one process
-       per scenario: it writes the scenario, runs it and checks the log. Both scenarios pass:
-       - a wild single battle: Flamethrower knocks Bulbasaur out, then EXP and victory;
-       - a trainer battle with the AI (flags 0x7): the AI's Venusaur uses Sleep Powder, Razor Leaf, Growth and
-         Leech Seed, and beats both of the player's Pokémon.
+       per scenario: it writes the scenario, runs it and checks the log. The scenarios, all passing:
+       - `wild_single`: Flamethrower knocks Bulbasaur out, then EXP and victory.
+       - `trainer_single_ai`: a trainer battle with the AI (flags 0x7). The AI's Venusaur uses Sleep Powder,
+         Razor Leaf, Growth and Leech Seed, and beats both of the player's Pokémon.
+       - `trainer_double`: a double battle with a chosen target. Surf hits both foes and the player's own
+         Charizard, with Gen V's type matchups.
+       - `switch_out` (switching on the first turn) and `switch_after_faint` (choosing which Pokémon replaces a
+         fainted one).
+       - `held_oran_berry`: a held berry heals its holder, so it takes four fixed-damage hits instead of three.
+       - `bag_x_attack`: an item from the bag.
+       - `catch_master_ball` and `catch_poke_ball`: captures; the Poké Ball catches on the sixth throw.
+     - Choices: fight (move slot and target), switch, run, yes/no, forget a move, and an item from the bag with
+       the party slot it is used on.
      - While the test runs, A counts as pressed every frame, for the battle's own waits for a button (leaving the
        battle, the level-up windows).
      - Asserts in BW2 code are logged with their file and line before HeartGold's assert runs.
    - Left to do:
      - Compare logs with the same battles in BW2.
-     - More scenarios: doubles, switching, items, catching, level-up and move learning.
+     - More scenarios: level-up and move learning, weather, abilities, triples and rotations.
      - Prize money is 0: HeartGold's table is in its own battle overlay (stage 4).
      - The player's side is scripted only; an AI-controlled player isn't supported.
      - Scenarios give BW2 trainer classes; mapping HeartGold's comes with stage 4.

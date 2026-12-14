@@ -49,7 +49,10 @@ enum {
     GEN5_CHOICE_YES, // a yes/no question (for instance, to switch after a faint)
     GEN5_CHOICE_NO,
     GEN5_CHOICE_FORGET_MOVE, // param: the slot to forget, 4 to not learn the new move
+    GEN5_CHOICE_ITEM, // param: an item from the bag (bits 0-11), and the party slot it is used on << 12
 };
+#define GEN5_CHOICE_ITEM_ID(param) ((param) & 0xfff)
+#define GEN5_CHOICE_ITEM_TARGET(param) ((param) >> 12)
 #define GEN5_CHOICE(kind, param) (((u32)(kind) << 16) | (u16)(param))
 #define GEN5_HEADLESS_CHOICE_MAX 64
 
@@ -73,7 +76,7 @@ enum {
     GEN5_LOG_DAMAGE, // id: move; arguments: position, effectiveness
     GEN5_LOG_HP, // id: position; arguments: its HP after the change
     GEN5_LOG_FAINT, // id: position
-    GEN5_LOG_SWITCH_IN, // id: position; arguments: client, party slot
+    GEN5_LOG_SWITCH_IN, // id: position; arguments: client, party slot (once in, the lead's), the Pokémon's ID
     GEN5_LOG_SWITCH_OUT, // id: position
     GEN5_LOG_ABILITY, // id: position
     GEN5_LOG_STAT_UP, // id: position

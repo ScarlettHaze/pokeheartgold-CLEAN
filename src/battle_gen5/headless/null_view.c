@@ -145,8 +145,11 @@ u8 BattleViewCore_GetItemCost(BattleViewCore *core) {
     return 0;
 }
 
+// The bag: the item choice that chose it, or none (back to the commands, which take the next choice)
 u16 BattleViewCore_GetSelectedItem(BattleViewCore *core) {
-    return 0;
+    NullView *view = (NullView *)core;
+
+    return view->choice >> 16 == GEN5_CHOICE_ITEM ? GEN5_CHOICE_ITEM_ID((u16)view->choice) : 0;
 }
 
 u8 BattleViewCore_GetSelectedMoveSlot(BattleViewCore *core) {
@@ -154,7 +157,9 @@ u8 BattleViewCore_GetSelectedMoveSlot(BattleViewCore *core) {
 }
 
 u8 BattleViewCore_GetSelectedPartyIndex(BattleViewCore *core) {
-    return 0;
+    NullView *view = (NullView *)core;
+
+    return view->choice >> 16 == GEN5_CHOICE_ITEM ? GEN5_CHOICE_ITEM_TARGET((u16)view->choice) : 0;
 }
 
 u32 BattleViewCore_GetTypeMask(BattleViewCore *core) {
@@ -314,6 +319,9 @@ void BattleViewCore_StartCommandSelect(BattleViewCore *core, BattleMon *mon, u32
     case GEN5_CHOICE_RUN:
         view->command = BATTLE_VIEW_COMMAND_RUN;
         break;
+    case GEN5_CHOICE_ITEM:
+        view->command = BATTLE_VIEW_COMMAND_BAG;
+        break;
     default:
         view->command = BATTLE_VIEW_COMMAND_FIGHT;
         break;
@@ -457,7 +465,14 @@ void BattleViewCore_StartSwapPokemon(BattleViewCore *core, u8 clientId, u8 viewP
 }
 
 void BattleViewCore_StartSwitchIn(BattleViewCore *core, u8 pos, u8 clientId, u8 slot) {
-    Gen5Headless_Log2(GEN5_LOG_SWITCH_IN, pos, clientId, slot);
+    NullView *view = (NullView *)core;
+    BattleMon *mon = PokemonCon_GetPositionMon(view->pokemonCon, pos);
+    u32 args[3];
+
+    args[0] = clientId;
+    args[1] = slot;
+    args[2] = mon != NULL ? GetMonID(mon) : 0xff;
+    Gen5Headless_Log(GEN5_LOG_SWITCH_IN, pos, 3, args);
 }
 
 void BattleViewCore_StartSwitchOut(BattleViewCore *core, u8 pos, u16 effect) {
