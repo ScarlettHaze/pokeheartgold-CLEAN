@@ -4,6 +4,7 @@
 #include "types.h"
 #include "battle/client/client_net.h"
 #include "gfl/gfl_gf_standard.h"
+#include "gfl/net/net_gfl_net.h"
 
 BOOL BattleNet_AreChattersReceived(void) {
     GFL_DebugAssertFail(__FILE__, __LINE__, "link battles come in stage 5");
@@ -197,3 +198,7 @@ void BattleNet_StartTiming(u8 id) {
     GFL_DebugAssertFail(__FILE__, __LINE__, "link battles come in stage 5");
 }
 
+// Where the BG system shows the wireless signal icon on BG1. Black 2's net library keeps it; there is no net here
+void GFL_NetSetBG1Offset(int x, int y) {
+#pragma unused(x, y)
+}

@@ -347,8 +347,55 @@ These need an answer before the stages they gate:
      - Scenarios give BW2 trainer classes; mapping HeartGold's comes with stage 4.
      - The null view's `BattleViewEffect_GetAbility` returns 0.
      - HeartGold's NitroSystem predates BW2's: its OAM manager lacks `spriteZoffsetStep` (stage 3).
-3. **The look.** Bring cell actors, G3D, particles, MCSS, the print system and the UI kit. Port the view, move
-   effects and touch menus, then the client between server and view. Sound through the ID table. Data from BW2.
+3. **The look. In progress.** Bring cell actors, G3D, particles, MCSS, the print system and the UI kit. Port the
+   view, move effects and touch menus, then the client between server and view. Sound through the ID table. Data
+   from BW2.
+   - **Size.** From pokebw2's delinks (Black 2's own sizes), what stage 3 brings:
+
+     | Part | Files | Code | Data |
+     | --- | --- | --- | --- |
+     | View (`src/battle/view`) | 14 | 86 KiB | 7 KiB |
+     | Move effects (`src/move_effect`) | 2 | 31 KiB | 1 KiB |
+     | Touch menus (`src/battle/select`, the rest) | 17 | 56 KiB | 7 KiB |
+     | GFL graphics (BG system, BMP windows, cell actors, fades, VRAM manager) | 9 | 30 KiB | 1 KiB |
+     | GFL G3D and particles | 8 | 15 KiB | 1 KiB |
+     | GFL text | 5 | 3 KiB | 3 KiB |
+     | UI kit (`src/system/ui`: print system, fonts, word sets, windows, gauges) | 32 | 47 KiB | 2 KiB |
+     | MCSS, icons, Pokémon graphics | 4 | 14 KiB | 2 KiB |
+
+     About 281 KiB of code and 23 KiB of data, an overestimate (`src/battle/select` also holds other apps'
+     menus). Sound is shimmed onto HeartGold's instead (BW2's is 19 KiB, plus its 630 KiB sound heap).
+   - **Memory.** `OVY_GEN5_BATTLE` now spans `0x021E5900`–`0x02233020` (310 KiB with BSS). With stage 3 it ends
+     near `0x0227F000`, 66 KiB past OVY_12's end (`0x0226EC80`). The heap arena starts after the highest overlay,
+     so it shrinks by as much; HeartGold's fixed heaps leave about 143 KiB of it unused, so it fits with about
+     77 KiB to spare. If it runs short: split the touch menus into an overlay of their own.
+   - **Particles: no new library.** Black 2's battle particle files (`a/0/0/6`, 739 files) and HeartGold's are both
+     SPL version `12_1`, and the structs have the same sizes in both libraries (emitter `0x9C`, manager `0x4C`,
+     particle `0x44`, compiled with each game's headers). pokebw2 renamed Nintendo's functions (`SPLManager_New`
+     for `SPL_Init`, `SPLBehavior_ApplyGravity` for `spl_calc_gravity`...): a shim maps the 18 names onto
+     HeartGold's SPL.
+   - **NitroSystem and NitroSDK.** The view's code calls 540 SDK and NitroSystem names. 19 are functions
+     HeartGold's NitroSystem doesn't have (multi-cell animation control, G3D render objects, the geometry
+     buffer, `NNS_G3dGlbFlush(W)VP`, `NNS_G3dWorldPosToScrPos`, two track modulation setters). They come from
+     pokebw2's decompiled NitroSystem (`lib/nnsys`). The other 70 are SDK inlines and constants that HeartGold's
+     trimmed headers leave out: compat headers add them, as in stage 2.
+   - **Text.** BW2's battle text uses BW2's font, control codes and UTF-16 characters, so the print system, font
+     and word sets come from BW2 with BW2's messages. Names from HeartGold (nicknames, the player's and trainers'
+     names) are converted from HeartGold's character table at the bridge.
+   - **Order:**
+     - 3a. GFL graphics and G3D: compile and link. **Done.** The 16 files of `gfl/g3d` and `gfl/graphics`, with
+       `gfl/heap/heap_area_manager.c`, `gfl/gfl_calculation_tool.c` and `gfl/archive/archive_arc_util.c`, link in
+       `OVY_GEN5_BATTLE` (about 60 KiB with bss). The NitroSystem and SDK functions they need and HeartGold lacks
+       are in `src/battle_gen5/nnsys`, written against HeartGold's own decompiled NitroSystem
+       (`include/battle_gen5/nnsys_extra.h` lists them): the multi-cell and cell animation setters, the fast
+       transfer OAM manager, `NNS_G2dBeginRenderingEx` and `NNS_G2dDrawCell`, `NNS_G3dGlbFlush(W)VP`, the render
+       object allocator and the geometry buffer, `FX_MulFunc`, `G3_MultTransMtx33` and `MTX_FrustumW`. HeartGold
+       has no DTCM heap, so the geometry command buffer BW2 keeps in DTCM comes from the view's heap in main RAM.
+     - 3b. Particles (the SPL shim), the rest of the missing NitroSystem functions, MCSS, the UI kit and print
+       system.
+     - 3c. The view, move effects and touch menus, replacing the null view.
+     - 3d. BW2's archives in the ROM, the sound ID table, and screenshots of a real battle from the headless
+       scenarios.
 4. **Switch HeartGold over.** The `BattleSetup` adapter and `gOverlayTemplate_BattleGen5`. Wild, trainer, double,
    Safari Zone and Bug Contest battles, the catching tutorial, then the Frontier. HeartGold's battle backgrounds and
    terrains map to BW2's `BattleFieldEnv`.

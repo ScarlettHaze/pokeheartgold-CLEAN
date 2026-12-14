@@ -20,6 +20,9 @@ void HGBridge_HeapFree(void *ptr);
 BOOL HGBridge_HeapCreate(u32 parentHeapId, u32 heapId, u32 size);
 void HGBridge_HeapDestroy(u32 heapId);
 u32 HGBridge_HeapGetFreeSize(u32 heapId);
+// allocator is an NNSFndAllocator, which both worlds define
+void HGBridge_HeapInitAllocator(void *allocator, u32 heapId, int alignment);
+void HGBridge_HeapResize(void *ptr, u32 size);
 
 // HeartGold's Pokémon fields (constants/pokemon.h, MON_DATA_*) that Black 2's map to. Below HGB_MON_IS_EGG, the
 // two games number their fields the same.

@@ -92,6 +92,14 @@ u32 HGBridge_HeapGetFreeSize(u32 heapId) {
     return HeapExp_FndGetTotalFreeSize((enum HeapID)heapId);
 }
 
+void HGBridge_HeapInitAllocator(void *allocator, u32 heapId, int alignment) {
+    HeapExp_FndInitAllocator(allocator, (enum HeapID)heapId, alignment);
+}
+
+void HGBridge_HeapResize(void *ptr, u32 size) {
+    Heap_Realloc(ptr, size);
+}
+
 void HGBridge_AssertFail(void) {
     GF_AssertFail();
 }

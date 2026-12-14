@@ -59,3 +59,23 @@ include/system/join_avenue/join_avenue_data.h
 include/pml/pml_evolution.h
 include/pml/pml_trainer_tool.h
 include/system/save_data/save_data_high_link.h
+# stage 3a: GFL graphics and G3D
+src/gfl/g3d/g3d_billboard.c
+src/gfl/g3d/g3d_billboard_actor.c
+src/gfl/g3d/g3d_camera.c
+src/gfl/g3d/g3d_double_3d_display.c
+src/gfl/g3d/g3d_light.c
+src/gfl/g3d/g3d_system.c
+src/gfl/g3d/g3d_util.c
+src/gfl/graphics/graphics_bg_system.c
+src/gfl/graphics/graphics_bmp.c
+src/gfl/graphics/graphics_bmp_window.c
+src/gfl/graphics/graphics_cell_actor.c
+src/gfl/graphics/graphics_cell_actor_itcm.c
+src/gfl/graphics/graphics_dma_vblank.c
+src/gfl/graphics/graphics_fade.c
+src/gfl/graphics/graphics_gx_layers.c
+src/gfl/graphics/graphics_vram_manager.c
+src/gfl/heap/heap_area_manager.c
+src/gfl/gfl_calculation_tool.c
+src/gfl/archive/archive_arc_util.c
