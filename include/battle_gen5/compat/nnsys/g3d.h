@@ -69,4 +69,7 @@ BOOL NNS_G3dGeIsBufferExist(void);
 NNSG3dGeBuffer *NNS_G3dGeReleaseBuffer(void);
 void NNS_G3dGeSetBuffer(NNSG3dGeBuffer *buffer);
 
+// Where a point of the world is on the screen (src/battle_gen5/nnsys/nnsys_g3d.c): 0 if within the viewport, or -1
+int NNS_G3dWorldPosToScrPos(const VecFx32 *world, int *x, int *y);
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_NNSYS_G3D_H

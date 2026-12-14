@@ -88,3 +88,84 @@ void MTX_Copy33To44_(const MtxFx33 *src, MtxFx44 *dst) {
     dst->m[3][2] = 0;
     dst->m[3][3] = FX32_ONE;
 }
+
+// From pokebw2's lib/nitro/src/fx (stage 3c): fx_mtx22.c's MTX_Scale22_ (assembly there, C here), fx_mtx33.c's
+// MTX_RotAxis33 for fx_mtx43.c's MTX_RotAxis43, and FX_AcosIdx, a binary search of the cosines in FX_SinCosTable_
+void MTX_Scale22_(MtxFx22 *mtx, fx32 x, fx32 y) {
+    mtx->_00 = x;
+    mtx->_01 = 0;
+    mtx->_10 = 0;
+    mtx->_11 = y;
+}
+
+static void MTX_RotAxis33(MtxFx33 *mtx, const VecFx32 *axis, fx32 sin, fx32 cos) {
+    fx64 omc = FX32_ONE - cos;
+    fx64 x = axis->x;
+    fx64 y = axis->y;
+    fx64 z = axis->z;
+    fx32 axisTerm;
+    fx32 sinTerm;
+
+    axisTerm = (fx32)((x * x * omc) >> 24);
+    mtx->m[0][0] = axisTerm + cos;
+    axisTerm = (fx32)((y * y * omc) >> 24);
+    mtx->m[1][1] = axisTerm + cos;
+    axisTerm = (fx32)((z * z * omc) >> 24);
+    mtx->m[2][2] = axisTerm + cos;
+    axisTerm = (fx32)((omc * x * y) >> 24);
+    sinTerm = (fx32)(((fx64)sin * z) >> FX32_SHIFT);
+    mtx->m[0][1] = axisTerm + sinTerm;
+    mtx->m[1][0] = axisTerm - sinTerm;
+    axisTerm = (fx32)((omc * x * z) >> 24);
+    sinTerm = (fx32)(((fx64)sin * y) >> FX32_SHIFT);
+    mtx->m[0][2] = axisTerm - sinTerm;
+    mtx->m[2][0] = axisTerm + sinTerm;
+    axisTerm = (fx32)((omc * y * z) >> 24);
+    sinTerm = (fx32)(((fx64)sin * x) >> FX32_SHIFT);
+    mtx->m[1][2] = axisTerm + sinTerm;
+    mtx->m[2][1] = axisTerm - sinTerm;
+}
+
+void MTX_RotAxis43(MtxFx43 *mtx, const VecFx32 *axis, fx32 sin, fx32 cos) {
+    MtxFx33 rot;
+    int i;
+    int j;
+
+    MTX_RotAxis33(&rot, axis, sin, cos);
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            mtx->m[i][j] = rot.m[i][j];
+        }
+    }
+    mtx->_30 = 0;
+    mtx->_31 = 0;
+    mtx->_32 = 0;
+}
+
+u16 FX_AcosIdx(fx32 x) {
+    int lo;
+    int hi;
+    int mid = 0;
+    fx16 key;
+
+    if (x >= 0) {
+        lo = 0;
+        hi = 1 << 10;
+    } else {
+        lo = 1 << 10;
+        hi = lo * 2;
+    }
+    key = (fx16)x;
+    while (lo <= hi) {
+        mid = (lo + hi) / 2;
+        if (key == FX_SinCosTable_[mid * 2 + 1]) {
+            break;
+        }
+        if (FX_SinCosTable_[mid * 2 + 1] < key) {
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return (u16)(((mid * 2 + 1) << 16) / 0x2000);
+}

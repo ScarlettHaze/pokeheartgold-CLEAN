@@ -9,6 +9,8 @@
 #include "nitro/mi.h"
 #include "communication/irc/irc_infrared_check.h"
 #include "gen5_shim.h"
+#include "system/game/game_data.h"
+#include "system/zone/zone_field_light_status.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/heap/heap.h"
 #include "gfl/task/task_gf_overlay.h"
@@ -58,6 +60,81 @@ BOOL BagSave_AddItem(BagSave *bag, u16 item, u16 count, u32 heapId) {
 
 BOOL BagSave_SubItem(BagSave *bag, u16 item, u16 count, HeapID heapId) {
     return bag != NULL && HGBridge_BagTakeItem(bag, item, count, Gen5Shim_MapHeap(heapId));
+}
+
+BOOL BagSave_CheckAmount(BagSave *bag, u16 item, u16 count, HeapID heapId) {
+    return bag != NULL && HGBridge_BagHasItem(bag, item, count, Gen5Shim_MapHeap(heapId));
+}
+
+// HeartGold's pockets that make up each of Black 2's, in order: Black 2 keeps balls and battle items with the
+// items, HeartGold gives them pockets of their own. Mail goes nowhere: the battle bag doesn't show it
+static const u8 sHGPockets[BAG_POCKET_FREE_SPACE][4] = {
+    [BAG_POCKET_ITEMS] = { HGB_POCKET_ITEMS, HGB_POCKET_BALLS, HGB_POCKET_BATTLE_ITEMS, 0xFF },
+    [BAG_POCKET_MEDICINE] = { HGB_POCKET_MEDICINE, 0xFF },
+    [BAG_POCKET_TMS_HMS] = { HGB_POCKET_TMHMS, 0xFF },
+    [BAG_POCKET_BERRIES] = { HGB_POCKET_BERRIES, 0xFF },
+    [BAG_POCKET_KEY_ITEMS] = { HGB_POCKET_KEY_ITEMS, 0xFF },
+};
+
+// The slot at an index of a Black 2 pocket, walking its HeartGold pockets in turn. HeartGold's ItemSlot has
+// BagItem's layout (hg_bridge.c checks it)
+BagItem *BagSave_GetItemIndexHandle(BagSave *bag, u32 pocket, u16 index) {
+    u32 i, slot;
+    BagItem *item;
+
+    if (bag == NULL || pocket >= BAG_POCKET_FREE_SPACE) {
+        return NULL;
+    }
+    for (i = 0; i < 4 && sHGPockets[pocket][i] != 0xFF; i++) {
+        for (slot = 0;; slot++) {
+            item = HGBridge_BagGetSlot(bag, sHGPockets[pocket][i], slot);
+            if (item == NULL) {
+                break;
+            }
+            if (index == 0) {
+                return item;
+            }
+            index--;
+        }
+    }
+    return NULL;
+}
+
+// The battle bag's cursor memory. Black 2 keeps it in GameData's cursor; with none, in this one
+static BagCursor sBagCursor;
+
+static BagCursor *OrShimBagCursor(BagCursor *cursor) {
+    return cursor != NULL ? cursor : &sBagCursor;
+}
+
+void BagCursor_GetBattlePocketPosition(BagCursor *cursor, u16 pocket, s16 *row, s16 *page) {
+    cursor = OrShimBagCursor(cursor);
+    *row = cursor->battleRows[pocket];
+    *page = cursor->battlePages[pocket];
+}
+
+u16 BagCursor_GetBattleLastItem(BagCursor *cursor) {
+    return OrShimBagCursor(cursor)->battleLastItem;
+}
+
+u16 BagCursor_GetBattleLastPocket(BagCursor *cursor) {
+    return OrShimBagCursor(cursor)->battleLastPocket;
+}
+
+void BagCursor_SetBattlePositions(BagCursor *cursor, s16 *rows, s16 *pages) {
+    u32 i;
+
+    cursor = OrShimBagCursor(cursor);
+    for (i = 0; i < BATTLE_BAG_POCKET_COUNT; i++) {
+        cursor->battleRows[i] = rows[i];
+        cursor->battlePages[i] = pages[i];
+    }
+}
+
+void BagCursor_SetBattleLastItem(BagCursor *cursor, u16 item, u8 pocket) {
+    cursor = OrShimBagCursor(cursor);
+    cursor->battleLastItem = item;
+    cursor->battleLastPocket = pocket;
 }
 
 BOOL PokemonDex_IsCaught(PokemonDexSave *pokedex, u16 species) {
@@ -177,16 +254,20 @@ StringBuf *EasyChatData_ToString(const EasyChatData *data, u32 heapId) {
 }
 
 // Trainers' battle messages are HeartGold's: the text comes in stage 3
-BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId) {
-    return FALSE;
-}
-
 // The anti-piracy check of the card's infrared port, which turns experience off: always genuine
 BOOL InfraredCheck_IsGenuineCard(void) {
     return TRUE;
 }
 
 // Black 2's overlays: the battle needs none of them in HeartGold, where its code is in OVY_GEN5_BATTLE
+u32 OVERLAY_168_ID[1];
+u32 OVERLAY_169_ID[1];
+u32 OVERLAY_170_ID[1];
+u32 OVERLAY_285_ID[1];
+u32 OVERLAY_286_ID[1];
+u32 OVERLAY_287_ID[1];
+u32 OVERLAY_288_ID[1];
+u32 OVERLAY_289_ID[1];
 u32 OVERLAY_338_ID[1];
 
 BOOL GFL_OvlLoad(u32 overlayId) {
@@ -216,3 +297,27 @@ void loadBoxNameToStringBuffer(BoxSaveAccessor *boxes, u32 box, StringBuf *str) 
     GFL_DebugAssertFail(__FILE__, __LINE__, "box names come with stage 4");
 }
 
+
+// The light on the battle stage, from the field's lights at the battle's zone, time and weather (Black 2's light
+// tables): the noon light, white, until stage 4 brings HeartGold's time of day to the battle
+#define FIELD_LIGHT_COLORS 8
+
+void FieldLightStatus_Get(u32 zoneId, u32 hour, u32 minute, u32 weather, u32 season, GXRgb *colors, HeapID heapId) {
+    u32 i;
+
+    for (i = 0; i < FIELD_LIGHT_COLORS; i++) {
+        colors[i] = GX_RGB(31, 31, 31);
+    }
+}
+
+// Whether the battle's menus last had the key cursor shown (Black 2 keeps it in its GameData): no, the touch screen
+// Whether the battle menus open with the button cursor shown. HeartGold has no such flag: it lasts until reset
+static u8 sBattleKeyCursorFlag;
+
+void GameData_SetBattleKeyCursorFlag(GameData *gameData, u8 value) {
+    sBattleKeyCursorFlag = value;
+}
+
+u8 GameData_GetBattleKeyCursorFlag(GameData *gameData) {
+    return sBattleKeyCursorFlag;
+}

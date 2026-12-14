@@ -242,6 +242,14 @@ BoxPkm *PokemonParty_ToBoxPkm(PartyPkm *pkm) {
     return HGBridge_MonToBoxMon(pkm);
 }
 
+BOOL PokemonParty_IsRare(PartyPkm *pkm) {
+    return HGBridge_BoxMonIsShiny(HGBridge_MonToBoxMon(pkm));
+}
+
+u32 getExpForPkm_Wrapper(PartyPkm *pkm) {
+    return HGBridge_MonGetLevelStartExp(pkm);
+}
+
 BOOL PML_PkmDecrypt(BoxPkm *pkm) {
     return HGBridge_BoxMonLock(pkm);
 }

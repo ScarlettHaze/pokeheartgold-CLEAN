@@ -175,6 +175,19 @@ $(GEN5_HEADLESS_STAMP): gen5_headless_check
 GEN5_LSF          := $(BUILD_DIR)/$(LSF)
 GEN5_PROBE_OBJ    := src/battle_gen5/heap_probe.o
 GEN5_OVERLAY_OBJS := $(filter-out $(GEN5_PROBE_OBJ),$(patsubst %.c,%.o,$(filter src/battle_gen5/%,$(C_SRCS))))
+# BW2's battle screen (view, move effects, Pokéstar cut-ins and touch menus), or for the headless test the null view
+# that stands in for it: both define the view's functions, so each build links one
+GEN5_NULL_VIEW_OBJS := src/battle_gen5/headless/null_view.o
+GEN5_VIEW_OBJS    := $(filter src/battle_gen5/bw2/battle/view/% src/battle_gen5/bw2/move_effect/% \
+                       src/battle_gen5/bw2/battle/battle_pokestar_cutin.o \
+                       $(addprefix src/battle_gen5/bw2/battle/select/select_,$(addsuffix .o,app_tool bag_anim bag_bmp \
+                         bag_item bag_main bag_obj bag_ui choice_main party_list_anim party_list_bmp party_list_cursor \
+                         party_list_main party_list_obj scenario_graphic scenario_main)),$(GEN5_OVERLAY_OBJS))
+ifeq ($(GEN5_HEADLESS_TEST),1)
+GEN5_OVERLAY_OBJS := $(filter-out $(GEN5_VIEW_OBJS),$(GEN5_OVERLAY_OBJS))
+else
+GEN5_OVERLAY_OBJS := $(filter-out $(GEN5_NULL_VIEW_OBJS),$(GEN5_OVERLAY_OBJS))
+endif
 OVERLAYS          += OVY_GEN5_BATTLE
 .PHONY: gen5_lsf_check
 $(GEN5_LSF): $(LSF) gen5_lsf_check

@@ -78,6 +78,8 @@ u32 HGBridge_BoxMonGet(void *boxMon, u32 field, void *buffer);
 BOOL HGBridge_BoxMonLock(void *boxMon);
 BOOL HGBridge_BoxMonUnlock(void *boxMon, BOOL wasLocked);
 BOOL HGBridge_BoxMonIsShiny(void *boxMon);
+// The experience a Pokémon's level starts at
+u32 HGBridge_MonGetLevelStartExp(void *mon);
 void *HGBridge_PartyGetMon(void *party, u32 index);
 u32 HGBridge_PartyGetCount(void *party);
 u32 HGBridge_PartySizeof(void);
@@ -103,6 +105,20 @@ void HGBridge_MonFriendship(void *mon, u32 event, u16 location);
 // HeartGold's bag (bag.h) and Pokédex (pokedex.h)
 BOOL HGBridge_BagAddItem(void *bag, u16 item, u16 count, u32 heapId);
 BOOL HGBridge_BagTakeItem(void *bag, u16 item, u16 count, u32 heapId);
+BOOL HGBridge_BagHasItem(void *bag, u16 item, u16 count, u32 heapId);
+// HeartGold's pockets (POCKET_* of constants/items.h)
+enum {
+    HGB_POCKET_ITEMS,
+    HGB_POCKET_MEDICINE,
+    HGB_POCKET_BALLS,
+    HGB_POCKET_TMHMS,
+    HGB_POCKET_BERRIES,
+    HGB_POCKET_MAIL,
+    HGB_POCKET_BATTLE_ITEMS,
+    HGB_POCKET_KEY_ITEMS,
+};
+// A slot of a pocket, as Black 2's BagItem (item, then count, as HeartGold's ItemSlot), or NULL past its last
+void *HGBridge_BagGetSlot(void *bag, u32 pocket, u32 slot);
 BOOL HGBridge_DexIsCaught(void *pokedex, u16 species);
 void HGBridge_DexSetCaught(void *pokedex, void *mon);
 u16 HGBridge_DexCountNationalOwned(void *pokedex);
@@ -124,6 +140,15 @@ u32 HGBridge_Random32(void);
 // The buttons pressed this frame (PAD_BUTTON_*, the same bits as Black 2's), and whether the touch screen was
 u32 HGBridge_GetNewKeys(void);
 BOOL HGBridge_IsTouchNew(void);
+// The buttons held, and those pressed this frame or repeating while held; whether the touch screen is held, and where
+// it is touched (the last point, if it isn't)
+u32 HGBridge_GetHeldKeys(void);
+u32 HGBridge_GetRepeatedKeys(void);
+BOOL HGBridge_IsTouchHeld(void);
+void HGBridge_GetTouchPoint(u32 *x, u32 *y);
+
+// Runs func(data) in every HBlank, until it is set to NULL. FALSE if HeartGold has an HBlank handler of its own set
+BOOL HGBridge_SetHBlankHook(void (*func)(void *data), void *data);
 
 // HeartGold's trainer data (trainer_data.h), by HeartGold's trainer ID
 enum {
@@ -137,6 +162,16 @@ u32 HGBridge_TrainerGetParam(u32 trainerId, u32 param);
 // A HeartGold trainer class's kind of boss: 0 a Gym Leader, 1 the Elite Four, 2 the Champion, 15 none (Black 2's
 // numbers, GetTrainerClassBGMGroupId's)
 u32 HGBridge_TrainerClassBossKind(u32 trainerClass);
+// A HeartGold trainer class's sex: 0 male, 1 female, 2 a pair (Black 2's numbers, which are HeartGold's)
+u32 HGBridge_TrainerClassGetSex(u32 trainerClass);
+// A trainer's line of HeartGold's trainer text (TRMSG_*), whether there is one, and loading it into dest as Unicode
+// text of at most size characters with the terminator (HGBridge_TextToUnicode). heapId is HeartGold's
+BOOL HGBridge_TrainerMessageExists(u32 trainerId, u32 message, u32 heapId);
+void HGBridge_TrainerMessageLoad(u32 trainerId, u32 message, u16 *dest, u32 size, u32 heapId);
+// HeartGold text to Black 2's, with its control codes: new lines, and page breaks that scroll or clear (Black 2's
+// stream commands). Other commands of HeartGold's (such as its word variables) are left out. Writes at most size
+// characters, the terminator included
+void HGBridge_TextToUnicode(const u16 *src, u16 *dest, u32 size);
 
 // HeartGold's assertion failure: stops the game in builds that keep assertions
 void HGBridge_AssertFail(void);

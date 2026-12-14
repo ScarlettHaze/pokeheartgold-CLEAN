@@ -213,6 +213,14 @@ BOOL GFL_NetIsInitialized(void) {
     return FALSE;
 }
 
+BOOL GflNet_IsWifiGameKind(void) {
+    return FALSE;
+}
+
+// The music's volume while linked: no link, so the music is left as it is
+void NetBgmVolume_Set(u16 trackMask, s32 volume) {
+}
+
 BOOL GFL_NetIsWifi(void) {
     return FALSE;
 }
@@ -226,3 +234,7 @@ u32 WirelessScanDwc_GetStatus(WifiList *wifiList) {
     return 0;
 }
 
+
+// The wireless icon: there is no link
+void GFL_NetSetIconScreen(BOOL top, HeapID heapId) {
+}

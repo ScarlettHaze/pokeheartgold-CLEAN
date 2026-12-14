@@ -2,6 +2,9 @@
 // which the setup adapter passes (stage 4).
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
+#include "gfl/heap/heap.h"
+#include "gen5_shim.h"
+#include "gfl/text/text_string_buffer.h"
 #include "hg_bridge.h"
 #include "pml/pml_trainer_tool.h"
 
@@ -38,4 +41,48 @@ u32 GetTrainerClassBGMGroupId(u32 trainerClass) {
 // then every trainer shows Black 2's first sprite.
 u8 GetTrainerSpriteBaseDataID(u32 trainerClass, u32 flags) {
     return 0;
+}
+
+// A trainer class's sex, for the word sets' grammar: HeartGold's classes, whose numbers for it are Black 2's
+u8 TrainerClass_GetSex(u32 trainerClass) {
+    return (u8)HGBridge_TrainerClassGetSex(trainerClass);
+}
+
+// The battle's trainer lines (Black 2's constants/trainer_messages.h) in HeartGold's trainer text (TRMSG_* of
+// HeartGold's constants/trainers.h): what the trainer says on losing and on winning. Black 2's line for the start of a
+// battle has none: HeartGold's trainers speak before it, in the field
+#define BW2_TRMSG_LOSE 1
+#define BW2_TRMSG_WIN 8
+#define HG_TRMSG_LOSE 1
+#define HG_TRMSG_WIN 20
+#define NO_MESSAGE 0xffffffff
+// The longest trainer line, in characters
+#define TRAINER_MESSAGE_CHARS 256
+
+static u32 MapTrainerMessage(u32 messageId) {
+    switch (messageId) {
+    case BW2_TRMSG_LOSE:
+        return HG_TRMSG_LOSE;
+    case BW2_TRMSG_WIN:
+        return HG_TRMSG_WIN;
+    }
+    return NO_MESSAGE;
+}
+
+BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId) {
+    u32 message = MapTrainerMessage(messageId);
+
+    if (message == NO_MESSAGE) {
+        return FALSE;
+    }
+    return HGBridge_TrainerMessageExists(trainerId, message, Gen5Shim_MapHeap(heapId));
+}
+
+void TrainerMessage_Load(int trainerId, u32 messageId, StringBuf *stringBuffer, HeapID heapId) {
+    u16 *text = GFL_HeapAllocate(heapId, TRAINER_MESSAGE_CHARS * sizeof(u16), FALSE, "pml_trainer.c", __LINE__);
+
+    HGBridge_TrainerMessageLoad(trainerId, MapTrainerMessage(messageId), text, TRAINER_MESSAGE_CHARS,
+                                Gen5Shim_MapHeap(heapId));
+    GFL_StringBufLoadString(stringBuffer, text);
+    GFL_HeapFree(text);
 }

@@ -49,4 +49,8 @@ static inline BOOL OS_IsRunOnTwl(void) {
     return FALSE;
 }
 
+// NitroSDK's tick conversions (pokebw2's lib/nitro/include/nitro/os.h): the system timer ticks every 64 cycles
+#define OS_TicksToSeconds(tick) (((tick) * 64) / OS_SYSTEM_CLOCK)
+#define OS_TicksToMilliSeconds(tick) (((tick) * 64) / (OS_SYSTEM_CLOCK / 1000))
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_NITRO_OS_H

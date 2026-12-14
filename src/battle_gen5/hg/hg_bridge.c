@@ -158,6 +158,10 @@ BOOL HGBridge_BoxMonIsShiny(void *boxMon) {
     return BoxMonIsShiny(boxMon) != 0;
 }
 
+u32 HGBridge_MonGetLevelStartExp(void *mon) {
+    return GetMonBaseExperienceAtCurrentLevel(mon);
+}
+
 void *HGBridge_PartyGetMon(void *party, u32 index) {
     return Party_GetMonByIndex(party, (int)index);
 }
@@ -174,6 +178,27 @@ u32 HGBridge_GetNewKeys(void) {
 
 BOOL HGBridge_IsTouchNew(void) {
     return gSystem.touchNew != 0;
+}
+
+u32 HGBridge_GetHeldKeys(void) {
+    return (u32)gSystem.heldKeys;
+}
+
+u32 HGBridge_GetRepeatedKeys(void) {
+    return (u32)gSystem.newAndRepeatedKeys;
+}
+
+BOOL HGBridge_IsTouchHeld(void) {
+    return gSystem.touchHeld != 0;
+}
+
+void HGBridge_GetTouchPoint(u32 *x, u32 *y) {
+    *x = gSystem.touchX;
+    *y = gSystem.touchY;
+}
+
+BOOL HGBridge_SetHBlankHook(void (*func)(void *data), void *data) {
+    return Main_SetHBlankIntrCB(func, data);
 }
 
 u32 HGBridge_TrainerGetParam(u32 trainerId, u32 param) {
@@ -194,6 +219,22 @@ u32 HGBridge_TrainerGetParam(u32 trainerId, u32 param) {
     }
     GF_AssertFail();
     return 0;
+}
+
+u32 HGBridge_TrainerClassGetSex(u32 trainerClass) {
+    return TrainerClass_GetGenderOrTrainerCount((int)trainerClass);
+}
+
+BOOL HGBridge_TrainerMessageExists(u32 trainerId, u32 message, u32 heapId) {
+    return TrainerMessageWithIdPairExists(trainerId, message, (enum HeapID)heapId);
+}
+
+void HGBridge_TrainerMessageLoad(u32 trainerId, u32 message, u16 *dest, u32 size, u32 heapId) {
+    String *string = String_New(size, (enum HeapID)heapId);
+
+    GetTrainerMessageByIdPair(trainerId, message, string, (enum HeapID)heapId);
+    HGBridge_TextToUnicode(String_cstr(string), dest, size);
+    String_Delete(string);
 }
 
 u32 HGBridge_TrainerClassBossKind(u32 trainerClass) {
@@ -264,6 +305,20 @@ void HGBridge_MonFriendship(void *mon, u32 event, u16 location) {
 
 BOOL HGBridge_BagAddItem(void *bag, u16 item, u16 count, u32 heapId) {
     return Bag_AddItem(bag, item, count, (enum HeapID)heapId);
+}
+
+BOOL HGBridge_BagHasItem(void *bag, u16 item, u16 count, u32 heapId) {
+    return Bag_HasItem(bag, item, count, (enum HeapID)heapId);
+}
+
+HGB_CHECK(CheckPockets, HGB_POCKET_ITEMS == POCKET_ITEMS && HGB_POCKET_MEDICINE == POCKET_MEDICINE &&
+          HGB_POCKET_BALLS == POCKET_BALLS && HGB_POCKET_TMHMS == POCKET_TMHMS && HGB_POCKET_BERRIES == POCKET_BERRIES &&
+          HGB_POCKET_MAIL == POCKET_MAIL && HGB_POCKET_BATTLE_ITEMS == POCKET_BATTLE_ITEMS &&
+          HGB_POCKET_KEY_ITEMS == POCKET_KEY_ITEMS);
+HGB_CHECK(CheckItemSlot, sizeof(ItemSlot) == 4);
+
+void *HGBridge_BagGetSlot(void *bag, u32 pocket, u32 slot) {
+    return Bag_GetPocketSlotN(bag, (u8)pocket, slot);
 }
 
 BOOL HGBridge_BagTakeItem(void *bag, u16 item, u16 count, u32 heapId) {
@@ -340,6 +395,49 @@ void HGBridge_CharsFromUnicode(const u16 *src, u16 *dest, u32 n) {
             break;
         }
     }
+}
+
+// Black 2's text: its new line, and its stream commands (STRCMD_CHAR, then the category and index, then the count of
+// parameters), whose page breaks scroll (index 0) or clear (1) the window
+#define BW2_CHAR_NEWLINE 0xFFFE
+#define BW2_STRCMD_CHAR 0xF000
+#define BW2_STRCMD_STREAM_PAGE_SCROLL 0xBE00
+#define BW2_STRCMD_STREAM_PAGE_CLEAR 0xBE01
+
+// HeartGold's control codes (charmap.txt): a new line, page breaks that scroll and clear, and the start of a command
+// (the command, its count of parameters, then the parameters)
+#define HG_CHAR_NEWLINE 0xE000
+#define HG_CHAR_PAGE_SCROLL 0x25BC
+#define HG_CHAR_PAGE_CLEAR 0x25BD
+#define HG_CHAR_COMMAND 0xFFFE
+
+void HGBridge_TextToUnicode(const u16 *src, u16 *dest, u32 size) {
+    u32 n = 0;
+
+    GF_ASSERT(size != 0);
+    while (*src != EOS) {
+        u16 c = *src;
+
+        if (c == HG_CHAR_COMMAND) {
+            src += 3 + src[2];
+            continue;
+        }
+        if (c == HG_CHAR_PAGE_SCROLL || c == HG_CHAR_PAGE_CLEAR) {
+            if (n + 3 >= size) {
+                break;
+            }
+            dest[n++] = BW2_STRCMD_CHAR;
+            dest[n++] = c == HG_CHAR_PAGE_SCROLL ? BW2_STRCMD_STREAM_PAGE_SCROLL : BW2_STRCMD_STREAM_PAGE_CLEAR;
+            dest[n++] = 0;
+        } else {
+            if (n + 1 >= size) {
+                break;
+            }
+            dest[n++] = c == HG_CHAR_NEWLINE ? BW2_CHAR_NEWLINE : CharToUnicode(c);
+        }
+        src++;
+    }
+    dest[n] = 0xFFFF;
 }
 
 u32 HGBridge_GetTextSpeed(void) {

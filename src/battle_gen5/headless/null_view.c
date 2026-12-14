@@ -104,14 +104,6 @@ BOOL BattleClientCommand_WaitPokemonSelect(BattleViewCore *core) {
     return TRUE;
 }
 
-void BattleString_FormatMovieScriptMessage(StringBuf *stringBuffer, u32 message) {
-    // nothing to show
-}
-
-void BattleString_SetStudioWords(void) {
-    // nothing to show
-}
-
 u32 BattleViewCore_CheckRecorderInput(BattleViewCore *core) {
     return 0;
 }

@@ -168,4 +168,52 @@ static inline void G3_RestoreMtx(int num) {
 
 void G3_MultMtx44(const MtxFx44 *mtx);
 
+// From pokebw2's lib/nitro/include/nitro/gx.h (stage 3c): register inlines HeartGold's trimmed headers leave out
+
+// The BG control's screen and character base for an offset into BG VRAM
+#define GX_BG_SCRBASE(offset) ((offset) / 0x800)
+#define GX_BG_CHARBASE(offset) ((offset) / 0x4000)
+
+// Whether the display is in a line's H-blank
+static inline s32 GX_IsHBlank(void) {
+    return reg_GX_DISPSTAT & REG_GX_DISPSTAT_HBLK_MASK;
+}
+
+#define REG_G2_MOSAIC_BGVSIZE_SHIFT 4
+
+static inline void G2_SetBGMosaicSize(int hSize, int vSize) {
+    *(vu8 *)REG_MOSAIC_ADDR = (u8)(hSize | (vSize << REG_G2_MOSAIC_BGVSIZE_SHIFT));
+}
+
+static inline void G2S_SetBGMosaicSize(int hSize, int vSize) {
+    *(vu8 *)REG_DB_MOSAIC_ADDR = (u8)(hSize | (vSize << REG_G2_MOSAIC_BGVSIZE_SHIFT));
+}
+
+// The planes inside a window or outside all of them (HeartGold's GXWndPlane, one byte of the window registers):
+// WININ holds window 0's then window 1's, WINOUT the outside's then the OBJ window's
+
+static inline GXWndPlane G2_GetWnd0InsidePlane(void) {
+    return *(volatile GXWndPlane *)&reg_G2_WININ;
+}
+
+static inline GXWndPlane G2_GetWnd1InsidePlane(void) {
+    return *((volatile GXWndPlane *)&reg_G2_WININ + 1);
+}
+
+static inline GXWndPlane G2_GetWndOutsidePlane(void) {
+    return *(volatile GXWndPlane *)&reg_G2_WINOUT;
+}
+
+static inline GXWndPlane G2S_GetWnd0InsidePlane(void) {
+    return *(volatile GXWndPlane *)&reg_G2S_DB_WININ;
+}
+
+static inline GXWndPlane G2S_GetWnd1InsidePlane(void) {
+    return *((volatile GXWndPlane *)&reg_G2S_DB_WININ + 1);
+}
+
+static inline GXWndPlane G2S_GetWndOutsidePlane(void) {
+    return *(volatile GXWndPlane *)&reg_G2S_DB_WINOUT;
+}
+
 #endif // POKEHEARTGOLD_BATTLE_GEN5_COMPAT_NITRO_GX_H

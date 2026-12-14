@@ -348,7 +348,7 @@ These need an answer before the stages they gate:
      - Scenarios give BW2 trainer classes; mapping HeartGold's comes with stage 4.
      - The null view's `BattleViewEffect_GetAbility` returns 0.
      - HeartGold's NitroSystem predates BW2's: its OAM manager lacks `spriteZoffsetStep` (stage 3).
-3. **The look. In progress.** Bring cell actors, G3D, particles, MCSS, the print system and the UI kit. Port the
+3. **The look. In progress (3a–3c done).** Bring cell actors, G3D, particles, MCSS, the print system and the UI kit. Port the
    view, move effects and touch menus, then the client between server and view. Sound through the ID table. Data
    from BW2.
    - **Size.** From pokebw2's delinks (Black 2's own sizes), what stage 3 brings:
@@ -366,11 +366,11 @@ These need an answer before the stages they gate:
 
      About 281 KiB of code and 23 KiB of data, an overestimate (`src/battle/select` also holds other apps'
      menus). Sound is shimmed onto HeartGold's instead (BW2's is 19 KiB, plus its 630 KiB sound heap).
-   - **Memory.** After 3b, `OVY_GEN5_BATTLE` spans `0x021E5900`–`0x0224B4A0` (406 KiB with BSS), still 142 KiB
-     below OVY_12's end. With all of stage 3 it ends
-     near `0x0227F000`, 66 KiB past OVY_12's end (`0x0226EC80`). The heap arena starts after the highest overlay,
-     so it shrinks by as much; HeartGold's fixed heaps leave about 143 KiB of it unused, so it fits with about
-     77 KiB to spare. If it runs short: split the touch menus into an overlay of their own.
+   - **Memory.** After 3c, `OVY_GEN5_BATTLE` spans `0x021E5900`–`0x02280060` (632 KiB with BSS; 3b ended at
+     `0x0224B4A0`). That is 69 KiB past OVY_12's end (`0x0226EC80`). The heap arena starts after the highest
+     overlay (`SDK_MAIN_ARENA_LO` is now `0x02280060`), so it shrinks by as much: 1,408 KiB for HeartGold's
+     1,334 KiB of fixed heaps, 74 KiB to spare. If it runs short: split the touch menus into an overlay of their
+     own, as BW2 does (ov285–ov289).
    - **Particles: no new library.** Black 2's battle particle files (`a/0/0/6`, 739 files) and HeartGold's are both
      SPL version `12_1`, and the structs have the same sizes in both libraries (emitter `0x9C`, manager `0x4C`,
      particle `0x44`, compiled with each game's headers). pokebw2 renamed Nintendo's functions (`SPLManager_New`
@@ -422,7 +422,30 @@ These need an answer before the stages they gate:
        - The headless test checks the text (the lead's species name and nickname, and a round trip) and the
          graphics reads (the lead's species, sex and shininess through its boxed part, its icon file, and that a
          VBlank task ran). `wild_single`'s Charizard is shiny so both cases of shininess are covered.
-     - 3c. The view, move effects and touch menus, replacing the null view.
+     - 3c. The view, move effects and touch menus, replacing the null view. **Done** (it compiles and links; it
+       runs once 3d puts its archives in the ROM).
+       - The 14 files of `battle/view`, the 2 of `move_effect`, 15 touch menus of `battle/select`,
+         `battle_string.c`, `battle_pokestar_cutin.c` and the UI files they need (window frames, cursor moves,
+         wipes, the HM check).
+       - Two links: `GEN5_BATTLE=1` links the real view; `GEN5_HEADLESS_TEST=1` still links the null view
+         (`src/battle_gen5/headless/null_view.c`), because the view reads BW2's battle graphics, which come in 3d.
+         `battle_string.c` is in both.
+       - NitroSystem and SDK: `NNS_G3dWorldPosToScrPos`, the two sound track modulation setters
+         (`src/battle_gen5/nnsys/nnsys_snd.c`, through `SNDi_SetTrackParam`), `MTX_Scale22_`, `MTX_RotAxis43` and
+         `FX_AcosIdx`. HeartGold's `MtxFx43` has no `rt` member, so the move effect VM sets `_30`–`_32`.
+       - Input: held and repeating keys, the touch screen (held, point, pressed and held rects) and whether the
+         player last used touch come from HeartGold's input. BW2's HBlank tasks run in a manager of BW2's own
+         (4 tasks), hooked to HeartGold's HBlank callback while one is added.
+       - Trainers' battle text comes from HeartGold's trainer messages, converted to BW2's text at the bridge
+         (`HGBridge_TextToUnicode`: newlines, scroll and clear become BW2's codes; other commands are dropped).
+         BW2's lose message maps to HeartGold's message 1 and the win message to 20; BW2's start message has no
+         counterpart. The trainer's sex is HeartGold's class's.
+       - The bag is HeartGold's: BW2's Items pocket shows HeartGold's Items, Balls and Battle Items pockets in
+         turn, and Medicine, TMs and HMs, Berries and Key Items map one to one (`BagSave_GetItemIndexHandle` in
+         `shim/game.c`; HeartGold's `ItemSlot` has BW2's `BagItem` layout, checked in `hg_bridge.c`). The battle
+         bag's cursor memory and the key cursor flag last until the game resets.
+       - Stubs until later stages: sound is silent (BGM IDs, sequence players, cries) until 3d; the field light
+         is white until stage 4; the Wonder Launcher is never enabled; the wireless icon does nothing.
      - 3d. BW2's archives in the ROM, the sound ID table, and screenshots of a real battle from the headless
        scenarios.
 4. **Switch HeartGold over.** The `BattleSetup` adapter and `gOverlayTemplate_BattleGen5`. Wild, trainer, double,

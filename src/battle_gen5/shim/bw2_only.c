@@ -15,6 +15,18 @@
 #include "tournament/world_tournament/world_tournament.h"
 
 // The Wonder Launcher's items: none is one
+BOOL ShooterItem_IsEnabled(const u8 *disabled, u32 index) {
+    return FALSE;
+}
+
+u32 ShooterItem_GetItem(u32 index) {
+    return 0;
+}
+
+u32 ShooterItem_GetCost(u16 item) {
+    return 0;
+}
+
 u32 ShooterItem_GetIndex(u16 item) {
     return 0;
 }

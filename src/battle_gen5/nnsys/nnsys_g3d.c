@@ -76,3 +76,54 @@ void NNS_G3dGeSetBuffer(u32 *buf) {
         gGeBufferState.pBuffer = buf;
     }
 }
+
+// NitroSDK's, in HeartGold's ROM but not its headers
+void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *mtx, VecFx32 *dst);
+
+// From pokebw2's lib/nnsys/src/g3d/util.c (stage 3c): where a point of the world is on the screen, 0 if it is within
+// the viewport, or -1. The point goes through the camera matrix and then the projection matrix, and its x and y are
+// divided by the w that comes out; they become the fractions of the viewport's width and height that the point is at
+int NNS_G3dWorldPosToScrPos(const VecFx32 *world, int *x, int *y) {
+    const MtxFx44 *proj = &NNS_G3dGlb.projMtx;
+    VecFx32 view;
+    fx32 w;
+    fx32 clipX;
+    fx32 clipY;
+    fx64c invW;
+    fx32 fracX;
+    fx32 fracY;
+    int result;
+    int x1;
+    int y1;
+    int x2;
+    int y2;
+    int width;
+    int height;
+
+    MTX_MultVec43(world, &NNS_G3dGlb.cameraMtx, &view);
+    w = (fx32)(((fx64)view.x * proj->m[0][3] + (fx64)view.y * proj->m[1][3] + (fx64)view.z * proj->m[2][3]) >>
+               FX32_SHIFT);
+    w += proj->m[3][3];
+    FX_InvAsync(w);
+    clipX = (fx32)(((fx64)view.x * proj->m[0][0] + (fx64)view.y * proj->m[1][0] + (fx64)view.z * proj->m[2][0]) >>
+                   FX32_SHIFT);
+    clipX += proj->m[3][0];
+    clipY = (fx32)(((fx64)view.x * proj->m[0][1] + (fx64)view.y * proj->m[1][1] + (fx64)view.z * proj->m[2][1]) >>
+                   FX32_SHIFT);
+    clipY += proj->m[3][1];
+    invW = FX_GetDivResultFx64c();
+    fracX = (FX_Mul32x64cInline(clipX, invW) + FX32_ONE) / 2;
+    fracY = (FX_Mul32x64cInline(clipY, invW) + FX32_ONE) / 2;
+    if (fracX < 0 || fracY < 0 || fracX > FX32_ONE || fracY > FX32_ONE) {
+        result = -1;
+    } else {
+        result = 0;
+    }
+    // The viewport's y counts up from the bottom of the screen, whose last line is 191
+    NNS_G3dGlbGetViewPort(&x1, &y1, &x2, &y2);
+    width = x2 - x1;
+    height = y2 - y1;
+    *x = x1 + ((fracX * width + FX32_HALF) >> FX32_SHIFT);
+    *y = 191 - y1 - ((fracY * height + FX32_HALF) >> FX32_SHIFT);
+    return result;
+}

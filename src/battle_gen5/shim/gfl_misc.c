@@ -95,8 +95,96 @@ u8 GCTX_HIDGetUpdateRate(void) {
     return 60;
 }
 
+// Whether the player last used the touch screen rather than the buttons, which the menus open in
+static BOOL sUsingTouch;
+
+BOOL GCTX_HIDIsUsingTouch(void) {
+    return sUsingTouch;
+}
+
+void GCTX_HIDSetUsingTouch(BOOL touch) {
+    sUsingTouch = touch;
+}
+
+// The buttons held, and those pressed or repeating while held (HeartGold's key repeat, not Black 2's), from
+// HeartGold's input. In the headless test nothing is held: only GCTX_HIDGetPressedKeys's A
+u32 GCTX_HIDGetHeldKeys(void) {
+    if (gGen5Headless.status == GEN5_HEADLESS_RUNNING) {
+        return 0;
+    }
+    return HGBridge_GetHeldKeys();
+}
+
+u32 GCTX_HIDGetTypedKeys(void) {
+    if (gGen5Headless.status == GEN5_HEADLESS_RUNNING) {
+        return 0;
+    }
+    return HGBridge_GetRepeatedKeys();
+}
+
 BOOL GFL_HIDIsTouchPressed(void) {
     return HGBridge_IsTouchNew();
+}
+
+BOOL GFL_HIDIsTouchHeld(void) {
+    return HGBridge_IsTouchHeld();
+}
+
+// Which of a table of rectangles the touch is in: from pokebw2's gfl/input/input_touch_panel.c, on HeartGold's
+// touch point. A table ends with top TOUCH_RECT_END; a rectangle with top TOUCH_RECT_CIRCLE is a circle, and one with
+// top TOUCH_RECT_SKIP is passed over
+typedef struct {
+    u8 code;
+    u8 x;
+    u8 y;
+    u8 radius;
+} TouchCircle;
+
+static BOOL HitCircle(const TouchRect *rect, u32 x, u32 y) {
+    const TouchCircle *circle = (const TouchCircle *)rect;
+    u32 dx = circle->x - x;
+    u32 dy = circle->y - y;
+
+    return dx * dx + dy * dy < circle->radius * circle->radius;
+}
+
+static BOOL HitRect(const TouchRect *rect, u32 x, u32 y) {
+    return x - rect->left <= (u32)(rect->right - rect->left) && y - rect->top <= (u32)(rect->bottom - rect->top);
+}
+
+static s32 GetHitRect(const TouchRect *rects) {
+    u32 x;
+    u32 y;
+    int i;
+
+    HGBridge_GetTouchPoint(&x, &y);
+    for (i = 0; rects[i].top != TOUCH_RECT_END; i++) {
+        if (rects[i].top == TOUCH_RECT_SKIP) {
+            continue;
+        }
+        if (rects[i].top == TOUCH_RECT_CIRCLE) {
+            if (HitCircle(&rects[i], x, y)) {
+                return i;
+            }
+        } else if (HitRect(&rects[i], x, y)) {
+            return i;
+        }
+    }
+    return TOUCH_RECT_NONE;
+}
+
+s32 GFL_HIDGetTouchPressedRect(const TouchRect *rects) {
+    if (!HGBridge_IsTouchNew()) {
+        return TOUCH_RECT_NONE;
+    }
+    return GetHitRect(rects);
+}
+
+s32 GFL_HIDGetTouchHeldRect(const TouchRect *rects) {
+    if (!HGBridge_IsTouchHeld()) {
+        return TOUCH_RECT_NONE;
+    }
+    return GetHitRect(rects);
 }
 
 // The part of the day by season and hour. HeartGold has no seasons: the battle's setup gives season 0 (stage 4)

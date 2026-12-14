@@ -15,6 +15,9 @@ void G3_MultTransMtx33(const MtxFx33 *mtx, const VecFx32 *trans);
 void MTX_FrustumW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scaleW, MtxFx44 *mtx);
 void G3_MultMtx44(const MtxFx44 *mtx);
 void MTX_Copy33To44_(const MtxFx33 *src, MtxFx44 *dst);
+void MTX_Scale22_(MtxFx22 *mtx, fx32 x, fx32 y);
+void MTX_RotAxis43(MtxFx43 *mtx, const VecFx32 *axis, fx32 sin, fx32 cos);
+u16 FX_AcosIdx(fx32 x);
 
 // nnsys_g2d.c
 extern const u16 NNSi_objSizeWTbl[3][4];
@@ -45,5 +48,11 @@ void NNS_G3dFreeRenderObj(NNSFndAllocator *allocator, NNSG3dRenderObj *obj);
 BOOL NNS_G3dGeIsBufferExist(void);
 u32 *NNS_G3dGeReleaseBuffer(void);
 void NNS_G3dGeSetBuffer(u32 *buf);
+int NNS_G3dWorldPosToScrPos(const VecFx32 *world, int *x, int *y);
+
+// nnsys_snd.c
+struct NNSSndHandle;
+void NNS_SndPlayerSetTrackModDepth(struct NNSSndHandle *handle, u16 trackBitMask, int depth);
+void NNS_SndPlayerSetTrackModSpeed(struct NNSSndHandle *handle, u16 trackBitMask, int speed);
 
 #endif // POKEHEARTGOLD_BATTLE_GEN5_NNSYS_EXTRA_H

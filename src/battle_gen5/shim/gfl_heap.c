@@ -3,6 +3,7 @@
 #include "types.h"
 #include "gen5_shim.h"
 #include "gfl/heap/heap.h"
+#include "gfl/heap/heap_system.h"
 #include "hg_bridge.h"
 #include "nitro/mi.h"
 
@@ -58,6 +59,11 @@ void *GFL_HeapAllocate(HeapID heapId, u32 size, BOOL clear, const char *file, u1
 
 void GFL_HeapFree(void *ptr) {
     HGBridge_HeapFree(ptr);
+}
+
+BOOL GFL_HeapFreeCore(void *ptr) {
+    HGBridge_HeapFree(ptr);
+    return TRUE;
 }
 
 u32 GFL_HeapGetFreeSize(HeapID heapId) {
