@@ -14,6 +14,7 @@ DEFAULTS = {
     "https_port": 0,            # 0 = off. See README: the DS's SSL needs a legacy SSL front end
     "https_cert": "",
     "https_key": "",
+    "https_p12_password": "",   # for a .p12/.pfx bundle in https_cert
     "admin_port": 9009,         # HTML panel
     "admin_password": "change-me",
 

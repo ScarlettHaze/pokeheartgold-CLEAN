@@ -55,11 +55,22 @@ machine's LAN address), `--no-dns`, `--debug`.
    For SoulSilver, build with `make soulsilver COMPARE=0` instead. `--revert` restores the original
    URLs so you can go back to a matching build. All other services already use plain HTTP or raw sockets.
 
-   If you need retail cartridges to connect, you have to put an SSL front end in front of port 80 that
-   the DS will accept. That setup is outside this project. The AltWFC and Wiimmfi projects document
-   theirs. Once you have a certificate and key, set `https_port`, `https_cert` and `https_key`.
-   Python's `ssl` module alone can't speak the DS's SSL dialect, so most setups put a legacy-SSL proxy in
-   front of `http_port` instead.
+   If you need unmodified cartridges to connect, keep HTTPS on instead of patching. Set `https_port`
+   (443) and point `https_cert` at your certificate. Two forms are accepted:
+
+   - a PEM certificate, with `https_key` the PEM private key; or
+   - a PKCS#12 / PFX bundle (cert + key in one file): set `https_cert` to the `.p12` and
+     `https_p12_password` to its password. `https_key` is then ignored.
+
+   The TLS listener drops the security level and allows TLS 1.0 and legacy ciphers, because the DS's SSL
+   stack is old (1024-bit RSA, SHA-1, TLS 1.0). That is handled in `wfcserver/tls.py`; no external proxy
+   is needed. Reading a `.p12` uses the `openssl` command (or the `cryptography` package if it is
+   installed); converting it with `openssl pkcs12` by hand works too.
+
+   For an unmodified console to complete the handshake, the certificate has to be one it already trusts
+   for the Nintendo hostnames. Obtaining such a certificate is outside this project; the AltWFC and
+   Wiimmfi projects document how the console-trust path works. Never commit your certificate or key to a
+   repository — `.p12`, `.pfx` and `.pem` are in `.gitignore` for that reason.
 
 2. **DNS.** On the DS, open Nintendo WFC Settings → connection → Change Settings → Auto-obtain DNS: No.
    Set Primary DNS to the server's IP and Secondary DNS to the same IP. The built-in DNS server answers

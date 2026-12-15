@@ -3,10 +3,10 @@
 import argparse
 import asyncio
 import logging
-import ssl as ssl_module
 
 from . import config as config_module
 from . import gamedata
+from . import tls
 from .admin import AdminService
 from .db import Database
 from .dns import DnsProtocol
@@ -67,9 +67,13 @@ async def run(cfg):
     server.peerchat = ChatServer(server)
 
     await _listen(server, "http", cfg.http_port, lambda: serve_http(http.handle, cfg.bind, cfg.http_port, name="http"))
-    if cfg.https_port and cfg.https_cert and cfg.https_key:
-        ctx = ssl_module.SSLContext(ssl_module.PROTOCOL_TLS_SERVER)
-        ctx.load_cert_chain(cfg.https_cert, cfg.https_key)
+    try:
+        ctx = tls.build_context(cfg)
+    except Exception as e:
+        ctx = None
+        server.listeners["https"] = f"error: {e}"
+        log.error("HTTPS disabled: %s", e)
+    if ctx is not None:
         await _listen(server, "https", cfg.https_port,
                       lambda: serve_http(http.handle, cfg.bind, cfg.https_port, ssl=ctx, name="https"))
     await _listen(server, "admin", cfg.admin_port, lambda: serve_http(admin.handle, cfg.bind, cfg.admin_port,

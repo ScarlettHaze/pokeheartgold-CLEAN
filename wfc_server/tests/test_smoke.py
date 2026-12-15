@@ -6,8 +6,11 @@ Run from wfc_server/:  python -m unittest discover -s tests -v
 import asyncio
 import json
 import os
+import shutil
 import socket
+import ssl
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -43,6 +46,40 @@ async def http(port, method, path, host, body=b"", headers=None):
     return status, hdrs, payload
 
 
+def make_throwaway_p12(dirpath):
+    """Create a self-signed 1024-bit/SHA-1 cert and bundle it as a .p12. Returns its path, or None."""
+    if not shutil.which("openssl"):
+        return None
+    cert = os.path.join(dirpath, "c.pem")
+    key = os.path.join(dirpath, "k.pem")
+    p12 = os.path.join(dirpath, "server.p12")
+    try:
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:1024", "-keyout", key, "-out", cert,
+                        "-days", "1", "-nodes", "-sha1", "-subj", "/CN=nas.nintendowifi.net"],
+                       check=True, capture_output=True, timeout=30)
+        subprocess.run(["openssl", "pkcs12", "-export", "-inkey", key, "-in", cert, "-out", p12,
+                        "-passout", "pass:test", "-name", "test"],
+                       check=True, capture_output=True, timeout=30)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None
+    return p12 if os.path.exists(p12) else None
+
+
+def ds_like_ssl_context():
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        ctx.minimum_version = ssl.TLSVersion.MINIMUM_SUPPORTED
+    except (ValueError, AttributeError):
+        pass
+    try:
+        ctx.set_ciphers("ALL:@SECLEVEL=0")
+    except ssl.SSLError:
+        pass
+    return ctx
+
+
 class SmokeTest(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -57,6 +94,11 @@ class SmokeTest(unittest.IsolatedAsyncioTestCase):
             cfg[key] = free_port()
         for key in ("qr2_port", "natneg_port", "dns_port"):
             cfg[key] = free_port(socket.SOCK_DGRAM)
+        # A throwaway, self-signed PKCS#12 (weak 1024-bit/SHA-1 like the DS needs) to exercise the
+        # HTTPS + .p12 path. Generated at test time, so no real certificate is shipped in the repo.
+        self.https = make_throwaway_p12(self.tmp.name)
+        if self.https:
+            cfg.update({"https_port": free_port(), "https_cert": self.https, "https_p12_password": "test"})
         self.cfg = cfg
         self.task = asyncio.create_task(main.run(cfg))
         await asyncio.sleep(0.3)
@@ -95,6 +137,25 @@ class SmokeTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(msg.get("lc"), "2", msg)
         self.assertEqual(msg["proof"], codecs.gp_login_proof(reply["challenge"], reply["token"], client_challenge,
                                                              server_challenge))
+
+    async def test_https_nas_login(self):
+        if not self.https:
+            self.skipTest("openssl not available to make a throwaway certificate")
+        fields = {"action": "login", "userid": "1234567890123", "gsbrcd": "IPKEabcd1234", "gamecd": "IPKE",
+                  "macadr": "0009bf112233", "sdkver": "001000", "makercd": "01"}
+        body = "&".join(f"{k}={codecs.nas_b64encode(v.encode())}" for k, v in fields.items()).encode()
+        reader, writer = await asyncio.open_connection(
+            "127.0.0.1", self.cfg.https_port, ssl=ds_like_ssl_context(), server_hostname="nas.nintendowifi.net")
+        writer.write(b"POST /ac HTTP/1.1\r\nHost: nas.nintendowifi.net\r\nContent-Length: %d\r\n\r\n" % len(body)
+                     + body)
+        await writer.drain()
+        data = await asyncio.wait_for(reader.read(), 5)
+        writer.close()
+        head, _, payload = data.partition(b"\r\n\r\n")
+        self.assertIn(b"200", head.split(b"\r\n")[0])
+        reply = {k: codecs.nas_b64decode(v).decode() for k, v in urllib.parse.parse_qsl(payload.decode())}
+        self.assertEqual(reply["returncd"], "001")
+        self.assertIn("token", reply)
 
     async def test_gamestats_challenge_and_gts_info(self):
         pid = 4321
