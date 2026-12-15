@@ -77,6 +77,10 @@ machine's LAN address), `--no-dns`, `--debug`.
    `*.nintendowifi.net`, `*.gamespy.com` and `pkgdsprod.nintendo.co.jp` with `public_ip` and forwards
    everything else to `dns_upstream`. Run with `--no-dns` if you use your own DNS server.
 
+   If the panel shows `dns` as *Address already in use*, another program owns port 53. Find it with
+   `sudo lsof -nP -iUDP:53` (macOS) or `sudo ss -ulpn 'sport = :53'` (Linux). Either stop that program,
+   or set `dns_bind` to this machine's LAN IP so the WFC DNS listens only on that address.
+
 3. **Network.** For play outside your LAN, forward TCP 80, 6667, 12400, 28910, 29900 and 29901, plus
    UDP 27900 and 27901. Set `public_ip` to the address the DS can reach.
 

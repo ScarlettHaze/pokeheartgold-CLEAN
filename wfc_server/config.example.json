@@ -12,6 +12,7 @@
   "https_key": "",
 
   "dns_port": 53,
+  "dns_bind": "",
   "dns_upstream": "1.1.1.1",
   "dns_redirect": ["nintendowifi.net", "gamespy.com", "pkgdsprod.nintendo.co.jp"],
 

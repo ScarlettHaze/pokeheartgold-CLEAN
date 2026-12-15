@@ -19,6 +19,9 @@ DEFAULTS = {
     "admin_password": "change-me",
 
     "dns_port": 53,             # 0 = off
+    # Address the DNS server binds to; empty = "bind". Set it to this machine's LAN IP when something
+    # else (e.g. systemd-resolved on 127.0.0.53) already owns port 53 on all addresses.
+    "dns_bind": "",
     "dns_upstream": "1.1.1.1",
     # Host suffixes the DNS server answers with public_ip. Everything else is forwarded upstream.
     "dns_redirect": [

@@ -33,13 +33,14 @@ async def _tcp(server, name, port, factory):
     return await _listen(server, name, port, lambda: asyncio.start_server(on_client, server.config.bind, port))
 
 
-async def _udp(server, name, port, protocol_factory):
+async def _udp(server, name, port, protocol_factory, bind=None):
     loop = asyncio.get_running_loop()
+    bind = bind or server.config.bind
     return await _listen(server, name, port, lambda: loop.create_datagram_endpoint(
-        protocol_factory, local_addr=(server.config.bind, port)))
+        protocol_factory, local_addr=(bind, port)), bind=bind)
 
 
-async def _listen(server, name, port, start):
+async def _listen(server, name, port, start, bind=None):
     if not port:
         server.listeners[name] = "off"
         return None
@@ -48,8 +49,11 @@ async def _listen(server, name, port, start):
     except OSError as e:
         server.listeners[name] = f"error: {e.strerror or e}"
         log.error("%s: cannot listen on port %d: %s", name, port, e.strerror or e)
+        if name == "dns" and port == 53:
+            log.error("dns: something else owns port 53 (often systemd-resolved). Either free it, or set "
+                      "\"dns_bind\" to this machine's LAN IP in config.json. See the README.")
         return None
-    server.listeners[name] = f"{server.config.bind}:{port}"
+    server.listeners[name] = f"{bind or server.config.bind}:{port}"
     server.handles.append(result[0] if isinstance(result, tuple) else result)
     log.info("%s listening on port %d", name, port)
     return result
@@ -87,7 +91,7 @@ async def run(cfg):
 
     await _udp(server, "qr2", cfg.qr2_port, lambda: QR2Protocol(server))
     await _udp(server, "natneg", cfg.natneg_port, lambda: NatNegProtocol(server))
-    await _udp(server, "dns", cfg.dns_port, lambda: DnsProtocol(server))
+    await _udp(server, "dns", cfg.dns_port, lambda: DnsProtocol(server), bind=cfg.get("dns_bind") or None)
 
     log.info("WFC server ready at %s (panel: http://%s:%d/)", cfg.public_ip, cfg.public_ip, cfg.admin_port)
     try:
