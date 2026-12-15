@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFC Server Panel</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="login-form">
+    <h1>WFC Server</h1>
+    <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" autofocus>
+    <button type="submit">Log in</button>
+    <p id="login-error" class="error"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>WFC Server</h1>
+    <nav id="tabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="online">Online</button>
+      <button data-tab="users">Players</button>
+      <button data-tab="gts">GTS</button>
+      <button data-tab="bt">Battle Tower</button>
+      <button data-tab="gt">Global Terminal</button>
+      <button data-tab="dls">Mystery Gift</button>
+      <button data-tab="settings">Settings</button>
+      <button data-tab="logs">Logs</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-dashboard" class="tab">
+      <div id="cards" class="cards"></div>
+      <h2>Listeners</h2>
+      <table id="listeners"></table>
+      <h2>Request counters</h2>
+      <table id="counters"></table>
+    </section>
+
+    <section id="tab-online" class="tab hidden">
+      <h2>Players connected (GPCM)</h2>
+      <table id="online-players"></table>
+      <h2>Hosted games (QR2 master)</h2>
+      <table id="online-hosted"></table>
+      <h2>Wi-Fi Plaza channels (Peerchat)</h2>
+      <table id="online-channels"></table>
+    </section>
+
+    <section id="tab-users" class="tab hidden">
+      <div class="toolbar"><input id="user-search" placeholder="Search name, friend code profile, user id"></div>
+      <table id="users"></table>
+      <h2>Consoles</h2>
+      <table id="consoles"></table>
+    </section>
+
+    <section id="tab-gts" class="tab hidden">
+      <h2>Deposited Pokémon</h2>
+      <table id="gts"></table>
+      <h2>Recent trades</h2>
+      <table id="gts-history"></table>
+    </section>
+
+    <section id="tab-bt" class="tab hidden">
+      <h2>Battle Tower uploads (Wi-Fi rooms)</h2>
+      <table id="bt"></table>
+    </section>
+
+    <section id="tab-gt" class="tab hidden">
+      <h2>Battle videos</h2>
+      <table id="gt-videos"></table>
+      <h2>Dress-up photos</h2>
+      <table id="gt-dressups"></table>
+      <h2>Boxes</h2>
+      <table id="gt-boxes"></table>
+      <h2>Rankings</h2>
+      <table id="gt-rankings"></table>
+    </section>
+
+    <section id="tab-dls" class="tab hidden">
+      <h2>Mystery Gift files (DLS)</h2>
+      <form id="dls-form" class="form-row">
+        <input type="file" id="dls-file" required>
+        <input id="dls-gamecd" placeholder="Game code (IPKE, IPGE, blank = all)">
+        <input id="dls-attr1" placeholder="attr1">
+        <input id="dls-attr2" placeholder="attr2">
+        <button type="submit">Upload</button>
+      </form>
+      <table id="dls"></table>
+    </section>
+
+    <section id="tab-settings" class="tab hidden">
+      <form id="settings-form" class="settings">
+        <label>Message of the day (panel only)<input name="motd"></label>
+        <label>Global Terminal ranking records this week (3 ids, comma separated)<input name="gt_rank_records" placeholder="1,2,3"></label>
+        <label>Wi-Fi Plaza session length (minutes)<input name="plaza_session_minutes" type="number" min="12" max="120"></label>
+        <label>Wi-Fi Plaza questionnaire (0x2D8 bytes, hex; blank = none)<textarea name="plaza_questionnaire_blob" rows="4"></textarea></label>
+        <button type="submit">Save</button>
+        <span id="settings-saved" class="muted"></span>
+      </form>
+      <h2>Server configuration (config.json, read-only)</h2>
+      <pre id="config"></pre>
+    </section>
+
+    <section id="tab-logs" class="tab hidden">
+      <div class="toolbar">
+        <input id="log-filter" placeholder="Filter">
+        <label><input type="checkbox" id="log-follow" checked> Follow</label>
+      </div>
+      <pre id="logs" class="logs"></pre>
+    </section>
+  </main>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

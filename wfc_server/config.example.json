@@ -1,0 +1,29 @@
+{
+  "public_ip": "auto",
+  "bind": "0.0.0.0",
+  "database": "wfc.sqlite3",
+
+  "admin_port": 9009,
+  "admin_password": "change-me",
+
+  "http_port": 80,
+  "https_port": 0,
+  "https_cert": "",
+  "https_key": "",
+
+  "dns_port": 53,
+  "dns_upstream": "1.1.1.1",
+  "dns_redirect": ["nintendowifi.net", "gamespy.com", "pkgdsprod.nintendo.co.jp"],
+
+  "gpcm_port": 29900,
+  "gpsp_port": 29901,
+  "qr2_port": 27900,
+  "sb_port": 28910,
+  "natneg_port": 27901,
+  "peerchat_port": 6667,
+  "global_terminal_port": 12400,
+
+  "strict_gamestats": true,
+  "strict_gp_login": true,
+  "log_level": "INFO"
+}
